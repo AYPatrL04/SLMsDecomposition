@@ -1,0 +1,446 @@
+{
+ "split": "test5",
+ "samples": 8,
+ "stories": 1800,
+ "escalation_threshold_t": 0.9193372691588817,
+ "rules_answered": 0.8422222222222222,
+ "rules_accuracy_when_answering": 0.9980211081794196,
+ "arms": {
+  "C10": {
+   "neural": {
+    "accuracy": 0.8727777777777778,
+    "aurc": 0.043777758425558685,
+    "at70": {
+     "coverage": 0.6955555555555556,
+     "accuracy": 0.9472843450479234
+    },
+    "at95": {
+     "coverage": 0.56,
+     "accuracy": 0.9553571428571429
+    },
+    "t70": 0.049639538071422885,
+    "t95": 0.4850895430732504
+   },
+   "path_minimum": {
+    "accuracy": 0.8727777777777778,
+    "aurc": 0.04372263059137381,
+    "at70": {
+     "coverage": 0.6961111111111111,
+     "accuracy": 0.9473264166001596
+    },
+    "at95": {
+     "coverage": 0.56,
+     "accuracy": 0.9553571428571429
+    },
+    "t70": 0.049639538071422885,
+    "t95": 0.4850895430732504
+   },
+   "rules_first": {
+    "accuracy": 0.9316666666666666,
+    "aurc": 0.005069403437455382,
+    "at70": {
+     "coverage": 0.8422222222222222,
+     "accuracy": 0.9980211081794196
+    },
+    "at95": {
+     "coverage": 0.9794444444444445,
+     "accuracy": 0.9461145774248441
+    },
+    "t70": 2.0,
+    "t95": 0.0004800146600236767
+   },
+   "generations_per_story": 16.99222222222222,
+   "generations_rules_first": 3.462222222222222
+  },
+  "N4u": {
+   "neural": {
+    "accuracy": 0.9144444444444444,
+    "aurc": 0.03125709328562386,
+    "at70": {
+     "coverage": 0.6961111111111111,
+     "accuracy": 0.9608938547486033
+    },
+    "at95": {
+     "coverage": 0.8944444444444445,
+     "accuracy": 0.9521739130434783
+    },
+    "t70": 0.23324808661348767,
+    "t95": 0.003119635052506146
+   },
+   "path_minimum": {
+    "accuracy": 0.9144444444444444,
+    "aurc": 0.031208632155127914,
+    "at70": {
+     "coverage": 0.6961111111111111,
+     "accuracy": 0.9608938547486033
+    },
+    "at95": {
+     "coverage": 0.8955555555555555,
+     "accuracy": 0.9522332506203474
+    },
+    "t70": 0.23324808661348767,
+    "t95": 0.003119635052506146
+   },
+   "rules_first": {
+    "accuracy": 0.945,
+    "aurc": 0.004126903472199151,
+    "at70": {
+     "coverage": 0.8422222222222222,
+     "accuracy": 0.9980211081794196
+    },
+    "at95": {
+     "coverage": 0.9894444444444445,
+     "accuracy": 0.9522740033688939
+    },
+    "t70": 2.0,
+    "t95": 0.0004912364818472929
+   },
+   "generations_per_story": 84.96111111111111,
+   "generations_rules_first": 17.31111111111111,
+   "r1": {
+    "wrong": 154,
+    "top1": 0.6948051948051948,
+    "top2": 0.7662337662337663,
+    "chance": 0.1486403817963142,
+    "pointing_minus_chance": 0.5461648130088806,
+    "pointing_minus_chance_lower": 0.4727993750858026,
+    "one_fix": 0.577922077922078,
+    "one_fix_lower": 0.5,
+    "faithfulness": {
+     "on_path_changes": 2700,
+     "on_path_answer_changed": 0.48148148148148145,
+     "off_path_changes": 12,
+     "off_path_answer_kept": 1.0
+    },
+    "explanation": {
+     "right": 1646,
+     "path_all_right": 0.9295261239368166,
+     "path_precision": 0.9965035090251395,
+     "path_recall": 0.9970168931533427
+    },
+    "calibration_ece": {
+     "V3": 0.07168250819382756,
+     "S": 0.05179495245450075,
+     "L": 0.0019528416727336642,
+     "Lb": 0.019862579573129768
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.003119635052506146,
+      "coverage": 0.8944444444444445,
+      "accuracy": 0.9521739130434783
+     },
+     "path": {
+      "threshold": 0.003119635052506146,
+      "coverage": 0.8955555555555555,
+      "accuracy": 0.9522332506203474
+     },
+     "wrong answered with a below-threshold sentence off the path": 0,
+     "wrong answered (path minimum)": 77
+    }
+   }
+  },
+  "N8u": {
+   "neural": {
+    "accuracy": 0.9205555555555556,
+    "aurc": 0.030035410755063073,
+    "at70": {
+     "coverage": 0.6922222222222222,
+     "accuracy": 0.9598715890850722
+    },
+    "at95": {
+     "coverage": 0.9333333333333333,
+     "accuracy": 0.9470238095238095
+    },
+    "t70": 0.2692374718075749,
+    "t95": 0.0013428429102337342
+   },
+   "path_minimum": {
+    "accuracy": 0.9205555555555556,
+    "aurc": 0.03006045701381288,
+    "at70": {
+     "coverage": 0.6922222222222222,
+     "accuracy": 0.9598715890850722
+    },
+    "at95": {
+     "coverage": 0.9338888888888889,
+     "accuracy": 0.9470553242117787
+    },
+    "t70": 0.2692374718075749,
+    "t95": 0.0013428429102337342
+   },
+   "rules_first": {
+    "accuracy": 0.9483333333333334,
+    "aurc": 0.00409735782354181,
+    "at70": {
+     "coverage": 0.8422222222222222,
+     "accuracy": 0.9980211081794196
+    },
+    "at95": {
+     "coverage": 0.9944444444444445,
+     "accuracy": 0.9519553072625698
+    },
+    "t70": 2.0,
+    "t95": 0.00024466340974083664
+   },
+   "generations_per_story": 152.93,
+   "generations_rules_first": 31.16,
+   "r1": {
+    "wrong": 143,
+    "top1": 0.6363636363636364,
+    "top2": 0.7342657342657343,
+    "chance": 0.15724446678878234,
+    "pointing_minus_chance": 0.47911916957485395,
+    "pointing_minus_chance_lower": 0.400916116899319,
+    "one_fix": 0.5524475524475524,
+    "one_fix_lower": 0.46853146853146854,
+    "faithfulness": {
+     "on_path_changes": 2748,
+     "on_path_answer_changed": 0.47780203784570596,
+     "off_path_changes": 15,
+     "off_path_answer_kept": 1.0
+    },
+    "explanation": {
+     "right": 1657,
+     "path_all_right": 0.9324079662039831,
+     "path_precision": 0.9965440830999694,
+     "path_recall": 0.9968416365990874
+    },
+    "calibration_ece": {
+     "V3": 0.07408154426029491,
+     "S": 0.050718779955630046,
+     "L": 0.003172094601246954,
+     "Lb": 0.020016216522780295
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.0013428429102337342,
+      "coverage": 0.9333333333333333,
+      "accuracy": 0.9470238095238095
+     },
+     "path": {
+      "threshold": 0.0013428429102337342,
+      "coverage": 0.9338888888888889,
+      "accuracy": 0.9470553242117787
+     },
+     "wrong answered with a below-threshold sentence off the path": 0,
+     "wrong answered (path minimum)": 89
+    }
+   }
+  },
+  "cascade": {
+   "neural": {
+    "accuracy": 0.9194444444444444,
+    "aurc": 0.03082775086940208,
+    "at70": {
+     "coverage": 0.6922222222222222,
+     "accuracy": 0.9590690208667737
+    },
+    "at95": {
+     "coverage": 0.9288888888888889,
+     "accuracy": 0.9461722488038278
+    },
+    "t70": 0.2692374718075749,
+    "t95": 0.0015251052659203022
+   },
+   "path_minimum": {
+    "accuracy": 0.9194444444444444,
+    "aurc": 0.0308463668261587,
+    "at70": {
+     "coverage": 0.6922222222222222,
+     "accuracy": 0.9590690208667737
+    },
+    "at95": {
+     "coverage": 0.9294444444444444,
+     "accuracy": 0.9462044231918709
+    },
+    "t70": 0.2692374718075749,
+    "t95": 0.0015251052659203022
+   },
+   "rules_first": {
+    "accuracy": 0.9477777777777778,
+    "aurc": 0.004178076577041438,
+    "at70": {
+     "coverage": 0.8422222222222222,
+     "accuracy": 0.9980211081794196
+    },
+    "at95": {
+     "coverage": 0.9944444444444445,
+     "accuracy": 0.9513966480446927
+    },
+    "t70": 2.0,
+    "t95": 0.000246092964072788
+   },
+   "generations_per_story": 42.77,
+   "generations_rules_first": 9.16,
+   "r1": {
+    "wrong": 145,
+    "top1": 0.6413793103448275,
+    "top2": 0.7241379310344828,
+    "chance": 0.1564688203642488,
+    "pointing_minus_chance": 0.48491048998057873,
+    "pointing_minus_chance_lower": 0.4083134754826247,
+    "one_fix": 0.5586206896551724,
+    "one_fix_lower": 0.47586206896551725,
+    "faithfulness": {
+     "on_path_changes": 2745,
+     "on_path_answer_changed": 0.4786885245901639,
+     "off_path_changes": 15,
+     "off_path_answer_kept": 1.0
+    },
+    "explanation": {
+     "right": 1655,
+     "path_all_right": 0.9335347432024169,
+     "path_precision": 0.9966262252806687,
+     "path_recall": 0.9971000953345944
+    },
+    "calibration_ece": {
+     "V3": 0.07295523891648106,
+     "S": 0.050614792387553294,
+     "L": 0.007039300599053704,
+     "Lb": 0.0213861380326907
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.0015251052659203022,
+      "coverage": 0.9288888888888889,
+      "accuracy": 0.9461722488038278
+     },
+     "path": {
+      "threshold": 0.0015251052659203022,
+      "coverage": 0.9294444444444444,
+      "accuracy": 0.9462044231918709
+     },
+     "wrong answered with a below-threshold sentence off the path": 0,
+     "wrong answered (path minimum)": 90
+    }
+   }
+  },
+  "general only, Lb": {
+   "neural": {
+    "accuracy": 0.8666666666666667,
+    "aurc": 0.05194401278248906,
+    "at70": {
+     "coverage": 0.6861111111111111,
+     "accuracy": 0.9327935222672065
+    },
+    "at95": {
+     "coverage": 0.6038888888888889,
+     "accuracy": 0.9466421343146274
+    },
+    "t70": 0.9371306276591276,
+    "t95": 0.943337995679388
+   },
+   "path_minimum": {
+    "accuracy": 0.8666666666666667,
+    "aurc": 0.05153393073453151,
+    "at70": {
+     "coverage": 0.6883333333333334,
+     "accuracy": 0.9330104923325262
+    },
+    "at95": {
+     "coverage": 0.6061111111111112,
+     "accuracy": 0.9468377635197067
+    },
+    "t70": 0.9371306276591276,
+    "t95": 0.943337995679388
+   },
+   "rules_first": {
+    "accuracy": 0.9294444444444444,
+    "aurc": 0.005598583923828169,
+    "at70": {
+     "coverage": 0.8422222222222222,
+     "accuracy": 0.9980211081794196
+    },
+    "at95": {
+     "coverage": 0.9611111111111111,
+     "accuracy": 0.9520231213872833
+    },
+    "t70": 2.0,
+    "t95": 0.9143441446480314
+   },
+   "generations_per_story": 152.93,
+   "generations_rules_first": 31.16,
+   "r1": {
+    "wrong": 240,
+    "top1": 0.6208333333333333,
+    "top2": 0.7708333333333334,
+    "chance": 0.16095888169085268,
+    "pointing_minus_chance": 0.4598744516424807,
+    "pointing_minus_chance_lower": 0.39815101455157315,
+    "one_fix": 0.5458333333333333,
+    "one_fix_lower": 0.48333333333333334,
+    "faithfulness": {
+     "on_path_changes": 2483,
+     "on_path_answer_changed": 0.47362062021747886,
+     "off_path_changes": 21,
+     "off_path_answer_kept": 1.0
+    },
+    "explanation": {
+     "right": 1560,
+     "path_all_right": 0.9032051282051282,
+     "path_precision": 0.9970999595062616,
+     "path_recall": 0.9961932727762389
+    },
+    "calibration_ece": {
+     "V3": 0.004729625968203395,
+     "S": 0.05468783985855183,
+     "L": 0.00652978880398682,
+     "Lb": 0.004729625968203395
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.943337995679388,
+      "coverage": 0.6038888888888889,
+      "accuracy": 0.9466421343146274
+     },
+     "path": {
+      "threshold": 0.943337995679388,
+      "coverage": 0.6061111111111112,
+      "accuracy": 0.9468377635197067
+     },
+     "wrong answered with a below-threshold sentence off the path": 0,
+     "wrong answered (path minimum)": 58
+    }
+   }
+  }
+ },
+ "cascade_rungs": {
+  "pair": 0.8103707578630747,
+  "full pool": 0.1896292421369254
+ },
+ "tests": {
+  "HR1: N8u pointing minus chance >= 30 points": {
+   "value": 0.47911916957485395,
+   "lower": 0.400916116899319,
+   "holds": true
+  },
+  "HR2: N8u one-fix repair >= 35%": {
+   "value": 0.5524475524475524,
+   "lower": 0.46853146853146854,
+   "holds": true
+  },
+  "HR3: cascade vs N8u": {
+   "difference": -0.0011111111111111111,
+   "lower": -0.002777777777777778,
+   "generation_ratio": 0.2796704374550448,
+   "mcnemar": {
+    "first_only": 0,
+    "second_only": 2,
+    "p": 0.5
+   },
+   "holds": true
+  },
+  "HR4: rules first, cascade vs N8u": {
+   "difference": -0.0005555555555555556,
+   "lower": -0.0016666666666666668,
+   "generation_ratio": 0.2939666238767651,
+   "mcnemar": {
+    "first_only": 0,
+    "second_only": 1,
+    "p": 1.0
+   },
+   "holds": true
+  }
+ }
+}

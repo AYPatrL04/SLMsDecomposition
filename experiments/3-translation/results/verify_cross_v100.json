@@ -1,0 +1,241 @@
+{
+ "clutrr": {
+  "missing_likelihoods": 0,
+  "top_right": {
+   "L": {
+    "greedy pair": {
+     "steps": 657,
+     "right": 0.8006088280060882
+    },
+    "greedy + 4 samples each": {
+     "steps": 913,
+     "right": 0.7743702081051479
+    }
+   },
+   "Lb": {
+    "greedy pair": {
+     "steps": 657,
+     "right": 0.8888888888888888
+    },
+    "greedy + 4 samples each": {
+     "steps": 913,
+     "right": 0.8291347207009858
+    }
+   },
+   "V3 (S*K*L)": {
+    "greedy pair": {
+     "steps": 657,
+     "right": 0.9375951293759512
+    },
+    "greedy + 4 samples each": {
+     "steps": 913,
+     "right": 0.9134720700985761
+    }
+   },
+   "V3b (S*K*Lb)": {
+    "greedy pair": {
+     "steps": 657,
+     "right": 0.9452054794520548
+    },
+    "greedy + 4 samples each": {
+     "steps": 913,
+     "right": 0.9200438116100766
+    }
+   }
+  },
+  "accuracy": {
+   "L": {
+    "pair": 0.75,
+    "pool, open steps": 0.7644444444444445,
+    "pool, every step": 0.7655555555555555
+   },
+   "Lb": {
+    "pair": 0.7944444444444444,
+    "pool, open steps": 0.8144444444444444,
+    "pool, every step": 0.8166666666666667
+   },
+   "V3 (S*K*L)": {
+    "pair": 0.7955555555555556,
+    "pool, open steps": 0.8466666666666667,
+    "pool, every step": 0.8522222222222222
+   },
+   "V3b (S*K*Lb)": {
+    "pair": 0.7977777777777778,
+    "pool, open steps": 0.8544444444444445,
+    "pool, every step": 0.8588888888888889
+   }
+  },
+  "auroc": {
+   "S": 0.7922031746208182,
+   "L": 0.827166116399061,
+   "Lb": 0.9095907962294852
+  },
+  "accuracy_0.8b_alone": 0.6644444444444444
+ },
+ "proofwriter": {
+  "missing_likelihoods": 0,
+  "top_right": {
+   "L": {
+    "greedy pair": {
+     "steps": 94,
+     "right": 0.9361702127659575
+    },
+    "greedy + 4 samples each": {
+     "steps": 160,
+     "right": 0.9125
+    }
+   },
+   "Lb": {
+    "greedy pair": {
+     "steps": 94,
+     "right": 0.9468085106382979
+    },
+    "greedy + 4 samples each": {
+     "steps": 160,
+     "right": 0.95625
+    }
+   },
+   "V3 (S*K*L)": {
+    "greedy pair": {
+     "steps": 94,
+     "right": 0.8085106382978723
+    },
+    "greedy + 4 samples each": {
+     "steps": 160,
+     "right": 0.65
+    }
+   },
+   "V3b (S*K*Lb)": {
+    "greedy pair": {
+     "steps": 94,
+     "right": 0.8617021276595744
+    },
+    "greedy + 4 samples each": {
+     "steps": 160,
+     "right": 0.69375
+    }
+   },
+   "Vp (Sp*Kp*L)": {
+    "greedy pair": {
+     "steps": 94,
+     "right": 0.9787234042553191
+    },
+    "greedy + 4 samples each": {
+     "steps": 160,
+     "right": 0.925
+    }
+   },
+   "Vpb (Sp*Kp*Lb)": {
+    "greedy pair": {
+     "steps": 94,
+     "right": 0.9787234042553191
+    },
+    "greedy + 4 samples each": {
+     "steps": 160,
+     "right": 0.925
+    }
+   },
+   "Sp*Kp": {
+    "greedy pair": {
+     "steps": 94,
+     "right": 0.9574468085106383
+    },
+    "greedy + 4 samples each": {
+     "steps": 160,
+     "right": 0.85
+    }
+   }
+  },
+  "accuracy": {
+   "L": {
+    "pair": 0.9905094905094906,
+    "pool, open steps": 0.989010989010989,
+    "pool, every step": 0.989010989010989
+   },
+   "Lb": {
+    "pair": 0.9905094905094906,
+    "pool, open steps": 0.9932567432567433,
+    "pool, every step": 0.9932567432567433
+   },
+   "V3 (S*K*L)": {
+    "pair": 0.985014985014985,
+    "pool, open steps": 0.9737762237762237,
+    "pool, every step": 0.9732767232767233
+   },
+   "V3b (S*K*Lb)": {
+    "pair": 0.9885114885114885,
+    "pool, open steps": 0.9775224775224776,
+    "pool, every step": 0.9775224775224776
+   },
+   "Vp (Sp*Kp*L)": {
+    "pair": 0.9925074925074925,
+    "pool, open steps": 0.9885114885114885,
+    "pool, every step": 0.9885114885114885
+   },
+   "Vpb (Sp*Kp*Lb)": {
+    "pair": 0.9912587412587412,
+    "pool, open steps": 0.9885114885114885,
+    "pool, every step": 0.9885114885114885
+   },
+   "Sp*Kp": {
+    "pair": 0.9907592407592407,
+    "pool, open steps": 0.983016983016983,
+    "pool, every step": 0.98001998001998
+   }
+  },
+  "auroc": {
+   "S": 0.7365759567504166,
+   "L": 0.8423469267868577,
+   "Lb": 0.9634272068801438,
+   "Sp": 0.8232735388799793
+  },
+  "accuracy_0.8b_alone": 0.9875124875124875
+ },
+ "proofwriter_verifier_dev_pairs": {
+  "update-1000": {
+   "auroc": 0.9946225155824029,
+   "accuracy_at_0.5": 0.9718599862731641,
+   "accuracy_by_kind": {
+    "proofwriter-fact_attribute": 0.9951923076923077,
+    "proofwriter-fact_name": 1.0,
+    "proofwriter-gold": 0.9632414369256475,
+    "proofwriter-gold_context": 0.9244444444444444,
+    "proofwriter-rule_added_condition": 0.9813084112149533,
+    "proofwriter-rule_dropped_condition": 0.9252336448598131,
+    "proofwriter-rule_other_conclusion": 1.0,
+    "proofwriter-rule_other_condition": 1.0,
+    "proofwriter-rule_reversed": 1.0
+   }
+  },
+  "update-2000": {
+   "auroc": 0.9974953149097107,
+   "accuracy_at_0.5": 0.9862731640356898,
+   "accuracy_by_kind": {
+    "proofwriter-fact_attribute": 1.0,
+    "proofwriter-fact_name": 1.0,
+    "proofwriter-gold": 0.9832915622389307,
+    "proofwriter-gold_context": 0.9733333333333334,
+    "proofwriter-rule_added_condition": 0.9813084112149533,
+    "proofwriter-rule_dropped_condition": 0.9766355140186916,
+    "proofwriter-rule_other_conclusion": 0.9953271028037384,
+    "proofwriter-rule_other_condition": 0.9953271028037384,
+    "proofwriter-rule_reversed": 0.985981308411215
+   }
+  },
+  "final": {
+   "auroc": 0.9979581678940284,
+   "accuracy_at_0.5": 0.9879890185312286,
+   "accuracy_by_kind": {
+    "proofwriter-fact_attribute": 1.0,
+    "proofwriter-fact_name": 1.0,
+    "proofwriter-gold": 0.9874686716791979,
+    "proofwriter-gold_context": 0.9866666666666667,
+    "proofwriter-rule_added_condition": 0.9672897196261683,
+    "proofwriter-rule_dropped_condition": 0.9672897196261683,
+    "proofwriter-rule_other_conclusion": 0.9953271028037384,
+    "proofwriter-rule_other_condition": 0.9953271028037384,
+    "proofwriter-rule_reversed": 0.9953271028037384
+   }
+  }
+ }
+}

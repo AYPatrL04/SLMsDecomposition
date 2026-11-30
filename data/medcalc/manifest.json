@@ -1,0 +1,58 @@
+{
+  "source": {
+    "dataset": "https://huggingface.co/datasets/nsk7153/MedCalc-Bench-Verified",
+    "revision": "58fc3de568bfc53a68f32327e58f60dc6eaa17f8",
+    "code": "https://github.com/nikhilk7153/MedCalc-Bench-Verified",
+    "code_commit": "801592132bfd833f049b517a4e013e00a5fc40fa",
+    "license": "CC-BY-SA 4.0",
+    "files": {
+      "train_data.csv": "bd0292576be31e2fa8140c2e9eb456168335a85d1986155f010082d64f497845",
+      "test_data.csv": "9d296b09668d945d7c4ad8136032e984a3a3b8b0a7b046eb0f9f787331d9d97d"
+    }
+  },
+  "decontamination": {
+    "train_items": 10538,
+    "dropped_for_test_overlap": 628,
+    "dropped_for_dev_overlap": 1612
+  },
+  "dev_per_calculator": 10,
+  "counts": {
+    "test": {
+      "items": 1100,
+      "notes": 660,
+      "output_types": {
+        "decimal": 680,
+        "integer": 360,
+        "date": 60
+      },
+      "calculators": 55
+    },
+    "dev": {
+      "items": 548,
+      "notes": 355,
+      "output_types": {
+        "decimal": 340,
+        "integer": 178,
+        "date": 30
+      },
+      "calculators": 55
+    },
+    "train": {
+      "items": 7750,
+      "notes": 6473,
+      "output_types": {
+        "decimal": 6208,
+        "integer": 1527,
+        "date": 15
+      },
+      "calculators": 55
+    }
+  },
+  "files": {
+    "test.inputs.json.gz": "f1ed65762b61473372cce3ea8ae9b56a4739f791ecdc7a51be37dbd851aa3df5",
+    "test.references.json.gz": "f9de36455012904b54699a92d6dd45c872a15bba5f4ba052b187c7ce10038a72",
+    "dev.inputs.json.gz": "08923128010efccbf6f856bcbbb5832e9a0b48d3f656df6e5636b921de34ac4f",
+    "dev.references.json.gz": "845edefe2c8836189c2dd787c3969dc8c4a2efbb8c5506c541674940edd0c6f4",
+    "train.json.gz": "49e2ca84c411c4371e22eb50c058116652dfce0d8785f8cb46bb41d12421a647"
+  }
+}

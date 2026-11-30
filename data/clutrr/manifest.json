@@ -1,0 +1,113 @@
+{
+  "source": {
+    "repository": "https://github.com/facebookresearch/clutrr",
+    "branch": "develop",
+    "commit": "4f65217eee495b7e7ef6262f6916487e3e4d62c7",
+    "license": "CC-BY-NC 4.0",
+    "files": {
+      "templates/amt/train.json": "a90c1169bcd7c61b84096852e54b60bbf15d3cdd6ad336c78928757126647d91",
+      "templates/amt/test.json": "801902823da181902e2ad796118287ab38f1e439aaed63eae2f65040313b0ace",
+      "names.csv": "8d1b4c3f829d6274bb353a05367cf57ba93a2c61014862f72557426d8523b6d4",
+      "store/rules_store.yaml": "122b57241d1cba17e6def0c246007e3e6a9b3c8c654290fecaca3e1fde5bf14a",
+      "templates/amt/train_text-davinci-003_v1.3.csv": "74945229533449196ac3d14e4ac2aca55d3d7ad90eddb113a2b36d9369d6136e",
+      "templates/amt/train_google-flan-t5-xl_v1.3.csv": "a327a298e7d93471166e9ba62d153edd46b007e3c765bb777725b44cbf9e0392",
+      "templates/amt/test_text-davinci-003_v1.3.csv": "7942eadcae65d00bcadc1ef027181563901280593b8d6a98aa64db8c556a3ccd",
+      "templates/amt/test_google-flan-t5-xl_v1.3.csv": "a1e7b928f81c0b3817b09102cc94ff19980ffa859692aa4770b4824e8cd8a26b"
+    }
+  },
+  "unsound_rules_removed": [
+    [
+      "child",
+      "inv-grand"
+    ],
+    [
+      "child",
+      "inv-un"
+    ]
+  ],
+  "templates": {
+    "train": {
+      "all": 4658,
+      "llm_checks": 2861,
+      "possessive": 2604
+    },
+    "test": {
+      "all": 1347,
+      "llm_checks": 803,
+      "possessive": 708
+    }
+  },
+  "names_per_gender": 300,
+  "splits": {
+    "train": [
+      "train",
+      [
+        2,
+        3
+      ]
+    ],
+    "dev": [
+      "test",
+      [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        20
+      ]
+    ],
+    "test": [
+      "test",
+      [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        20
+      ]
+    ]
+  },
+  "counts": {
+    "train": {
+      "2": 1000,
+      "3": 1000
+    },
+    "dev": {
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "6": 100,
+      "8": 100,
+      "10": 100,
+      "12": 100,
+      "16": 100,
+      "20": 100
+    },
+    "test": {
+      "2": 200,
+      "3": 200,
+      "4": 200,
+      "6": 200,
+      "8": 200,
+      "10": 200,
+      "12": 200,
+      "16": 200,
+      "20": 200
+    }
+  },
+  "files": {
+    "train.json.gz": "be93b4ecf0e108c2c63a64904506422fef2acb45375e8cfe63f8c1c5cefc5a9d",
+    "dev.inputs.json.gz": "28876cd403f5685a2a8cfd34981ce0a575e16aff9633860429042d91e92f4ec4",
+    "dev.references.json.gz": "59d3470f3a14f7ab6f2c921c438b8b9d750d33f7827ec2732b92a44e92eb06b3",
+    "test.inputs.json.gz": "df985c56562e60686bade709cba6f28a31b04753bbf8bf5c0ac195b97e59557e",
+    "test.references.json.gz": "d11d270bd93ffba5bbd4d27e8d2d4728020d47768f6ab41d8231ed70230c89cc"
+  }
+}

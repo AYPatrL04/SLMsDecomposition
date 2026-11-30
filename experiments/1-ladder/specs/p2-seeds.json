@@ -1,0 +1,89 @@
+{
+ "run_id": "p2-seeds-1",
+ "stage": "P2",
+ "purpose": "Training-variance check: retrain A1 (revision-1 data) with seeds 2 and 3 and run L1 on the D8 development panel; seed 17 gave 116/128, and the first A1 (nearly identical data) gave 80/128",
+ "image": "kernels",
+ "expected_output_gb": 0.05,
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "configs/ladder.yaml",
+   "--seed",
+   "2",
+   "--output",
+   "{out}/a1-s2"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s2/adapter.pt",
+   "--inputs",
+   "data/ladder/D8-dev.inputs.json.gz",
+   "--output",
+   "{out}/s2-d8-dev",
+   "--conditions",
+   "L1"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s2-d8-dev",
+   "--references",
+   "data/ladder/D8-dev.references.json.gz",
+   "--panel",
+   "D8",
+   "--inputs",
+   "data/ladder/D8-dev.inputs.json.gz"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "configs/ladder.yaml",
+   "--seed",
+   "3",
+   "--output",
+   "{out}/a1-s3"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s3/adapter.pt",
+   "--inputs",
+   "data/ladder/D8-dev.inputs.json.gz",
+   "--output",
+   "{out}/s3-d8-dev",
+   "--conditions",
+   "L1"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s3-d8-dev",
+   "--references",
+   "data/ladder/D8-dev.references.json.gz",
+   "--panel",
+   "D8",
+   "--inputs",
+   "data/ladder/D8-dev.inputs.json.gz"
+  ]
+ ]
+}

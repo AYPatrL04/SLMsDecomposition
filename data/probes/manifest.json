@@ -1,0 +1,29 @@
+{
+  "purpose": "Base-model probe for T1a: is the \"to match\" failure there before fine-tuning?",
+  "source": {
+    "sentences.inputs.json.gz": "f4058f254b1c3c63c340befacca3833f6ecf262541bd0e7930745d1fa97d5702",
+    "sentences.references.json.gz": "4a35f2581b2c01b4089ffc8a8a659e9950ecf65571e21589f5038da44f42bc97"
+  },
+  "references": "data/phase2/sentences.references.json.gz",
+  "files": {
+    "to-match.inputs.json.gz": "8ec153e13bd4bf46a236e20e887591d23652297679afeeefe6cd80f38fb62c51"
+  },
+  "items": 2010,
+  "counts": {
+    "F1/owns_more": 100,
+    "to match": 710,
+    "F1/behind": 100,
+    "F1/exceeded_by": 100,
+    "F1/outnumber": 100,
+    "F1/lacks": 100,
+    "F1/extra": 100,
+    "F1/fewer_does": 100,
+    "F1/ahead_of": 100,
+    "F1/exceeds": 100,
+    "F1/more_does": 100,
+    "F1/surplus": 100,
+    "F1/short_of": 100,
+    "F1/outnumbered_by": 100
+  },
+  "shots_sha256": "04b9341485746c87053cc0b28b9b0f22d699c9ae36ae2724c33b0d2537c3654b"
+}

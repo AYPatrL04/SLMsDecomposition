@@ -1,0 +1,226 @@
+{
+ "run_id": "sb-b0-4b-T-2",
+ "stage": "SB-B0",
+ "image": "kernels",
+ "expected_output_gb": 0.5,
+ "purpose": "Plan Section 39 (SB, Stages B0/B1): a small model solves two-chain MathGAP questions step by step. B0: train the 4b (LoRA) on the 512 short training parents with checkpoints every 100 updates, then each checkpoint and the final weights on D16-dev at k = 1, 2, 4 for the stop rule (rule 1). Development data only.",
+ "inputs": {},
+ "after": {
+  "1": [],
+  "2": [
+   1
+  ],
+  "3": [
+   1
+  ],
+  "4": [
+   1
+  ],
+  "5": [
+   1
+  ],
+  "6": [
+   1
+  ],
+  "7": [
+   1
+  ],
+  "8": [
+   1
+  ],
+  "9": [
+   1
+  ],
+  "10": [
+   1
+  ],
+  "11": [
+   1
+  ]
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "configs/stepsolve.yaml",
+   "--model",
+   "4b",
+   "--output",
+   "{out}/4b-T",
+   "--save-at",
+   "100,200,300,400,500,600,700,800,900"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-100",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-100.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-200",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-200.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-300",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-300.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-400",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-400.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-500",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-500.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-600",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-600.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-700",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-700.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-800",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-800.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-900",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/checkpoint-900.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-T/stop/D16-dev-final",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "--weights",
+   "{out}/4b-T/adapter.pt"
+  ]
+ ]
+}

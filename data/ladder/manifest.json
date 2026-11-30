@@ -1,0 +1,186 @@
+{
+  "generator": "slm_decomposition.panels",
+  "note": "SHA-256 values are of the decompressed JSON",
+  "exclude": {
+    "data/train.json.gz": "9517a080bfdaf0dae26b4278954a0b26b5fd5527be33009cec2b4b5e8cd2c55e",
+    "data/inputs.json.gz": "475c23b16fba06c3333a6adbb260575d82817bb5048474715f8cd28875b3b89f"
+  },
+  "panels": {
+    "D8-dev": {
+      "depths": [
+        8,
+        8
+      ],
+      "n": 128,
+      "inputs_sha256": "b0db3f85741fb21e4bfb63c0713d1548f7c19d15e2d5fd0acf0d8955cb251c10",
+      "references_sha256": "fb4f47a8e04ee30d5e286654b29e6374317681497a5b95074066975b164cc8e8",
+      "signs": {
+        "positive": 43,
+        "negative": 43,
+        "zero": 42
+      },
+      "max_quantity": 109,
+      "cases_with_supplementary_names": 0
+    },
+    "D8-confirm": {
+      "depths": [
+        8,
+        8
+      ],
+      "n": 512,
+      "inputs_sha256": "d6127f1921cd2543a8a6cd7a993664a2df8a4b4b551840a2f35e4b58b8b908f9",
+      "references_sha256": "192decfafedeccb4eeb3268d4eb2f9ed705427cc8973fa0b8f6f719a2b1ee9b1",
+      "signs": {
+        "positive": 171,
+        "negative": 171,
+        "zero": 170
+      },
+      "max_quantity": 116,
+      "cases_with_supplementary_names": 0
+    },
+    "D16-dev": {
+      "depths": [
+        16,
+        16
+      ],
+      "n": 128,
+      "inputs_sha256": "cef30b26797c0d80c1b9e12a87cedb998816780c4cd0a17f96571cd0a5249932",
+      "references_sha256": "df195b202f076f9b96c4324d755b50d92b39800189249a6b87f042bfaa5c4fce",
+      "signs": {
+        "positive": 43,
+        "negative": 43,
+        "zero": 42
+      },
+      "max_quantity": 120,
+      "cases_with_supplementary_names": 0
+    },
+    "D16-confirm": {
+      "depths": [
+        16,
+        16
+      ],
+      "n": 512,
+      "inputs_sha256": "1a24aeefba50630d4caac52ff28c0f5784beb5ac67dc1a6c49c86269a476f3de",
+      "references_sha256": "8b5f277c29a8f91a8c51556ba60202cc5adad04fc9053b0e70a1a6c8214f0a1a",
+      "signs": {
+        "positive": 171,
+        "negative": 171,
+        "zero": 170
+      },
+      "max_quantity": 120,
+      "cases_with_supplementary_names": 0
+    },
+    "D32-dev": {
+      "depths": [
+        32,
+        32
+      ],
+      "n": 64,
+      "inputs_sha256": "8c34c99581e274b898fe210183fbd2d649b572c176f9c030e1489f2c739a590c",
+      "references_sha256": "17bdec199bfeab746e44c7061e6aa4349624504c8a39d53b04b011fbdfe5c822",
+      "signs": {
+        "positive": 22,
+        "negative": 21,
+        "zero": 21
+      },
+      "max_quantity": 120,
+      "cases_with_supplementary_names": 64
+    },
+    "D32-confirm": {
+      "depths": [
+        32,
+        32
+      ],
+      "n": 256,
+      "inputs_sha256": "811cedaba22f4487948dfa3ff91b7a85cc900d9ea6f4dd25c5e3e6a6b0645233",
+      "references_sha256": "2aa5511541f636e3d4a9feb9b7749995798ed17139205c857c221053dcc220c6",
+      "signs": {
+        "positive": 86,
+        "negative": 85,
+        "zero": 85
+      },
+      "max_quantity": 120,
+      "cases_with_supplementary_names": 256
+    },
+    "U16a-dev": {
+      "depths": [
+        4,
+        12
+      ],
+      "n": 64,
+      "inputs_sha256": "0aa88c53f9b786f070dbde71a69dad67c9bd444313bf3fab0756902776b4f9d9",
+      "references_sha256": "8b7649d3d1a15c2a02f6ba178faf5a0b787fdccaf7ce25ef5bc274eb49ad442b",
+      "signs": {
+        "positive": 22,
+        "negative": 21,
+        "zero": 21
+      },
+      "max_quantity": 109,
+      "cases_with_supplementary_names": 0
+    },
+    "U16a-confirm": {
+      "depths": [
+        4,
+        12
+      ],
+      "n": 256,
+      "inputs_sha256": "620f7fcd8863416e0c78d83a7b948d098d5f760142ce7869f74f3fce40d15789",
+      "references_sha256": "adfec2e4d0ef363c81b84ee6c02813b33eeb7f2210d2dd4cc52ef5ae8761f629",
+      "signs": {
+        "positive": 86,
+        "negative": 85,
+        "zero": 85
+      },
+      "max_quantity": 119,
+      "cases_with_supplementary_names": 0
+    },
+    "U16b-dev": {
+      "depths": [
+        2,
+        14
+      ],
+      "n": 64,
+      "inputs_sha256": "8db0921fb9b7a4e66807ebac84891b19098754b5b241faa42cf9a83063e0f6b7",
+      "references_sha256": "99edbf69ce549c2bd9ec419ad55a1d554f1724547053b4a247abbf3916235e15",
+      "signs": {
+        "positive": 22,
+        "negative": 21,
+        "zero": 21
+      },
+      "max_quantity": 110,
+      "cases_with_supplementary_names": 0
+    },
+    "U16b-confirm": {
+      "depths": [
+        2,
+        14
+      ],
+      "n": 256,
+      "inputs_sha256": "b78c1c00a043f30c0b5599583c5f75b1c8bb1701f14e58d201b1dd1c50d1cedb",
+      "references_sha256": "840a0b1ed0e392ba4e986bd11b487396d0455c1a789afca133f50c4a587ee1e0",
+      "signs": {
+        "positive": 86,
+        "negative": 85,
+        "zero": 85
+      },
+      "max_quantity": 115,
+      "cases_with_supplementary_names": 0
+    },
+    "D16n-dev": {
+      "depths": [
+        16,
+        16
+      ],
+      "n": 64,
+      "inputs_sha256": "310ec02ec07ffed51280dceab89eb679a403f54b120ee7c742a40229f7d62a25",
+      "references_sha256": "e0a7e21db788ba866aa0a20e7a631324706c5d990aaac3095432610e2c5cf08c",
+      "signs": {
+        "positive": 22,
+        "negative": 21,
+        "zero": 21
+      },
+      "max_quantity": 120,
+      "cases_with_supplementary_names": 64
+    }
+  }
+}

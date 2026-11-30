@@ -1,5 +1,16 @@
-.venv/
+# Local environments (.venv may be a symlink to an internal disk, so no trailing slash)
+.venv
 .cache/
+hf/
+
+# macOS and exFAT metadata
+._*
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
+
+# Python and tooling
 __pycache__/
 .pytest_cache/
 .ruff_cache/
@@ -7,6 +18,14 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Run outputs, weights and logs stay outside Git
 runs/
 *.pt
 *.safetensors
+*.log
+
+# Editor and agent settings
+.vscode/
+.idea/
+.claude/settings.local.json

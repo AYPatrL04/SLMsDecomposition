@@ -1,0 +1,36 @@
+{
+  "purpose": "Plan Section 37 (R1 and R2): fresh CLUTRR-style test stories for answers with a checked derivation and escalating before abstaining, unseen by every earlier study",
+  "spec": {
+    "pool": "test",
+    "lengths": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+    ],
+    "per_length": 200,
+    "seed": "clutrr|test6|0|k|i"
+  },
+  "stories": 1800,
+  "dropped_as_seen": 0,
+  "per_length": {
+    "2": 200,
+    "3": 200,
+    "4": 200,
+    "6": 200,
+    "8": 200,
+    "10": 200,
+    "12": 200,
+    "16": 200,
+    "20": 200
+  },
+  "files": {
+    "test6.inputs.json.gz": "080c396b464c6a29d461b77a395c69ef272c7f90af263649d2a1f2b3e98813b8",
+    "test6.references.json.gz": "74f7fd062a6ab01f6bdb426703b9555f2d6f3945b9a81fd0b5f125074238529c"
+  }
+}

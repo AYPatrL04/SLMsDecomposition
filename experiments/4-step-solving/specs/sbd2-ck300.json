@@ -1,0 +1,66 @@
+{
+ "run_id": "sbd2-ck300-1",
+ "stage": "SB-D2",
+ "image": "base",
+ "expected_output_gb": 0.3,
+ "purpose": "Plan Section 39, SBD2 (exploratory, D16-dev only): the rerun's 0.8B LoRA at checkpoint 300 solving step by step with every step signal, to preview whether step checks rank answers where errors exist",
+ "inputs": {
+  "out/weights/0.8b-T-300.pt": "runs/a6000/sb-b0-0.8b-T-2/out/0.8b-T/checkpoint-300.pt"
+ },
+ "after": {
+  "1": [],
+  "2": [],
+  "3": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "0.8b",
+   "--weights",
+   "{out}/weights/0.8b-T-300.pt",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/D16-dev-step1",
+   "--arms",
+   "step1"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "0.8b",
+   "--weights",
+   "{out}/weights/0.8b-T-300.pt",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/D16-dev-step2",
+   "--arms",
+   "step2",
+   "--signals-k",
+   "2"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "0.8b",
+   "--weights",
+   "{out}/weights/0.8b-T-300.pt",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/D16-dev-step4",
+   "--arms",
+   "step4",
+   "--signals-k",
+   "4"
+  ]
+ ]
+}

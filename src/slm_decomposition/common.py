@@ -31,6 +31,17 @@ def load_config(path):
     return cfg
 
 
+def select_model(cfg, name=None):
+    """Replace the base model's checkpoint and revision with the config's `models[name]` entry."""
+    if name is None:
+        return cfg
+    choices = cfg.get("models", {})
+    if name not in choices:
+        raise ValueError(f"Unknown model {name!r}; the config offers {sorted(choices)}")
+    cfg["model"] = dict(cfg["model"], **choices[name], size=name)
+    return cfg
+
+
 def read_json(path):
     path = Path(path)
     opener = gzip.open if path.suffix == ".gz" else open

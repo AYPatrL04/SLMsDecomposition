@@ -1,0 +1,90 @@
+{
+ "run_id": "p5-confirm-s3-1",
+ "stage": "P5",
+ "purpose": "Confirmation, seed 3 only (split from p5-confirm-seeds-1 steps 6-10 to run on GPU 1; frozen spec of 2026-11-23): D8: L1, L2, L2no, L3o, L4o, L1m; D16: L1, B1, B3, B4, B6, L1p; Holm-combined",
+ "image": "kernels",
+ "expected_output_gb": 0.2,
+ "inputs": {
+  "out/a1-s3/adapter.pt": "runs/a6000/p2-seeds-1/out/a1-s3/adapter.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s3/adapter.pt",
+   "--inputs",
+   "data/ladder/D8-confirm.inputs.json.gz",
+   "--output",
+   "{out}/s3-d8",
+   "--conditions",
+   "L1",
+   "L2",
+   "L2no",
+   "L3o",
+   "L4o",
+   "L1m"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s3-d8",
+   "--references",
+   "data/ladder/D8-confirm.references.json.gz",
+   "--panel",
+   "D8",
+   "--inputs",
+   "data/ladder/D8-confirm.inputs.json.gz"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s3/adapter.pt",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz",
+   "--output",
+   "{out}/s3-d16",
+   "--conditions",
+   "L1",
+   "B1",
+   "B3",
+   "B4",
+   "B6",
+   "L1p"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s3-d16",
+   "--references",
+   "data/ladder/D16-confirm.references.json.gz",
+   "--panel",
+   "D16",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "combine",
+   "{out}/s3-d8/ladder_scores.json",
+   "{out}/s3-d16/ladder_scores.json",
+   "--output",
+   "{out}/s3-hypotheses.json"
+  ]
+ ]
+}

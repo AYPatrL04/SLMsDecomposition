@@ -1,0 +1,109 @@
+{
+  "public_sources": {
+    "mnli": {
+      "repo": "nyu-mll/multi_nli",
+      "license": "mostly OANC (free) and CC-BY-SA-3.0; see the dataset card",
+      "take": 6000,
+      "files": {
+        "0.parquet": "https://huggingface.co/api/datasets/nyu-mll/multi_nli/parquet/default/train/0.parquet"
+      }
+    },
+    "anli": {
+      "repo": "facebook/anli",
+      "license": "CC-BY-NC-4.0",
+      "take": 5000,
+      "files": {
+        "0.parquet": "https://huggingface.co/api/datasets/facebook/anli/parquet/plain_text/train_r3/0.parquet"
+      }
+    },
+    "wanli": {
+      "repo": "alisawuffles/WANLI",
+      "license": "CC-BY-4.0",
+      "take": 5000,
+      "files": {
+        "0.parquet": "https://huggingface.co/api/datasets/alisawuffles/WANLI/parquet/default/train/0.parquet"
+      }
+    },
+    "hans": {
+      "repo": "github.com/tommccoy1/hans@7299f6f6",
+      "license": "MIT",
+      "take": 2000,
+      "files": {
+        "heuristics_train_set.txt": "https://raw.githubusercontent.com/tommccoy1/hans/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/heuristics_train_set.txt"
+      }
+    },
+    "paws": {
+      "repo": "google-research-datasets/paws",
+      "license": "PAWS terms (free to use with attribution)",
+      "take": 2000,
+      "files": {
+        "0.parquet": "https://huggingface.co/api/datasets/google-research-datasets/paws/parquet/labeled_final/train/0.parquet"
+      }
+    }
+  },
+  "downloaded_file_sha256": {
+    "mnli-train.parquet": "1c1de03640b168e410aabfca19e7cc2f3dfcd7f0e126e935674e56fb102c4529",
+    "anli-train_r1.parquet": "de2d038ae67f1fb1872073490b9e7685e9114d5f278ddd4631905fe0a4ecbcff",
+    "anli-train_r2.parquet": "209f4a15bf77224c62ffbde5f150fda928a7e2f5175366f4cacc3c7588aab13d",
+    "anli-train_r3.parquet": "c1d3f614d673888ac56b9ab62324e21583c98a11c4fef84e938d0f8fc414b29a",
+    "wanli-train.parquet": "f18e6b83c64b2247651e4bc23fcb723f54fbf6f3268b481f559b190cebcd35e1",
+    "hans-train.txt": "49245bd5fdb0b185dcbfbf48f0f16513c62ad5bc9fad0b8800dc48d6818ee5cf",
+    "paws-train.parquet": "8dc9ad3e5f30ad9a86b290fe236d528ef23a5751fec9a35d99cbacf68ba277cf"
+  },
+  "nli_sources": {
+    "mnli": 6000,
+    "anli": 5000,
+    "wanli": 5000,
+    "hans": 2000,
+    "paws": 2000
+  },
+  "v0": {
+    "checkpoint": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+  },
+  "candidates": {
+    "clutrr-dev": {
+      "0.8b": "runs/a6000/x2-translate-2/out/clutrr-0.8b/dev-final/outputs.json",
+      "4b": "runs/a6000/x2-translate-2/out/clutrr-4b/dev-update-100/outputs.json"
+    },
+    "clutrr-test": {
+      "0.8b": "runs/a6000/x2-test-1/out/clutrr-0.8b/test-final/outputs.json",
+      "4b": "runs/a6000/x2-test-1/out/clutrr-4b/test-update-100/outputs.json"
+    },
+    "medcalc-dev": {
+      "0.8b": "runs/a6000/x2-translate-2/out/medcalc-0.8b/dev-final/outputs.json",
+      "4b": "runs/a6000/x2-translate-2/out/medcalc-4b/dev-update-250/outputs.json"
+    },
+    "medcalc-test": {
+      "0.8b": "runs/a6000/x2-test-1/out/medcalc-0.8b/test-final/outputs.json",
+      "4b": "runs/a6000/x2-test-1/out/medcalc-4b/test-update-250/outputs.json"
+    }
+  },
+  "units": {
+    "clutrr-dev": {
+      "statements": 17500,
+      "translations": 15328
+    },
+    "clutrr-test": {
+      "statements": 35080,
+      "translations": 30586
+    },
+    "medcalc-dev": {
+      "statements": 3621,
+      "translations": 6660
+    },
+    "medcalc-test": {
+      "statements": 7232,
+      "translations": 13360
+    }
+  },
+  "files": {
+    "nli.json.gz": "6a3baf9d5e9dbe6365047cad0499876436acc5851b5332e40d00b0dbbc88256b",
+    "clutrr-mine.inputs.json.gz": "99851f64d9942c3d5ba28d4484991211e9860c9be5048ac8ae73f242a0be458a",
+    "medcalc-mine.inputs.json.gz": "9da54505aa1e5fd8f1ca4687dea10afa9ab5664265e9369a77410487569838ea",
+    "units-clutrr-dev.json.gz": "1b1b51ba3d83d5b4eb37bafd8d05d8eea045dc411251ac09289d5abe6b13306f",
+    "units-clutrr-test.json.gz": "5e384eb44d502fb972a91f0b73c96c5e807eb9edd6d78427690cac0aa29f1b17",
+    "units-medcalc-dev.json.gz": "f04a902921cfa097537ff1d87d2673063553ac15cda22648f90051113ca8dbe3",
+    "units-medcalc-test.json.gz": "59d0710c21cacb064b2f7635c0fe70107b9853686029ac80914d9b17136fb133"
+  }
+}

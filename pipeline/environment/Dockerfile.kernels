@@ -1,0 +1,11 @@
+# Speed variant (the "kernels" image of a run spec; the default): the base image plus flash-linear-attention,
+# which transformers uses for Qwen3.5's 24 linear-attention layers when it is importable (benchmark of 2026-11-13).
+# --no-deps keeps torch, triton and every other package exactly as in the base image.
+# gcc: Triton compiles a small C launcher for each kernel the first time it runs.
+# causal-conv1d was tried and dropped: it has no prebuilt wheel for torch 2.7 + CUDA 11.8.
+# Exact packages: requirements-kernels.txt.
+#   docker build -t slm-decomposition:torch2.7.1-tf5.22.2-kernels -f pipeline/environment/Dockerfile.kernels .
+FROM slm-decomposition:torch2.7.1-tf5.22.2
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-deps einops==0.8.2 fla-core==0.6.0 flash-linear-attention==0.6.0

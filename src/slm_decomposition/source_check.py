@@ -15,7 +15,8 @@ QUESTION = re.compile(
     rf"How many ({UNIT}) does ({NAME}) have (more|fewer|less) than ({NAME})\?",
     re.IGNORECASE,
 )
-CITED = re.compile(r"^\s*\[?S([1-9]\d{0,2})\]?\s*:\s*(.*?)\s*$", re.IGNORECASE)
+# "S1=R6:" is accepted too: chunk models sometimes copy the prompt's original-ID note into the line label.
+CITED = re.compile(r"^\s*\[?S([1-9]\d{0,2})(?:\s*=\s*R\d+)?\]?\s*:\s*(.*?)\s*$", re.IGNORECASE)
 BASE = re.compile(rf"({NAME})\s*=\s*({NUMBER})\s+({UNIT})[.]?", re.IGNORECASE)
 STEP = re.compile(
     rf"({NAME})\s*=\s*({NAME})\s+({NUMBER})\s*([+-])\s*({NUMBER})\s*=\s*({NUMBER})\s+({UNIT})[.]?",

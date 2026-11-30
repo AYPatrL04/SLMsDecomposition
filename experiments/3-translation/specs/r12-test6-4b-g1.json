@@ -1,0 +1,75 @@
+{
+ "run_id": "r12-test6-4b-g1-1",
+ "stage": "R12",
+ "image": "base",
+ "expected_output_gb": 0.05,
+ "purpose": "Plan Section 37 (R1 and R2, pre-registered) on the V100 cluster, CLUTRR test6: generation, the new 4B (Section 29, update 660), greedy, sample6, sample12 (T=0.7, top-p 0.95 for samples). No training.",
+ "inputs": {
+  "out/adapters/clutrr-4b-full.pt": "runs/v100/l4-seed17-1/out/chosen/clutrr-4b.pt"
+ },
+ "after": {
+  "1": [],
+  "2": [],
+  "3": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.xtasks",
+   "run",
+   "--task",
+   "clutrr",
+   "--config",
+   "configs/clutrr.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "{out}/adapters/clutrr-4b-full.pt",
+   "--inputs",
+   "data/clutrr/test6.inputs.json.gz",
+   "--output",
+   "{out}/test6/greedy/4b"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.xtasks",
+   "run",
+   "--task",
+   "clutrr",
+   "--config",
+   "configs/clutrr.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "{out}/adapters/clutrr-4b-full.pt",
+   "--inputs",
+   "data/clutrr/test6.inputs.json.gz",
+   "--output",
+   "{out}/test6/sample6/4b",
+   "--sample",
+   "6"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.xtasks",
+   "run",
+   "--task",
+   "clutrr",
+   "--config",
+   "configs/clutrr.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "{out}/adapters/clutrr-4b-full.pt",
+   "--inputs",
+   "data/clutrr/test6.inputs.json.gz",
+   "--output",
+   "{out}/test6/sample12/4b",
+   "--sample",
+   "12"
+  ]
+ ]
+}

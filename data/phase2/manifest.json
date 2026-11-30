@@ -1,0 +1,422 @@
+{
+  "generator": "slm_decomposition.fuzzy",
+  "note": "SHA-256 values are of the decompressed JSON",
+  "exclude": [
+    "data/train.json.gz",
+    "data/inputs.json.gz",
+    "data/ladder/D16-confirm.inputs.json.gz",
+    "data/ladder/D16-dev.inputs.json.gz",
+    "data/ladder/D16n-dev.inputs.json.gz",
+    "data/ladder/D32-confirm.inputs.json.gz",
+    "data/ladder/D32-dev.inputs.json.gz",
+    "data/ladder/D8-confirm.inputs.json.gz",
+    "data/ladder/D8-dev.inputs.json.gz",
+    "data/ladder/U16a-confirm.inputs.json.gz",
+    "data/ladder/U16a-dev.inputs.json.gz",
+    "data/ladder/U16b-confirm.inputs.json.gz",
+    "data/ladder/U16b-dev.inputs.json.gz"
+  ],
+  "settings": {
+    "context": 3,
+    "per_stratum": 300,
+    "number_words_rate": 0.25,
+    "f0_share": 0.2,
+    "pronoun_rate": 0.6,
+    "implicit_rate": 0.3,
+    "merge_rate": 0.15,
+    "filler_rate": 0.1,
+    "distractor_rate": 0.1,
+    "held_out": [
+      "lacks",
+      "q_short",
+      "surplus",
+      "to_match",
+      "total"
+    ]
+  },
+  "files": {
+    "D8-F0-dev.inputs.json.gz": {
+      "n": 128,
+      "depths": [
+        8,
+        8
+      ],
+      "sha256": "15609bb1533a6bbe13266771e2c9e7a1dd2682dfada5901e0c720e68cc5e692a"
+    },
+    "D8-F0-dev.references.json.gz": {
+      "n": 128,
+      "sentences": 2304,
+      "strata": {
+        "fewer_than": 512,
+        "has": 256,
+        "less_than": 506,
+        "more_than": 1030
+      },
+      "sha256": "8e6ad30977ef63bf420c929d2333149c639b6c38f92bf5fcf62e061740ae19ce"
+    },
+    "D8-F1-dev.inputs.json.gz": {
+      "n": 128,
+      "depths": [
+        8,
+        8
+      ],
+      "sha256": "3e7d110b6c06f101f16f22b51e13d5c30d45dda2d6ab34a828bfa02b9db0062a"
+    },
+    "D8-F1-dev.references.json.gz": {
+      "n": 128,
+      "sentences": 2304,
+      "strata": {
+        "ahead_of": 85,
+        "behind": 83,
+        "count_is": 40,
+        "exceeded_by": 87,
+        "exceeds": 91,
+        "extra": 83,
+        "fewer_does": 79,
+        "fewer_than": 71,
+        "has": 49,
+        "lacks": 89,
+        "less_than": 71,
+        "more_does": 92,
+        "more_than": 160,
+        "number_words": 574,
+        "outnumber": 82,
+        "outnumbered_by": 99,
+        "owns": 41,
+        "owns_more": 83,
+        "short_of": 103,
+        "surplus": 85,
+        "there_are": 41,
+        "to_match": 87,
+        "total": 29
+      },
+      "sha256": "b302306f5bf567f009755dc00a1abd45736a622c9eb59c422a44536df449343c"
+    },
+    "D8-F2-dev.inputs.json.gz": {
+      "n": 128,
+      "depths": [
+        8,
+        8
+      ],
+      "sha256": "adae08ada848336b659e4c4728037a4f37e3c03b758f15dc5c25c82315bfe77a"
+    },
+    "D8-F2-dev.references.json.gz": {
+      "n": 128,
+      "sentences": 2599,
+      "strata": {
+        "ahead_of": 47,
+        "behind": 42,
+        "count_is": 30,
+        "distractor": 256,
+        "exceeded_by": 54,
+        "exceeds": 42,
+        "extra": 53,
+        "fewer_does": 49,
+        "fewer_than": 48,
+        "filler": 256,
+        "has": 29,
+        "implicit_unit": 275,
+        "lacks": 50,
+        "less_than": 51,
+        "more_does": 55,
+        "more_than": 71,
+        "number_words": 332,
+        "outnumber": 67,
+        "outnumbered_by": 41,
+        "owns": 21,
+        "owns_more": 50,
+        "pronoun": 268,
+        "short_of": 41,
+        "surplus": 55,
+        "there_are": 29,
+        "to_match": 49,
+        "total": 21,
+        "two_facts": 217
+      },
+      "sha256": "faeef5107b6d5317f227bda4675aee7aa032c392a8ac178609a055c5aa740381"
+    },
+    "D16-F0-dev.inputs.json.gz": {
+      "n": 128,
+      "depths": [
+        16,
+        16
+      ],
+      "sha256": "4b9a08da460d7581381979c70205fd845d6e43e174ef12d57c393ef7e7588619"
+    },
+    "D16-F0-dev.references.json.gz": {
+      "n": 128,
+      "sentences": 4352,
+      "strata": {
+        "fewer_than": 1031,
+        "has": 256,
+        "less_than": 993,
+        "more_than": 2072
+      },
+      "sha256": "091f77ad5ce983ec75115333cf5e5186e05b1c5e13b768dabf66509788aba304"
+    },
+    "D16-F1-dev.inputs.json.gz": {
+      "n": 128,
+      "depths": [
+        16,
+        16
+      ],
+      "sha256": "101f841292892f686e695af903c4a9d8de3bb721e371189faa623a4de78c071e"
+    },
+    "D16-F1-dev.references.json.gz": {
+      "n": 128,
+      "sentences": 4352,
+      "strata": {
+        "ahead_of": 166,
+        "behind": 159,
+        "count_is": 34,
+        "exceeded_by": 162,
+        "exceeds": 197,
+        "extra": 166,
+        "fewer_does": 171,
+        "fewer_than": 129,
+        "has": 35,
+        "lacks": 192,
+        "less_than": 151,
+        "more_does": 176,
+        "more_than": 292,
+        "number_words": 1139,
+        "outnumber": 165,
+        "outnumbered_by": 192,
+        "owns": 41,
+        "owns_more": 184,
+        "short_of": 172,
+        "surplus": 194,
+        "there_are": 35,
+        "to_match": 157,
+        "total": 43
+      },
+      "sha256": "1f87a7ba62229cbd50834beb4c0f00227d767d0cd50ff9597dc87af183c390f8"
+    },
+    "D16-F2-dev.inputs.json.gz": {
+      "n": 128,
+      "depths": [
+        16,
+        16
+      ],
+      "sha256": "573600f62f864d0861e97013ccc8bf898e49b391c8cd6c17646f5652c6072b0b"
+    },
+    "D16-F2-dev.references.json.gz": {
+      "n": 128,
+      "sentences": 4648,
+      "strata": {
+        "ahead_of": 104,
+        "behind": 82,
+        "count_is": 29,
+        "distractor": 384,
+        "exceeded_by": 83,
+        "exceeds": 108,
+        "extra": 109,
+        "fewer_does": 80,
+        "fewer_than": 92,
+        "filler": 384,
+        "has": 27,
+        "implicit_unit": 589,
+        "lacks": 90,
+        "less_than": 69,
+        "more_does": 99,
+        "more_than": 197,
+        "number_words": 613,
+        "outnumber": 94,
+        "outnumbered_by": 93,
+        "owns": 22,
+        "owns_more": 79,
+        "pronoun": 416,
+        "short_of": 96,
+        "surplus": 82,
+        "there_are": 28,
+        "to_match": 101,
+        "total": 26,
+        "two_facts": 472
+      },
+      "sha256": "29da3082e042f3d7c19caea7829e1364fb9da329a72afbcb390150b3f46bf0d1"
+    },
+    "D32-F0-dev.inputs.json.gz": {
+      "n": 64,
+      "depths": [
+        32,
+        32
+      ],
+      "sha256": "e0945d55d22439595708ff5c4c2321a495a4e894a2cd335b5747c4939e8be0ac"
+    },
+    "D32-F0-dev.references.json.gz": {
+      "n": 64,
+      "sentences": 4224,
+      "strata": {
+        "fewer_than": 1021,
+        "has": 128,
+        "less_than": 1032,
+        "more_than": 2043
+      },
+      "sha256": "f36937654dc73d4f88701efedfcef493dc2d8b151d7cc52cf31f8e874ca49e7f"
+    },
+    "D32-F1-dev.inputs.json.gz": {
+      "n": 64,
+      "depths": [
+        32,
+        32
+      ],
+      "sha256": "dae68e1012c973e239b5e558ba07d5eb391712d4268cb92b1216723edabf00b1"
+    },
+    "D32-F1-dev.references.json.gz": {
+      "n": 64,
+      "sentences": 4224,
+      "strata": {
+        "ahead_of": 160,
+        "behind": 172,
+        "count_is": 20,
+        "exceeded_by": 166,
+        "exceeds": 175,
+        "extra": 168,
+        "fewer_does": 176,
+        "fewer_than": 147,
+        "has": 18,
+        "lacks": 164,
+        "less_than": 165,
+        "more_does": 175,
+        "more_than": 287,
+        "number_words": 1099,
+        "outnumber": 188,
+        "outnumbered_by": 184,
+        "owns": 15,
+        "owns_more": 179,
+        "short_of": 162,
+        "surplus": 170,
+        "there_are": 24,
+        "to_match": 189,
+        "total": 21
+      },
+      "sha256": "245ff26ee39b0e34c912275701583a73bd34f442d76a6ae9dd5d6d6be5a911d7"
+    },
+    "D32-F2-dev.inputs.json.gz": {
+      "n": 64,
+      "depths": [
+        32,
+        32
+      ],
+      "sha256": "a32a4707aca22412b0cd633588e7d074a8f8c36e67c8e9e13ec617ea983af753"
+    },
+    "D32-F2-dev.references.json.gz": {
+      "n": 64,
+      "sentences": 4636,
+      "strata": {
+        "ahead_of": 108,
+        "behind": 105,
+        "count_is": 10,
+        "distractor": 448,
+        "exceeded_by": 105,
+        "exceeds": 77,
+        "extra": 105,
+        "fewer_does": 102,
+        "fewer_than": 67,
+        "filler": 448,
+        "has": 8,
+        "implicit_unit": 596,
+        "lacks": 110,
+        "less_than": 85,
+        "more_does": 99,
+        "more_than": 180,
+        "number_words": 570,
+        "outnumber": 95,
+        "outnumbered_by": 103,
+        "owns": 12,
+        "owns_more": 105,
+        "pronoun": 322,
+        "short_of": 83,
+        "surplus": 90,
+        "there_are": 3,
+        "to_match": 98,
+        "total": 18,
+        "two_facts": 484
+      },
+      "sha256": "b3c3f72716e66b5cb719f80bba941fa7c1d208067c6b5c1d5aba45b0a2409e2c"
+    },
+    "sentences.inputs.json.gz": {
+      "n": 18600,
+      "cases": 1650,
+      "sha256": "dcc76c01490c3eefb7e0f0a1dbe46686b8ac6ce531e84dc2fe9438f904d69faa"
+    },
+    "sentences.references.json.gz": {
+      "n": 18600,
+      "strata": {
+        "F0/fewer_than": 300,
+        "F0/has": 300,
+        "F0/less_than": 300,
+        "F0/more_than": 300,
+        "F1/ahead_of": 300,
+        "F1/behind": 300,
+        "F1/count_is": 300,
+        "F1/exceeded_by": 300,
+        "F1/exceeds": 300,
+        "F1/extra": 300,
+        "F1/fewer_does": 300,
+        "F1/fewer_than": 300,
+        "F1/has": 300,
+        "F1/lacks": 300,
+        "F1/less_than": 300,
+        "F1/more_does": 300,
+        "F1/more_than": 300,
+        "F1/number_words": 300,
+        "F1/outnumber": 300,
+        "F1/outnumbered_by": 300,
+        "F1/owns": 300,
+        "F1/owns_more": 300,
+        "F1/short_of": 300,
+        "F1/surplus": 300,
+        "F1/there_are": 300,
+        "F1/to_match": 300,
+        "F1/total": 300,
+        "F2/ahead_of": 300,
+        "F2/behind": 300,
+        "F2/count_is": 300,
+        "F2/distractor": 300,
+        "F2/exceeded_by": 300,
+        "F2/exceeds": 300,
+        "F2/extra": 300,
+        "F2/fewer_does": 300,
+        "F2/fewer_than": 300,
+        "F2/filler": 300,
+        "F2/has": 300,
+        "F2/implicit_unit": 300,
+        "F2/lacks": 300,
+        "F2/less_than": 300,
+        "F2/more_does": 300,
+        "F2/more_than": 300,
+        "F2/number_words": 300,
+        "F2/outnumber": 300,
+        "F2/outnumbered_by": 300,
+        "F2/owns": 300,
+        "F2/owns_more": 300,
+        "F2/pronoun": 300,
+        "F2/short_of": 300,
+        "F2/surplus": 300,
+        "F2/there_are": 300,
+        "F2/to_match": 300,
+        "F2/total": 300,
+        "F2/two_facts": 300,
+        "question/q_canonical_less": 300,
+        "question/q_canonical_more": 300,
+        "question/q_compared": 300,
+        "question/q_exceed": 300,
+        "question/q_fewer": 300,
+        "question/q_more": 300,
+        "question/q_short": 300
+      },
+      "sha256": "bb6260e9e2e9a79cd8e012dc302a7c3e5f71369023f5b4d6ae89757e6f92bd4d"
+    },
+    "train.json.gz": {
+      "n": 1024,
+      "examples": 8814,
+      "tiers": {
+        "F0": 99,
+        "F1": 429,
+        "F2": 496
+      },
+      "sha256": "3c719d930c75b6f1b41d8d738be8a87d5472520043137025fd7c013ab26fcb66"
+    }
+  }
+}

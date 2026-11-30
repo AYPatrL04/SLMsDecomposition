@@ -1,0 +1,3345 @@
+{
+ "summary": {
+  "steps_where_choice_differs": 116,
+  "n4_wrong_c10_right": 62,
+  "n4_right_c10_wrong": 11,
+  "worse_by_source": {
+   "4b/s1": 11,
+   "0.8b/s4": 2,
+   "4b/s3": 17,
+   "0.8b/s2": 3,
+   "0.8b/s1": 3,
+   "4b/s2": 11,
+   "4b/s4": 12,
+   "0.8b/s3": 3
+  },
+  "worse_by_kind": {
+   "extra+missing": 56,
+   "extra": 1,
+   "missing": 5
+  },
+  "worse_extra_restates_earlier": 0,
+  "worse_c10_K_pool_below_1": 26,
+  "worse_c10_K_pair_below_1": 3,
+  "worse_n4_L_below_c10_L": 61,
+  "accuracy": {
+   "N4 (as run: K over pool)": 0.9474275724275725,
+   "N4, K over greedy pair": 0.9479270729270729,
+   "N4, no K": 0.9439310689310689,
+   "C10": 0.9601648351648352,
+   "C4": 0.961913086913087
+  }
+ },
+ "steps": [
+  {
+   "theory": "pw-a508d63f5dba9741",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9655033946037292,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.899071583492123
+   },
+   "c10": {
+    "S": 0.1123170405626297,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9912198934597072
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Someone who is young at heart and age are very round.",
+   "gold": [
+    "If someone is young then they are round."
+   ],
+   "n4_text": "If someone is young and heart then they are round.",
+   "c10_text": "If someone is young then they are round."
+  },
+  {
+   "theory": "pw-601ef3cbea73f18a",
+   "step": 1,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.007955094799399376,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9339037772256246
+   },
+   "c10": {
+    "S": 0.007955094799399376,
+    "K_pool": 0.8333333333333334,
+    "K_pair": 1.0,
+    "L": 0.980675105318361
+   },
+   "kind": "extra",
+   "extra_restates_earlier": false,
+   "sentence": "Eric is a young man who is rather round and kind; Eric is feeling blue because he has a sunburn that is making him rather red and he is also rather ill which makes him appear green.",
+   "gold": [
+    "Eric is young.",
+    "Eric is round.",
+    "Eric is red.",
+    "Eric is kind.",
+    "Eric is green.",
+    "Eric is blue."
+   ],
+   "n4_text": "Eric is young.\nEric is round.\nEric is red.\nEric is kind.\nEric is green.\nEric is blue.\nEric is ill.",
+   "c10_text": "Eric is young.\nEric is round.\nEric is red.\nEric is kind.\nEric is green.\nEric is blue."
+  },
+  {
+   "theory": "pw-476bc12c0f7fb1f1",
+   "step": 9,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.2810176610946655,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7857750256225424
+   },
+   "c10": {
+    "S": 0.0715954601764679,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9604176918805832
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "If someone is green and naive they may also have red, rough skin; It is a safe guess then that they are also round.",
+   "gold": [
+    "If someone is red and rough and green then they are round."
+   ],
+   "n4_text": "If someone is red and rough and green and naive then they are round.",
+   "c10_text": "If someone is green and red and rough then they are round."
+  },
+  {
+   "theory": "pw-e82fe09ee22d035e",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.5228682160377502,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9147388854845644
+   },
+   "c10": {
+    "S": 0.002943275962024927,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9652881806956917
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People of young age are rough and cold but some are nice.",
+   "gold": [
+    "If someone is young and rough and cold then they are nice."
+   ],
+   "n4_text": "If someone is young and rough then they are cold.",
+   "c10_text": "If someone is young and rough and cold then they are nice."
+  },
+  {
+   "theory": "pw-3fb21f662e15bfc2",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.9118245244026184,
+    "K_pool": 0.25,
+    "K_pair": 0.0,
+    "L": 0.8971813245571295
+   },
+   "c10": {
+    "S": 0.7949403524398804,
+    "K_pool": 0.25,
+    "K_pair": 0.5,
+    "L": 0.8895343860987668
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "If someone is green and naive they may also have red, rough skin; It is a safe guess then that they are also round.",
+   "gold": [
+    "If someone is red and rough and green then they are round."
+   ],
+   "n4_text": "If someone is green and red and rough and naive then they are round.",
+   "c10_text": "If someone is green and red and rough then they are round."
+  },
+  {
+   "theory": "pw-6089299e2eb9af38",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.013619081117212772,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7981433659139695
+   },
+   "c10": {
+    "S": 0.001327951205894351,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9757671167645416
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is nice and cold and red then they are red.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-3e87250fffa511c4",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.10774215310811996,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7652375916286575
+   },
+   "c10": {
+    "S": 0.08044227212667465,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9566159799187365
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Red people, who are also round and young, are often quite blue as well.",
+   "gold": [
+    "If someone is red and round and young then they are blue."
+   ],
+   "n4_text": "If someone is blue and young and red then they are round.",
+   "c10_text": "If someone is red and round and young then they are blue."
+  },
+  {
+   "theory": "pw-e7a6dc7c5a95b83e",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.3072851896286011,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8555362655363338
+   },
+   "c10": {
+    "S": 0.0845431536436081,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9505386892995539
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Young people are so rough that they can hold their breath until they are blue.",
+   "gold": [
+    "If someone is rough and young then they are blue."
+   ],
+   "n4_text": "If someone is rough then they are young.",
+   "c10_text": "If someone is rough and young then they are blue."
+  },
+  {
+   "theory": "pw-a790356fa5693216",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.8210819363594055,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7408344394340436
+   },
+   "c10": {
+    "S": 0.0005631893291138113,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9426550230364313
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A person with big, round, kind face appears to be rough around the edges because they are naive.",
+   "gold": [
+    "If someone is big and kind and round then they are rough."
+   ],
+   "n4_text": "If someone is round and kind and rough and big then they are naive.",
+   "c10_text": "If someone is round and kind and big then they are rough."
+  },
+  {
+   "theory": "pw-59c3ca34b072520d",
+   "step": 2,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.025173872709274292,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9623007000646252
+   },
+   "c10": {
+    "S": 0.025173872709274292,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9460472230527374
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Harry is feeling cold -- he is also feeling quite rough, red, nice and round.",
+   "gold": [
+    "Harry is round.",
+    "Harry is rough.",
+    "Harry is red.",
+    "Harry is nice.",
+    "Harry is cold."
+   ],
+   "n4_text": "Harry is round.\nHarry is rough.\nHarry is red.\nHarry is nice.\nHarry is cold.",
+   "c10_text": "Harry is rough.\nHarry is round.\nHarry is red.\nHarry is nice.\nHarry is cold."
+  },
+  {
+   "theory": "pw-59c3ca34b072520d",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s1",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.19353187084197998,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9091136525341734
+   },
+   "c10": {
+    "S": 0.01800539903342724,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9388759529198901
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "When someone is green and round, they can be rough but kind.",
+   "gold": [
+    "If someone is green and round and rough then they are kind."
+   ],
+   "n4_text": "If someone is green and round then they are rough.",
+   "c10_text": "If someone is green and round and rough then they are kind."
+  },
+  {
+   "theory": "pw-1df961a536cc5c4c",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.11157524585723877,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8291149547176438
+   },
+   "c10": {
+    "S": 0.0010515534086152911,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9470638952787117
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is nice and red and cold then they are cold.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-bf56872c0bb294e1",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s1",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.9783763885498047,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.943047371536854
+   },
+   "c10": {
+    "S": 0.9783763885498047,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9303302031897732
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Tom is a rough, young person to know, he is very green at his job but he is very round from his weight.",
+   "gold": [
+    "If someone is rough and young and green then they are round."
+   ],
+   "n4_text": "Tom is young.\nTom is round.\nTom is rough.\nTom is green.",
+   "c10_text": "Tom is young.\nTom is rough.\nTom is round.\nTom is green."
+  },
+  {
+   "theory": "pw-bbca0d5725213f6d",
+   "step": 3,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.29333892464637756,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8396792229694875
+   },
+   "c10": {
+    "S": 0.002012113342061639,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9649474355662641
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A person with big, round, kind face appears to be rough around the edges because they are naive.",
+   "gold": [
+    "If someone is big and kind and round then they are rough."
+   ],
+   "n4_text": "If someone is big and round and kind and rough then they are naive.",
+   "c10_text": "If someone is round and kind and big then they are rough."
+  },
+  {
+   "theory": "pw-c8e2455c68852c0a",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.012263311073184013,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7712292422794412
+   },
+   "c10": {
+    "S": 0.004076864570379257,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.950334138778851
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A person with big, round, kind face appears to be rough around the edges because they are naive.",
+   "gold": [
+    "If someone is big and kind and round then they are rough."
+   ],
+   "n4_text": "If someone is rough and big and kind then they are round.",
+   "c10_text": "If someone is round and kind and big then they are rough."
+  },
+  {
+   "theory": "pw-a95e57e1f938edc2",
+   "step": 2,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.03864769637584686,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.818379672212786
+   },
+   "c10": {
+    "S": 0.012784766964614391,
+    "K_pool": 0.8,
+    "K_pair": 1.0,
+    "L": 0.9868318493684916
+   },
+   "kind": "missing",
+   "extra_restates_earlier": false,
+   "sentence": "That person with the super big round body wearing red and green clothes who is acting quite nice towards you while being cold and feeling blue is named Fred.",
+   "gold": [
+    "Fred is round.",
+    "Fred is red.",
+    "Fred is nice.",
+    "Fred is green.",
+    "Fred is cold.",
+    "Fred is blue.",
+    "Fred is big."
+   ],
+   "n4_text": "Fred is round.\nFred is nice.\nFred is red.\nFred is cold.\nFred is blue.\nFred is big.",
+   "c10_text": "Fred is round.\nFred is red.\nFred is nice.\nFred is green.\nFred is cold.\nFred is blue."
+  },
+  {
+   "theory": "pw-2ba2955537d88dd1",
+   "step": 2,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9453040361404419,
+    "K_pool": 0.8,
+    "K_pair": 0.8,
+    "L": 0.837223536350817
+   },
+   "c10": {
+    "S": 0.5696911215782166,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9491479720933466
+   },
+   "kind": "missing",
+   "extra_restates_earlier": false,
+   "sentence": "The kind, young, blue one is Eric; He's nice and round.",
+   "gold": [
+    "Eric is young.",
+    "Eric is round.",
+    "Eric is nice.",
+    "Eric is kind.",
+    "Eric is blue."
+   ],
+   "n4_text": "Eric is young.\nEric is kind.\nEric is round.\nEric is blue.",
+   "c10_text": "Eric is young.\nEric is round.\nEric is nice.\nEric is kind.\nEric is blue."
+  },
+  {
+   "theory": "pw-e1e51f848ffe73cf",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.6232042908668518,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8140162152655228
+   },
+   "c10": {
+    "S": 0.010208955965936184,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9478342806691913
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is smile and big and round then they are red.",
+   "c10_text": "If someone is big and round then they are red."
+  },
+  {
+   "theory": "pw-2386567a3bd7b118",
+   "step": 8,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.47069868445396423,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9199810892803044
+   },
+   "c10": {
+    "S": 0.47069868445396423,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8970325728579669
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is young and big and rough then they are round.",
+   "c10_text": "If someone is rough and big and young then they are round."
+  },
+  {
+   "theory": "pw-e9ef0dd7bfe20fbc",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.955020546913147,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8454332250692312
+   },
+   "c10": {
+    "S": 0.021919885650277138,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9267059305380903
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "When someone is green and round, they can be rough but kind.",
+   "gold": [
+    "If someone is green and round and rough then they are kind."
+   ],
+   "n4_text": "If someone is rough and green and kind then they are round.",
+   "c10_text": "If someone is green and round and rough then they are kind."
+  },
+  {
+   "theory": "pw-d0b1511d1e13345b",
+   "step": 7,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "0.8b/s2",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.7287801504135132,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9256423718723061
+   },
+   "c10": {
+    "S": 0.14906245470046997,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9072469193327997
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Someone who is young at heart and age are very round.",
+   "gold": [
+    "If someone is young then they are round."
+   ],
+   "n4_text": "If someone is young then they are round.",
+   "c10_text": "If someone is young and round then they are heart."
+  },
+  {
+   "theory": "pw-063eabc8eadccfb6",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.7791470289230347,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8034939337802891
+   },
+   "c10": {
+    "S": 0.4754558503627777,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9662575064280855
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A kind person who is down in the dumps and blue tends to have a rough side.",
+   "gold": [
+    "If someone is blue and kind then they are rough."
+   ],
+   "n4_text": "If someone is kind and blue and rough then they are down.",
+   "c10_text": "If someone is kind and blue and down then they are rough."
+  },
+  {
+   "theory": "pw-c6ccf778b9ab2c20",
+   "step": 3,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.8799574375152588,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8760547479465549
+   },
+   "c10": {
+    "S": 0.3709014058113098,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9413391667687939
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold and blue are actually kind.",
+   "gold": [
+    "If someone is cold and blue and young then they are kind."
+   ],
+   "n4_text": "If someone is young and cold and blue then they are kind.",
+   "c10_text": "If someone is cold and blue then they are kind."
+  },
+  {
+   "theory": "pw-c6ccf778b9ab2c20",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.3675926625728607,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8348674095145867
+   },
+   "c10": {
+    "S": 0.05718058720231056,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.950590524347422
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is smile and round then they are red.",
+   "c10_text": "If someone is big and round then they are red."
+  },
+  {
+   "theory": "pw-57b5d7a894960b78",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.5519695281982422,
+    "K_pool": 0.5,
+    "K_pair": 1.0,
+    "L": 0.8536989410088528
+   },
+   "c10": {
+    "S": 0.05041689798235893,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.8956351781973708
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is smile and round then they are red.",
+   "c10_text": "If someone is big and round then they are red."
+  },
+  {
+   "theory": "pw-771bd2e9e4801382",
+   "step": 8,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.01533141452819109,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9284234326878623
+   },
+   "c10": {
+    "S": 0.01533141452819109,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9125266489017846
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who feel cold and are still kind usually look rough.",
+   "gold": [
+    "If someone is cold and kind and young then they are rough."
+   ],
+   "n4_text": "If someone is young and cold and kind then they are rough.",
+   "c10_text": "If someone is cold and young and kind then they are rough."
+  },
+  {
+   "theory": "pw-6458dd9b569a09d9",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.5267723202705383,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8206949791341575
+   },
+   "c10": {
+    "S": 0.14250189065933228,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9730856762454358
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold to others and green with envy are actually nice.",
+   "gold": [
+    "If someone is green and young and cold then they are nice."
+   ],
+   "n4_text": "If someone is cold and green then they are nice.",
+   "c10_text": "If someone is cold and green and young then they are nice."
+  },
+  {
+   "theory": "pw-a3e249157c904c42",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s1",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.9981073141098022,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9446697530755588
+   },
+   "c10": {
+    "S": 0.9981073141098022,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9352870461618373
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Tom is a rough, young person to know, he is very green at his job but he is very round from his weight.",
+   "gold": [
+    "If someone is rough and young and green then they are round."
+   ],
+   "n4_text": "Tom is young.\nTom is round.\nTom is rough.\nTom is green.",
+   "c10_text": "Tom is young.\nTom is rough.\nTom is round.\nTom is green."
+  },
+  {
+   "theory": "pw-723bc2cf172b91e2",
+   "step": 8,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.920068621635437,
+    "K_pool": 0.5,
+    "K_pair": 0.5,
+    "L": 0.9290969578135643
+   },
+   "c10": {
+    "S": 0.920068621635437,
+    "K_pool": 0.5,
+    "K_pair": 0.5,
+    "L": 0.9207359235325109
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is big and rough and young then they are round.",
+   "c10_text": "If someone is rough and big and young then they are round."
+  },
+  {
+   "theory": "pw-8b3ddfed096a58f9",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.11228246986865997,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8209597741353463
+   },
+   "c10": {
+    "S": 0.0030929946806281805,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9359564431690831
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is smile and round then they are red.",
+   "c10_text": "If someone is big and round then they are red."
+  },
+  {
+   "theory": "pw-58f2e5f00f2fd934",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.02053806558251381,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7754082662348001
+   },
+   "c10": {
+    "S": 0.0093884551897645,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9513059474923221
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A person with big, round, kind face appears to be rough around the edges because they are naive.",
+   "gold": [
+    "If someone is big and kind and round then they are rough."
+   ],
+   "n4_text": "If someone is rough and kind and big then they are round.",
+   "c10_text": "If someone is round and kind and big then they are rough."
+  },
+  {
+   "theory": "pw-65403077bdaafc4d",
+   "step": 1,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.001024819677695632,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9455768459055379
+   },
+   "c10": {
+    "S": 0.0006927572540007532,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9973549284527462
+   },
+   "kind": "missing",
+   "extra_restates_earlier": false,
+   "sentence": "Dave is still young, yet very big and plays rough; He has red hair with green eyes, and nice skin tone.",
+   "gold": [
+    "Dave is young.",
+    "Dave is rough.",
+    "Dave is red.",
+    "Dave is nice.",
+    "Dave is green.",
+    "Dave is big."
+   ],
+   "n4_text": "Dave is young.\nDave is rough.\nDave is red.\nDave is green.\nDave is big.",
+   "c10_text": "Dave is young.\nDave is rough.\nDave is red.\nDave is nice.\nDave is green.\nDave is big."
+  },
+  {
+   "theory": "pw-2c258b4516ff6c14",
+   "step": 3,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9741196632385254,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9016175634938992
+   },
+   "c10": {
+    "S": 0.23879314959049225,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9889958678618298
+   },
+   "kind": "missing",
+   "extra_restates_earlier": false,
+   "sentence": "Fred is nice and kind even though people make fun of his red and green skin; Fred always feels cold.",
+   "gold": [
+    "Fred is red.",
+    "Fred is nice.",
+    "Fred is kind.",
+    "Fred is green.",
+    "Fred is cold."
+   ],
+   "n4_text": "Fred is red.\nFred is nice.\nFred is kind.\nFred is cold.",
+   "c10_text": "Fred is red.\nFred is nice.\nFred is kind.\nFred is green.\nFred is cold."
+  },
+  {
+   "theory": "pw-2c258b4516ff6c14",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.12594757974147797,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8747391651341521
+   },
+   "c10": {
+    "S": 0.03147314861416817,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9991549205174832
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People turn green when they are feeling blue.",
+   "gold": [
+    "If someone is green then they are blue."
+   ],
+   "n4_text": "If someone is green and blue then they are blue.",
+   "c10_text": "If someone is blue then they are green."
+  },
+  {
+   "theory": "pw-e3675bd8b3c5ad4c",
+   "step": 0,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.025634733960032463,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9924724329534578
+   },
+   "c10": {
+    "S": 0.025634733960032463,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9873867970180579
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Alan is cold but nice with red hair and dresses green.",
+   "gold": [
+    "Alan is red.",
+    "Alan is nice.",
+    "Alan is green.",
+    "Alan is cold."
+   ],
+   "n4_text": "Alan is red.\nAlan is nice.\nAlan is green.\nAlan is cold.",
+   "c10_text": "Alan is red.\nAlan is nice.\nAlan is cold.\nAlan is green."
+  },
+  {
+   "theory": "pw-e3675bd8b3c5ad4c",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.4200058579444885,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8477560809927445
+   },
+   "c10": {
+    "S": 0.009093300439417362,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9119053297428729
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is smile and round and big then they are red.",
+   "c10_text": "If someone is big and round then they are red."
+  },
+  {
+   "theory": "pw-bae07c9c461b033e",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.7412390112876892,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7759260567939006
+   },
+   "c10": {
+    "S": 0.054811809211969376,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9392219628425628
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Red people, who are also round and young, are often quite blue as well.",
+   "gold": [
+    "If someone is red and round and young then they are blue."
+   ],
+   "n4_text": "If someone is young and blue and red then they are round.",
+   "c10_text": "If someone is red and round and young then they are blue."
+  },
+  {
+   "theory": "pw-430a2dab170ab4dd",
+   "step": 10,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.02777191251516342,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.941907580987952
+   },
+   "c10": {
+    "S": 0.02777191251516342,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9188919750401493
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is young and big and rough then they are round.",
+   "c10_text": "If someone is rough and young and big then they are round."
+  },
+  {
+   "theory": "pw-f2647e2998e4d50b",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s2",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.011098654940724373,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8405232190704696
+   },
+   "c10": {
+    "S": 0.009556404314935207,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9407301236537529
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "When someone is green and round, they can be rough but kind.",
+   "gold": [
+    "If someone is green and round and rough then they are kind."
+   ],
+   "n4_text": "If someone is green and round then they are rough.",
+   "c10_text": "If someone is green and round and rough then they are kind."
+  },
+  {
+   "theory": "pw-81998486f3391750",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.7077556252479553,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8115912570345544
+   },
+   "c10": {
+    "S": 0.004634256009012461,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.948161872448664
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A person with big, round, kind face appears to be rough around the edges because they are naive.",
+   "gold": [
+    "If someone is big and kind and round then they are rough."
+   ],
+   "n4_text": "If someone is big and round and kind and rough then they are naive.",
+   "c10_text": "If someone is round and kind and big then they are rough."
+  },
+  {
+   "theory": "pw-81998486f3391750",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.0013991636224091053,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8040302633095351
+   },
+   "c10": {
+    "S": 0.0006752471090294421,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9607164803905164
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is cold and nice and red then they are nice.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-a441122fd8cb6f67",
+   "step": 3,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "0.8b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.08873201161623001,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8990385398794432
+   },
+   "c10": {
+    "S": 0.011793258599936962,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9548385340494614
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold to others and green with envy are actually nice.",
+   "gold": [
+    "If someone is green and young and cold then they are nice."
+   ],
+   "n4_text": "If someone is cold and green and young then they are nice.",
+   "c10_text": "If someone is cold and green then they are nice."
+  },
+  {
+   "theory": "pw-535af0546b739900",
+   "step": 4,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.010158546268939972,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9350581681642948
+   },
+   "c10": {
+    "S": 0.010158546268939972,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9280168817046075
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Cold people that are big and red are usually nice.",
+   "gold": [
+    "If someone is cold and red and big then they are nice."
+   ],
+   "n4_text": "If someone is cold and big and red then they are nice.",
+   "c10_text": "If someone is big and red and cold then they are nice."
+  },
+  {
+   "theory": "pw-bb316c4f4c96084a",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.012289682403206825,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8361980465737432
+   },
+   "c10": {
+    "S": 0.0007613881607539952,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.983671660652669
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is nice and red and cold then they are cold.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-1936ff371ea408ed",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.3249889314174652,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7307738964154813
+   },
+   "c10": {
+    "S": 0.08255290985107422,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9955818923330496
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Interesting that all round people are cold.",
+   "gold": [
+    "If someone is round then they are cold."
+   ],
+   "n4_text": "If someone is cold then they are round.",
+   "c10_text": "If someone is round then they are cold."
+  },
+  {
+   "theory": "pw-1936ff371ea408ed",
+   "step": 10,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.4653553366661072,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7532450867069117
+   },
+   "c10": {
+    "S": 0.02775726653635502,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9478632526211294
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Red people, who are also round and young, are often quite blue as well.",
+   "gold": [
+    "If someone is red and round and young then they are blue."
+   ],
+   "n4_text": "If someone is blue and young and round then they are red.",
+   "c10_text": "If someone is red and round and young then they are blue."
+  },
+  {
+   "theory": "pw-c9426879a359dc0f",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.36538606882095337,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7448993559559338
+   },
+   "c10": {
+    "S": 0.13655713200569153,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8948055613224486
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is smile and round then they are red.",
+   "c10_text": "If someone is big and round and smiles then they are red."
+  },
+  {
+   "theory": "pw-4d08f607593a3fa2",
+   "step": 0,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.3765140771865845,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9954732814166128
+   },
+   "c10": {
+    "S": 0.3765140771865845,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9713906291386979
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Alan is a cold and round man who has red and green skin.",
+   "gold": [
+    "Alan is round.",
+    "Alan is red.",
+    "Alan is green.",
+    "Alan is cold."
+   ],
+   "n4_text": "Alan is round.\nAlan is red.\nAlan is green.\nAlan is cold.",
+   "c10_text": "Alan is round.\nAlan is red.\nAlan is cold.\nAlan is green."
+  },
+  {
+   "theory": "pw-d1f8cbec7778a457",
+   "step": 9,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.06502427905797958,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9499717620681554
+   },
+   "c10": {
+    "S": 0.06502427905797958,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9480444489230628
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Often a young, blue person is very kind and then will be nice to others.",
+   "gold": [
+    "If someone is blue and young and kind then they are nice."
+   ],
+   "n4_text": "If someone is blue and young and kind then they are nice.",
+   "c10_text": "If someone is young and blue and kind then they are nice."
+  },
+  {
+   "theory": "pw-80c408aa6a1b3819",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.5296084880828857,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8126816995507502
+   },
+   "c10": {
+    "S": 0.0005197796272113919,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9499204915702595
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A person with big, round, kind face appears to be rough around the edges because they are naive.",
+   "gold": [
+    "If someone is big and kind and round then they are rough."
+   ],
+   "n4_text": "If someone is big and round and kind and rough then they are naive.",
+   "c10_text": "If someone is round and kind and big then they are rough."
+  },
+  {
+   "theory": "pw-dfc510c68b825187",
+   "step": 5,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.008351431228220463,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.847987692532637
+   },
+   "c10": {
+    "S": 0.0052370233461260796,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9734647683533585
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold to others and green with envy are actually nice.",
+   "gold": [
+    "If someone is green and young and cold then they are nice."
+   ],
+   "n4_text": "If someone is young and cold and green then they are nice.",
+   "c10_text": "If someone is cold and green then they are nice."
+  },
+  {
+   "theory": "pw-a31bd5599bddd9b2",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.010704141110181808,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7679084517622271
+   },
+   "c10": {
+    "S": 0.0005872008623555303,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9882639152773778
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is red and nice then they are cold.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-df1d9c592e3363f4",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.15819121897220612,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8200633217574433
+   },
+   "c10": {
+    "S": 0.008320649154484272,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9497618918739644
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Often a young, blue person is very kind and then will be nice to others.",
+   "gold": [
+    "If someone is blue and young and kind then they are nice."
+   ],
+   "n4_text": "If someone is kind and blue then they are young.",
+   "c10_text": "If someone is blue and young and kind then they are nice."
+  },
+  {
+   "theory": "pw-2b9fa5412b0d90eb",
+   "step": 1,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.0032229931093752384,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9825796033645232
+   },
+   "c10": {
+    "S": 0.0032229931093752384,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.981840496486322
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Charlie is cold but nice with red hair and dresses green.",
+   "gold": [
+    "Charlie is red.",
+    "Charlie is nice.",
+    "Charlie is green.",
+    "Charlie is cold."
+   ],
+   "n4_text": "Charlie is red.\nCharlie is nice.\nCharlie is green.\nCharlie is cold.",
+   "c10_text": "Charlie is red.\nCharlie is nice.\nCharlie is cold.\nCharlie is green."
+  },
+  {
+   "theory": "pw-107915012ed32c3f",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.09943780303001404,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8084485695021673
+   },
+   "c10": {
+    "S": 0.06288554519414902,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9302522340118721
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Red people, who are also round and young, are often quite blue as well.",
+   "gold": [
+    "If someone is red and round and young then they are blue."
+   ],
+   "n4_text": "If someone is blue and round and red then they are young.",
+   "c10_text": "If someone is red and round and young then they are blue."
+  },
+  {
+   "theory": "pw-5ca294a6da8d82e0",
+   "step": 5,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "0.8b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.01574840024113655,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8814427659802773
+   },
+   "c10": {
+    "S": 0.004501753486692905,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9585869650317109
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold to others and green with envy are actually nice.",
+   "gold": [
+    "If someone is green and young and cold then they are nice."
+   ],
+   "n4_text": "If someone is cold and green and young then they are nice.",
+   "c10_text": "If someone is cold and green then they are nice."
+  },
+  {
+   "theory": "pw-9d5490f5a74bd7c8",
+   "step": 9,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.02790667675435543,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9764257093445363
+   },
+   "c10": {
+    "S": 0.02790667675435543,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9646121218388265
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person with red hands is rough around the edges.",
+   "gold": [
+    "If someone is red and young then they are rough."
+   ],
+   "n4_text": "If someone is young and red then they are rough.",
+   "c10_text": "If someone is red and young then they are rough."
+  },
+  {
+   "theory": "pw-dd2db808415a076a",
+   "step": 4,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.029344281181693077,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9737901958965504
+   },
+   "c10": {
+    "S": 0.029344281181693077,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9574897314253232
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people are so rough that they can hold their breath until they are blue.",
+   "gold": [
+    "If someone is rough and young then they are blue."
+   ],
+   "n4_text": "If someone is young and rough then they are blue.",
+   "c10_text": "If someone is rough and young then they are blue."
+  },
+  {
+   "theory": "pw-5f35f49604945f4d",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.004057338461279869,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9368687945692654
+   },
+   "c10": {
+    "S": 0.020853934809565544,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9735821723244097
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People who have red coloration usually treat people in a kind manner; They are also usually young looking.",
+   "gold": [
+    "If someone is red and kind then they are young."
+   ],
+   "n4_text": "If someone is red then they are kind.\nIf someone is red then they are young.",
+   "c10_text": "If someone is red and kind then they are young."
+  },
+  {
+   "theory": "pw-3cc3bde2cf3677f6",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.1339256763458252,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7213661177123896
+   },
+   "c10": {
+    "S": 0.0010212707566097379,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9653873988466513
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is nice and red then they are cold.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-27c299d88d4ac9db",
+   "step": 8,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.01777486875653267,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9389842234231617
+   },
+   "c10": {
+    "S": 0.01777486875653267,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9053295295849225
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is young and big and rough then they are round.",
+   "c10_text": "If someone is rough and big and young then they are round."
+  },
+  {
+   "theory": "pw-3c6c78c204894dd3",
+   "step": 0,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.3765140771865845,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9954732814166128
+   },
+   "c10": {
+    "S": 0.3765140771865845,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9713906291386979
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Alan is a cold and round man who has red and green skin.",
+   "gold": [
+    "Alan is round.",
+    "Alan is red.",
+    "Alan is green.",
+    "Alan is cold."
+   ],
+   "n4_text": "Alan is round.\nAlan is red.\nAlan is green.\nAlan is cold.",
+   "c10_text": "Alan is round.\nAlan is red.\nAlan is cold.\nAlan is green."
+  },
+  {
+   "theory": "pw-a3b186dd8a38c006",
+   "step": 9,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.19098106026649475,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9330362933927532
+   },
+   "c10": {
+    "S": 0.19098106026649475,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9053502376797774
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is young and big and rough then they are round.",
+   "c10_text": "If someone is rough and young and big then they are round."
+  },
+  {
+   "theory": "pw-f4494a35374e2bc8",
+   "step": 4,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.8513873219490051,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8401473095004137
+   },
+   "c10": {
+    "S": 0.4768160581588745,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9830127563954077
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold and blue are actually kind.",
+   "gold": [
+    "If someone is cold and blue and young then they are kind."
+   ],
+   "n4_text": "If someone is blue and young and cold then they are kind.",
+   "c10_text": "If someone is cold and blue then they are kind."
+  },
+  {
+   "theory": "pw-f4494a35374e2bc8",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s3",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.6264030337333679,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8224632214268998
+   },
+   "c10": {
+    "S": 0.07552284002304077,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9355415748767304
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is big and round and smiles then they are red.",
+   "c10_text": "If someone is big and round then they are red."
+  },
+  {
+   "theory": "pw-cd5661cdfc853e14",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.7709833979606628,
+    "K_pool": 0.5,
+    "K_pair": 1.0,
+    "L": 0.8728628381684889
+   },
+   "c10": {
+    "S": 0.04955217242240906,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9528278329146735
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Young people are so rough that they can hold their breath until they are blue.",
+   "gold": [
+    "If someone is rough and young then they are blue."
+   ],
+   "n4_text": "If someone is young and rough and blue then they are rough.",
+   "c10_text": "If someone is rough and young then they are blue."
+  },
+  {
+   "theory": "pw-65f5ae373bb373ab",
+   "step": 1,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.01074325293302536,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.971835117693171
+   },
+   "c10": {
+    "S": 0.01074325293302536,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9642704586720243
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Dave is feeling cold -- he is also feeling quite rough, red, nice and round.",
+   "gold": [
+    "Dave is round.",
+    "Dave is rough.",
+    "Dave is red.",
+    "Dave is nice.",
+    "Dave is cold."
+   ],
+   "n4_text": "Dave is round.\nDave is rough.\nDave is red.\nDave is nice.\nDave is cold.",
+   "c10_text": "Dave is rough.\nDave is red.\nDave is nice.\nDave is round.\nDave is cold."
+  },
+  {
+   "theory": "pw-52b76412e7fedecd",
+   "step": 10,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.21294377744197845,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7942519170266842
+   },
+   "c10": {
+    "S": 0.08317442238330841,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9430271642570649
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Red people, who are also round and young, are often quite blue as well.",
+   "gold": [
+    "If someone is red and round and young then they are blue."
+   ],
+   "n4_text": "If someone is blue and round and red then they are young.",
+   "c10_text": "If someone is red and round and young then they are blue."
+  },
+  {
+   "theory": "pw-787a30b4c3fe984b",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.7150328755378723,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8882114849953743
+   },
+   "c10": {
+    "S": 0.41519978642463684,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9382470040128037
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "If someone is green and naive they may also have red, rough skin; It is a safe guess then that they are also round.",
+   "gold": [
+    "If someone is red and rough and green then they are round."
+   ],
+   "n4_text": "If someone is green and red and rough and naive then they are round.",
+   "c10_text": "If someone is green and red and rough then they are round."
+  },
+  {
+   "theory": "pw-e2d32e34a2bc6cfa",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.006542142480611801,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.6984988062598267
+   },
+   "c10": {
+    "S": 0.001400942332111299,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9569009557705516
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A person with big, round, kind face appears to be rough around the edges because they are naive.",
+   "gold": [
+    "If someone is big and kind and round then they are rough."
+   ],
+   "n4_text": "If someone is kind and big and rough then they are round.",
+   "c10_text": "If someone is round and kind and big then they are rough."
+  },
+  {
+   "theory": "pw-058f4c596e3965c7",
+   "step": 2,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.036324504762887955,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8802282400146718
+   },
+   "c10": {
+    "S": 0.036324504762887955,
+    "K_pool": 0.75,
+    "K_pair": 1.0,
+    "L": 0.9930555816386094
+   },
+   "kind": "missing",
+   "extra_restates_earlier": false,
+   "sentence": "That person with the super big round body wearing red and green clothes who is acting quite nice towards you while being cold and feeling blue is named Harry.",
+   "gold": [
+    "Harry is round.",
+    "Harry is red.",
+    "Harry is nice.",
+    "Harry is green.",
+    "Harry is cold.",
+    "Harry is blue.",
+    "Harry is big."
+   ],
+   "n4_text": "Harry is round.\nHarry is nice.\nHarry is red.\nHarry is cold.\nHarry is blue.\nHarry is big.",
+   "c10_text": "Harry is round.\nHarry is red.\nHarry is nice.\nHarry is green.\nHarry is cold.\nHarry is blue."
+  },
+  {
+   "theory": "pw-cf589bb87e8696f9",
+   "step": 6,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "0.8b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9814549088478088,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8536593920078713
+   },
+   "c10": {
+    "S": 0.01193446945399046,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9873914988193666
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "When you meet and big and nice man, they will be kind to the earth and live green lifestyle.",
+   "gold": [
+    "If someone is big and kind and nice then they are green."
+   ],
+   "n4_text": "If someone is big and nice then they are kind.",
+   "c10_text": "If someone is big and nice then they are kind.\nIf someone is big and nice then they are green."
+  },
+  {
+   "theory": "pw-e8ef743dad2c15fd",
+   "step": 9,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s2",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.9382098317146301,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9400964795369919
+   },
+   "c10": {
+    "S": 0.9382098317146301,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9302482071565065
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Tom is a rough, young person to know, he is very green at his job but he is very round from his weight.",
+   "gold": [
+    "If someone is rough and young and green then they are round."
+   ],
+   "n4_text": "Tom is young.\nTom is round.\nTom is rough.\nTom is green.",
+   "c10_text": "Tom is young.\nTom is rough.\nTom is round.\nTom is green."
+  },
+  {
+   "theory": "pw-2d848ba1235f8a16",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.8679941296577454,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8220134637864209
+   },
+   "c10": {
+    "S": 0.032993149012327194,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9165323932141838
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A young, green person in my experience is round shaped and nice.",
+   "gold": [
+    "If someone is round and young and green then they are nice."
+   ],
+   "n4_text": "If someone is green and nice and young then they are round.",
+   "c10_text": "If someone is young and green and round then they are nice."
+  },
+  {
+   "theory": "pw-12808df388318b54",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.9221851229667664,
+    "K_pool": 0.3333333333333333,
+    "K_pair": 0.0,
+    "L": 0.848052618792716
+   },
+   "c10": {
+    "S": 0.776179850101471,
+    "K_pool": 0.3333333333333333,
+    "K_pair": 0.5,
+    "L": 0.8827597227307018
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "If someone is green and naive they may also have red, rough skin; It is a safe guess then that they are also round.",
+   "gold": [
+    "If someone is red and rough and green then they are round."
+   ],
+   "n4_text": "If someone is green and red and rough and naive then they are round.",
+   "c10_text": "If someone is green and rough and red then they are round."
+  },
+  {
+   "theory": "pw-bc17e9f51c7300ea",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.3780747950077057,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8484117742912302
+   },
+   "c10": {
+    "S": 0.19735026359558105,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9649868271950071
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A kind person who looks blue because he is is cold is usually big in stature.",
+   "gold": [
+    "If someone is cold and blue and kind then they are big."
+   ],
+   "n4_text": "If someone is blue and kind then they are big.",
+   "c10_text": "If someone is kind and blue and cold then they are big."
+  },
+  {
+   "theory": "pw-52329d7122b3ad1c",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.008702442981302738,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.833342045083901
+   },
+   "c10": {
+    "S": 0.0011488982709124684,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.984211358613932
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is nice and red and cold then they are cold.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-b456a6602113bbac",
+   "step": 6,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "0.8b/s1",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.7873699069023132,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8940716055048145
+   },
+   "c10": {
+    "S": 0.3396552503108978,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9070881251553778
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Someone who is young at heart and age are very round.",
+   "gold": [
+    "If someone is young then they are round."
+   ],
+   "n4_text": "If someone is young then they are round.",
+   "c10_text": "If someone is young and round then they are young."
+  },
+  {
+   "theory": "pw-ca316144b49c7c5e",
+   "step": 9,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9459762573242188,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7624189968080693
+   },
+   "c10": {
+    "S": 0.11740724742412567,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9786729591202578
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "When you meet and big and nice man, they will be kind to the earth and live green lifestyle.",
+   "gold": [
+    "If someone is big and kind and nice then they are green."
+   ],
+   "n4_text": "If someone is big and nice then they are kind.",
+   "c10_text": "If someone is big and nice then they are kind.\nIf someone is big and nice then they are green."
+  },
+  {
+   "theory": "pw-9862139a3c645841",
+   "step": 2,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9844676852226257,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.931416871712119
+   },
+   "c10": {
+    "S": 0.3980252742767334,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9857260567916679
+   },
+   "kind": "missing",
+   "extra_restates_earlier": false,
+   "sentence": "Rough and round Harry is nice and kind and he's also cold.",
+   "gold": [
+    "Harry is round.",
+    "Harry is rough.",
+    "Harry is nice.",
+    "Harry is kind.",
+    "Harry is cold."
+   ],
+   "n4_text": "Harry is round.\nHarry is nice.\nHarry is kind.\nHarry is cold.",
+   "c10_text": "Harry is round.\nHarry is rough.\nHarry is nice.\nHarry is kind.\nHarry is cold."
+  },
+  {
+   "theory": "pw-f24ac1115fd5c39f",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.6943416595458984,
+    "K_pool": 0.5,
+    "K_pair": 0.0,
+    "L": 0.8339200564307889
+   },
+   "c10": {
+    "S": 0.529384195804596,
+    "K_pool": 0.5,
+    "K_pair": 1.0,
+    "L": 0.8993060384476592
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "If someone is green and naive they may also have red, rough skin; It is a safe guess then that they are also round.",
+   "gold": [
+    "If someone is red and rough and green then they are round."
+   ],
+   "n4_text": "If someone is green and rough and red and naive then they are round.",
+   "c10_text": "If someone is green and rough and red then they are round."
+  },
+  {
+   "theory": "pw-8d0d77f9f92d5051",
+   "step": 3,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.018124975264072418,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8615075023258802
+   },
+   "c10": {
+    "S": 0.01239427924156189,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9816246718496683
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold to others and green with envy are actually nice.",
+   "gold": [
+    "If someone is green and young and cold then they are nice."
+   ],
+   "n4_text": "If someone is young and green and cold then they are nice.",
+   "c10_text": "If someone is cold and green then they are nice."
+  },
+  {
+   "theory": "pw-da83980f03abe5dd",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.01239760685712099,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.788039411069204
+   },
+   "c10": {
+    "S": 0.0009741623653098941,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9661070696883498
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is cold and nice and red then they are red.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-da83980f03abe5dd",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.9725077748298645,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7901521080730932
+   },
+   "c10": {
+    "S": 0.007084593642503023,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9160615593451094
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "When someone is green and round, they can be rough but kind.",
+   "gold": [
+    "If someone is green and round and rough then they are kind."
+   ],
+   "n4_text": "If someone is kind and rough and green then they are round.",
+   "c10_text": "If someone is green and round and rough then they are kind."
+  },
+  {
+   "theory": "pw-da83980f03abe5dd",
+   "step": 10,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.04964510723948479,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8821442970651252
+   },
+   "c10": {
+    "S": 0.00361961149610579,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9234864521859992
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is smile and round then they are red.",
+   "c10_text": "If someone is big and round then they are red."
+  },
+  {
+   "theory": "pw-1c570d04ca07aab5",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.032531801611185074,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8054375818581653
+   },
+   "c10": {
+    "S": 0.010645565576851368,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9375555364721718
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is round and big and smile then they are red.",
+   "c10_text": "If someone is big and round then they are red."
+  },
+  {
+   "theory": "pw-2cedebd29e2923da",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.8772477507591248,
+    "K_pool": 0.5,
+    "K_pair": 1.0,
+    "L": 0.7897921590880723
+   },
+   "c10": {
+    "S": 0.0752982348203659,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9813196165611288
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is nice and red and cold then they are nice.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-e818db9d230e6ab9",
+   "step": 6,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.032276153564453125,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.934069673667234
+   },
+   "c10": {
+    "S": 0.032276153564453125,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9323063764624014
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Cold people that are big and red are usually nice.",
+   "gold": [
+    "If someone is cold and red and big then they are nice."
+   ],
+   "n4_text": "If someone is cold and big and red then they are nice.",
+   "c10_text": "If someone is big and red and cold then they are nice."
+  },
+  {
+   "theory": "pw-4f36e046abccf619",
+   "step": 2,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.013551129028201103,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9650078501422749
+   },
+   "c10": {
+    "S": 0.013551129028201103,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9571176733488913
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Fred is feeling cold -- he is also feeling quite rough, red, nice and round.",
+   "gold": [
+    "Fred is round.",
+    "Fred is rough.",
+    "Fred is red.",
+    "Fred is nice.",
+    "Fred is cold."
+   ],
+   "n4_text": "Fred is round.\nFred is rough.\nFred is red.\nFred is nice.\nFred is cold.",
+   "c10_text": "Fred is rough.\nFred is round.\nFred is red.\nFred is nice.\nFred is cold."
+  },
+  {
+   "theory": "pw-4f36e046abccf619",
+   "step": 7,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.010600692592561245,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9656394134759408
+   },
+   "c10": {
+    "S": 0.010600692592561245,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9626642043266188
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Why is it that every round person that is blue is so young.",
+   "gold": [
+    "If someone is blue and round then they are young."
+   ],
+   "n4_text": "If someone is blue and round then they are young.",
+   "c10_text": "If someone is round and blue then they are young."
+  },
+  {
+   "theory": "pw-76d5bfa49dcbb583",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.936935544013977,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7565365782233612
+   },
+   "c10": {
+    "S": 0.04035742208361626,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9728745576621304
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Someone who is young at heart and age are very round.",
+   "gold": [
+    "If someone is young then they are round."
+   ],
+   "n4_text": "If someone is young and heart then they are round.",
+   "c10_text": "If someone is young then they are round."
+  },
+  {
+   "theory": "pw-ac0daaae7dc36516",
+   "step": 9,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.04638698324561119,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9230826614189858
+   },
+   "c10": {
+    "S": 0.04638698324561119,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9012653694196692
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is young and big and rough then they are round.",
+   "c10_text": "If someone is rough and young and big then they are round."
+  },
+  {
+   "theory": "pw-6e9ffab71b771e6f",
+   "step": 6,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "0.8b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.2594609260559082,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9335610550389406
+   },
+   "c10": {
+    "S": 0.008001222275197506,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9396702756227862
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold and blue are actually kind.",
+   "gold": [
+    "If someone is cold and blue and young then they are kind."
+   ],
+   "n4_text": "If someone is cold and blue and young then they are kind.",
+   "c10_text": "If someone is cold and blue then they are kind."
+  },
+  {
+   "theory": "pw-4c56b60fba7daffb",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s3",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.03795332461595535,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9402406173380975
+   },
+   "c10": {
+    "S": 0.03795332461595535,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9360857741575539
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Tom is a rough, young person to know, he is very green at his job but he is very round from his weight.",
+   "gold": [
+    "If someone is rough and young and green then they are round."
+   ],
+   "n4_text": "Tom is young.\nTom is round.\nTom is rough.\nTom is green.",
+   "c10_text": "Tom is young.\nTom is rough.\nTom is round.\nTom is green."
+  },
+  {
+   "theory": "pw-f6e53812bcaa09dc",
+   "step": 2,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.6544033885002136,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8381720818665772
+   },
+   "c10": {
+    "S": 0.060730405151844025,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9688986548638064
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold to others and green with envy are actually nice.",
+   "gold": [
+    "If someone is green and young and cold then they are nice."
+   ],
+   "n4_text": "If someone is young and green and cold then they are nice.",
+   "c10_text": "If someone is cold and green then they are nice."
+  },
+  {
+   "theory": "pw-13c05102695254e3",
+   "step": 6,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.015674522146582603,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9592732310643667
+   },
+   "c10": {
+    "S": 0.015674522146582603,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9484103230887857
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people are so rough that they can hold their breath until they are blue.",
+   "gold": [
+    "If someone is rough and young then they are blue."
+   ],
+   "n4_text": "If someone is young and rough then they are blue.",
+   "c10_text": "If someone is rough and young then they are blue."
+  },
+  {
+   "theory": "pw-557bfe141fb65d8d",
+   "step": 10,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9428731203079224,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8255326283397512
+   },
+   "c10": {
+    "S": 0.20011553168296814,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9462284599444135
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Red people, who are also round and young, are often quite blue as well.",
+   "gold": [
+    "If someone is red and round and young then they are blue."
+   ],
+   "n4_text": "If someone is blue and red and round then they are young.",
+   "c10_text": "If someone is red and round and young then they are blue."
+  },
+  {
+   "theory": "pw-2c72bd17ad09b6a1",
+   "step": 6,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.29612216353416443,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9719968348807123
+   },
+   "c10": {
+    "S": 0.29612216353416443,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9564104101950275
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person with red hands is rough around the edges.",
+   "gold": [
+    "If someone is red and young then they are rough."
+   ],
+   "n4_text": "If someone is young and red then they are rough.",
+   "c10_text": "If someone is red and young then they are rough."
+  },
+  {
+   "theory": "pw-bd67eaa7a32bf4ff",
+   "step": 4,
+   "n4_right": true,
+   "c10_right": false,
+   "n4_src": "0.8b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.0337759405374527,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9289878408989446
+   },
+   "c10": {
+    "S": 0.030979592353105545,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9252893070948263
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Young people who are cold to others and green with envy are actually nice.",
+   "gold": [
+    "If someone is green and young and cold then they are nice."
+   ],
+   "n4_text": "If someone is cold and green and young then they are nice.",
+   "c10_text": "If someone is cold and green then they are nice."
+  },
+  {
+   "theory": "pw-b69e74c284e59a44",
+   "step": 10,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.12029287964105606,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9179683357017338
+   },
+   "c10": {
+    "S": 0.12029287964105606,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9057024624884314
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is big and rough and young then they are round.",
+   "c10_text": "If someone is rough and young and big then they are round."
+  },
+  {
+   "theory": "pw-7b003fbbf23ccacf",
+   "step": 3,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.381823867559433,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9057330719753673
+   },
+   "c10": {
+    "S": 0.025310548022389412,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9299430555094873
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A kind person who is down in the dumps and blue tends to have a rough side.",
+   "gold": [
+    "If someone is blue and kind then they are rough."
+   ],
+   "n4_text": "If someone is kind and blue and down then they are rough.",
+   "c10_text": "If someone is kind and blue then they are rough."
+  },
+  {
+   "theory": "pw-7b003fbbf23ccacf",
+   "step": 9,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.4230591654777527,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.777207280121239
+   },
+   "c10": {
+    "S": 0.0949031338095665,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9803735079017823
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Round young people, red with loveliness, are very cold towards others.",
+   "gold": [
+    "If someone is young and red and round then they are cold."
+   ],
+   "n4_text": "If someone is cold and round and red then they are young.",
+   "c10_text": "If someone is round and red and young then they are cold."
+  },
+  {
+   "theory": "pw-2aaf5a827026f867",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.8617435097694397,
+    "K_pool": 0.5,
+    "K_pair": 0.0,
+    "L": 0.8119367252462805
+   },
+   "c10": {
+    "S": 0.5509470701217651,
+    "K_pool": 0.5,
+    "K_pair": 1.0,
+    "L": 0.9333030042154404
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A young, green person in my experience is round shaped and nice.",
+   "gold": [
+    "If someone is round and young and green then they are nice."
+   ],
+   "n4_text": "If someone is green and young and nice then they are round.",
+   "c10_text": "If someone is young and green then they are round."
+  },
+  {
+   "theory": "pw-d853076b0fcfe320",
+   "step": 7,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.11072716861963272,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7741609933764838
+   },
+   "c10": {
+    "S": 0.07214237749576569,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8781414680834396
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "People with big smiles and round eyes will have red hair.",
+   "gold": [
+    "If someone is big and round then they are red."
+   ],
+   "n4_text": "If someone is smile and big and round then they are red.",
+   "c10_text": "If someone is big and round and smiles then they are red."
+  },
+  {
+   "theory": "pw-ab9210c656a5d0f6",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9258661270141602,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.6984261174741951
+   },
+   "c10": {
+    "S": 0.010455536656081676,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9657073398406703
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Often a young, blue person is very kind and then will be nice to others.",
+   "gold": [
+    "If someone is blue and young and kind then they are nice."
+   ],
+   "n4_text": "If someone is blue and kind then they are young.",
+   "c10_text": "If someone is blue and young and kind then they are nice."
+  },
+  {
+   "theory": "pw-ab9210c656a5d0f6",
+   "step": 6,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.4839579463005066,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9809287793966258
+   },
+   "c10": {
+    "S": 0.4839579463005066,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9563319404003215
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person with red hands is rough around the edges.",
+   "gold": [
+    "If someone is red and young then they are rough."
+   ],
+   "n4_text": "If someone is young and red then they are rough.",
+   "c10_text": "If someone is red and young then they are rough."
+  },
+  {
+   "theory": "pw-062fc44305146b39",
+   "step": 8,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.08613325655460358,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9342656698439845
+   },
+   "c10": {
+    "S": 0.08613325655460358,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9258938412864073
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Red people, who are also round and young, are often quite blue as well.",
+   "gold": [
+    "If someone is red and round and young then they are blue."
+   ],
+   "n4_text": "If someone is round and young and red then they are blue.",
+   "c10_text": "If someone is red and round and young then they are blue."
+  },
+  {
+   "theory": "pw-35813e3ca2bd6c40",
+   "step": 9,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.009711774997413158,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.938338947375207
+   },
+   "c10": {
+    "S": 0.009711774997413158,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9288172969821266
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Red people, who are also round and young, are often quite blue as well.",
+   "gold": [
+    "If someone is red and round and young then they are blue."
+   ],
+   "n4_text": "If someone is round and young and red then they are blue.",
+   "c10_text": "If someone is red and round and young then they are blue."
+  },
+  {
+   "theory": "pw-b57f36ee4a86a6c4",
+   "step": 7,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "4b/g",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.1375390589237213,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9260600604807728
+   },
+   "c10": {
+    "S": 0.1375390589237213,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8978973486119293
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is young and big and rough then they are round.",
+   "c10_text": "If someone is rough and young and big then they are round."
+  },
+  {
+   "theory": "pw-7be63c2caacac96a",
+   "step": 5,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "0.8b/s3",
+   "c10_src": "4b/g",
+   "n4": {
+    "S": 0.985584557056427,
+    "K_pool": 0.6666666666666666,
+    "K_pair": 0.5,
+    "L": 0.8913190439346835
+   },
+   "c10": {
+    "S": 0.9857509136199951,
+    "K_pool": 0.3333333333333333,
+    "K_pair": 0.5,
+    "L": 0.9452416925793787
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A nice but rough person will also be green and cold.",
+   "gold": [
+    "If someone is nice and green and rough then they are cold."
+   ],
+   "n4_text": "If someone is nice and rough then they are green.\nIf someone is nice and rough then they are cold.",
+   "c10_text": "If someone is nice and rough and green then they are cold."
+  },
+  {
+   "theory": "pw-e621c3f4a7e522eb",
+   "step": 6,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.009007525630295277,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9403999042051631
+   },
+   "c10": {
+    "S": 0.009007525630295277,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9361250547039606
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "Cold people that are big and red are usually nice.",
+   "gold": [
+    "If someone is cold and red and big then they are nice."
+   ],
+   "n4_text": "If someone is cold and big and red then they are nice.",
+   "c10_text": "If someone is big and red and cold then they are nice."
+  },
+  {
+   "theory": "pw-d531c59e2371a453",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9361149072647095,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8599045053090874
+   },
+   "c10": {
+    "S": 0.39902690052986145,
+    "K_pool": 0.0,
+    "K_pair": 1.0,
+    "L": 0.9313774140023782
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "A young, green person in my experience is round shaped and nice.",
+   "gold": [
+    "If someone is round and young and green then they are nice."
+   ],
+   "n4_text": "If someone is young and green and nice then they are round.",
+   "c10_text": "If someone is young and green and round then they are nice."
+  },
+  {
+   "theory": "pw-a01fc908b0d6cd2c",
+   "step": 7,
+   "n4_right": true,
+   "c10_right": true,
+   "n4_src": "0.8b/s4",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.21789196133613586,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.919156868352392
+   },
+   "c10": {
+    "S": 0.21789196133613586,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9143435792194425
+   },
+   "kind": "right",
+   "extra_restates_earlier": false,
+   "sentence": "A young person who is big and rough and big is also usually round.",
+   "gold": [
+    "If someone is rough and big and young then they are round."
+   ],
+   "n4_text": "If someone is big and rough and young then they are round.",
+   "c10_text": "If someone is rough and young and big then they are round."
+  },
+  {
+   "theory": "pw-7133682645a07a68",
+   "step": 1,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s2",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.9806504845619202,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8562204696411612
+   },
+   "c10": {
+    "S": 0.014702423475682735,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9952902340690266
+   },
+   "kind": "missing",
+   "extra_restates_earlier": false,
+   "sentence": "Even though Fred is young and rough, running from emotionally cold to red hot anger, he is fundamentally nice.",
+   "gold": [
+    "Fred is young.",
+    "Fred is rough.",
+    "Fred is red.",
+    "Fred is nice.",
+    "Fred is cold."
+   ],
+   "n4_text": "Fred is young.\nFred is rough.\nFred is nice.",
+   "c10_text": "Fred is young.\nFred is rough.\nFred is red.\nFred is nice.\nFred is cold."
+  },
+  {
+   "theory": "pw-40cd9bcd2f8669a8",
+   "step": 4,
+   "n4_right": false,
+   "c10_right": true,
+   "n4_src": "4b/s3",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.013942473568022251,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.7779461005004784
+   },
+   "c10": {
+    "S": 0.0003783745924010873,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.9719630880226229
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "Some cold people can be nice at times,and red at at other times.",
+   "gold": [
+    "If someone is cold and nice then they are red."
+   ],
+   "n4_text": "If someone is nice and red and cold then they are cold.",
+   "c10_text": "If someone is cold and nice then they are red."
+  },
+  {
+   "theory": "pw-8889190895706c74",
+   "step": 8,
+   "n4_right": false,
+   "c10_right": false,
+   "n4_src": "4b/s1",
+   "c10_src": "0.8b/g",
+   "n4": {
+    "S": 0.04112786799669266,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.8573173718637703
+   },
+   "c10": {
+    "S": 0.02023175358772278,
+    "K_pool": 1.0,
+    "K_pair": 1.0,
+    "L": 0.946788987764274
+   },
+   "kind": "extra+missing",
+   "extra_restates_earlier": false,
+   "sentence": "When someone is green and round, they can be rough but kind.",
+   "gold": [
+    "If someone is green and round and rough then they are kind."
+   ],
+   "n4_text": "If someone is green and rough then they are kind.",
+   "c10_text": "If someone is green and round then they are rough."
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "run_id": "p2-router-2",
+ "stage": "P2",
+ "purpose": "Router development, revision 1 (Gate A): the router prompt now names the statement through which the holder was reached, and A1 is retrained (seed 17) with that line; then L1, L2- (L2m) and L2 on the D8 and D16 development panels",
+ "image": "kernels",
+ "expected_output_gb": 0.1,
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "configs/ladder.yaml",
+   "--output",
+   "{out}/a1"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1/adapter.pt",
+   "--inputs",
+   "data/ladder/D8-dev.inputs.json.gz",
+   "--output",
+   "{out}/d8-dev",
+   "--conditions",
+   "L1",
+   "L2m",
+   "L2"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/d8-dev",
+   "--references",
+   "data/ladder/D8-dev.references.json.gz",
+   "--panel",
+   "D8",
+   "--inputs",
+   "data/ladder/D8-dev.inputs.json.gz"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1/adapter.pt",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/d16-dev",
+   "--conditions",
+   "L1",
+   "L2m",
+   "L2"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/d16-dev",
+   "--references",
+   "data/ladder/D16-dev.references.json.gz",
+   "--panel",
+   "D16",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz"
+  ]
+ ]
+}

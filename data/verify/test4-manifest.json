@@ -1,0 +1,36 @@
+{
+  "purpose": "Plan Section 27 (HY): fresh CLUTRR-style test stories for the rules-then-neural hybrid, unseen by every earlier study",
+  "spec": {
+    "pool": "test",
+    "lengths": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+    ],
+    "per_length": 200,
+    "seed": "clutrr|test4|0|k|i"
+  },
+  "stories": 1800,
+  "dropped_as_seen": 0,
+  "per_length": {
+    "2": 200,
+    "3": 200,
+    "4": 200,
+    "6": 200,
+    "8": 200,
+    "10": 200,
+    "12": 200,
+    "16": 200,
+    "20": 200
+  },
+  "files": {
+    "test4.inputs.json.gz": "2523d79de61e864d6d37ffa611f85074cabf450c67403e76ec529b6a1e02bb45",
+    "test4.references.json.gz": "cc57aa31f0cdcbb2ed6ab255c9779141913b3bed0a5a6ff444cc7941f46bc439"
+  }
+}

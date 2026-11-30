@@ -1,0 +1,53 @@
+{
+ "split": "test4",
+ "stories": 1800,
+ "missing_cross_likelihoods": 0,
+ "accuracy": {
+  "N8u-V3": 0.8761111111111111,
+  "N8u-V3b": 0.88,
+  "N8u-L": 0.78,
+  "N8u-Lb": 0.8355555555555556,
+  "C10": 0.8,
+  "C10b": 0.7994444444444444,
+  "hybrid (fallback V3)": 0.9444444444444444,
+  "hybrid (fallback V3b)": 0.945
+ },
+ "tests": {
+  "HX1: N8u-V3b vs N8u-V3": {
+   "first_only": 8,
+   "second_only": 1,
+   "p": 0.0390625,
+   "p_holm": 0.0390625,
+   "holds": true
+  },
+  "HX2: N8u-Lb vs N8u-L": {
+   "first_only": 141,
+   "second_only": 41,
+   "p": 4.7572728085613156e-14,
+   "p_holm": 9.514545617122631e-14,
+   "holds": true
+  }
+ },
+ "secondary": {
+  "C10b vs C10": {
+   "first_only": 2,
+   "second_only": 3,
+   "p": 1.0
+  },
+  "N8u-Lb vs N8u-V3": {
+   "first_only": 46,
+   "second_only": 119,
+   "p": 1.2130847243577854e-08
+  },
+  "hybrid V3b vs hybrid V3": {
+   "first_only": 1,
+   "second_only": 0,
+   "p": 1.0
+  }
+ },
+ "auroc": {
+  "S": 0.7911977266818221,
+  "L": 0.8227338134546291,
+  "Lb": 0.908919733288045
+ }
+}

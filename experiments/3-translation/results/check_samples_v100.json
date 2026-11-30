@@ -1,0 +1,28 @@
+{
+ "clutrr": {
+  "greedy pair": {
+   "steps": 657,
+   "top_by_V3_right": 0.9375951293759512,
+   "top_by_L_right": 0.8006088280060882
+  },
+  "greedy + 4 samples each": {
+   "steps": 913,
+   "top_by_V3_right": 0.9134720700985761,
+   "top_by_L_right": 0.7743702081051479
+  },
+  "advice": "add samples"
+ },
+ "proofwriter": {
+  "greedy pair": {
+   "steps": 94,
+   "top_by_V3_right": 0.8085106382978723,
+   "top_by_L_right": 0.9361702127659575
+  },
+  "greedy + 4 samples each": {
+   "steps": 160,
+   "top_by_V3_right": 0.65,
+   "top_by_L_right": 0.9125
+  },
+  "advice": "do not add samples"
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "purpose": "Plan Section 16 (V3): fresh CLUTRR-style test stories from the CLUTRR test templates",
+  "spec": {
+    "pool": "test",
+    "lengths": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+    ],
+    "per_length": 200,
+    "seed": "clutrr|test2|0|k|i"
+  },
+  "stories": 1800,
+  "dropped_as_seen": 0,
+  "per_length": {
+    "2": 200,
+    "3": 200,
+    "4": 200,
+    "6": 200,
+    "8": 200,
+    "10": 200,
+    "12": 200,
+    "16": 200,
+    "20": 200
+  },
+  "files": {
+    "test2.inputs.json.gz": "dca2dff120f823a21c4da4cda59f53126a33f148ae1f4f5a0e1613fcb6341556",
+    "test2.references.json.gz": "2b919cb7987b61a9ae2a691868c37b994f6bf8fd35cab208eeaca7769004bdd0"
+  }
+}

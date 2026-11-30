@@ -1,0 +1,162 @@
+{
+ "split": "test5",
+ "stories": 1800,
+ "missing_cross": {
+  "new": 0,
+  "earlier": 0
+ },
+ "accuracy": {
+  "hybrid new": 0.9522222222222222,
+  "hybrid earlier": 0.9427777777777778,
+  "rules alone": 0.8405555555555555,
+  "4B alone new": 0.8388888888888889,
+  "N8u new": 0.9255555555555556,
+  "N8u-V3b new": 0.9266666666666666,
+  "C10 new": 0.8688888888888889,
+  "Lb, flags new": 0.8894444444444445,
+  "L, flags new": 0.815,
+  "general only new": 0.7833333333333333,
+  "general only, Lb new": 0.8772222222222222,
+  "4B alone earlier": 0.705,
+  "N8u earlier": 0.8911111111111111,
+  "N8u-V3b earlier": 0.8922222222222222,
+  "C10 earlier": 0.81,
+  "Lb, flags earlier": 0.8405555555555555,
+  "L, flags earlier": 0.7772222222222223,
+  "general only earlier": 0.7438888888888889,
+  "general only, Lb earlier": 0.8322222222222222
+ },
+ "tests": {
+  "HF1: N8u new vs N8u earlier": {
+   "first_only": 78,
+   "second_only": 16,
+   "p": 5.7845433783994637e-11,
+   "p_holm": 1.1569086756798927e-10,
+   "holds": true
+  },
+  "HF2: hybrid new vs hybrid earlier": {
+   "first_only": 19,
+   "second_only": 2,
+   "p": 0.00022125244140625,
+   "p_holm": 0.00022125244140625,
+   "holds": true
+  },
+  "HF3: hybrid new vs N8u new": {
+   "first_only": 51,
+   "second_only": 3,
+   "p": 2.9187763317395365e-12,
+   "p_holm": 8.75632899521861e-12,
+   "holds": true
+  }
+ },
+ "secondary": {
+  "4B alone new vs earlier": {
+   "first_only": 286,
+   "second_only": 45,
+   "p": 4.862043696025726e-44
+  },
+  "C10 new vs earlier": {
+   "first_only": 143,
+   "second_only": 37,
+   "p": 6.625231796513063e-16
+  },
+  "HX1 new pair: N8u-V3b vs N8u": {
+   "first_only": 4,
+   "second_only": 2,
+   "p": 0.6875
+  },
+  "HX2 new pair: Lb vs L (flags)": {
+   "first_only": 157,
+   "second_only": 23,
+   "p": 1.0105054211457542e-25
+  },
+  "HY3: rules' accuracy when answering": {
+   "answered": 1516,
+   "right": 1513,
+   "accuracy": 0.9980211081794196,
+   "wilson95": [
+    0.9941978011647362,
+    0.9993267871871027
+   ],
+   "holds": true
+  },
+  "fallback_story_share": 0.1577777777777778
+ },
+ "by_k": {
+  "k=2": {
+   "hybrid new": 0.985,
+   "hybrid earlier": 0.985,
+   "N8u new": 0.985,
+   "N8u earlier": 0.975,
+   "rules": 0.93
+  },
+  "k=3": {
+   "hybrid new": 0.99,
+   "hybrid earlier": 0.99,
+   "N8u new": 0.975,
+   "N8u earlier": 0.97,
+   "rules": 0.925
+  },
+  "k=4": {
+   "hybrid new": 0.965,
+   "hybrid earlier": 0.965,
+   "N8u new": 0.955,
+   "N8u earlier": 0.94,
+   "rules": 0.925
+  },
+  "k=6": {
+   "hybrid new": 0.98,
+   "hybrid earlier": 0.975,
+   "N8u new": 0.97,
+   "N8u earlier": 0.95,
+   "rules": 0.86
+  },
+  "k=8": {
+   "hybrid new": 0.96,
+   "hybrid earlier": 0.96,
+   "N8u new": 0.94,
+   "N8u earlier": 0.925,
+   "rules": 0.855
+  },
+  "k=10": {
+   "hybrid new": 0.945,
+   "hybrid earlier": 0.935,
+   "N8u new": 0.9,
+   "N8u earlier": 0.83,
+   "rules": 0.825
+  },
+  "k=12": {
+   "hybrid new": 0.905,
+   "hybrid earlier": 0.895,
+   "N8u new": 0.9,
+   "N8u earlier": 0.855,
+   "rules": 0.775
+  },
+  "k=16": {
+   "hybrid new": 0.95,
+   "hybrid earlier": 0.935,
+   "N8u new": 0.88,
+   "N8u earlier": 0.835,
+   "rules": 0.775
+  },
+  "k=20": {
+   "hybrid new": 0.89,
+   "hybrid earlier": 0.845,
+   "N8u new": 0.825,
+   "N8u earlier": 0.74,
+   "rules": 0.695
+  }
+ },
+ "auroc": {
+  "new": {
+   "S": 0.7084946563322544,
+   "L": 0.7919768784119785,
+   "Lb": 0.9171683445030773
+  },
+  "earlier": {
+   "S": 0.682295273818486,
+   "L": 0.8175137854982482,
+   "Lb": 0.9198062841115635
+  }
+ }
+}

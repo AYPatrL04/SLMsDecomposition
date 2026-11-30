@@ -1,0 +1,44 @@
+{
+  "source": {
+    "dataset": "ProofWriter V2020.12.3, OWA/NatLang (ParaRules)",
+    "url": "https://aristo-data-public.s3.amazonaws.com/proofwriter/proofwriter-dataset-V2020.12.3.zip",
+    "page": "https://allenai.org/data/proofwriter",
+    "license": "CC BY",
+    "zip_sha256": "bbc5694901e8306d0bd659aa1ad53ccfd02c201864f4b320ffa3777827d1fc26",
+    "files": {
+      "meta-train.jsonl": "eb9bef061af62346fbb441a49d84406a6ee86cb31dafc7aa0d7f2bf66d41ff5b",
+      "meta-dev.jsonl": "6783af449c35eb9bf43afc245041117a796b8cecdf88d77c5f10e7027b0fa962",
+      "meta-test.jsonl": "2be19f980e9ccde1ff26e7a0787b61f0c85264a400cad501866df575accade2b"
+    }
+  },
+  "counts": {
+    "train": {
+      "theories": 1681,
+      "sentences": 16619,
+      "questions": 28010
+    },
+    "dev": {
+      "theories": 240,
+      "sentences": 2354,
+      "questions": 4004
+    },
+    "test": {
+      "theories": 482,
+      "sentences": 4764,
+      "questions": 8008
+    }
+  },
+  "identical_sentences_across_splits": {
+    "train&dev": 0,
+    "train&test": 0,
+    "dev&test": 0
+  },
+  "files": {
+    "train.json.gz": "d542959c3bbb6a9d81a19b89f10c0c6a1bd32717011cc3448fb400216e6190bd",
+    "dev.inputs.json.gz": "a9784e84594d15d14b588d3d64db73e33e9051b857d6b049b24b6098b4cf9c82",
+    "dev.references.json.gz": "66aa3391d00b535bfc7ff0a1afa4df3dfaa5d685a709bb679973abf7c80c5032",
+    "test.inputs.json.gz": "02cb8c7fb2088fe56c99b585b2740a5ebbc749e04175903f83fc3fbc78676b5e",
+    "test.references.json.gz": "3af249dfc9b75868b7e87162a3ab56e60adaef479c30c2f4e71f54dee333c97d"
+  },
+  "check": "gold lines reproduce every answer of every split with the code solver"
+}

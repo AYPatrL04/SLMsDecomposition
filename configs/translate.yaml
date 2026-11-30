@@ -1,0 +1,41 @@
+# Phase 2, T1a: translator adapters A3 at three model sizes (experiment plan, Section 13.13).
+# Training settings copy configs/ladder.yaml (A1's recipe); only the role list and the data differ.
+# `--model` chooses an entry of `models`, whose checkpoint and revision replace those under `model`.
+model:
+  checkpoint: Qwen/Qwen3.5-4B
+  revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  device: auto
+  dtype: auto
+  attn_implementation: sdpa
+  local_files_only: false
+
+models:
+  0.8b: {checkpoint: Qwen/Qwen3.5-0.8B, revision: 2fc06364715b967f1860aea9cf38778875588b17}
+  2b: {checkpoint: Qwen/Qwen3.5-2B, revision: 15852e8c16360a2fea060d615a32b45270f8a8fc}
+  4b: {checkpoint: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a}
+
+data:
+  train: ../data/phase2/train.json.gz
+
+training:
+  seed: 17
+  epochs: 1
+  parents: 1024                    # training passages (data/phase2/train.json.gz): 8,814 examples
+  rank: 16
+  alpha: 32
+  targets: [q_proj, k_proj, v_proj, o_proj]
+  learning_rate: 0.00006
+  final_lr_fraction: 0.25
+  warmup_updates: 12
+  weight_decay: 0.01
+  accumulation: 8
+  max_grad_norm: 1.0
+  max_sequence_tokens: 2048
+  gradient_checkpointing: true
+  roles: [translate]
+
+translation:
+  batch_size: 32
+  context: 3                       # earlier sentences shown with each sentence; must equal fuzzy.CONTEXT
+  chunk: 2048                      # requests generated between writes to the generation ledger
+  caps: {sentence: 64, question: 48}

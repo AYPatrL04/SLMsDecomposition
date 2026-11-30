@@ -1,0 +1,62 @@
+{
+ "run_id": "sb-b0-4b-F-2",
+ "stage": "SB-B0",
+ "image": "kernels",
+ "expected_output_gb": 0.5,
+ "purpose": "Plan Section 39 (SB, Stages B0/B1): a small model solves two-chain MathGAP questions step by step. B0: the frozen 4b with worked examples, every arm on D16-dev and D8-dev, signals at every k (the bar, rule 3). Development data only.",
+ "inputs": {},
+ "after": {
+  "1": [],
+  "2": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D16-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-F/D16-dev",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "ws",
+   "direct",
+   "vote4",
+   "program",
+   "exact",
+   "--signals-k",
+   "1",
+   "2",
+   "4"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "4b",
+   "--inputs",
+   "data/ladder/D8-dev.inputs.json.gz",
+   "--output",
+   "{out}/4b-F/D8-dev",
+   "--arms",
+   "step1",
+   "step2",
+   "step4",
+   "ws",
+   "direct",
+   "vote4",
+   "program",
+   "exact",
+   "--signals-k",
+   "1",
+   "2",
+   "4"
+  ]
+ ]
+}

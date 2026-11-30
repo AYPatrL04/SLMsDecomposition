@@ -1,0 +1,534 @@
+{
+ "split": "test3",
+ "samples": 16,
+ "stories": 1800,
+ "escalation_threshold_t": 0.9210590986598571,
+ "rules_answered": 0.8605555555555555,
+ "rules_accuracy_when_answering": 0.9993544222078761,
+ "arms": {
+  "C10": {
+   "neural": {
+    "accuracy": 0.8133333333333334,
+    "aurc": 0.06899389071228788,
+    "at70": {
+     "coverage": 0.7133333333333334,
+     "accuracy": 0.9010903426791277
+    },
+    "at95": {
+     "coverage": 0.37277777777777776,
+     "accuracy": 0.970193740685544
+    },
+    "t70": 0.031305637188021,
+    "t95": 0.8912857261773324
+   },
+   "path_minimum": {
+    "accuracy": 0.8133333333333334,
+    "aurc": 0.06868305282717924,
+    "at70": {
+     "coverage": 0.7138888888888889,
+     "accuracy": 0.9011673151750973
+    },
+    "at95": {
+     "coverage": 0.3738888888888889,
+     "accuracy": 0.9702823179791976
+    },
+    "t70": 0.03302386681335605,
+    "t95": 0.8912857261773324
+   },
+   "rules_first": {
+    "accuracy": 0.9427777777777778,
+    "aurc": 0.0029473111345553276,
+    "at70": {
+     "coverage": 0.8605555555555555,
+     "accuracy": 0.9993544222078761
+    },
+    "at95": {
+     "coverage": 0.9822222222222222,
+     "accuracy": 0.955316742081448
+    },
+    "t70": 2.0,
+    "t95": 0.0005549742892232446
+   },
+   "generations_per_story": 17.154444444444444,
+   "generations_rules_first": 3.0744444444444445
+  },
+  "N4u": {
+   "neural": {
+    "accuracy": 0.8794444444444445,
+    "aurc": 0.04802799258776654,
+    "at70": {
+     "coverage": 0.7083333333333334,
+     "accuracy": 0.9192156862745098
+    },
+    "at95": {
+     "coverage": 0.5788888888888889,
+     "accuracy": 0.9424184261036468
+    },
+    "t70": 0.17775725038502158,
+    "t95": 0.48392683192448027
+   },
+   "path_minimum": {
+    "accuracy": 0.8794444444444445,
+    "aurc": 0.04724335671285025,
+    "at70": {
+     "coverage": 0.7072222222222222,
+     "accuracy": 0.9198743126472899
+    },
+    "at95": {
+     "coverage": 0.5777777777777777,
+     "accuracy": 0.9461538461538461
+    },
+    "t70": 0.19574714959826647,
+    "t95": 0.48677241589888
+   },
+   "rules_first": {
+    "accuracy": 0.9555555555555556,
+    "aurc": 0.0024657136945871057,
+    "at70": {
+     "coverage": 0.8605555555555555,
+     "accuracy": 0.9993544222078761
+    },
+    "at95": {
+     "coverage": 0.9955555555555555,
+     "accuracy": 0.9587053571428571
+    },
+    "t70": 2.0,
+    "t95": 0.0002132874992737782
+   },
+   "generations_per_story": 85.77222222222223,
+   "generations_rules_first": 15.372222222222222,
+   "r1": {
+    "wrong": 217,
+    "top1": 0.6175115207373272,
+    "top2": 0.8018433179723502,
+    "chance": 0.14665461490535323,
+    "pointing_minus_chance": 0.47085690583197404,
+    "pointing_minus_chance_lower": 0.40813352161935607,
+    "one_fix": 0.5069124423963134,
+    "one_fix_lower": 0.4423963133640553,
+    "faithfulness": {
+     "on_path_changes": 3104,
+     "on_path_answer_changed": 0.5109536082474226,
+     "off_path_changes": 318,
+     "off_path_answer_kept": 0.9779874213836478
+    },
+    "explanation": {
+     "right": 1583,
+     "path_all_right": 0.9267214150347441,
+     "path_precision": 0.9883457955510275,
+     "path_recall": 0.97843767954496
+    },
+    "calibration_ece": {
+     "V3": 0.07639511290087955,
+     "S": 0.055270151847080756,
+     "L": 0.005287599802249504,
+     "Lb": 0.02193038779175689
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.48392683192448027,
+      "coverage": 0.5788888888888889,
+      "accuracy": 0.9424184261036468
+     },
+     "path": {
+      "threshold": 0.48677241589888,
+      "coverage": 0.5777777777777777,
+      "accuracy": 0.9461538461538461
+     },
+     "wrong answered with a below-threshold sentence off the path": 0,
+     "wrong answered (path minimum)": 56
+    }
+   }
+  },
+  "N8u": {
+   "neural": {
+    "accuracy": 0.8866666666666667,
+    "aurc": 0.041696473211770994,
+    "at70": {
+     "coverage": 0.7111111111111111,
+     "accuracy": 0.92890625
+    },
+    "at95": {
+     "coverage": 0.5988888888888889,
+     "accuracy": 0.948051948051948
+    },
+    "t70": 0.18937324852252194,
+    "t95": 0.46480245499722217
+   },
+   "path_minimum": {
+    "accuracy": 0.8866666666666667,
+    "aurc": 0.04147098425042678,
+    "at70": {
+     "coverage": 0.7077777777777777,
+     "accuracy": 0.9285714285714286
+    },
+    "at95": {
+     "coverage": 0.6016666666666667,
+     "accuracy": 0.9464450600184672
+    },
+    "t70": 0.2107114905260497,
+    "t95": 0.4686973484682968
+   },
+   "rules_first": {
+    "accuracy": 0.9561111111111111,
+    "aurc": 0.0022507291903340002,
+    "at70": {
+     "coverage": 0.8605555555555555,
+     "accuracy": 0.9993544222078761
+    },
+    "at95": {
+     "coverage": 0.9944444444444445,
+     "accuracy": 0.9597765363128492
+    },
+    "t70": 2.0,
+    "t95": 0.00024149197736479975
+   },
+   "generations_per_story": 154.39,
+   "generations_rules_first": 27.67,
+   "r1": {
+    "wrong": 204,
+    "top1": 0.6078431372549019,
+    "top2": 0.8088235294117647,
+    "chance": 0.15173626491294037,
+    "pointing_minus_chance": 0.45610687234196157,
+    "pointing_minus_chance_lower": 0.39164652499262537,
+    "one_fix": 0.5,
+    "one_fix_lower": 0.43137254901960786,
+    "faithfulness": {
+     "on_path_changes": 3156,
+     "on_path_answer_changed": 0.5003168567807351,
+     "off_path_changes": 329,
+     "off_path_answer_kept": 0.9817629179331308
+    },
+    "explanation": {
+     "right": 1596,
+     "path_all_right": 0.9254385964912281,
+     "path_precision": 0.9859841146923743,
+     "path_recall": 0.9739713930715816
+    },
+    "calibration_ece": {
+     "V3": 0.081306345696463,
+     "S": 0.05484201094289221,
+     "L": 0.005913678713452898,
+     "Lb": 0.023512661454899622
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.46480245499722217,
+      "coverage": 0.5988888888888889,
+      "accuracy": 0.948051948051948
+     },
+     "path": {
+      "threshold": 0.4686973484682968,
+      "coverage": 0.6016666666666667,
+      "accuracy": 0.9464450600184672
+     },
+     "wrong answered with a below-threshold sentence off the path": 2,
+     "wrong answered (path minimum)": 58
+    }
+   }
+  },
+  "N16u": {
+   "neural": {
+    "accuracy": 0.8994444444444445,
+    "aurc": 0.037343333609438756,
+    "at70": {
+     "coverage": 0.71,
+     "accuracy": 0.9374021909233177
+    },
+    "at95": {
+     "coverage": 0.5977777777777777,
+     "accuracy": 0.95817843866171
+    },
+    "t70": 0.18937324852252194,
+    "t95": 0.4471865648735003
+   },
+   "path_minimum": {
+    "accuracy": 0.8994444444444445,
+    "aurc": 0.03710019078163135,
+    "at70": {
+     "coverage": 0.7055555555555556,
+     "accuracy": 0.9385826771653544
+    },
+    "at95": {
+     "coverage": 0.6061111111111112,
+     "accuracy": 0.9569202566452796
+    },
+    "t70": 0.21493044139761042,
+    "t95": 0.44857331573363685
+   },
+   "rules_first": {
+    "accuracy": 0.96,
+    "aurc": 0.002048906798610063,
+    "at70": {
+     "coverage": 0.8605555555555555,
+     "accuracy": 0.9993544222078761
+    },
+    "at95": {
+     "coverage": 0.9938888888888889,
+     "accuracy": 0.9642258244829514
+    },
+    "t70": 2.0,
+    "t95": 0.0002132874992737782
+   },
+   "generations_per_story": 291.62555555555554,
+   "generations_rules_first": 52.26555555555556,
+   "r1": {
+    "wrong": 181,
+    "top1": 0.6187845303867403,
+    "top2": 0.7845303867403315,
+    "chance": 0.15349004912190176,
+    "pointing_minus_chance": 0.46529448126483863,
+    "pointing_minus_chance_lower": 0.39617509809795953,
+    "one_fix": 0.5303867403314917,
+    "one_fix_lower": 0.4585635359116022,
+    "faithfulness": {
+     "on_path_changes": 3208,
+     "on_path_answer_changed": 0.49438902743142144,
+     "off_path_changes": 357,
+     "off_path_answer_kept": 0.9859943977591037
+    },
+    "explanation": {
+     "right": 1619,
+     "path_all_right": 0.9271155033971588,
+     "path_precision": 0.9836320886519812,
+     "path_recall": 0.969490610863544
+    },
+    "calibration_ece": {
+     "V3": 0.08851012619242651,
+     "S": 0.054848058723746304,
+     "L": 0.007017772822039152,
+     "Lb": 0.03703691524162564
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.4471865648735003,
+      "coverage": 0.5977777777777777,
+      "accuracy": 0.95817843866171
+     },
+     "path": {
+      "threshold": 0.44857331573363685,
+      "coverage": 0.6061111111111112,
+      "accuracy": 0.9569202566452796
+     },
+     "wrong answered with a below-threshold sentence off the path": 2,
+     "wrong answered (path minimum)": 47
+    }
+   }
+  },
+  "cascade": {
+   "neural": {
+    "accuracy": 0.8972222222222223,
+    "aurc": 0.03786954103841653,
+    "at70": {
+     "coverage": 0.7072222222222222,
+     "accuracy": 0.9347996857816182
+    },
+    "at95": {
+     "coverage": 0.6016666666666667,
+     "accuracy": 0.9584487534626038
+    },
+    "t70": 0.22238708031810953,
+    "t95": 0.46480245499722217
+   },
+   "path_minimum": {
+    "accuracy": 0.8972222222222223,
+    "aurc": 0.03783495423562616,
+    "at70": {
+     "coverage": 0.7055555555555556,
+     "accuracy": 0.9354330708661417
+    },
+    "at95": {
+     "coverage": 0.6166666666666667,
+     "accuracy": 0.9558558558558559
+    },
+    "t70": 0.23345508927216826,
+    "t95": 0.45215213620569733
+   },
+   "rules_first": {
+    "accuracy": 0.96,
+    "aurc": 0.0020723831535896706,
+    "at70": {
+     "coverage": 0.8605555555555555,
+     "accuracy": 0.9993544222078761
+    },
+    "at95": {
+     "coverage": 0.9938888888888889,
+     "accuracy": 0.9642258244829514
+    },
+    "t70": 2.0,
+    "t95": 0.0002132874992737782
+   },
+   "generations_per_story": 75.39444444444445,
+   "generations_rules_first": 14.523333333333333,
+   "r1": {
+    "wrong": 185,
+    "top1": 0.6378378378378379,
+    "top2": 0.7945945945945946,
+    "chance": 0.1418065711099767,
+    "pointing_minus_chance": 0.4960312667278612,
+    "pointing_minus_chance_lower": 0.4286184847423239,
+    "one_fix": 0.5459459459459459,
+    "one_fix_lower": 0.4756756756756757,
+    "faithfulness": {
+     "on_path_changes": 3203,
+     "on_path_answer_changed": 0.5110833593506088,
+     "off_path_changes": 324,
+     "off_path_answer_kept": 0.9629629629629629
+    },
+    "explanation": {
+     "right": 1615,
+     "path_all_right": 0.934984520123839,
+     "path_precision": 0.9910865807132425,
+     "path_recall": 0.9835183314232523
+    },
+    "calibration_ece": {
+     "V3": 0.0799274535454363,
+     "S": 0.05294793649623142,
+     "L": 0.009448609006013652,
+     "Lb": 0.034047128227466014
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.46480245499722217,
+      "coverage": 0.6016666666666667,
+      "accuracy": 0.9584487534626038
+     },
+     "path": {
+      "threshold": 0.45215213620569733,
+      "coverage": 0.6166666666666667,
+      "accuracy": 0.9558558558558559
+     },
+     "wrong answered with a below-threshold sentence off the path": 1,
+     "wrong answered (path minimum)": 49
+    }
+   }
+  },
+  "general only, Lb": {
+   "neural": {
+    "accuracy": 0.8311111111111111,
+    "aurc": 0.059892786989813256,
+    "at70": {
+     "coverage": 0.715,
+     "accuracy": 0.9067599067599068
+    },
+    "at95": {
+     "coverage": 0.535,
+     "accuracy": 0.9532710280373832
+    },
+    "t70": 0.9006330530926271,
+    "t95": 0.931838083325153
+   },
+   "path_minimum": {
+    "accuracy": 0.8311111111111111,
+    "aurc": 0.05093092593735066,
+    "at70": {
+     "coverage": 0.7105555555555556,
+     "accuracy": 0.928068803752932
+    },
+    "at95": {
+     "coverage": 0.5677777777777778,
+     "accuracy": 0.9559686888454012
+    },
+    "t70": 0.9105128018664466,
+    "t95": 0.931838083325153
+   },
+   "rules_first": {
+    "accuracy": 0.945,
+    "aurc": 0.003250460457558332,
+    "at70": {
+     "coverage": 0.8605555555555555,
+     "accuracy": 0.9993544222078761
+    },
+    "at95": {
+     "coverage": 0.9566666666666667,
+     "accuracy": 0.9663182346109176
+    },
+    "t70": 2.0,
+    "t95": 0.8796591450764433
+   },
+   "generations_per_story": 291.62555555555554,
+   "generations_rules_first": 52.26555555555556,
+   "r1": {
+    "wrong": 304,
+    "top1": 0.5493421052631579,
+    "top2": 0.7993421052631579,
+    "chance": 0.16923737471350822,
+    "pointing_minus_chance": 0.38010473054964966,
+    "pointing_minus_chance_lower": 0.32597909972437367,
+    "one_fix": 0.4276315789473684,
+    "one_fix_lower": 0.3717105263157895,
+    "faithfulness": {
+     "on_path_changes": 2786,
+     "on_path_answer_changed": 0.5096913137114142,
+     "off_path_changes": 297,
+     "off_path_answer_kept": 0.9595959595959596
+    },
+    "explanation": {
+     "right": 1496,
+     "path_all_right": 0.875,
+     "path_precision": 0.9939847154566799,
+     "path_recall": 0.9829926130870806
+    },
+    "calibration_ece": {
+     "V3": 0.01634545250738589,
+     "S": 0.052080708161255894,
+     "L": 0.01445329262266243,
+     "Lb": 0.01634545250738589
+    },
+    "coverage": {
+     "all sentences": {
+      "threshold": 0.931838083325153,
+      "coverage": 0.535,
+      "accuracy": 0.9532710280373832
+     },
+     "path": {
+      "threshold": 0.931838083325153,
+      "coverage": 0.5677777777777778,
+      "accuracy": 0.9559686888454012
+     },
+     "wrong answered with a below-threshold sentence off the path": 0,
+     "wrong answered (path minimum)": 45
+    }
+   }
+  }
+ },
+ "cascade_rungs": {
+  "pair": 0.7878100913271585,
+  "full pool": 0.21218990867284152
+ },
+ "tests": {
+  "HR1: N8u pointing minus chance >= 30 points": {
+   "value": 0.45610687234196157,
+   "lower": 0.39164652499262537,
+   "holds": true
+  },
+  "HR2: N8u one-fix repair >= 35%": {
+   "value": 0.5,
+   "lower": 0.43137254901960786,
+   "holds": true
+  },
+  "HR3: cascade vs N16u": {
+   "difference": -0.0022222222222222222,
+   "lower": -0.006666666666666667,
+   "generation_ratio": 0.25853167875090965,
+   "mcnemar": {
+    "first_only": 6,
+    "second_only": 10,
+    "p": 0.454498291015625
+   },
+   "holds": false
+  },
+  "HR4: rules first, cascade vs N16u": {
+   "difference": 0.0,
+   "lower": 0.0,
+   "generation_ratio": 0.2778758051829333,
+   "mcnemar": {
+    "first_only": 0,
+    "second_only": 0,
+    "p": 1.0
+   },
+   "holds": true
+  }
+ }
+}

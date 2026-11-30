@@ -1,0 +1,77 @@
+{
+ "run_id": "f5-s2-test5-old-g3-1",
+ "stage": "F5",
+ "image": "base",
+ "expected_output_gb": 0.05,
+ "purpose": "Plan Section 36.1 (F5, seed 2, pre-registered) on the V100 cluster, CLUTRR test5: generation, this seed's earlier 4B (update 250), sample2, sample5, sample8 (T=0.7, top-p 0.95 for samples). No training.",
+ "inputs": {
+  "out/adapters/clutrr-4b-update-250-s2.pt": "runs/v100/s-seed2-1/out/chosen/clutrr-4b.pt"
+ },
+ "after": {
+  "1": [],
+  "2": [],
+  "3": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.xtasks",
+   "run",
+   "--task",
+   "clutrr",
+   "--config",
+   "configs/clutrr.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "{out}/adapters/clutrr-4b-update-250-s2.pt",
+   "--inputs",
+   "data/clutrr/test5.inputs.json.gz",
+   "--output",
+   "{out}/test5/sample2/4b",
+   "--sample",
+   "2"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.xtasks",
+   "run",
+   "--task",
+   "clutrr",
+   "--config",
+   "configs/clutrr.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "{out}/adapters/clutrr-4b-update-250-s2.pt",
+   "--inputs",
+   "data/clutrr/test5.inputs.json.gz",
+   "--output",
+   "{out}/test5/sample5/4b",
+   "--sample",
+   "5"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.xtasks",
+   "run",
+   "--task",
+   "clutrr",
+   "--config",
+   "configs/clutrr.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "{out}/adapters/clutrr-4b-update-250-s2.pt",
+   "--inputs",
+   "data/clutrr/test5.inputs.json.gz",
+   "--output",
+   "{out}/test5/sample8/4b",
+   "--sample",
+   "8"
+  ]
+ ]
+}

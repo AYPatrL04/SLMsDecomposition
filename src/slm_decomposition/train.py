@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import contextlib
 import hashlib
 import json
 import math
@@ -15,18 +16,56 @@ import torch
 from torch.nn import functional as F
 
 from . import lora
-from .common import load_config, read_json, sha256, write_json
+from .common import load_config, read_json, select_model, sha256, write_json
+from .fuzzy import translation_examples
 from .model import encode_chat, load_model, synchronize
+from .ladder_data import ladder_examples
 from .training_data import assemble
 
 
+def translation_training(source, spec):
+    """Phase 2 translator (A3): one example per sentence and per question of the short-chain passages."""
+    if spec["roles"] != ["translate"]:
+        raise ValueError("The translate role trains alone, from the Phase 2 passages")
+    rows = read_json(source)
+    if len(rows) != spec["parents"] or len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("Training passage count or IDs differ from the configured allocation")
+    rows.sort(key=lambda row: hashlib.sha256(("mix|" + row["id"]).encode()).digest())
+    examples = []
+    for row in rows:
+        n = len(row["reference"]["sentences"])
+        for i, example in enumerate(translation_examples(row["reference"])):
+            examples.append({"id": f"{row['id']}/" + ("question" if i == n else f"s{i}/translate"), **example})
+    return examples
+
+
 def training_examples(source, spec):
+    if spec.get("roles") == ["entail"]:
+        from .verify import training_examples as entail_examples
+        return entail_examples(source, spec)
+    if spec.get("roles") in (["clutrr"], ["medcalc"], ["proofwriter"]):
+        from .xtasks import training_examples as task_examples
+        return task_examples(spec["roles"][0], source, spec)
+    if "translate" in spec.get("roles", []):
+        return translation_training(source, spec)
+    if spec.get("roles") == ["stepsolve"]:
+        from .stepsolve import training_examples as step_examples
+        return step_examples(source, spec)
     parents = read_json(source)
     if len(parents) != spec["parents"] or len({row["id"] for row in parents}) != len(parents):
         raise ValueError("Training parent count or IDs differ from the configured allocation")
     parents.sort(key=lambda row: hashlib.sha256(("mix|" + row["id"]).encode()).digest())
-    return [example for i, row in enumerate(parents)
-            for example in assemble(row, i, spec["planner_every_parents"])]
+    # The default role list reproduces the archived study mixture exactly.
+    role_names = spec.get("roles", ["study"])
+    unknown = set(role_names) - {"study", "route", "verify", "evaluate", "program"}
+    if unknown or not role_names:
+        raise ValueError(f"Unknown or empty training roles: {sorted(unknown)}")
+    examples = []
+    for i, row in enumerate(parents):
+        if "study" in role_names:
+            examples.extend(assemble(row, i, spec["planner_every_parents"]))
+        examples.extend(ladder_examples(row, i, role_names, spec))
+    return examples
 
 
 def tokenize(tokenizer, examples, limit):
@@ -51,10 +90,24 @@ def target_loss(model, example):
     return F.cross_entropy(logits.reshape(-1, logits.shape[-1]), torch.tensor(target, device=device))
 
 
-def train(config, source, output, max_updates=None):
+def saved_state(model, state, full):
+    """LoRA: the adapter tensors. Full fine-tuning (plan Section 39): every decoder weight, stored in bfloat16."""
+    if not full:
+        return {"adapter": state}
+    return {"full": {name[len("lm."):]: p.to(torch.bfloat16) for name, p in state.items()}}
+
+
+def train(config, source, output, max_updates=None, save_at=(), stop_after=None, full=False):
+    """`save_at`: updates after which an intermediate adapter is saved as checkpoint-{update}.pt.
+
+    `full`: train every weight of the decoder instead of a LoRA adapter (plan Section 39), with
+    `training.full_learning_rate`, fp32 master weights and bfloat16 autocast where the GPU supports it.
+    """
     if max_updates is not None and max_updates < 1:
         raise ValueError("--max-updates must be positive")
-    spec = config["training"]
+    spec = dict(config["training"], full=full) if full else config["training"]
+    if full:
+        os.environ["SLM_DTYPE"] = "float32"  # master weights; SLM_DTYPE would otherwise override the config
     seed = spec["seed"]
     examples = training_examples(source, spec)
     mixture = hashlib.sha256(json.dumps(examples, sort_keys=True).encode()).hexdigest()
@@ -63,18 +116,30 @@ def train(config, source, output, max_updates=None):
     torch.manual_seed(seed)
     model, tok = load_model(config["model"])
     torch.manual_seed(seed)
-    layout = lora.attach(model, spec)
+    if full:
+        model.requires_grad_(False)
+        model.lm.requires_grad_(True)
+        layout = {"full": True, "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad)}
+    else:
+        layout = lora.attach(model, spec)
+    base_rate = spec["full_learning_rate"] if full else spec["learning_rate"]
     encodings = tokenize(tok, examples, spec["max_sequence_tokens"])
     if spec["gradient_checkpointing"]:
         model.lm.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.lm.enable_input_require_grads()
     model.lm.train()
     trainable = [p for p in model.parameters() if p.requires_grad]
-    optimizer = torch.optim.AdamW(trainable, lr=spec["learning_rate"], weight_decay=spec["weight_decay"])
+    optimizer = torch.optim.AdamW(trainable, lr=base_rate, weight_decay=spec["weight_decay"])
     accumulation = spec["accumulation"]
     total = math.ceil(len(examples) / accumulation) * spec["epochs"]
     stop = total if max_updates is None else min(total, max_updates)
+    if stop_after is not None:  # a planned early stop (plan 13.14): the schedule stays that of the full run
+        stop = min(stop, stop_after)
+    if any(not 0 < u < stop for u in save_at):
+        raise ValueError(f"--save-at updates must lie between 1 and {stop - 1}")
     device = next(model.parameters()).device
+    autocast = (torch.autocast(device.type, dtype=torch.bfloat16)
+                if full and device.type == "cuda" and torch.cuda.is_bf16_supported() else contextlib.nullcontext())
     initial = lora.adapter_state(model)
     started = time.perf_counter()
     history = []
@@ -89,12 +154,13 @@ def train(config, source, output, max_updates=None):
                 fraction = step / warmup
             else:
                 fraction = 1 - (1 - spec["final_lr_fraction"]) * (step - warmup) / (total - warmup)
-            rate = spec["learning_rate"] * fraction
+            rate = base_rate * fraction
             optimizer.param_groups[0]["lr"] = rate
             optimizer.zero_grad(set_to_none=True)
             group_loss = 0.0
             for j in group:
-                loss = target_loss(model, encodings[j]) / len(group)
+                with autocast:
+                    loss = target_loss(model, encodings[j]) / len(group)
                 loss.backward()
                 group_loss += float(loss.detach())
             if not math.isfinite(group_loss):
@@ -103,6 +169,11 @@ def train(config, source, output, max_updates=None):
             optimizer.step()
             history.append({"update": step, "loss": group_loss, "gradient_norm": float(norm),
                             "learning_rate": rate})
+            if step in save_at:
+                torch.save({**saved_state(model, lora.adapter_state(model), full), "metadata": layout, "training_spec": spec,
+                            "model_id": config["model"]["checkpoint"], "revision": config["model"]["revision"],
+                            "training_examples_sha256": mixture, "updates_completed": step},
+                           output / f"checkpoint-{step}.pt")
             if step == 1 or step % 24 == 0 or step == stop:
                 print(f"Update {step}/{stop}: target loss {group_loss:.4f}", flush=True)
             if step == stop:
@@ -116,13 +187,14 @@ def train(config, source, output, max_updates=None):
     if not math.isfinite(change) or change <= 0:
         raise RuntimeError("Adapter parameters did not acquire a finite update")
     model.lm.eval()
-    checkpoint = {"adapter": state, "metadata": layout, "training_spec": spec,
+    checkpoint = {**saved_state(model, state, full), "metadata": layout, "training_spec": spec,
                   "model_id": config["model"]["checkpoint"], "revision": config["model"]["revision"],
                   "training_examples_sha256": mixture, "updates_completed": len(history)}
-    name = "adapter" if stop == total else "smoke-adapter"
+    name = "adapter" if stop == total or stop_after is not None else "smoke-adapter"
     temporary = output / (name + ".tmp")
     torch.save(checkpoint, temporary)
-    lora.restore(model, torch.load(temporary, weights_only=True, map_location="cpu")["adapter"])
+    if not full:  # the saved adapter round-trips into the model
+        lora.restore(model, torch.load(temporary, weights_only=True, map_location="cpu")["adapter"])
     receipt = {
         "model": checkpoint["model_id"], "revision": checkpoint["revision"], "seed": seed,
         "parents": spec["parents"], "examples": len(examples), "tasks": counts,
@@ -131,7 +203,7 @@ def train(config, source, output, max_updates=None):
         "training_input_tokens": sum(len(prefix) for prefix, _ in encodings),
         "training_target_tokens": sum(len(target) for _, target in encodings),
         "device": str(device), "seconds": elapsed, "history": history,
-        "checkpoint_sha256": sha256(temporary),
+        "checkpoint_sha256": sha256(temporary), "stopped_after": stop_after,
     }
     write_json(output / (name + "-receipt.json"), receipt)
     os.replace(temporary, output / (name + ".pt"))
@@ -144,13 +216,22 @@ def main():
     parser.add_argument("--data", type=Path, help="Override the configured training set (JSON or JSON.gz)")
     parser.add_argument("--output", type=Path, default=Path("runs/train"))
     parser.add_argument("--max-updates", type=int, help="Stop early for a local smoke test")
+    parser.add_argument("--seed", type=int, help="Override training.seed (adapter initialization and example order)")
+    parser.add_argument("--model", help="An entry of the config's `models` (for example 0.8b); replaces the base model")
+    parser.add_argument("--stop-after", type=int, help="Planned early stop: save adapter.pt after this many updates")
+    parser.add_argument("--save-at", default="", help="Comma-separated updates after which to save checkpoint-{update}.pt")
+    parser.add_argument("--full", action="store_true", help="Train every weight instead of a LoRA adapter (plan Section 39)")
     args = parser.parse_args()
-    config = load_config(args.config)
+    config = select_model(load_config(args.config), args.model)
+    if args.seed is not None:
+        config["training"]["seed"] = args.seed
     args.output.mkdir(parents=True, exist_ok=True)
     with FileLock(str(args.output / ".train.lock"), timeout=0):
         if any(args.output.glob("*.pt")):
             raise FileExistsError(f"An adapter already exists in {args.output}. Use a new output directory.")
-        train(config, args.data or Path(config["data"]["train"]), args.output, args.max_updates)
+        save_at = tuple(sorted({int(u) for u in args.save_at.split(",") if u.strip()}))
+        train(config, args.data or Path(config["data"]["train"]), args.output, args.max_updates, save_at, args.stop_after,
+              args.full)
 
 
 if __name__ == "__main__":

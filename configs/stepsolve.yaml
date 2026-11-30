@@ -1,0 +1,52 @@
+# Plan Section 39 (SB): a small model solves two-chain MathGAP questions step by step over a supplied
+# route, and each step is checked. `--model` chooses an entry of `models` (as configs/translate.yaml).
+# LoRA settings copy configs/ladder.yaml (A1's recipe); only the role list differs. `train --full`
+# trains every weight instead, with `full_learning_rate`.
+model:
+  checkpoint: Qwen/Qwen3.5-4B
+  revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  device: auto
+  dtype: auto
+  attn_implementation: sdpa
+  local_files_only: false
+
+models:
+  0.8b: {checkpoint: Qwen/Qwen3.5-0.8B, revision: 2fc06364715b967f1860aea9cf38778875588b17}
+  2b: {checkpoint: Qwen/Qwen3.5-2B, revision: 15852e8c16360a2fea060d615a32b45270f8a8fc}
+  4b: {checkpoint: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a}
+
+data:
+  train: ../data/train.json.gz     # the 512 short training parents (1-4 updates per operand)
+
+training:
+  roles: [stepsolve]
+  seed: 17
+  epochs: 1
+  parents: 512
+  rank: 16
+  alpha: 32
+  targets: [q_proj, k_proj, v_proj, o_proj]
+  learning_rate: 0.00006
+  full_learning_rate: 0.00001      # all weights (train --full)
+  final_lr_fraction: 0.25
+  warmup_updates: 12
+  weight_decay: 0.01
+  accumulation: 8
+  max_grad_norm: 1.0
+  max_sequence_tokens: 2048
+  gradient_checkpointing: true
+  ks: [1, 2, 4]                    # node sizes trained
+  insufficient_every: 8            # one extra node example in 8 has a statement removed; target INSUFFICIENT
+
+stepsolve:
+  batch_size: 16
+  ks: [1, 2, 4]
+  shots: 3                         # worked examples in each frozen prompt
+  vote_samples: 3                  # V4 = greedy + 3 samples
+  caps:
+    per_line: 40                   # node cap = per_line x (k + 2)
+    merge: 96
+    whole_per_update: 64           # Direct, WS: max(whole_min, 64 x updates)
+    whole_min: 1024
+    program_per_update: 24         # E: max(program_min, 24 x (updates + 3))
+    program_min: 256

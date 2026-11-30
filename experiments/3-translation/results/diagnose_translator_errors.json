@@ -1,0 +1,1203 @@
+{
+ "CLUTRR test3, seed 17": {
+  "sentences": 15439,
+  "wrong": 1087,
+  "rate": 0.07040611438564674,
+  "kinds": {
+   "wrong relation or wrong anchor person": 521,
+   "relation left out": 342,
+   "wrong gender": 85,
+   "wrong or garbled person": 76,
+   "None (relation needs an earlier sentence)": 57,
+   "unparsable": 6
+  },
+  "4b_also_wrong": 0.48114075436982523,
+  "by": {
+   "names in sentence": {
+    "0": {
+     "sentences": 634,
+     "wrong": 0,
+     "rate": 0.0
+    },
+    "1": {
+     "sentences": 1290,
+     "wrong": 268,
+     "rate": 0.20775193798449612
+    },
+    "2": {
+     "sentences": 11522,
+     "wrong": 204,
+     "rate": 0.01770525950355841
+    },
+    "3+": {
+     "sentences": 1993,
+     "wrong": 615,
+     "rate": 0.3085800301053688
+    }
+   },
+   "position": {
+    "1": {
+     "sentences": 1800,
+     "wrong": 104,
+     "rate": 0.057777777777777775
+    },
+    "2-3": {
+     "sentences": 3353,
+     "wrong": 195,
+     "rate": 0.05815687444079928
+    },
+    "4+": {
+     "sentences": 10286,
+     "wrong": 788,
+     "rate": 0.07660898308380323
+    }
+   },
+   "pronoun": {
+    "no": {
+     "sentences": 1738,
+     "wrong": 91,
+     "rate": 0.0523590333716916
+    },
+    "yes": {
+     "sentences": 13701,
+     "wrong": 996,
+     "rate": 0.07269542369170133
+    }
+   },
+   "words": {
+    "12-20": {
+     "sentences": 5896,
+     "wrong": 578,
+     "rate": 0.0980325644504749
+    },
+    "<12": {
+     "sentences": 9027,
+     "wrong": 462,
+     "rate": 0.0511797939514789
+    },
+    ">20": {
+     "sentences": 516,
+     "wrong": 47,
+     "rate": 0.09108527131782945
+    }
+   }
+  },
+  "share_of_errors_in_1_or_3plus_name_sentences": 0.812327506899724,
+  "share_of_sentences_with_1_or_3plus_names": 0.21264330591359545,
+  "by_gold_word": {
+   "father": {
+    "sentences": 4030,
+    "rate": 0.1119106699751861
+   },
+   "daughter": {
+    "sentences": 4033,
+    "rate": 0.12100173568063477
+   },
+   "brother": {
+    "sentences": 7335,
+    "rate": 0.11152010906612134
+   },
+   "mother": {
+    "sentences": 4033,
+    "rate": 0.11951400942226631
+   },
+   "son": {
+    "sentences": 4030,
+    "rate": 0.11042183622828784
+   },
+   "sister": {
+    "sentences": 7509,
+    "rate": 0.10360900253029698
+   },
+   "husband": {
+    "sentences": 430,
+    "rate": 0.07906976744186046
+   },
+   "wife": {
+    "sentences": 430,
+    "rate": 0.07906976744186046
+   },
+   "grandmother": {
+    "sentences": 158,
+    "rate": 0.23417721518987342
+   },
+   "grandson": {
+    "sentences": 149,
+    "rate": 0.15436241610738255
+   },
+   "grandfather": {
+    "sentences": 127,
+    "rate": 0.06299212598425197
+   },
+   "granddaughter": {
+    "sentences": 136,
+    "rate": 0.16176470588235295
+   }
+  },
+  "stories_with_a_wrong_sentence_by_k": {
+   "2-5": 0.14166666666666666,
+   "6-10": 0.3933333333333333,
+   "11-15": 0.535,
+   "16-20": 0.76
+  },
+  "examples": {
+   "wrong relation or wrong anchor person": [
+    {
+     "sentence": "Gus took his son Wallace and daughter Mattie to the zoo on Saturday and they had a great time.",
+     "gold": [
+      "Gus is Mattie's father.",
+      "Mattie is Gus's daughter.",
+      "Wallace is Gus's son.",
+      "Gus is Wallace's father."
+     ],
+     "0.8b": "Wallace is Gus's son.\nGus is Wallace's father.\nMattie is Wallace's daughter.\nWallace is Mattie's father."
+    },
+    {
+     "sentence": "Christina's mother, Myrtie, was late to the party so Christina's husband, Melvin, saved some food for her.",
+     "gold": [
+      "Christina is Melvin's wife.",
+      "Melvin is Christina's husband.",
+      "Myrtie is Christina's mother.",
+      "Christina is Myrtie's daughter."
+     ],
+     "0.8b": "Melvin is Christina's husband.\nChristina is Melvin's wife.\nMyrtie is Melvin's mother.\nMelvin is Myrtie's son."
+    },
+    {
+     "sentence": "Calvin's grandmother Nettie and sister Miriam helped him bake some cinnamon roles.",
+     "gold": [
+      "Calvin is Miriam's brother.",
+      "Miriam is Calvin's sister.",
+      "Nettie is Calvin's grandmother.",
+      "Calvin is Nettie's grandson."
+     ],
+     "0.8b": "Calvin is Nettie's son.\nNettie is Calvin's grandmother.\nMiriam is Calvin's sister.\nCalvin is Miriam's brother."
+    }
+   ],
+   "relation left out": [
+    {
+     "sentence": "Grant felt lonely when his wife Katie was gone to see her mother Myra.",
+     "gold": [
+      "Katie is Myra's daughter.",
+      "Myra is Katie's mother.",
+      "Grant is Katie's husband.",
+      "Katie is Grant's wife."
+     ],
+     "0.8b": "Grant is Katie's husband.\nKatie is Grant's wife."
+    },
+    {
+     "sentence": "It was from his Grandma Leora, and Virgil's sister Lora looked on excitedly as he opened his present.",
+     "gold": [
+      "Virgil is Leora's grandson.",
+      "Leora is Virgil's grandmother.",
+      "Lora is Virgil's sister.",
+      "Virgil is Lora's brother."
+     ],
+     "0.8b": "Virgil is Lora's brother.\nLora is Virgil's sister."
+    },
+    {
+     "sentence": "Rudolph took his sister Eleanor too the zoo but his sister Elnora could n't come because she had to work.",
+     "gold": [
+      "Rudolph is Eleanor's brother.",
+      "Eleanor is Rudolph's sister.",
+      "Elnora is Rudolph's sister.",
+      "Rudolph is Elnora's brother."
+     ],
+     "0.8b": "Elnora is Rudolph's sister.\nRudolph is Elnora's brother."
+    }
+   ],
+   "wrong gender": [
+    {
+     "sentence": "Elza's granddaughter Lois is so excited to have some.",
+     "gold": [
+      "Lois is Elza's granddaughter.",
+      "Elza is Lois's grandfather."
+     ],
+     "0.8b": "Lois is Elza's granddaughter.\nElza is Lois's grandmother."
+    },
+    {
+     "sentence": "Katharine, Bell's daughter, heard them, but did n't want to get involved in the fight.",
+     "gold": [
+      "Katharine is Bell's daughter.",
+      "Bell is Katharine's mother."
+     ],
+     "0.8b": "Katharine is Bell's daughter.\nBell is Katharine's father."
+    },
+    {
+     "sentence": "Georgie asked her daughter, Mattie, if she had fun at school that day.",
+     "gold": [
+      "Mattie is Georgie's daughter.",
+      "Georgie is Mattie's mother."
+     ],
+     "0.8b": "Mattie is Georgie's daughter.\nGeorgie is Mattie's father."
+    }
+   ],
+   "wrong or garbled person": [
+    {
+     "sentence": "Luther walked his daughter Lorena down the aisle on her wedding day.",
+     "gold": [
+      "Lorena is Luther's daughter.",
+      "Luther is Lorena's father."
+     ],
+     "0.8b": "Luther is Luther's father.\nLorena is Luther's daughter."
+    },
+    {
+     "sentence": "Leila, who is the sister of Lettie, is a lovely girl.",
+     "gold": [
+      "Leila is Lettie's sister.",
+      "Lettie is Leila's sister."
+     ],
+     "0.8b": "Leila is Lettie's sister.\nTtie is Leila's brother."
+    },
+    {
+     "sentence": "Rufus took his son Ruben to the junkyard.",
+     "gold": [
+      "Ruben is Rufus's son.",
+      "Rufus is Ruben's father."
+     ],
+     "0.8b": "Rufus is Rufus's father.\nRufen is Rufus's son."
+    }
+   ],
+   "None (relation needs an earlier sentence)": [
+    {
+     "sentence": "Lucy was giving the girl some tips.",
+     "gold": [
+      "Lucy is Adelaide's grandmother.",
+      "Adelaide is Lucy's granddaughter."
+     ],
+     "0.8b": "None"
+    },
+    {
+     "sentence": "Lena was giving the girl some tips.",
+     "gold": [
+      "Lena is Lucy's grandmother.",
+      "Lucy is Lena's granddaughter."
+     ],
+     "0.8b": "None"
+    },
+    {
+     "sentence": "His name is Mike.",
+     "gold": [
+      "Mike is Horace's brother.",
+      "Horace is Mike's brother."
+     ],
+     "0.8b": "None"
+    }
+   ],
+   "unparsable": [
+    {
+     "sentence": "Harley's mom, Hettie, asked if she could have the next dance, so Hanna stepped aside at the end of the song.",
+     "gold": [
+      "Harley is Hettie's son.",
+      "Hettie is Harley's mother."
+     ],
+     "0.8b": "Hettie is Harley's mother.\nHarley is Hettie's son.\nHanna is Hanna.\nHettie is Hanna's mother."
+    },
+    {
+     "sentence": "Millie and her grandmother were trying on makeup together.",
+     "gold": [],
+     "0.8b": "Millie is Millie's grandmother.\nMillie's grandmother is Millie."
+    },
+    {
+     "sentence": "Jerome and Enoch's sister Lulu is the shortstop on their team.",
+     "gold": [
+      "Lulu is Enoch's sister.",
+      "Enoch is Lulu's brother."
+     ],
+     "0.8b": "Lulu is Jerome and Enoch's sister.\nJerome and Enoch are Lulu's brothers."
+    }
+   ]
+  }
+ },
+ "CLUTRR test3, seed 2": {
+  "sentences": 15439,
+  "wrong": 1402,
+  "rate": 0.09080899021957381,
+  "kinds": {
+   "wrong relation or wrong anchor person": 481,
+   "None (relation needs an earlier sentence)": 410,
+   "relation left out": 348,
+   "wrong gender": 80,
+   "wrong or garbled person": 79,
+   "unparsable": 4
+  },
+  "4b_also_wrong": 0.340941512125535,
+  "by": {
+   "names in sentence": {
+    "0": {
+     "sentences": 634,
+     "wrong": 0,
+     "rate": 0.0
+    },
+    "1": {
+     "sentences": 1290,
+     "wrong": 272,
+     "rate": 0.21085271317829457
+    },
+    "2": {
+     "sentences": 11522,
+     "wrong": 428,
+     "rate": 0.03714632876236765
+    },
+    "3+": {
+     "sentences": 1993,
+     "wrong": 702,
+     "rate": 0.35223281485198193
+    }
+   },
+   "position": {
+    "1": {
+     "sentences": 1800,
+     "wrong": 132,
+     "rate": 0.07333333333333333
+    },
+    "2-3": {
+     "sentences": 3353,
+     "wrong": 230,
+     "rate": 0.06859528780196839
+    },
+    "4+": {
+     "sentences": 10286,
+     "wrong": 1040,
+     "rate": 0.10110830254715147
+    }
+   },
+   "pronoun": {
+    "no": {
+     "sentences": 1738,
+     "wrong": 197,
+     "rate": 0.11334867663981588
+    },
+    "yes": {
+     "sentences": 13701,
+     "wrong": 1205,
+     "rate": 0.08794978468724911
+    }
+   },
+   "words": {
+    "12-20": {
+     "sentences": 5896,
+     "wrong": 721,
+     "rate": 0.12228629579375848
+    },
+    "<12": {
+     "sentences": 9027,
+     "wrong": 609,
+     "rate": 0.06746427384513128
+    },
+    ">20": {
+     "sentences": 516,
+     "wrong": 72,
+     "rate": 0.13953488372093023
+    }
+   }
+  },
+  "share_of_errors_in_1_or_3plus_name_sentences": 0.6947218259629101,
+  "share_of_sentences_with_1_or_3plus_names": 0.21264330591359545,
+  "by_gold_word": {
+   "father": {
+    "sentences": 4030,
+    "rate": 0.15161290322580645
+   },
+   "daughter": {
+    "sentences": 4033,
+    "rate": 0.15125216960079346
+   },
+   "brother": {
+    "sentences": 7335,
+    "rate": 0.12951601908657123
+   },
+   "mother": {
+    "sentences": 4033,
+    "rate": 0.14133399454500373
+   },
+   "son": {
+    "sentences": 4030,
+    "rate": 0.14168734491315135
+   },
+   "sister": {
+    "sentences": 7509,
+    "rate": 0.12598215474763616
+   },
+   "husband": {
+    "sentences": 430,
+    "rate": 0.16046511627906976
+   },
+   "wife": {
+    "sentences": 430,
+    "rate": 0.16046511627906976
+   },
+   "grandmother": {
+    "sentences": 158,
+    "rate": 0.20253164556962025
+   },
+   "grandson": {
+    "sentences": 149,
+    "rate": 0.1476510067114094
+   },
+   "grandfather": {
+    "sentences": 127,
+    "rate": 0.10236220472440945
+   },
+   "granddaughter": {
+    "sentences": 136,
+    "rate": 0.16911764705882354
+   }
+  },
+  "stories_with_a_wrong_sentence_by_k": {
+   "2-5": 0.17666666666666667,
+   "6-10": 0.505,
+   "11-15": 0.625,
+   "16-20": 0.8475
+  },
+  "examples": {
+   "wrong relation or wrong anchor person": [
+    {
+     "sentence": "Gus took his son Wallace and daughter Mattie to the zoo on Saturday and they had a great time.",
+     "gold": [
+      "Gus is Mattie's father.",
+      "Mattie is Gus's daughter.",
+      "Wallace is Gus's son.",
+      "Gus is Wallace's father."
+     ],
+     "0.8b": "Wallace is Gus's son.\nGus is Wallace's father.\nMattie is Wallace's daughter.\nWallace is Mattie's father."
+    },
+    {
+     "sentence": "Van and Stephen were both still very upset with their mother, Miriam.",
+     "gold": [
+      "Stephen is Miriam's son.",
+      "Miriam is Stephen's mother.",
+      "Van is Stephen's brother.",
+      "Stephen is Van's brother."
+     ],
+     "0.8b": "Van is Stephen's father.\nStephen is Van's son.\nMiriam is Van's mother.\nVan is Miriam's son."
+    },
+    {
+     "sentence": "Freeman is visiting his wife Eva's mom, Julie, for the evening.",
+     "gold": [
+      "Eva is Freeman's wife.",
+      "Freeman is Eva's husband.",
+      "Julie is Eva's mother.",
+      "Eva is Julie's daughter."
+     ],
+     "0.8b": "Julie is Eva's mother.\nEva is Julie's daughter.\nFreeman is Julie's son.\nJulie is Freeman's mother."
+    }
+   ],
+   "wrong gender": [
+    {
+     "sentence": "Elza's granddaughter Lois is so excited to have some.",
+     "gold": [
+      "Lois is Elza's granddaughter.",
+      "Elza is Lois's grandfather."
+     ],
+     "0.8b": "Lois is Elza's granddaughter.\nElza is Lois's grandmother."
+    },
+    {
+     "sentence": "Katharine, Bell's daughter, heard them, but did n't want to get involved in the fight.",
+     "gold": [
+      "Katharine is Bell's daughter.",
+      "Bell is Katharine's mother."
+     ],
+     "0.8b": "Katharine is Bell's daughter.\nBell is Katharine's father."
+    },
+    {
+     "sentence": "Barbara said no, so Goldie went with her brother Bud instead.",
+     "gold": [
+      "Goldie is Bud's sister.",
+      "Bud is Goldie's brother."
+     ],
+     "0.8b": "Goldie is Barbara's brother.\nBarbara is Goldie's sister.\nBud is Goldie's brother.\nGoldie is Bud's sister."
+    }
+   ],
+   "relation left out": [
+    {
+     "sentence": "His daughter Helen became concern about him and had her husband Carl talk to her dad about finding help for his addiction.",
+     "gold": [
+      "Helen is Luke's daughter.",
+      "Luke is Helen's father.",
+      "Carl is Helen's husband.",
+      "Helen is Carl's wife."
+     ],
+     "0.8b": "Carl is Helen's husband.\nHelen is Carl's wife."
+    },
+    {
+     "sentence": "It was from his Grandma Leora, and Virgil's sister Lora looked on excitedly as he opened his present.",
+     "gold": [
+      "Virgil is Leora's grandson.",
+      "Leora is Virgil's grandmother.",
+      "Lora is Virgil's sister.",
+      "Virgil is Lora's brother."
+     ],
+     "0.8b": "Virgil is Lora's brother.\nLora is Virgil's sister."
+    },
+    {
+     "sentence": "Rudolph took his sister Eleanor too the zoo but his sister Elnora could n't come because she had to work.",
+     "gold": [
+      "Rudolph is Eleanor's brother.",
+      "Eleanor is Rudolph's sister.",
+      "Elnora is Rudolph's sister.",
+      "Rudolph is Elnora's brother."
+     ],
+     "0.8b": "Eleanor is Rudolph's sister.\nRudolph is Eleanor's brother."
+    }
+   ],
+   "None (relation needs an earlier sentence)": [
+    {
+     "sentence": "Clifton and Louisa are married.",
+     "gold": [
+      "Clifton is Louisa's husband.",
+      "Louisa is Clifton's wife."
+     ],
+     "0.8b": "None"
+    },
+    {
+     "sentence": "David and Lena asked their mother, if they could go play in the pool.",
+     "gold": [
+      "Lena is David's sister.",
+      "David is Lena's brother."
+     ],
+     "0.8b": "None"
+    },
+    {
+     "sentence": "Pedro and Wilhelmina got married in 2017.",
+     "gold": [
+      "Wilhelmina is Pedro's wife.",
+      "Pedro is Wilhelmina's husband."
+     ],
+     "0.8b": "None"
+    }
+   ],
+   "wrong or garbled person": [
+    {
+     "sentence": "Leila, who is the sister of Lettie, is a lovely girl.",
+     "gold": [
+      "Leila is Lettie's sister.",
+      "Lettie is Leila's sister."
+     ],
+     "0.8b": "Leila is Lettie's sister.\nTlie is Leila's brother."
+    },
+    {
+     "sentence": "Napoleon loved to go fishing with his wife, Sally, and his grandson.",
+     "gold": [
+      "Napoleon is Sally's husband.",
+      "Sally is Napoleon's wife."
+     ],
+     "0.8b": "Sally is Napoleon's wife.\nNapoleon is Sally's husband.\nGrandson is Sally's grandson.\nSally is Napoleon's wife."
+    },
+    {
+     "sentence": "Callie was watching the football game with her mother Amanda and father Charlie.",
+     "gold": [
+      "Callie is Amanda's daughter.",
+      "Amanda is Callie's mother.",
+      "Charlie is Callie's father.",
+      "Callie is Charlie's daughter."
+     ],
+     "0.8b": "Amanda is Callie's mother.\nCallie is Amanda's daughter.\nCharlie is Amanda's father.\nAmanda is Charlie's daughter."
+    }
+   ],
+   "unparsable": [
+    {
+     "sentence": "Eunice and her grandsons Judge and Barney picked berries from the garden.",
+     "gold": [
+      "Judge is Barney's brother.",
+      "Barney is Judge's brother.",
+      "Eunice is Judge's grandmother.",
+      "Judge is Eunice's grandson."
+     ],
+     "0.8b": "Eunice is Judge and Barney's grandmother.\nJudge is Eunice's grandson.\nBarney is Eunice's grandson."
+    },
+    {
+     "sentence": "Edward went with his sisters Sue and Corinne to a rock concert.",
+     "gold": [
+      "Edward is Sue's brother.",
+      "Sue is Edward's sister.",
+      "Corinne is Edward's sister.",
+      "Edward is Corinne's brother."
+     ],
+     "0.8b": "Edward is Sue and Corinne's brother.\nSue is Edward's sister.\nCorinne is Edward's sister."
+    },
+    {
+     "sentence": "Clinton went to the mall with his sisters Almeda and Emily.",
+     "gold": [
+      "Almeda is Clinton's sister.",
+      "Clinton is Almeda's brother.",
+      "Emily is Almeda's sister.",
+      "Almeda is Emily's sister."
+     ],
+     "0.8b": "Clinton is Almeda and Emily's brother.\nAlmeda is Clinton's sister.\nEmily is Clinton's sister."
+    }
+   ]
+  }
+ },
+ "CLUTRR test3, seed 3": {
+  "sentences": 15439,
+  "wrong": 1260,
+  "rate": 0.08161150333570827,
+  "kinds": {
+   "wrong relation or wrong anchor person": 557,
+   "relation left out": 407,
+   "wrong gender": 159,
+   "wrong or garbled person": 82,
+   "None (relation needs an earlier sentence)": 46,
+   "unparsable": 9
+  },
+  "4b_also_wrong": 0.3484126984126984,
+  "by": {
+   "names in sentence": {
+    "0": {
+     "sentences": 634,
+     "wrong": 0,
+     "rate": 0.0
+    },
+    "1": {
+     "sentences": 1290,
+     "wrong": 247,
+     "rate": 0.19147286821705425
+    },
+    "2": {
+     "sentences": 11522,
+     "wrong": 292,
+     "rate": 0.025342822426662037
+    },
+    "3+": {
+     "sentences": 1993,
+     "wrong": 721,
+     "rate": 0.36176618163572505
+    }
+   },
+   "position": {
+    "1": {
+     "sentences": 1800,
+     "wrong": 127,
+     "rate": 0.07055555555555555
+    },
+    "2-3": {
+     "sentences": 3353,
+     "wrong": 209,
+     "rate": 0.062332239785266925
+    },
+    "4+": {
+     "sentences": 10286,
+     "wrong": 924,
+     "rate": 0.08983083803227689
+    }
+   },
+   "pronoun": {
+    "no": {
+     "sentences": 1738,
+     "wrong": 121,
+     "rate": 0.06962025316455696
+    },
+    "yes": {
+     "sentences": 13701,
+     "wrong": 1139,
+     "rate": 0.08313261805707613
+    }
+   },
+   "words": {
+    "12-20": {
+     "sentences": 5896,
+     "wrong": 653,
+     "rate": 0.11075305291723202
+    },
+    "<12": {
+     "sentences": 9027,
+     "wrong": 546,
+     "rate": 0.060485211033565967
+    },
+    ">20": {
+     "sentences": 516,
+     "wrong": 61,
+     "rate": 0.1182170542635659
+    }
+   }
+  },
+  "share_of_errors_in_1_or_3plus_name_sentences": 0.7682539682539683,
+  "share_of_sentences_with_1_or_3plus_names": 0.21264330591359545,
+  "by_gold_word": {
+   "father": {
+    "sentences": 4030,
+    "rate": 0.13225806451612904
+   },
+   "daughter": {
+    "sentences": 4033,
+    "rate": 0.14728489957847757
+   },
+   "brother": {
+    "sentences": 7335,
+    "rate": 0.11929107021131562
+   },
+   "mother": {
+    "sentences": 4033,
+    "rate": 0.14505331019092488
+   },
+   "son": {
+    "sentences": 4030,
+    "rate": 0.13002481389578163
+   },
+   "sister": {
+    "sentences": 7509,
+    "rate": 0.12478359302170729
+   },
+   "husband": {
+    "sentences": 430,
+    "rate": 0.06976744186046512
+   },
+   "wife": {
+    "sentences": 430,
+    "rate": 0.06976744186046512
+   },
+   "grandmother": {
+    "sentences": 158,
+    "rate": 0.22151898734177214
+   },
+   "grandson": {
+    "sentences": 149,
+    "rate": 0.15436241610738255
+   },
+   "grandfather": {
+    "sentences": 127,
+    "rate": 0.08661417322834646
+   },
+   "granddaughter": {
+    "sentences": 136,
+    "rate": 0.16911764705882354
+   }
+  },
+  "stories_with_a_wrong_sentence_by_k": {
+   "2-5": 0.15166666666666667,
+   "6-10": 0.45,
+   "11-15": 0.625,
+   "16-20": 0.825
+  },
+  "examples": {
+   "wrong relation or wrong anchor person": [
+    {
+     "sentence": "Gus took his son Wallace and daughter Mattie to the zoo on Saturday and they had a great time.",
+     "gold": [
+      "Gus is Mattie's father.",
+      "Mattie is Gus's daughter.",
+      "Wallace is Gus's son.",
+      "Gus is Wallace's father."
+     ],
+     "0.8b": "Wallace is Gus's son.\nGus is Wallace's father.\nMattie is Wallace's daughter.\nWallace is Mattie's father."
+    },
+    {
+     "sentence": "Freeman is visiting his wife Eva's mom, Julie, for the evening.",
+     "gold": [
+      "Eva is Freeman's wife.",
+      "Freeman is Eva's husband.",
+      "Julie is Eva's mother.",
+      "Eva is Julie's daughter."
+     ],
+     "0.8b": "Freeman is Eva's son.\nEva is Freeman's mother.\nJulie is Freeman's mother.\nFreeman is Julie's son."
+    },
+    {
+     "sentence": "His daughter Helen became concern about him and had her husband Carl talk to her dad about finding help for his addiction.",
+     "gold": [
+      "Helen is Luke's daughter.",
+      "Luke is Helen's father.",
+      "Carl is Helen's husband.",
+      "Helen is Carl's wife."
+     ],
+     "0.8b": "Luke is Helen's father.\nHelen is Luke's daughter.\nCarl is Luke's husband.\nLuke is Carl's husband."
+    }
+   ],
+   "relation left out": [
+    {
+     "sentence": "Grant felt lonely when his wife Katie was gone to see her mother Myra.",
+     "gold": [
+      "Katie is Myra's daughter.",
+      "Myra is Katie's mother.",
+      "Grant is Katie's husband.",
+      "Katie is Grant's wife."
+     ],
+     "0.8b": "Grant is Katie's husband.\nKatie is Grant's wife."
+    },
+    {
+     "sentence": "It was from his Grandma Leora, and Virgil's sister Lora looked on excitedly as he opened his present.",
+     "gold": [
+      "Virgil is Leora's grandson.",
+      "Leora is Virgil's grandmother.",
+      "Lora is Virgil's sister.",
+      "Virgil is Lora's brother."
+     ],
+     "0.8b": "Virgil is Lora's brother.\nLora is Virgil's sister."
+    },
+    {
+     "sentence": "His name is Pedro.",
+     "gold": [
+      "Pedro is Violet's son.",
+      "Violet is Pedro's mother."
+     ],
+     "0.8b": "Pedro is Wilhelmina's husband.\nWilhelmina is Pedro's wife."
+    }
+   ],
+   "wrong gender": [
+    {
+     "sentence": "Elza's granddaughter Lois is so excited to have some.",
+     "gold": [
+      "Lois is Elza's granddaughter.",
+      "Elza is Lois's grandfather."
+     ],
+     "0.8b": "Lois is Elza's granddaughter.\nElza is Lois's grandmother."
+    },
+    {
+     "sentence": "Ettie, who is the sister of Wilhelmina, is a lovely girl.",
+     "gold": [
+      "Ettie is Wilhelmina's sister.",
+      "Wilhelmina is Ettie's sister."
+     ],
+     "0.8b": "Ettie is Wilhelmina's sister.\nWilhelmina is Ettie's brother."
+    },
+    {
+     "sentence": "Walker and his wife Selma baked a cake for Dollie, his daughter.",
+     "gold": [
+      "Walker is Selma's husband.",
+      "Selma is Walker's wife.",
+      "Dollie is Walker's daughter.",
+      "Walker is Dollie's father."
+     ],
+     "0.8b": "Walker is Dollie's father.\nDollie is Walker's son.\nSelma is Walker's wife.\nWalker is Selma's husband."
+    }
+   ],
+   "wrong or garbled person": [
+    {
+     "sentence": "Luther walked his daughter Lorena down the aisle on her wedding day.",
+     "gold": [
+      "Lorena is Luther's daughter.",
+      "Luther is Lorena's father."
+     ],
+     "0.8b": "Luther is Luther's father.\nLorena is Luther's daughter."
+    },
+    {
+     "sentence": "Leila, who is the sister of Lettie, is a lovely girl.",
+     "gold": [
+      "Leila is Lettie's sister.",
+      "Lettie is Leila's sister."
+     ],
+     "0.8b": "Leila is Lettie's sister.\nTlie is Leila's brother."
+    },
+    {
+     "sentence": "Napoleon loved to go fishing with his wife, Sally, and his grandson.",
+     "gold": [
+      "Napoleon is Sally's husband.",
+      "Sally is Napoleon's wife."
+     ],
+     "0.8b": "Sally is Napoleon's wife.\nNapoleon is Sally's husband.\nGrandson is Sally's grandson.\nSally is Napoleon's granddaughter."
+    }
+   ],
+   "None (relation needs an earlier sentence)": [
+    {
+     "sentence": "Lucy was giving the girl some tips.",
+     "gold": [
+      "Lucy is Adelaide's grandmother.",
+      "Adelaide is Lucy's granddaughter."
+     ],
+     "0.8b": "None"
+    },
+    {
+     "sentence": "Lena was giving the girl some tips.",
+     "gold": [
+      "Lena is Lucy's grandmother.",
+      "Lucy is Lena's granddaughter."
+     ],
+     "0.8b": "None"
+    },
+    {
+     "sentence": "His name is Mike.",
+     "gold": [
+      "Mike is Horace's brother.",
+      "Horace is Mike's brother."
+     ],
+     "0.8b": "None"
+    }
+   ],
+   "unparsable": [
+    {
+     "sentence": "Millie and her grandmother were trying on makeup together.",
+     "gold": [],
+     "0.8b": "Millie is Millie's grandmother.\nMillie's grandmother is Millie."
+    },
+    {
+     "sentence": "Jerome and Enoch's sister Lulu is the shortstop on their team.",
+     "gold": [
+      "Lulu is Enoch's sister.",
+      "Enoch is Lulu's brother."
+     ],
+     "0.8b": "Lulu is Jerome and Enoch's sister.\nJerome is Lulu's brother.\nEnoch is Lulu's brother."
+    },
+    {
+     "sentence": "Edward went with his sisters Sue and Corinne to a rock concert.",
+     "gold": [
+      "Edward is Sue's brother.",
+      "Sue is Edward's sister.",
+      "Corinne is Edward's sister.",
+      "Edward is Corinne's brother."
+     ],
+     "0.8b": "Edward is Sue and Corinne's brother.\nSue is Edward's sister.\nCorinne is Edward's sister."
+    }
+   ]
+  }
+ },
+ "ProofWriter test, seed 17": {
+  "sentences": 4764,
+  "wrong": 204,
+  "rate": 0.042821158690176324,
+  "kinds": {
+   "rule: a condition read as the conclusion": 66,
+   "rule: condition added": 32,
+   "fact: attribute missed": 28,
+   "rule: condition dropped": 26,
+   "fact: attribute added": 26,
+   "unparsable": 23,
+   "rule: wrong conclusion": 3
+  },
+  "distinct_sentences_per_kind": {
+   "rule: condition dropped": 9,
+   "rule: condition added": 3,
+   "fact: attribute added": 11,
+   "fact: attribute missed": 14,
+   "rule: a condition read as the conclusion": 7,
+   "unparsable": 4,
+   "rule: wrong conclusion": 1
+  },
+  "distinct_sentences": 761,
+  "distinct_wrong_sentences": 44,
+  "wrong_from_top10_distinct": 131,
+  "4b_also_wrong": 0.43137254901960786,
+  "by": {
+   "attributes stated": {
+    "1": {
+     "sentences": 382,
+     "wrong": 0,
+     "rate": 0.0
+    },
+    "2": {
+     "sentences": 489,
+     "wrong": 0,
+     "rate": 0.0
+    },
+    "3+": {
+     "sentences": 922,
+     "wrong": 54,
+     "rate": 0.05856832971800434
+    }
+   },
+   "line type": {
+    "fact": {
+     "sentences": 1793,
+     "wrong": 54,
+     "rate": 0.03011712214166202
+    },
+    "rule": {
+     "sentences": 2971,
+     "wrong": 150,
+     "rate": 0.05048805116122518
+    }
+   },
+   "rule conditions": {
+    "1": {
+     "sentences": 304,
+     "wrong": 27,
+     "rate": 0.08881578947368421
+    },
+    "2": {
+     "sentences": 1196,
+     "wrong": 48,
+     "rate": 0.04013377926421405
+    },
+    "3": {
+     "sentences": 1471,
+     "wrong": 75,
+     "rate": 0.05098572399728076
+    }
+   },
+   "words": {
+    "10-15": {
+     "sentences": 2591,
+     "wrong": 110,
+     "rate": 0.042454650714010035
+    },
+    "<10": {
+     "sentences": 1292,
+     "wrong": 23,
+     "rate": 0.01780185758513932
+    },
+    ">15": {
+     "sentences": 881,
+     "wrong": 71,
+     "rate": 0.08059023836549375
+    }
+   }
+  },
+  "examples": {
+   "rule: condition dropped": [
+    {
+     "sentence": "Young people who are nice and look round are also going to be green.",
+     "gold": [
+      "If someone is nice and round and young then they are green."
+     ],
+     "0.8b": "If someone is nice and round then they are green."
+    },
+    {
+     "sentence": "Young people who are cold to others and green with envy are actually nice.",
+     "gold": [
+      "If someone is green and young and cold then they are nice."
+     ],
+     "0.8b": "If someone is cold and green then they are nice."
+    },
+    {
+     "sentence": "If someone is green and naive they may also have red, rough skin; It is a safe guess then that they are also round.",
+     "gold": [
+      "If someone is red and rough and green then they are round."
+     ],
+     "0.8b": "If someone is green and red then they are round."
+    }
+   ],
+   "rule: condition added": [
+    {
+     "sentence": "Folks who are rough and tumble yet gentle and kind are blue.",
+     "gold": [
+      "If someone is rough and kind then they are blue."
+     ],
+     "0.8b": "If someone is rough and gentle and kind then they are blue."
+    },
+    {
+     "sentence": "A kind person who is down in the dumps and blue tends to have a rough side.",
+     "gold": [
+      "If someone is blue and kind then they are rough."
+     ],
+     "0.8b": "If someone is kind and blue and down then they are rough."
+    },
+    {
+     "sentence": "People with big smiles and round eyes will have red hair.",
+     "gold": [
+      "If someone is big and round then they are red."
+     ],
+     "0.8b": "If someone is big and round and smiles then they are red."
+    }
+   ],
+   "fact: attribute added": [
+    {
+     "sentence": "After Harry got wet in the rain, he feels cold; He also looks green but big.",
+     "gold": [
+      "Harry is green.",
+      "Harry is cold.",
+      "Harry is big."
+     ],
+     "0.8b": "Harry is wet.\nHarry is cold.\nHarry is green.\nHarry is big."
+    },
+    {
+     "sentence": "After Dave got wet in the rain, he feels cold; He also looks green but big.",
+     "gold": [
+      "Dave is green.",
+      "Dave is cold.",
+      "Dave is big."
+     ],
+     "0.8b": "Dave is wet.\nDave is cold.\nDave is green.\nDave is big."
+    },
+    {
+     "sentence": "After Charlie got wet in the rain, he feels cold; He also looks green but big.",
+     "gold": [
+      "Charlie is green.",
+      "Charlie is cold.",
+      "Charlie is big."
+     ],
+     "0.8b": "Charlie is wet.\nCharlie is cold.\nCharlie is green.\nCharlie is big."
+    }
+   ],
+   "fact: attribute missed": [
+    {
+     "sentence": "Rough and cold that is what they say about Blue Bob.",
+     "gold": [
+      "Bob is rough.",
+      "Bob is cold.",
+      "Bob is blue."
+     ],
+     "0.8b": "Bob is rough.\nBob is cold."
+    },
+    {
+     "sentence": "That person with the super big round body wearing red and green clothes who is acting quite nice towards you while being cold and feeling blue is named Dave.",
+     "gold": [
+      "Dave is round.",
+      "Dave is red.",
+      "Dave is nice.",
+      "Dave is green.",
+      "Dave is cold.",
+      "Dave is blue.",
+      "Dave is big."
+     ],
+     "0.8b": "Dave is round.\nDave is red.\nDave is nice.\nDave is green.\nDave is cold.\nDave is blue."
+    },
+    {
+     "sentence": "That person with the super big round body wearing red and green clothes who is acting quite nice towards you while being cold and feeling blue is named Fred.",
+     "gold": [
+      "Fred is round.",
+      "Fred is red.",
+      "Fred is nice.",
+      "Fred is green.",
+      "Fred is cold.",
+      "Fred is blue.",
+      "Fred is big."
+     ],
+     "0.8b": "Fred is round.\nFred is red.\nFred is nice.\nFred is green.\nFred is cold.\nFred is blue."
+    }
+   ],
+   "rule: a condition read as the conclusion": [
+    {
+     "sentence": "People turn green when they are feeling blue.",
+     "gold": [
+      "If someone is green then they are blue."
+     ],
+     "0.8b": "If someone is blue then they are green."
+    },
+    {
+     "sentence": "When someone is green and round, they can be rough but kind.",
+     "gold": [
+      "If someone is green and round and rough then they are kind."
+     ],
+     "0.8b": "If someone is green and round then they are rough."
+    },
+    {
+     "sentence": "A nice but rough person will also be green and cold.",
+     "gold": [
+      "If someone is nice and green and rough then they are cold."
+     ],
+     "0.8b": "If someone is nice and rough then they are green.\nIf someone is nice and rough then they are cold."
+    }
+   ],
+   "unparsable": [
+    {
+     "sentence": "A nice but rough person will also be green and cold.",
+     "gold": [
+      "If someone is nice and green and rough then they are cold."
+     ],
+     "0.8b": "If someone is nice and rough then they are green and cold."
+    },
+    {
+     "sentence": "People with big smiles and round eyes will have red hair.",
+     "gold": [
+      "If someone is big and round then they are red."
+     ],
+     "0.8b": "If someone is big and round and has a smile then they are red."
+    },
+    {
+     "sentence": "A young, green person in my experience is round shaped and nice.",
+     "gold": [
+      "If someone is round and young and green then they are nice."
+     ],
+     "0.8b": "If someone is young and green then they are round and nice."
+    }
+   ],
+   "rule: wrong conclusion": [
+    {
+     "sentence": "Interesting that all round people are cold.",
+     "gold": [
+      "If someone is round then they are cold."
+     ],
+     "0.8b": "If someone is cold then they are interesting."
+    }
+   ]
+  }
+ }
+}

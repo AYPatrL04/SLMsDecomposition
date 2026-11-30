@@ -3,6 +3,7 @@
 from contextlib import nullcontext
 import hashlib
 import json
+import os
 import time
 
 import torch
@@ -26,7 +27,7 @@ def load_model(options):
     if requested == "auto":
         requested = "cuda" if torch.cuda.is_available() else "cpu"
     device = torch.device(requested)
-    dtype = options["dtype"]
+    dtype = os.environ.get("SLM_DTYPE") or options["dtype"]  # SLM_DTYPE: precision checks on other GPUs (V100 cluster)
     if dtype == "auto":
         dtype = "float32"
         if device.type == "cuda":

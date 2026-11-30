@@ -1,0 +1,101 @@
+{
+ "run_id": "p5x-l1p-fix-1",
+ "stage": "P5x",
+ "purpose": "Exploratory (not part of the frozen P5 analysis): L1p (program chunks) on the D16 confirmation panel for seeds 17, 2 and 3 after both trace fixes of 2026-11-25 ('S1=R6:' labels, and '# R<n>' comments in chunk programs mapped to local IDs). Compare with P5 L1p and with p5x-l1-fix-1 to see how much of H5 remains.",
+ "image": "kernels",
+ "expected_output_gb": 0.1,
+ "inputs": {
+  "out/a1-s17/adapter.pt": "runs/a6000/p2-router-2/out/a1/adapter.pt",
+  "out/a1-s2/adapter.pt": "runs/a6000/p2-seeds-1/out/a1-s2/adapter.pt",
+  "out/a1-s3/adapter.pt": "runs/a6000/p2-seeds-1/out/a1-s3/adapter.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s17/adapter.pt",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz",
+   "--output",
+   "{out}/s17-d16",
+   "--conditions",
+   "L1p"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s17-d16",
+   "--references",
+   "data/ladder/D16-confirm.references.json.gz",
+   "--panel",
+   "D16",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s2/adapter.pt",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz",
+   "--output",
+   "{out}/s2-d16",
+   "--conditions",
+   "L1p"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s2-d16",
+   "--references",
+   "data/ladder/D16-confirm.references.json.gz",
+   "--panel",
+   "D16",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s3/adapter.pt",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz",
+   "--output",
+   "{out}/s3-d16",
+   "--conditions",
+   "L1p"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s3-d16",
+   "--references",
+   "data/ladder/D16-confirm.references.json.gz",
+   "--panel",
+   "D16",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz"
+  ]
+ ]
+}

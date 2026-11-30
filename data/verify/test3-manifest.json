@@ -1,0 +1,36 @@
+{
+  "purpose": "Plan Section 21 (V6): fresh CLUTRR-style test stories, unseen by V4/V5 and every earlier test",
+  "spec": {
+    "pool": "test",
+    "lengths": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+    ],
+    "per_length": 200,
+    "seed": "clutrr|test3|0|k|i"
+  },
+  "stories": 1800,
+  "dropped_as_seen": 0,
+  "per_length": {
+    "2": 200,
+    "3": 200,
+    "4": 200,
+    "6": 200,
+    "8": 200,
+    "10": 200,
+    "12": 200,
+    "16": 200,
+    "20": 200
+  },
+  "files": {
+    "test3.inputs.json.gz": "b1c37526f3f890d6b6cc515e6b17c96fc9b9bef00024b8c9ef953ff23eed9c95",
+    "test3.references.json.gz": "62102871919eea3e914f4db2f5a3c0467a070e5fb0b89ba8bcd0e728ccfdcd22"
+  }
+}

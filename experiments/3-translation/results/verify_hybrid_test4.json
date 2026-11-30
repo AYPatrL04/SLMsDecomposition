@@ -1,0 +1,99 @@
+{
+ "split": "test4",
+ "stories": 1800,
+ "accuracy": {
+  "hybrid (rules, then N8u)": 0.9444444444444444,
+  "hybrid with N4": 0.9394444444444444,
+  "rules alone": 0.8377777777777777,
+  "N8u": 0.8761111111111111,
+  "N4": 0.8644444444444445,
+  "C10": 0.8
+ },
+ "tests": {
+  "HY1: hybrid vs N8u": {
+   "first_only": 129,
+   "second_only": 6,
+   "p": 3.6147289851476084e-31,
+   "p_holm": 3.6147289851476084e-31,
+   "holds": true
+  },
+  "HY2: hybrid vs rules alone": {
+   "first_only": 192,
+   "second_only": 0,
+   "p": 3.1861838222649046e-58,
+   "p_holm": 6.372367644529809e-58,
+   "holds": true
+  },
+  "HY3: rules' accuracy when answering": {
+   "answered": 1514,
+   "right": 1508,
+   "accuracy": 0.9960369881109643,
+   "wilson95": [
+    0.9913805606430763,
+    0.998182513659275
+   ],
+   "holds": true
+  }
+ },
+ "secondary": {
+  "hybrid with N4 vs N4": {
+   "first_only": 141,
+   "second_only": 6,
+   "p": 1.4788331778335803e-34
+  },
+  "N8u vs N4": {
+   "first_only": 40,
+   "second_only": 19,
+   "p": 0.008641499683281734
+  },
+  "fallback_story_share": 0.15888888888888886,
+  "fallback_sentence_share": 0.1967020023557126
+ },
+ "by_k": {
+  "k=2": {
+   "hybrid": 0.995,
+   "N8u": 0.99,
+   "rules": 0.935
+  },
+  "k=3": {
+   "hybrid": 0.985,
+   "N8u": 0.97,
+   "rules": 0.95
+  },
+  "k=4": {
+   "hybrid": 0.965,
+   "N8u": 0.945,
+   "rules": 0.85
+  },
+  "k=6": {
+   "hybrid": 0.955,
+   "N8u": 0.89,
+   "rules": 0.855
+  },
+  "k=8": {
+   "hybrid": 0.945,
+   "N8u": 0.885,
+   "rules": 0.85
+  },
+  "k=10": {
+   "hybrid": 0.95,
+   "N8u": 0.855,
+   "rules": 0.87
+  },
+  "k=12": {
+   "hybrid": 0.93,
+   "N8u": 0.855,
+   "rules": 0.765
+  },
+  "k=16": {
+   "hybrid": 0.84,
+   "N8u": 0.74,
+   "rules": 0.665
+  },
+  "k=20": {
+   "hybrid": 0.935,
+   "N8u": 0.755,
+   "rules": 0.8
+  }
+ }
+}

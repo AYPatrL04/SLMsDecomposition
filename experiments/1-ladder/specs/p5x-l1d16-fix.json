@@ -1,0 +1,101 @@
+{
+ "run_id": "p5x-l1d16-fix-1",
+ "stage": "P5x",
+ "purpose": "Exploratory (not part of the frozen P5 analysis): L1 on the D16 confirmation panel for seeds 17, 2 and 3 with both trace fixes (2026-11-25). Gives the fixed comparison point for L1p (H5) and Flat (H2c) at D16.",
+ "image": "kernels",
+ "expected_output_gb": 0.15,
+ "inputs": {
+  "out/a1-s17/adapter.pt": "runs/a6000/p2-router-2/out/a1/adapter.pt",
+  "out/a1-s2/adapter.pt": "runs/a6000/p2-seeds-1/out/a1-s2/adapter.pt",
+  "out/a1-s3/adapter.pt": "runs/a6000/p2-seeds-1/out/a1-s3/adapter.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s17/adapter.pt",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz",
+   "--output",
+   "{out}/s17-d16",
+   "--conditions",
+   "L1"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s17-d16",
+   "--references",
+   "data/ladder/D16-confirm.references.json.gz",
+   "--panel",
+   "D16",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s2/adapter.pt",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz",
+   "--output",
+   "{out}/s2-d16",
+   "--conditions",
+   "L1"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s2-d16",
+   "--references",
+   "data/ladder/D16-confirm.references.json.gz",
+   "--panel",
+   "D16",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder",
+   "--config",
+   "configs/ladder.yaml",
+   "--adapter",
+   "{out}/a1-s3/adapter.pt",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz",
+   "--output",
+   "{out}/s3-d16",
+   "--conditions",
+   "L1"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.ladder_score",
+   "run",
+   "--run",
+   "{out}/s3-d16",
+   "--references",
+   "data/ladder/D16-confirm.references.json.gz",
+   "--panel",
+   "D16",
+   "--inputs",
+   "data/ladder/D16-confirm.inputs.json.gz"
+  ]
+ ]
+}

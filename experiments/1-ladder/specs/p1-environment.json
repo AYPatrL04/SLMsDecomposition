@@ -1,0 +1,18 @@
+{
+ "run_id": "p1-environment-1",
+ "stage": "P1",
+ "purpose": "Environment baseline: ladder smoke test on a 1-update adapter, then retrain A0 (seed 17) and replay the full 1,024-question study panel for comparison with the archived aggregates",
+ "image": "kernels",
+ "expected_output_gb": 0.3,
+ "steps": [
+  ["python", "-m", "slm_decomposition.train", "--config", "configs/ladder.yaml", "--output", "{out}/smoke-train", "--max-updates", "1"],
+  ["python", "-m", "slm_decomposition.ladder", "--config", "configs/ladder.yaml", "--adapter", "{out}/smoke-train/smoke-adapter.pt",
+   "--inputs", "data/ladder/D8-dev.inputs.json.gz", "--output", "{out}/ladder-smoke", "--limit", "4",
+   "--conditions", "B1", "B3", "B5", "B6", "L0", "L1", "L1p", "L1m", "L2", "L3", "L4", "L4d"],
+  ["python", "-m", "slm_decomposition.ladder_score", "run", "--run", "{out}/ladder-smoke",
+   "--references", "data/ladder/D8-dev.references.json.gz", "--panel", "D8", "--inputs", "data/ladder/D8-dev.inputs.json.gz"],
+  ["python", "-m", "slm_decomposition.train", "--config", "configs/study.yaml", "--output", "{out}/a0"],
+  ["python", "-m", "slm_decomposition.infer", "--config", "configs/study.yaml", "--adapter", "{out}/a0/adapter.pt", "--output", "{out}/panel"],
+  ["python", "-m", "slm_decomposition.score", "--config", "configs/study.yaml", "--run", "{out}/panel"]
+ ]
+}

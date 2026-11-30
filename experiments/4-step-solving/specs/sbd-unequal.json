@@ -1,0 +1,50 @@
+{
+ "run_id": "sbd-unequal-1",
+ "stage": "SB-D",
+ "image": "base",
+ "expected_output_gb": 0.2,
+ "purpose": "Plan Section 39, SBD (exploratory difficulty probe, development panels only): the rerun's trained 0.8B (LoRA, update 800) solving two-chain MathGAP questions step by step on harder ladder panels, to inform the B1 panel design",
+ "inputs": {
+  "out/weights/0.8b-T.pt": "runs/a6000/sb-b0-0.8b-T-2/out/0.8b-T/checkpoint-800.pt"
+ },
+ "after": {
+  "1": [],
+  "2": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "0.8b",
+   "--weights",
+   "{out}/weights/0.8b-T.pt",
+   "--inputs",
+   "data/ladder/U16a-dev.inputs.json.gz",
+   "--output",
+   "{out}/U16a-dev",
+   "--arms",
+   "step1",
+   "step2",
+   "step4"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "0.8b",
+   "--weights",
+   "{out}/weights/0.8b-T.pt",
+   "--inputs",
+   "data/ladder/U16b-dev.inputs.json.gz",
+   "--output",
+   "{out}/U16b-dev",
+   "--arms",
+   "step1",
+   "step2",
+   "step4"
+  ]
+ ]
+}

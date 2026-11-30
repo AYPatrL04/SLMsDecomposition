@@ -1,0 +1,272 @@
+{
+ "split": "test5",
+ "stories": 1800,
+ "missing_cross": {
+  "new": 0,
+  "earlier": 0
+ },
+ "accuracy": {
+  "hybrid new": 0.9483333333333334,
+  "hybrid earlier": 0.9438888888888889,
+  "rules alone": 0.8405555555555555,
+  "4B alone new": 0.82,
+  "N8u new": 0.9205555555555556,
+  "N8u-V3b new": 0.9205555555555556,
+  "C10 new": 0.8727777777777778,
+  "Lb, flags new": 0.8816666666666667,
+  "L, flags new": 0.8377777777777777,
+  "general only new": 0.8261111111111111,
+  "general only, Lb new": 0.8666666666666667,
+  "4B alone earlier": 0.6577777777777778,
+  "N8u earlier": 0.8666666666666667,
+  "N8u-V3b earlier": 0.8722222222222222,
+  "C10 earlier": 0.7938888888888889,
+  "Lb, flags earlier": 0.8305555555555556,
+  "L, flags earlier": 0.7694444444444445,
+  "general only earlier": 0.7505555555555555,
+  "general only, Lb earlier": 0.8183333333333334
+ },
+ "tests": {
+  "HF1: N8u new vs N8u earlier": {
+   "first_only": 122,
+   "second_only": 25,
+   "p": 1.5818511154852918e-16,
+   "p_holm": 4.745553346455875e-16,
+   "holds": true
+  },
+  "HF2: hybrid new vs hybrid earlier": {
+   "first_only": 21,
+   "second_only": 13,
+   "p": 0.22948101302608848,
+   "p_holm": 0.22948101302608848,
+   "holds": false
+  },
+  "HF3: hybrid new vs N8u new": {
+   "first_only": 53,
+   "second_only": 3,
+   "p": 8.137102103233929e-13,
+   "p_holm": 1.6274204206467857e-12,
+   "holds": true
+  }
+ },
+ "secondary": {
+  "4B alone new vs earlier": {
+   "first_only": 381,
+   "second_only": 89,
+   "p": 4.579573023605191e-44
+  },
+  "C10 new vs earlier": {
+   "first_only": 192,
+   "second_only": 50,
+   "p": 8.367589366962277e-21
+  },
+  "HX1 new pair: N8u-V3b vs N8u": {
+   "first_only": 1,
+   "second_only": 1,
+   "p": 1.0
+  },
+  "HX2 new pair: Lb vs L (flags)": {
+   "first_only": 110,
+   "second_only": 31,
+   "p": 1.4384251098332969e-11
+  },
+  "HY3: rules' accuracy when answering": {
+   "answered": 1516,
+   "right": 1513,
+   "accuracy": 0.9980211081794196,
+   "wilson95": [
+    0.9941978011647362,
+    0.9993267871871027
+   ],
+   "holds": true
+  },
+  "fallback_story_share": 0.1577777777777778
+ },
+ "by_k": {
+  "k=2": {
+   "hybrid new": 0.985,
+   "hybrid earlier": 0.985,
+   "N8u new": 0.98,
+   "N8u earlier": 0.96,
+   "rules": 0.93
+  },
+  "k=3": {
+   "hybrid new": 0.99,
+   "hybrid earlier": 0.99,
+   "N8u new": 0.98,
+   "N8u earlier": 0.955,
+   "rules": 0.925
+  },
+  "k=4": {
+   "hybrid new": 0.96,
+   "hybrid earlier": 0.965,
+   "N8u new": 0.95,
+   "N8u earlier": 0.915,
+   "rules": 0.925
+  },
+  "k=6": {
+   "hybrid new": 0.98,
+   "hybrid earlier": 0.97,
+   "N8u new": 0.96,
+   "N8u earlier": 0.885,
+   "rules": 0.86
+  },
+  "k=8": {
+   "hybrid new": 0.955,
+   "hybrid earlier": 0.95,
+   "N8u new": 0.94,
+   "N8u earlier": 0.885,
+   "rules": 0.855
+  },
+  "k=10": {
+   "hybrid new": 0.93,
+   "hybrid earlier": 0.94,
+   "N8u new": 0.885,
+   "N8u earlier": 0.855,
+   "rules": 0.825
+  },
+  "k=12": {
+   "hybrid new": 0.9,
+   "hybrid earlier": 0.905,
+   "N8u new": 0.89,
+   "N8u earlier": 0.85,
+   "rules": 0.775
+  },
+  "k=16": {
+   "hybrid new": 0.955,
+   "hybrid earlier": 0.935,
+   "N8u new": 0.895,
+   "N8u earlier": 0.78,
+   "rules": 0.775
+  },
+  "k=20": {
+   "hybrid new": 0.88,
+   "hybrid earlier": 0.855,
+   "N8u new": 0.805,
+   "N8u earlier": 0.715,
+   "rules": 0.695
+  }
+ },
+ "auroc": {
+  "new": {
+   "S": 0.8369537437762856,
+   "L": 0.7979822592761082,
+   "Lb": 0.8988170542584566
+  },
+  "earlier": {
+   "S": 0.7926715691653692,
+   "L": 0.8272408478859968,
+   "Lb": 0.9106229069442285
+  }
+ },
+ "risk_coverage": {
+  "new": {
+   "N8u": {
+    "accuracy": 0.9205555555555556,
+    "aurc": 0.030035410755063073,
+    "at70": {
+     "coverage": 0.6922222222222222,
+     "accuracy": 0.9598715890850722
+    },
+    "at95": {
+     "coverage": 0.9333333333333333,
+     "accuracy": 0.9470238095238095
+    },
+    "dev_accuracy": 0.9233333333333333
+   },
+   "N8u-V3b": {
+    "accuracy": 0.9205555555555556,
+    "aurc": 0.028081230463272835,
+    "at70": {
+     "coverage": 0.6933333333333334,
+     "accuracy": 0.9599358974358975
+    },
+    "at95": {
+     "coverage": 0.9327777777777778,
+     "accuracy": 0.9475878499106611
+    },
+    "dev_accuracy": 0.9233333333333333
+   },
+   "general only": {
+    "accuracy": 0.8261111111111111,
+    "aurc": 0.0933793527203752,
+    "at70": {
+     "coverage": 0.67,
+     "accuracy": 0.8822553897180763
+    },
+    "at95": {
+     "coverage": 0.19611111111111112,
+     "accuracy": 0.9376770538243626
+    },
+    "dev_accuracy": 0.8277777777777777
+   },
+   "general only, Lb": {
+    "accuracy": 0.8666666666666667,
+    "aurc": 0.05194401278248906,
+    "at70": {
+     "coverage": 0.6861111111111111,
+     "accuracy": 0.9327935222672065
+    },
+    "at95": {
+     "coverage": 0.6038888888888889,
+     "accuracy": 0.9466421343146274
+    },
+    "dev_accuracy": 0.8688888888888889
+   }
+  },
+  "earlier": {
+   "N8u": {
+    "accuracy": 0.8666666666666667,
+    "aurc": 0.05156841111439806,
+    "at70": {
+     "coverage": 0.695,
+     "accuracy": 0.9200639488409272
+    },
+    "at95": {
+     "coverage": 0.5866666666666667,
+     "accuracy": 0.9356060606060606
+    },
+    "dev_accuracy": 0.8733333333333333
+   },
+   "N8u-V3b": {
+    "accuracy": 0.8722222222222222,
+    "aurc": 0.04856588394472228,
+    "at70": {
+     "coverage": 0.7011111111111111,
+     "accuracy": 0.9247226624405706
+    },
+    "at95": {
+     "coverage": 0.5988888888888889,
+     "accuracy": 0.9406307977736549
+    },
+    "dev_accuracy": 0.88
+   },
+   "general only": {
+    "accuracy": 0.7505555555555555,
+    "aurc": 0.12318678128016113,
+    "at70": {
+     "coverage": 0.7033333333333334,
+     "accuracy": 0.8451816745655608
+    },
+    "at95": {
+     "coverage": 0.1238888888888889,
+     "accuracy": 0.9372197309417041
+    },
+    "dev_accuracy": 0.7444444444444445
+   },
+   "general only, Lb": {
+    "accuracy": 0.8183333333333334,
+    "aurc": 0.07561966525640923,
+    "at70": {
+     "coverage": 0.7016666666666667,
+     "accuracy": 0.8923198733174981
+    },
+    "at95": {
+     "coverage": 0.5122222222222222,
+     "accuracy": 0.9425162689804772
+    },
+    "dev_accuracy": 0.8077777777777778
+   }
+  }
+ }
+}

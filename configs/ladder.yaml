@@ -1,0 +1,90 @@
+# Component-ladder study (docs/LEARNED_PIPELINE_EXPERIMENT_PLAN.md).
+# Model and LoRA settings match configs/study.yaml. Settings marked "freeze in P4" may change
+# during development phases P1-P4 and must be fixed before any confirmation run. Frozen on November 23, 2026.
+model:
+  checkpoint: Qwen/Qwen3.5-4B
+  revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  device: auto
+  dtype: auto
+  attn_implementation: sdpa
+  local_files_only: false
+
+data:
+  train: ../data/train.json.gz
+
+training:
+  seed: 17
+  epochs: 1
+  parents: 512
+  rank: 16
+  alpha: 32
+  targets: [q_proj, k_proj, v_proj, o_proj]
+  learning_rate: 0.00006
+  final_lr_fraction: 0.25
+  warmup_updates: 12
+  weight_decay: 0.01
+  accumulation: 8
+  max_grad_norm: 1.0
+  max_sequence_tokens: 2048
+  gradient_checkpointing: true
+  planner_every_parents: 4
+  # A1: one shared adapter. For A2, train one adapter per role list with matched updates.
+  roles: [study, route, verify, evaluate, program]
+  evaluator_holdout: null          # an error type withheld from evaluator training (P3 option)
+
+ladder:
+  batch_size: 8
+  chunk_updates: 4                 # updates per chunk call (training maximum)
+  router_budget: 3                 # hops per router call; Continue is trained only for budgets 1-3 (freeze in P4)
+  router_max_calls: 16             # enough for depth 32 at budget 3, plus retries
+  caps:                            # output tokens per call (freeze in P4)
+    plan: 96
+    route: 96
+    per_update: 72                 # chunk cap = 72 x chunk_updates = 288; flat cap = 72 x depth
+    verify: 48
+    evaluate: 48
+    merge: 800
+    whole_per_update: 64           # Direct and Review: max(whole_min, 64 x total updates)
+    whole_min: 1024
+    program_per_update: 24         # program lines: chunk cap = 24 x (chunk_updates + 1) = 120
+    program_min: 256               # whole-question program: max(program_min, 24 x (updates + 3))
+    merge_program: 64
+  conditions:
+    B1: {kind: direct}
+    B2: {kind: review}
+    B3: {kind: vote, samples: 3}
+    B4: {route: oracle, chunks: false, carry: none, merge: compact_feedback}
+    B5: {kind: symbolic}
+    L0: {route: oracle, carry: none, merge: executed}
+    L1: {route: oracle, carry: deterministic, merge: compact_feedback}
+    L2m: {route: learned_unchecked, carry: deterministic, merge: compact_feedback}
+    L2: {route: learned, carry: deterministic, merge: compact_feedback}
+    L2n: {route: learned, carry: none, merge: compact}
+    L3: {route: learned, carry: learned, merge: compact}
+    L4: {route: learned, carry: learned, merge: compact, gate: learned}
+    L4d: {route: learned, carry: learned, merge: compact, gate: deterministic}
+    # Oracle-route versions, used because Gate A failed after its one revision (plan Section 8)
+    L2no: {route: oracle, carry: none, merge: compact}
+    L3o: {route: oracle, carry: learned, merge: compact}
+    L4o: {route: oracle, carry: learned, merge: compact, gate: learned}
+    L4do: {route: oracle, carry: learned, merge: compact, gate: deterministic}
+    B6: {kind: program}            # PAL whole-question baseline
+    L0p: {route: oracle, carry: none, merge: executed, format: program}
+    L1p: {route: oracle, carry: deterministic, merge: compact_feedback, format: program}
+    L1m: {route: oracle, carry: deterministic, merge: program_feedback}
+  analysis:
+    bootstrap_seed: 27987
+    bootstrap_draws: 20000
+    alpha: 0.05
+    agreement: [[L1, L1p]]         # text versus program computations of the same chunks
+    hypotheses:                    # frozen 2026-11-23 (P4); see experiments/1-ladder/LADDER_ANALYSIS_SPEC.md; Holm within each family
+      H1: {family: ladder, test: noninferiority, panel: D8, first: L2, second: L1, margin_pp: -2.0}
+      H2a: {family: ladder, test: superiority, panel: D16, first: L1, second: B1}
+      H2b: {family: ladder, test: superiority, panel: D16, first: L1, second: B3}
+      H2c: {family: ladder, test: superiority, panel: D16, first: L1, second: B4}
+      H2d: {family: ladder, test: superiority, panel: D16, first: L1, second: B6}
+      H3a: {family: ladder, test: superiority, panel: D8, first: L3o, second: L2no}
+      H3b: {family: ladder, test: noninferiority, panel: D8, first: L3o, second: L1, margin_pp: -1.0}
+      H4: {family: ladder, test: selective, panel: D8, gated: L4o, reference: L3o, min_coverage: 0.90}
+      H5: {family: execution, test: difference, panel: D16, first: L1p, second: L1}
+      H6: {family: execution, test: superiority, panel: D8, first: L1m, second: L1}

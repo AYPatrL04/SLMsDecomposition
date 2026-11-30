@@ -1,0 +1,107 @@
+{
+  "purpose": "Plan Section 17: V3 on CLUTRR's own released test sets (converted; nothing trained on them)",
+  "source": {
+    "loader": "CLUTRR/v1",
+    "loader_revision": "a8158d1f",
+    "repository": "kliang5/CLUTRR_huggingface_dataset",
+    "commit": "e5b496941e91abb7c319d2618a3ce96752bc4ab7",
+    "license": "CC-BY-NC 4.0"
+  },
+  "sets": {
+    "gen23": "gen_train23_test2to10",
+    "gen234": "gen_train234_test2to10",
+    "rob-clean": "rob_train_clean_23_test_all_23",
+    "rob-sup": "rob_train_sup_23_test_all_23",
+    "rob-irr": "rob_train_irr_23_test_all_23",
+    "rob-disc": "rob_train_disc_23_test_all_23"
+  },
+  "downloaded_file_sha256": {
+    "gen_train23_test2to10": "d49c7cbe4f575b48b279313e706ef43e127bfa85b0e860db94fdeb617aea07e9",
+    "gen_train234_test2to10": "e139a9ebeece6901f0aa076dd6dd86ee9ff4a750473e3d477362b7f81da359cf",
+    "rob_train_clean_23_test_all_23": "42435d393b75601d96e0acefb8cd1104b860161152d8675822274180da7b7f3f",
+    "rob_train_sup_23_test_all_23": "300ab598de82d6c0e89b22b86ba63ba9b4ae967aa096825187cefc74b340a2a9",
+    "rob_train_irr_23_test_all_23": "2fcd72cade3938e88413f3347656e155e047f915b160050716dad1b8a8e3eef1",
+    "rob_train_disc_23_test_all_23": "a04cd43da449921bceda14f9eda729968001834e26dab57bef7766f24b39f7f3"
+  },
+  "clutrr_templates_commit": "4f65217eee495b7e7ef6262f6916487e3e4d62c7",
+  "repairs": {
+    "full stop inserted between chunks": 464,
+    "final full stop added": 392
+  },
+  "summary": {
+    "gen23": {
+      "stories": 1146,
+      "text_check=llm_rejected": 272,
+      "proof_sound": 424,
+      "gold_solves_sound": 511,
+      "gold_solves_release": 1136,
+      "sentences": 6754,
+      "text_check=kept": 473,
+      "text_check=contradiction": 401
+    },
+    "gen234": {
+      "stories": 1048,
+      "text_check=llm_rejected": 295,
+      "proof_sound": 352,
+      "gold_solves_sound": 421,
+      "gold_solves_release": 1025,
+      "sentences": 6453,
+      "text_check=contradiction": 388,
+      "text_check=kept": 365
+    },
+    "rob-clean": {
+      "stories": 447,
+      "text_check=contradiction": 113,
+      "proof_sound": 156,
+      "gold_solves_sound": 156,
+      "gold_solves_release": 447,
+      "sentences": 1666,
+      "text_check=kept": 204,
+      "text_check=llm_rejected": 130
+    },
+    "rob-sup": {
+      "stories": 447,
+      "text_check=kept": 245,
+      "proof_sound": 97,
+      "gold_solves_sound": 97,
+      "gold_solves_release": 414,
+      "sentences": 1827,
+      "text_check=contradiction": 105,
+      "text_check=llm_rejected": 97
+    },
+    "rob-irr": {
+      "stories": 444,
+      "text_check=kept": 181,
+      "proof_sound": 38,
+      "gold_solves_sound": 38,
+      "gold_solves_release": 422,
+      "sentences": 1714,
+      "text_check=contradiction": 140,
+      "text_check=llm_rejected": 123
+    },
+    "rob-disc": {
+      "stories": 445,
+      "text_check=contradiction": 142,
+      "proof_sound": 97,
+      "gold_solves_sound": 97,
+      "gold_solves_release": 416,
+      "sentences": 1690,
+      "text_check=llm_rejected": 153,
+      "text_check=kept": 150
+    }
+  },
+  "files": {
+    "release.inputs.json.gz": "b5085d0637c3cf86bac8dd92ed67fa4314eebfdc161b14526844d71c7f9682cc",
+    "release.references.json.gz": "41051bc444a5f84bf3d11ece482eb4694027765caeecc86b73888688c86a7086"
+  },
+  "subsets": {
+    "release-gen": {
+      "purpose": "Plan Sections 18-19: the release's two generalisation sets (analysis P of Section 17)",
+      "stories": 2194,
+      "files": {
+        "release-gen.inputs.json.gz": "35f1d0cc4a709d9893626dc794b1dfa82721ace6e8e6f144296887a598546ed6",
+        "release-gen.references.json.gz": "cf09ac70cffa786c414c6d5aa1c0606302b79c256e906ae9980adb976468aa89"
+      }
+    }
+  }
+}
