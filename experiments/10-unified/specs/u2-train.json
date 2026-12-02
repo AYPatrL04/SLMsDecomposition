@@ -1,0 +1,67 @@
+{
+ "run_id": "u2-train-1",
+ "stage": "U2",
+ "image": "kernels",
+ "purpose": "Train second-seed adapters for cross-scoring and the synthetic verifier.",
+ "expected_output_gb": 0.5,
+ "inputs": {
+  "out/mix/translator.json.gz": "runs/local/u1/translator.json.gz",
+  "out/mix/solver.json.gz": "runs/local/u1/solver.json.gz"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--model",
+   "0.8b",
+   "--config",
+   "configs/unified-translator.yaml",
+   "--data",
+   "{out}/mix/translator.json.gz",
+   "--output",
+   "{out}/seed2-translator",
+   "--seed",
+   "2"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--model",
+   "0.8b",
+   "--config",
+   "configs/unified-solver.yaml",
+   "--data",
+   "{out}/mix/solver.json.gz",
+   "--output",
+   "{out}/seed2-solver",
+   "--seed",
+   "2"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/make_u2.py",
+   "mixture",
+   "--translator",
+   "{out}/mix/translator.json.gz",
+   "--solver",
+   "{out}/mix/solver.json.gz",
+   "--output",
+   "{out}/verifiers"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--model",
+   "0.8b",
+   "--config",
+   "{out}/verifiers/v-synth/config.yaml",
+   "--data",
+   "{out}/verifiers/v-synth/examples.json.gz",
+   "--output",
+   "{out}/v-synth"
+  ]
+ ]
+}

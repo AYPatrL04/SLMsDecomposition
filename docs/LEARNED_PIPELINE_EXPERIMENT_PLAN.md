@@ -1651,4 +1651,399 @@ If a regime of 0.8B fails B0 or training, HS1–HS3 use the 0.8B's other trained
 - What would change the B1 design: if path-minimum confidence does not beat final-only where errors are plentiful, HS3 is unlikely to hold on any panel, and the design should say so before freezing; if one General signal clearly leads across these solvers, rule 4's choice can be anticipated.
 - *Seen after this note was written, while testing the script (1:05 pm):* B0's A6000 stop screens of the same weights already carry P and C. On D16-dev, path-minimum AURC is about half of final-only for checkpoint 100 at k = 2 (P 0.202, C 0.098, P×C 0.094 against 0.377) and for the full fine-tune at k = 4 (P 0.219, C 0.090, P×C 0.089 against 0.452). So SBD2's new information is A and R, and whether the V100 cluster reproduces these answers.
 
+**SBD3: the trained 2B on the same probes (exploratory; written November 30, 2026, 4:24 pm PST, before any of its data exist).** SBD and SBD2 used only the 0.8B. SBD3 repeats them with the rerun's 2B LoRA (`sb-b0-2b-T-2`), all on the V100 cluster, so that every 0.8B and 2B number in SBD, SBD2 and SBD3 comes from one GPU type. Development panels only; no test or decision rule; it informs HS2 (whether panels of this kind can separate sizes) and dev rule 4 (whether SBD2's ranking pattern holds for a second size).
+- Part A, the chosen 2B (update 900; A6000: 100%, 100%, 99.2% at k = 1, 2, 4) on SBD's panels: `sbd3-2b-anchor-1` (D16-dev and D16n-dev, k = 1, 2, 4), `sbd3-2b-d32-1` (D32-dev, k = 1, 2, 4), `sbd3-2b-unequal-1` (U16a-dev and U16b-dev, k = 1, 2, 4) and `sbd3-2b-signals-1` (D32-dev at k = 4 with A and R as well as P and C).
+- Part C, earlier 2B checkpoints with every signal on D16-dev: `sbd3-2b-ck100-1` (update 100; A6000: 96.1%, 95.3%, 85.9%), step1, step2 and step4 with signals at k = 2 and 4; `sbd3-2b-ck600-1` (update 600; 100%, 99.2%, 83.6%), step4 with signals at k = 4.
+- Readout (`verify_sbd.py`), as for SBD and SBD2: accuracy by panel, k and sign; node and chain accuracy; first wrong node; AURC of path-minimum and final-only confidence per signal; share of answers identical to the A6000 stop screen where one exists. The 0.8B rows of SBD and SBD2 are the same-GPU comparison. One V100 per job, 150-minute limit; each arm is its own step, so a cut-off job restarts only unfinished arms. The allocation ends on December 1, so a job that has not run by then is dropped and reported as not run.
+- The model's own review (R) is still recorded because the step runner computes A and R together; following the user's decision of November 30 (a model reviewing its own work is not used as a check), R is reported for completeness only and is not a candidate for rule 4.
+
+**B0 outcome (all seven rerun runs fetched by 1:00 am, December 1, 2026; development only; REPORT Section 11.14).**
+- Rule 1 (stop): 0.8B LoRA update 800 (mean 99.5% over k on D16-dev), 2B LoRA update 900 (99.7%), 4B LoRA update 800 (99.7%), 0.8B trained in all weights (U) the final weights (61.2%).
+- Rule 3 (the bar), applied as written: F\* is the frozen 2B at k = 1 (84.4% on D16-dev). The other frozen candidates: 4B k = 2 70.3%, 4B k = 4 46.1%, 4B WS 22.7%, 4B k = 1 8.6%, 2B k = 4 9.4%, 2B WS 4.7%, 0.8B at most 1.6%. HS1's note above ("uncertain if F\* is the frozen 4B") does not apply.
+- *Seen while reading the 4B frozen outputs (1:02 am):* the frozen 4B's k = 1 failure is a format slip. In 105 of its 117 wrong D16-dev answers, the first wrong step computes the new amount correctly and then writes the `Value:` line for the person carried in, so the chain stops moving; at k = 2 and 4 this happens once each. Rule 3 is not changed for this. If B1's review wants a frozen 4B that is read leniently or given a code check, that is a new arm and must be written in before B1 is frozen.
+- Readiness: every trained and frozen arm parses far above the 95% bar. The ceiling problem stands for all three trained sizes (382, 383 and 383 of 384 question-and-k cases right at their stops), so HS2 and HS3 need B1 panels that leave errors (SBD, SBD3).
+
+- *Seen after the SBD2 and SBD3 notes were written (computed December 1, 1:35 am, from their outputs; `pointing_sbd.py`):* among wrong answers, the lowest-P step is a locally wrong step in 48–89% (0.8B) and 68–81% (2B, k = 4), against 5–18% by chance; the first step C flags is always a wrong one.
+
 **Open decisions.** (1) Where B1 runs. (2) Whether to fine-tune 2B in full. (3) Whether a reviewer trained on real solver errors (relaxing option (b)) is worth a later stage. (4) The F1-wording extra: descriptive (as drafted) or a fourth test.
+
+## 40. G: building the graph from translated facts, and reviewing it (Stage C1 groundwork) (designed November 30, 2026, 4:32 pm PST; exploratory, development panels only)
+
+**Why.** User decision, November 30: a model reviewing its own work is not used as a check (SBD2: the model's own review of a step ranks answers about as well as chance). Review is neuro-symbolic at two points, each sentence's translation and each child-problem step, and the graph built from the translated facts is the final verification layer and the explanation layer (what was read, how it connects, which node is weakest). That rests on the graph being built reliably. So far it has not been measured: every step-solving result (B0, SBD, SBD2, SBD3) is given the gold structure, and on the text tasks the graph is scored only through the answer.
+
+**Who builds the graph.** Code, from the translator's facts, as in Section 31.4 (layer 2): nodes are (person, unit); each comparison "X has N more than Y" is an edge with a signed difference; each stated amount anchors a node; each queried person's chain is the path from an anchor (`source_check.resolve`). A model does not build the graph: the 4B could not learn routing (complete routes 14% at D16; Section 31.2).
+
+**G0: the graph from T1a's translations (CPU only, existing outputs).** T1a (Section 13.14) translated every sentence of the F0, F1 and F2 dev panels at D8, D16 and D32 with the trained 0.8B, 2B and 4B (`t1a-sweep-1`, A6000 server, greedy). Its answer accuracy and the share of fully correct translations were reported then; nothing below has been computed. Per passage, from the public inputs and the translations, scored against the references (each chain's holders and values, and each sentence's gold facts):
+- **Graph exact:** the translated facts, orientation-free, equal the gold facts (the same as T1a's "translation correct").
+- **Path structure right:** for each queried person, the built graph reaches them from an anchor by the same sequence of people as the gold chain.
+- **Path values right:** the values along that path equal the gold values.
+- **Error class** (one per passage): none; off the answer's paths only (the answer is unaffected); on a path, values only (structure right, some amount or direction wrong); on a path, structure (a missing, extra or misattached link, the person unreached, or a contradiction).
+- **Code checks (symbolic, no model),** each reported as the share of wrong-graph passages it flags and the share of exact-graph passages it flags falsely:
+  - K1 parse: every output line is a canonical statement or `None`.
+  - K2 grounding: every name in a fact occurs in its sentence or the earlier sentences the translator saw (`fuzzy.CONTEXT`), and its number occurs in the sentence (digits or words).
+  - K3 reachability: both queried people are reached from an anchor without a contradiction.
+  - K4 shape (task-specific): in the question's unit, the graph is exactly two simple paths, each with one anchor, ending at the two queried people. K4 is first checked on the gold facts of every panel; if any gold graph fails it, K4 is dropped.
+  - The union of K1–K4, and keeping only passages that pass it (coverage and accuracy).
+- Readouts by size, tier and depth; the error types of Section 13.8 split by error class; the share of on-path errors that no code check can see. Script: `experiments/5-graph-construction/analysis/graph_g0.py`, which also writes each passage's built graph (nodes, edges, anchors, flags) for the explanation layer.
+
+**What G0 decides.** If most on-path errors are structural and the code checks flag them, the graph can be made reliable by abstaining on flagged graphs, and C1 can start from that. If most are value errors that no code check sees (the T1a diagnosis suggests the "would need N more to match" direction flips), the graph needs the neural half of the review before C1: G1.
+
+**G1 (to be specified after G0, before its data):** the neural half of translation review on the same translations: each sentence's probability under its own translator and under the other sizes (cross-scoring, Section 28), and agreement among samples; then the weakest sentence on the answer's paths to rank passages (AURC) and to point at the wrong sentence, as in R1 (Section 37). GPU runs; all conditions on one GPU type.
+
+**Rules.** Exploratory, development panels only; no test. The panels were used to choose the T1a translator, so nothing here is confirmatory. Every number is reported as computed.
+
+**G0 result (November 30, 2026, 4:34 pm PST; exploratory, development panels; `experiments/5-graph-construction/results/graph_g0.json`).** 2,880 passages (3 sizes × 9 panels). Every gold graph passes K4, so K4 is kept. "Graph exact" reproduces T1a's "translation correct" (for example 61.7% for the 0.8B on D16-F2).
+- **Template wording (F0):** the built graph is exact for 959 of 960 passages; the one error is structural and flagged.
+- **Loose wording (F1 and F2), passages by error class and how many the code checks flag:**
+
+| Translator | Exact graph (flagged) | Off the paths | On a path, values only (flagged) | On a path, structure (flagged) |
+|---|---|---|---|---|
+| 0.8B | 485 (1) | 0 | 112 (1) | 43 (43) |
+| 2B | 336 (0) | 1 | 270 (1) | 33 (33) |
+| 4B | 284 (0) | 1 (1) | 333 (8) | 22 (22) |
+
+- **Structure is checkable; values are not.** K1–K4 flag all 98 structural errors and 1 of 1,105 exact graphs, but only 10 of 715 value errors. K4 (shape) and K3 (reachability) do almost all of it; K2 (grounding) adds little, because a wrong person picked from a pronoun usually occurs in the context.
+- **The value errors are direction flips.** On-path errors by type and construction: for the 0.8B, "would need N more to match" 84, number words 30, two facts in one sentence 19; for the 4B, "to match" 326, number words 107, implicit unit 85. Each flips the sign of one comparison: the graph keeps its shape, and in a chain there is no second path to contradict it.
+- **Abstaining on flagged graphs** helps only where structural errors are common (0.8B, D32-F2: 68.8% of passages kept at 75.0%, against 51.6% for all) and leaves the value errors untouched.
+- **What follows (as set above):** code can make the graph's structure reliable on its own; its values need the neural half of the review, so G1 comes before C1. G1's question: do the other translator sizes' probabilities, or disagreement between translators or samples, single out the flipped comparison (for example, the untuned 4B reads "to match" correctly 82% of the time, Section 13.14)?
+
+### 40.1 G1: the neural half of the translation review (specified November 30, 2026, 4:58 pm PST, before any of its data; exploratory, development panels only)
+
+**Question.** G0 showed that code catches the graph's structural errors but not its value errors, almost all one comparison's direction flipped. Do model probabilities catch them? A model never reviews its own work here: the signals are probabilities of fixed texts under translators, and code proposes the alternatives they are compared with.
+
+**Candidates (code, CPU; `experiments/5-graph-construction/analysis/make_g1.py`).** For every sentence of the F1 and F2 dev panels (D8, D16, D32) where any of the three T1a translations (0.8B, 2B, 4B) contains a comparison: each distinct translation, and for each of its comparison lines a copy with that one line's direction flipped (more ↔ fewer, nothing else changed). About 42,000 texts. F0 is left out: G0 found one error in 960 passages.
+
+**Scorers (GPU, V100 cluster; `python -m slm_decomposition.graph_review`).** The mean token log-probability (end-of-text included) of every candidate, given the same prompt as T1a (the sentence and the three earlier sentences), under four scorers: the trained A3 translators at 0.8B, 2B and 4B (`t1a-sweep-1`, zero-shot, the training prompt), and the untuned 4B with T1a's eight worked examples (`--shots 8`; in T1a's probe it read "to match" correctly 82% of the time). Jobs: one per trained scorer (the 4B split in two), and the untuned 4B split by panel (six jobs); one V100 each, 150-minute limit. Sampling agreement is left out: the V100 allocation ends on December 1, and scoring fixed candidates fits the time; agreement among the three translators' outputs (free, from T1a) stands in for it.
+
+**Signals per sentence, for the translation T being reviewed.** P(own): T under its own translator. P(other): the mean of T under the other two trained translators. P(4B-ICL): T under the untuned 4B. For each scorer, the flip margin: log-prob of T minus the best of its flipped copies (negative means the scorer prefers a flip). M(min): the smallest margin over the four scorers. Agree: whether all three translators wrote the same facts (orientation-free).
+
+**Readouts** (`experiments/5-graph-construction/analysis/graph_g1.py`), for the 0.8B's translations (the chosen translator; primary) and, as secondary, the 2B's and 4B's. "On the paths" means on the paths to the two queried people in the graph built from the translation, so it uses no gold.
+- Sentences: AUROC of each signal for "this on-path comparison sentence is wrong", and for direction errors alone.
+- Passages, ranked by the weakest on-path sentence under each signal: AURC (lower is better), and the accuracy kept at 50% and 80% coverage, against random ranking.
+- Pointing: among wrong passages, how often the weakest on-path sentence is a wrong one, against chance.
+- Repair (code acts on the scores): replace each on-path sentence where a scorer prefers a flip by its best flip, rebuild the graph and solve. Rules, fixed now: (r1) the untuned 4B decides; (r2) the other two trained translators both prefer the flip; (r3) a majority of the four scorers prefers it. Readout: passages right before and after, repaired and damaged counts.
+- Every number on development panels that chose the T1a translator; nothing here is confirmatory. If a repair rule helps, it needs a fresh-panel test before it is claimed.
+
+**What G1 decides.** Whether the graph's values can be reviewed neuro-symbolically (code proposes, models score) well enough to start C1, the step solver on built graphs; and which scorer to carry forward.
+- *Seen after this specification was written, while testing `graph_g1.py` (5:08 pm), before any GPU score existed:* Agree needs no GPU, so the test run computed it. For the 0.8B's translations (640 F1 and F2 passages, 75.5% right), Agree has sentence AUROC 0.83 for wrong on-path sentences, and ranking passages by it gives AURC 0.141 against 0.245 at random (85.8% right at 50% coverage). The weakest on-path sentence is a wrong one in 41% of wrong passages, against 5% by chance. For the 2B and 4B, AUROC is 0.93 and 0.95. The other signals and the repair rules are unchanged by this and still unseen.
+
+- **G1 result (all ten jobs fetched by 10:09 pm, November 30; readout `graph_g1.json`; REPORT Section 11.17).** Every candidate was scored. Best sentence AUROC (wrong on-path sentences): 0.8B P\_other 0.949 and P\_own 0.948; 2B P\_other 0.979; 4B P\_other 0.993. Ranking after the code checks, best AURC against random: 0.8B 0.065 (P\_own) vs 0.245; 2B 0.192 (P\_other) vs 0.472; 4B 0.220 (M\_other) vs 0.550. Pointing (best): 74%, 78% and 93% against 5–6% by chance. Repair, graphs right before → after: 0.8B 75.5% → 48.9% (r1), 62.8% (r2), 72.8% (r3); 2B 52.8% → 45.9%, **60.5%**, 58.9%; 4B 45.0% → 49.2%, **63.0%**, 60.9%. Reading: the other translators' probability is the dependable edge signal; repair helps only where the reviewers are stronger translators than the author, and no repaired graph beats the 0.8B's unrepaired graphs. C1 can start from code-built graphs, code checks for structure and P\_other for edge directions, with repair left out until a stronger reviewer exists.
+
+## 41. C1-dev: the step solver on graphs built from translated facts (designed December 1, 2026, 1:20 am PST, before any of its data; exploratory, development panels only)
+
+**Question.** Sections 39 and 40 measured the step solver with the structure supplied, and the graph built from translations, separately. C1-dev joins them: text → translator facts (T1a, greedy) → code builds each queried person's chain from the facts → the trained step solver works the chain in steps of k updates → the merge step compares. It measures (1) what is lost when the structure is no longer given, (2) whether the solver adds errors of its own on top of the translator's, and (3) whether the weakest-step signals (P, C) and the graph signals of G1 rank the end-to-end answers. Because about a quarter of the 0.8B translator's loosely worded graphs are wrong (G0), these panels leave errors where the structure-supplied panels did not (the ceiling of Section 39).
+
+**Inputs** (`experiments/6-solve-built-graphs/analysis/make_c1.py`, written to `runs/local/c1-inputs/`). The passages of the nine dev panels D8, D16 and D32 × F0, F1 and F2 (data/phase2; 128, 128 and 64 passages per tier). For each passage and source, the document is one canonical line per fact in the question's unit, in sentence order. The question is the source's question. Sources:
+- `gold`: the gold facts and gold question (the control: everything right, wording canonical).
+- `0.8b`, `2b`, `4b`: the trained T1a translators' greedy translations from `t1a-sweep-1`.
+
+Code sets aside facts in other units (F2's distractors) and lines that do not parse (K1 flags them). Where code finds no chain (`no_structure`), the answer is missing and counts as wrong. Counts at design time: gold has a structure for every passage; the translators have none for 1–20 passages per panel (most on D16-F2 and D32-F2).
+
+**Runs** (all A6000 runs use the B0 image with kernels; trained weights are B0's chosen checkpoints):
+- `c1-08b-1` (A6000 GPU 0, long): the trained 0.8B solver (LoRA, update 800), arms step1, step2 and step4, on all four sources and nine panels.
+- `c1-2b-1` (A6000 GPU 1, which is available only until 7 am, so it holds only what fits in about 5 hours): the trained 2B solver (LoRA, update 900), step1, step2 and step4, sources `gold` and `0.8b`.
+- `c1-frozen-2b-1` (A6000 GPU 0, after `c1-08b-1`): the frozen 2B with worked examples, step1 only (F\*, the bar of Section 39), sources `gold` and `0.8b`.
+- V100 checks (cluster; each job self-contained and cheap to redo elsewhere if the allocation ends first; never compared with A6000 numbers except as a reproduction rate): `c1v-08b-1` and `c1v-4b-1`, the trained 0.8B (update 800) and 4B (update 800) solvers, step1, step2 and step4, on D16-F1 and D16-F2 from the `0.8b` source and D16-F2 from `gold`. The pair compares solver sizes on one GPU type; `c1v-08b-1` also gives the V100–A6000 agreement on those panels.
+
+**Readouts** (`verify_c1.py`; descriptive, no test or decision rule):
+1. Answer accuracy per solver, source, panel and k. Two references: code's answer on the same built graph (the T0 answer of `t1a-sweep-1`, which is right whenever the on-path graph is right), and the solver on `gold`. The loss from translation is gold-source accuracy minus translated-source accuracy. The solver's own loss is the share of passages where code's answer on the built graph is right but the solver's is wrong.
+2. Errors split by cause, using G0's labels for the same passages: graph exact; wrong off the path; wrong values on the path; wrong structure (no chain); and, separately, solver error on a right graph.
+3. Ranking of answers (AURC, accuracy at 50% and 80% coverage) by:
+   - each passage's weakest step under P and under C (as in Section 39);
+   - the weakest on-path sentence under G1's P\_other and M\_other (translated sources, 0.8B translator first);
+   - the K1–K4 code flags;
+   - the product of the weakest-step P and the weakest-sentence P\_other.
+   Random ranking scores the error rate.
+4. Pointing: among wrong answers, whether the single weakest element (step or sentence) is the cause.
+
+**What would change the design.** If the solver's own loss on right graphs stays near zero (as with structure supplied) and graph signals rank the end-to-end answers about as well as on graphs alone, the remaining work is the translator and its review, and B1's test can be built on these panels. If the solver loses much more on translated graphs than on gold ones with the same structure, translation changes the solver's inputs in ways training did not cover (for example sentence order or name forms), and B1 must include them.
+
+**C1-dev result (all five runs fetched by 8:57 am, December 1; readout `verify_c1.json`; REPORT Section 11.18).** Accuracy at k = 1 on all 960 passages, sources gold / 0.8B / 2B / 4B translator: trained 0.8B 100 / 83.8 / 69.2 / 63.6%; trained 2B 100 / 83.8% (gold, 0.8B only); frozen 2B 87.8 / 74.1%; code on the built graph 100 / 83.6 / 68.4 / 63.3%. The trained solvers' own loss at k = 1 is 0–0.3%; at k = 4 it is 4.9–7.1% for the 0.8B and 2.1–2.6% for the 2B (gold facts: 92.9% and 97.4%). The frozen 2B's own loss is 9.9–12.2%. Ranking on F1+F2 (0.8B translator, trained 0.8B, k = 1): random 0.244, final step 0.188, P 0.115, C 0.114, P\_other 0.102, P × P\_other 0.093. Pointing by P\_other: 47–51% (0.8B translator), 77% (2B), 89% (4B), against 5–6% by chance. V100 check: trained 4B solver 75.4% against the trained 0.8B's 75.8% on the same three panels at k = 1; V100–A6000 agreement 96.9–100%. Reading against "What would change the design": the first case holds (the solver's own loss is near zero at k = 1, and the graph signal ranks end-to-end answers as on graphs alone), so the remaining work is the translator and its review; B1 can be built on translated graphs, with a graph signal next to P for HS3.
+
+## 42. TR: re-translating the sentences the translators disagree on (TR1 designed December 1, 2026, 9:35 am PST, before any of its GPU data; exploratory, development panels only)
+
+**Question.** C1-dev showed that the end-to-end loss is the translation's: 109 of the 0.8B translator's 156 wrong answers on F1 and F2 have a flipped comparison on the path. G1's repair (flipping a line on the other translators' vote) hurt the 0.8B, because the weaker translators overruled the better one. TR tries the CLUTRR cascade instead (Sections 32 and 37, which held on fresh set 6). The primary translator re-translates only the sentences the translators disagree on, and a choice among fixed candidate texts is made by translator probabilities or a vote. Nothing is trained, and no model reviews its own output.
+
+**Procedure** (`src/slm_decomposition/retranslate.py`):
+1. **Flag** a sentence when the three trained T1a translators' greedy translations (0.8B, 2B, 4B) differ as fact sets, or when the 0.8B's does not parse, or names a person or a number absent from the sentence and its context (G0's K1 and K2).
+2. **Sample** 8 translations of each flagged sentence from the 0.8B translator (temperature 0.7, top-p 0.95; the CLUTRR settings).
+3. **Score** every unique candidate (the three greedy translations plus the samples) under the three trained translators (graph_review: mean token log-probability).
+4. **Choose** one candidate per flagged sentence. Arms:
+   - `pair`: the three greedy translations only, by the mean of the three translators' probabilities (Lb3).
+   - `lb3` (primary): all candidates, by Lb3.
+   - `own`: all candidates, by the 0.8B's probability.
+   - `other`: all candidates, by the mean of the 2B's and 4B's.
+   - `vote`: the most frequent fact set among all candidates, ties broken by Lb3.
+5. Rebuild each passage's facts, solve by code, and run the trained 0.8B step solver (update 800) at k = 1 on each arm's built graphs.
+
+**Panels.** The F1 and F2 dev panels at D8, D16 and D32 (640 passages), with the 0.8B as primary translator. Baseline: C1-dev's 75.6% (code 75.5%).
+
+**At design time** (CPU, from translations and gold already on disk; no GPU output exists): the rule flags 843 of 22,763 sentences (3.7%). These include 140 of the 0.8B's 199 wrong sentences, and an on-path wrong sentence in 113 of its 154 wrong passages. A perfect chooser could therefore reach about 93%. Where all three translators make the same mistake, the rule cannot see it.
+
+**Run.** `tr1-dev-1`, A6000 second GPU (the user's approval of December 1): units → samples → candidates → three scorers → choose → step solver, one run.
+
+**Readouts** (`experiments/7-retranslation/analysis/verify_tr.py`): for each arm,
+- accuracy (code and solver);
+- passages repaired and damaged against the baseline;
+- generations per passage;
+- AURC of the end-to-end answers by P × P\_other (from C1-dev's signals, recomputed on the chosen texts where needed).
+
+**What would change the design.** If `lb3` gains clearly (several points, with few damaged passages), the cascade becomes part of the pipeline for B1 (Section 43). If only `own` gains, the 0.8B's own probability is the chooser (a probability of fixed texts, as on CLUTRR, where L was the cascade's chooser). If no arm gains, the remaining errors need a stronger reviewer, and B1 runs without repair.
+
+## 43. B1 on translated graphs: the step solver's test, end to end, on fresh panels (frozen December 1, 2026, 9:40 am PST, before any fresh-panel output and before TR1's results; pre-registered)
+
+**Why the redesign.** Section 39's B1 supplied the structure, and on every dev panel of that kind the trained solvers were at the ceiling (B0, SBD, SBD3). C1-dev (Section 41) showed that graphs built from translations leave errors at every solver size, and that the trained solver adds none of its own at one update per call. This B1 therefore tests the step solver, and the checks around it, in the full pipeline: text, then translator facts, then a code-built graph, then the step solver, then a code merge. It supersedes Section 39's B1; B0's choices carry over.
+
+**Fresh panels** (`experiments/8-b1-translated/analysis/make_fresh.py` → `data/b1-fresh/`). New MathGAP cases excluding every case used before (training, ladder, phase-2 dev panels, sentence test, phase-2 training passages). D16 (256 cases) and D32 (128 cases), each rendered in F1 and F2 (as the dev panels, held-out wordings included), so 768 passages from 384 problems. Nobody has seen their outputs, and the references stay closed until the analysis runs.
+
+**Pipeline (all on the V100 cluster, one GPU type, float32):**
+1. **Translate.** The trained T1a translators at 0.8B, 2B and 4B translate every passage greedily (`translate run`). The 0.8B is the pipeline's translator; the 2B and 4B are its reviewers.
+2. **Review.** The TR procedure of Section 42 (flag, sample 8, score with the three translators, choose) produces every arm. Every sentence's final text in the base and adopted arms is scored under the 2B and 4B translators (P\_other).
+3. **Adoption rule, fixed now and applied mechanically to TR1-dev's results** (code answers on 640 dev passages). Adopt the TR arm with the highest dev accuracy if it beats the no-repair baseline by at least 2.0 points and damages at most half as many passages as it repairs; ties go to `lb3`. Otherwise no arm is adopted and the pipeline has no repair.
+4. **Solve** (k = 1; C1-dev showed no solver loss at k = 1 and some at k = 2 and 4). Solvers on the adopted arm's graphs, or on the base graphs if none is adopted:
+   - the trained 0.8B (LoRA, update 800; the primary system);
+   - the frozen 2B with worked examples (F\*, Section 39 rule 3);
+   - the trained 4B (LoRA, update 800).
+
+   If an arm is adopted, the trained 0.8B also solves the base graphs.
+5. **Merge and gate.** Code merges. Each answer's confidence is P × P\_other: the weakest step's probability times the weakest on-path sentence's P\_other, computed as the sum of the two log-probabilities.
+
+**Tests** (Holm over the tests run, family-wise α = 0.05; the units are the 768 passages; for the bootstrap tests HB2–HB4 the p-value is the share of resamples on the wrong side of the bar, one-sided, and the bounds below are reported alongside):
+- **HB1 (the bar).** The trained 0.8B solver is more accurate than F\* on the same graphs. Exact McNemar, two-sided. Expected from C1-dev: about +8 points on F1 and F2 (75.6% against 67.8%).
+- **HB2 (size).** The trained 0.8B solver is non-inferior to the trained 4B solver on the same graphs. Holds if the one-sided 97.5% lower bound of the paired accuracy difference (0.8B − 4B; 10,000 bootstrap resamples over passages) is above −2.0 points. Expected: holds (C1-dev V100 check: 75.8% against 75.4%).
+- **HB3 (step and graph signals against the final step).** The trained 0.8B pipeline's answers ranked by P × P\_other have a lower AURC than ranked by the final (merge) step's probability alone. Holds if the one-sided 97.5% upper bound of the paired AURC difference (10,000 bootstrap resamples over passages) is below 0. Expected: holds (C1-dev 0.093 against 0.188).
+- **HB4 (pointing).** Among the trained 0.8B pipeline's wrong answers whose built path has a wrong sentence, the weakest on-path sentence under P\_other is a wrong one. Holds if the one-sided 97.5% bootstrap lower bound of (hit rate − chance) is at least 25 points. Chance is the share of wrong sentences among the on-path sentences, averaged. Expected: holds (C1-dev 47–51% against 5%).
+- **HB5 (the review's repair; tested only if an arm is adopted).** The trained 0.8B on the adopted arm's graphs is more accurate than on the base graphs. Exact McNemar, two-sided.
+
+**Descriptive.**
+- Per-panel accuracy; code's answer on the built graphs (the base and adopted arms).
+- Causes of wrong answers (no chain, wrong values on the path, solver error).
+- Accuracy at 50% and 80% coverage by P × P\_other.
+- The 2B and 4B solvers' AURC.
+- Generations per passage.
+
+**Analysis.** `experiments/8-b1-translated/analysis/verify_b1.py`, frozen by SHA-256 before any fresh output is fetched (the hash is recorded in this section before the first B1 run is fetched). Development runs (TR1, C1-dev) do not enter the tests.
+
+**Frozen files** (SHA-256, recorded at 9:41 am, before any B1 run was launched): `verify_b1.py` 15a4e8fccb81f79c00bf70dbdf88feec922c145de63e55698ca4706d48c03c0a; `retranslate.py` ff6f1f19d352c39908ac18596ce0b93df2bd0474195d9efac5d003a2a74e3b7b; `data/b1-fresh/manifest.json` 74a299d30f1f66b136bd12e1d7866d644b39a9940c6b736b611dfbbc54127c11.
+
+**Runs** (V100 cluster):
+- `b1-translate-1`: 12 steps, the three translators × four panels.
+- `b1-review-1`, after it: the TR stages and the P\_other scoring.
+- `b1-solve-1`, after it: the solvers.
+
+A run cut off by a time limit is resumed; one that cannot run on the V100s is rerun as a whole on another single GPU type, never split across types.
+
+## 44. D: a task whose steps code cannot express (drafted December 1, 2026, 9:45 am PST; DRAFT, not frozen, no run authorized beyond the D0 pilot)
+
+**Why.** Every solving result so far is on tasks where code could execute each step exactly (arithmetic, kinship composition). There a model solver can at best match code: C1-dev's trained solver matched code on the built graph and did not exceed it. D is the first test where a neural solver has to justify itself. Its child problems are reading-comprehension hops that no rule executes. It is also the first test of whether the step probability can point at errors when no code check exists.
+
+**Task (proposed): MuSiQue-Ans** (Trivedi et al., TACL 2022; https://github.com/stonybrooknlp/musique). Multi-hop questions composed from single-hop ones, 2–4 hops, each with 20 paragraphs (most of them distractors).
+- Each training and dev question carries its gold decomposition: sub-questions linked by `#k` references, each with its answer and supporting paragraph. This gives gold data for translation (question → decomposition) and for each child problem (sub-question + paragraphs → answer), as option (b) requires.
+- Answers are short spans, scored by exact match and F1 (the official metric).
+- **To check before any download:** the dataset licence in the repository, and that the files are taken from the authors' release. Downloaded data goes in its own directory and is read with Python `-I`, as for every outside file.
+
+**Pipeline mapped to our components:**
+
+| Component | Done by | MuSiQue form |
+|---|---|---|
+| Translate | Model (trained 0.8B, LoRA) | question → sub-questions with `#k` references |
+| Build the graph | Code | parse the `#k` references into a chain or a small DAG; checks: every reference resolves, no cycle, the last node answers the question |
+| Solve child problems | Model (trained 0.8B step solver) | each sub-question with the earlier answers substituted, plus the paragraphs → a short answer and the supporting paragraph index |
+| Check each step | Both | code: the answer string occurs in the cited paragraph; models: P of the step, P\_other from a second solver size |
+| Merge | Code | the last hop's answer |
+| Gate and point | Code over model scores | weakest step × weakest translation sentence, as in B1 |
+
+**Bars.**
+- A frozen model answering the whole question directly from the paragraphs (0.8B, 2B, 4B; direct and chain-of-thought).
+- The frozen 2B and 4B given the same gold decomposition, step by step: the structure-matched bar of Section 39.
+- No code solver exists. "Code directly" is reported as not applicable, with a retrieval baseline instead: the answer of the paragraph that best matches the question by word overlap.
+
+**Stages.**
+- **D0 pilot (exploratory, dev; no training).** On 500 MuSiQue-Ans dev questions:
+  - the frozen 0.8B, 2B and 4B answer directly;
+  - the same models answer step by step with the gold decomposition supplied.
+
+  It measures the headroom between whole-question and step-by-step answering, and how often the frozen step solver's weakest step is the wrong hop. One V100 job per size.
+- **D1 (exploratory, dev).** Train the 0.8B translator (question → decomposition) and the 0.8B step solver (sub-question → answer) on MuSiQue train with LoRA (B0's recipe, stop chosen on dev). Then run the full pipeline with the checks.
+- **D2 (pre-registered, MuSiQue test or a held-out dev split).** Tests in the style of Section 43:
+  - trained 0.8B pipeline against the best frozen bar;
+  - 0.8B against 4B solver, non-inferiority;
+  - weakest step × weakest sentence against the final step;
+  - pointing.
+
+**Open questions.**
+1. MuSiQue's 20 paragraphs make long prompts (often 2–3k tokens) for every hop. The step solver may first need a code-side paragraph filter that keeps the paragraphs mentioning the hop's entity. Whether code can do that reliably is part of D0.
+2. Answer matching is fuzzy (EM/F1), so "the step is right" needs a rule: F1 of at least 0.8 against the gold hop answer.
+3. Whether a second, non-Wikipedia task (for example MedCalc's judgement items) should follow.
+
+**D0 as launched (December 1, 2026, 9:55 am PST; before any of its outputs).**
+- **Data.** The licence was confirmed (CC BY 4.0, in the authors' README). The release zip came from the authors' link (SHA-256 98f839bf…ee0cd). 500 dev questions were drawn by hop type with a fixed seed (`experiments/9-musique/analysis/make_d0.py` → `data/musique-d0/`): 259 2-hop, 158 3-hop, 83 4-hop.
+- **Runner.** `src/slm_decomposition/musique.py`: arms direct, cot and step (gold decomposition, `#k` filled with the model's own earlier answers). Every prompt gets all 20 paragraphs; no examples, since the models are frozen.
+- **Runs.** `d0-08b-1`, `d0-2b-1`, `d0-4b-1`: one V100 job per size, one GPU per arm.
+- **Readout** (`verify_d0.py`):
+  - EM and F1 against the answer and aliases, by arm, size and hop count;
+  - each hop's F1 against its gold answer;
+  - for the step arm, pointing: among wrong answers with a wrong hop (F1 < 0.8), whether the lowest-P hop is a wrong one, against chance;
+  - AURC of the step arm by its weakest hop, and of the direct arm by its answer's P.
+
+**TR1 result (fetched 11:45 am, December 1; `verify_tr.json`; exploratory, dev).** Code accuracy on the 640 F1 and F2 passages (no-repair baseline 75.5%), with the trained 0.8B solver's accuracy in brackets:
+
+| Arm | Code (solver) | Repaired / damaged | Flagged sentences changed |
+|---|---|---|---|
+| `own` | 76.6% (76.7%) | 7 / 0 | 11 |
+| `vote` | 75.9% (76.1%) | 6 / 3 | 13 |
+| `pair` | 60.0% (60.5%) | 23 / 122 | 328 |
+| `lb3` | 60.0% (60.5%) | 23 / 122 | 329 |
+| `other` | 50.3% (50.8%) | 22 / 183 | 505 |
+
+The 0.8B's samples rarely differ from its greedy translation: `lb3` and `pair` change almost the same sentences, so the samples add nothing. Its errors are confident ones.
+
+Choosing by the mean of the three translators (`lb3`), or by the other two (`other`), replaces right 0.8B translations with the weaker translators' wrong ones. This is G1's finding again: a weaker reviewer overrules a better author. Only the 0.8B's own probability (`own`) is safe, and it gains just 1.1 points.
+
+**Adoption rule (Section 43, step 3), applied mechanically:** the best arm (`own`) gains 1.1 points, below the 2.0-point bar, so **no arm is adopted**. B1 runs on the base graphs and HB5 is not tested. `b1-solve-1` was written with `--solve-arm base` and submitted after `b1-review-1`.
+
+**Reading.** On MathGAP's held-out wordings, re-translation with the same small translators cannot repair the flipped comparisons. A stronger reviewer, or training data covering these wordings, is needed. Flagging, not rewriting, remains the review's role (G1, C1-dev).
+
+**B1 moved to the A6000 server (December 1, 11:55 am, at the user's request; before any B1 output existed).** The V100 queue had not started any B1 job (nodes down or reserved), so the three jobs were cancelled and their folders removed. All three B1 runs now run one after another on the A6000 server's second GPU, with the same image as TR1 and C1-dev (bfloat16 with kernels). The whole test stays on one GPU type, and nothing else in Section 43 changes. `verify_b1.py` is unchanged; it reads the A6000 run folders through its `--runs` option.
+
+## 45. C1S: does "the trained solver adds no errors" hold for other training seeds? (designed December 1, 2026, 11:56 am PST, before any of its data; exploratory, development panels only)
+
+**Question.** B1 (Section 43) rests on C1-dev's finding that the trained 0.8B step solver adds no errors on translated graphs at k = 1, and only a few at k = 2. That solver was trained with one seed (17). C1S retrains it with seeds 2 and 3 on B0's fixed mixture and schedule. The stop is fixed in advance at update 800, seed 17's chosen stop. All three seeds then run on the same graphs.
+
+**Runs** (V100 cluster; one job, so the three seeds are compared on one GPU type; seed 17's existing weights are re-evaluated there):
+- train the 0.8B LoRA with `--seed 2` and `--seed 3` (B0's recipe), keeping update 800;
+- for each seed, the step solver at k = 1 and 2 on:
+  - C1-dev's graphs from gold facts and from the 0.8B translator, on the six F1 and F2 panels;
+  - the ladder's D16-dev with the structure supplied (B0's screen).
+
+**Readouts** (`verify_c1.py` per seed, plus a short comparison): accuracy; the solver's own loss against code on the same graph; agreement between seeds. If seeds 2 and 3 also show an own loss near zero at k = 1, B1's reading of HB1 and HB2 does not depend on one lucky seed. If not, B1's results are reported with that caveat.
+
+**B1 result (all three runs fetched by 3:49 pm, December 1; `verify_b1.json` from the frozen script; REPORT Section 11.21).** All four tests hold; HB5 was not tested (no arm adopted).
+- **HB1:** trained 0.8B 69.8% vs frozen 2B 61.8% (McNemar 62 vs 1, Holm p = 3e-17).
+- **HB2:** trained 0.8B vs trained 4B: +0.1 points, lower bound 0.0 (bar −2).
+- **HB3:** AURC 0.141 vs 0.251 for the final step; upper bound of the difference −0.073.
+- **HB4:** 40.5% vs 3.4% chance; lower bound of the gap +30.5 points (bar 25); 200 wrong answers with a wrong on-path sentence.
+
+Code on the same graphs: 69.5%. All 232 wrong answers trace to the graph (69 with no chain, 163 wrong for code too).
+
+**D0 result (all sizes fetched by 1:52 pm; `verify_d0.json`; REPORT Section 11.20).** Exact match, directly / reasoning first / hop by hop with the gold decomposition: 0.8B 16.4 / 20.2 / 24.6%; 2B 28.2 / 36.4 / 36.4%; 4B 34.0 / 46.0 / 40.2%. Hop pointing is barely above chance (85–89% against 68–75%). D1's bar is the frozen 4B reasoning first (46.0%).
+
+**C1S result (fetched 3:15 pm; `verify_c1s.json`; REPORT Section 11.22).** The own loss at k = 1 on the 0.8B translator's F1 and F2 graphs is 0.0%, 0.2% and 0.6% for seeds 17, 2 and 3 (gold facts: 0.0%, 0.2% and 0.8%). The finding that the trained solver adds almost no errors holds across seeds.
+
+## 46. U: one translator, one step solver and one small verifier across task types (drafted December 1, 2026, 5:20 pm PST; DRAFT, not frozen; user direction of the same day)
+
+**Direction (user, December 1).**
+1. Combine the tasks that need the same decompositional framework into one dataset. Train **one** 0.8B translator and **one** 0.8B child-problem solver on all of them, with one general formal-logic verifier (code), plus a 0.8B verifier for word matching and confidence. Then measure how far the method generalizes across task types.
+2. No stronger reviewer. Simplify the review to find the threshold of what small models can verify: word matching and confidence evaluation. The verification system exists to show the user what happened and to stop early. It does not repair.
+3. The translator's output format stays the same across tasks, so one graph builder serves every task: as the deterministic layer that runs the steps, and as the visualiser of what happened at each step.
+
+**One intermediate representation (IR).** Every task is translated into the same line grammar. Each line is one typed statement tied to its source sentence. The graph builder turns the lines into a DAG of steps.
+
+| Line kind | Form | Used by |
+|---|---|---|
+| Value | `<entity> has <n> <unit>.` | MathGAP, MedCalc (`<parameter> is <value> <unit>.`) |
+| Relation | `<entity> has <n> <unit> more/fewer than <entity>.` / `<B> is <A>'s <relation>.` | MathGAP, CLUTRR |
+| Property | `<entity> is <attribute>.` | ProofWriter |
+| Rule | `If someone is <a> (and <b> …) then they are <c>.` | ProofWriter |
+| Hop | `#<k>: <question that may mention #<j>>` | MuSiQue (the question's decomposition) |
+| Question | `How many <unit> does <A> have more than <B>?` / `How is <B> related to <A>?` / `Is <entity> <attribute>?` / `#<k> answers the question.` / `Compute <calculator>.` | all |
+| None | `None` | a sentence with nothing usable |
+
+The MathGAP, CLUTRR and ProofWriter grammars already have these forms (fuzzy.py, xtasks.py, proofwriter.py). MuSiQue and MedCalc are mapped onto them. The graph builder is shared and task-agnostic:
+- nodes are entities, attributes, hops or values;
+- edges come from relation, rule and hop lines;
+- each step is one child problem with its inputs, its operation and its expected output type;
+- the merge is the step the question names.
+
+**Child problems, one format.** `Given: <input values>. Statements: <the step's lines, or paragraphs for a hop>. Find: <target>.` The answer is `Value: <target> = <value>`. Kinds:
+- arithmetic update (MathGAP);
+- relation composition (CLUTRR);
+- rule application (ProofWriter);
+- reading hop (MuSiQue, the only one code cannot execute);
+- calculator criterion (MedCalc, where a criterion needs judgement).
+
+**Verification, in tiers, to find what a small model can check** (all for transparency and early stopping; none repairs):
+- **Tier 0, code (the general formal-logic verifier):**
+  - every line parses;
+  - the graph has the required shape;
+  - formal steps are recomputed exactly (arithmetic, the composition table, rule chaining, calculator formulas).
+
+  It does not apply to reading hops.
+- **Tier 1, word matching:**
+  - names, numbers and attributes of each line occur in its source sentence;
+  - a hop's answer occurs in a cited paragraph.
+
+  Done twice: by code (string match) and by the 0.8B verifier (for paraphrase, where string match fails). The comparison shows where a small model adds anything over code.
+- **Tier 2, confidence:**
+  - the translator's and solver's own token probabilities (P), calibrated on dev;
+  - the 0.8B verifier's P(valid) for a line or a step.
+
+  Under option (b), the verifier is trained only on gold lines and steps and on code-made perturbations of them (direction flips, swapped names, wrong numbers, wrong hop answers taken from distractor paragraphs), never on model outputs. A model never reviews its own output.
+
+  The gate stops early when the weakest step's confidence is below a dev-fixed threshold. The graph shows the user which line or step was weakest.
+
+**Tasks (training splits and gold structure already on disk, licences recorded):**
+- MathGAP (phase-2 train, F0–F2 wordings);
+- CLUTRR (CC BY-NC; crowd templates, held-out wordings);
+- ProofWriter NatLang (CC BY);
+- MuSiQue-Ans (CC BY 4.0; gold decompositions);
+- MedCalc-Bench Verified (CC BY-SA; gold parameters).
+
+Each keeps its own dev and test splits. The mixture is balanced by examples per task, capped so that no task dominates.
+
+**Stages.**
+- **U0 (CPU, no GPU).**
+  - Converters from each task's gold data to the IR, and the shared graph builder.
+  - A check that the gold IR, executed by the graph builder with code for formal steps, reproduces every gold answer (100% required for the formal tasks; MuSiQue's reading hops are checked by passing the gold hop answers through).
+  - A visualiser of the graph and its steps.
+- **U1 (GPU, exploratory, dev).** Train the unified 0.8B translator and the unified 0.8B step solver on the mixture, with B0's recipe and stop rule. Compare each task's dev accuracy with its task-specific model (MathGAP T1a and B0, CLUTRR, ProofWriter, MedCalc translators). This measures whether one model generalizes across task types, or what it costs. MuSiQue is compared with D0.
+- **U2 (GPU, exploratory, dev).** Train the 0.8B verifier, then measure each tier per task: AUROC for wrong lines and steps, AURC of the gate, and pointing. The output is a table of which tier a small model can carry for which task type: the threshold the user asked for.
+- **U3 (pre-registered).** Tests per task on unseen data, written after U1 and U2.
+
+**Open choices (defaults unless the user says otherwise).**
+- (a) MedCalc is included as a translation-and-criterion task, even though most of its steps are calculator code.
+- (b) The unified translator uses the existing per-sentence prompt, with a task tag in the prompt (`Task: kinship`), so one model knows which vocabulary applies.
+- (c) The MuSiQue hop solver first gets code-filtered paragraphs (the ones that mention the hop's entity) when that keeps the supporting paragraph in at least 95% of dev hops; otherwise it gets all 20.
+
+**U0 result (December 1, 2026, 5:30 pm PST; CPU; `experiments/10-unified/`).** The one IR, the one graph builder and the one executor (`src/slm_decomposition/unified.py`) reproduce every gold answer from every task's gold data:
+
+| Task | Items (dev) | Reproduced | Line kinds | Step operations |
+|---|---|---|---|---|
+| MathGAP | 960 | 960 | quantity | anchor, update, compare |
+| CLUTRR | 900 | 900 | kinship | compose, name |
+| ProofWriter | 4,004 questions | 4,004 | property, rule | given, apply_rule, lookup |
+| MuSiQue | 500 | 500 (gold hop answers) | hop | read (model only) |
+| MedCalc | 548 | 548 | parameter | calculate |
+
+- **Format detail fixed in U0.** MedCalc parameters are written `Parameter: <name> = <JSON value>`, because parameter names contain any character, `=` included.
+- **Formal steps are recomputed by code, not copied.** Arithmetic, the CLUTRR composition table, rule closure and the calculators. This is tier 0 of the review.
+- **Reading hops** are the only steps code cannot execute. They are marked as model steps.
+- **The visualiser** (`render_graph.py`) draws any graph from the same structure. Each step box shows its operation, the fact or holder it is about, its value and its source sentence. The answer step is outlined, and model-only steps are marked.
+
+Next is U1: the training mixture in the unified prompt formats, then the unified 0.8B translator and step solver.
+
+**U1 as launched (December 1, 2026, 5:46 pm PST; before any of its outputs).**
+- **Mixtures** (`make_u1.py` → `runs/local/u1/`; all gold; each task capped at 8,000 examples by hash):
+
+  | Model | Total | quantity | kinship | rules | hops | calculator |
+  |---|---|---|---|---|---|---|
+  | Translator | 34,503 | 8,000 | 5,276 | 8,000 | 8,000 | 5,227 |
+  | Step solver | 28,603 | 7,727 (B0's mixture, unchanged) | 5,000 | 7,876 | 8,000 | – |
+
+  - The translator's prompts are each task's own translator prompt behind a task tag. MedCalc's targets become `Parameter:` lines; MuSiQue questions become hop lines.
+  - The solver's child problems share one Given / Statements / Question / Value format.
+  - Reading hops see 10 code-filtered paragraphs: 10 keep the supporting paragraph in 96.0% of dev hops (5 keep 88.8%; rule (c) of this section requires 95%). In training the supporting paragraph is always included.
+- **Training.** `configs/unified-translator.yaml` and `configs/unified-solver.yaml`: A1's LoRA recipe, one epoch, sequence limit 4,096 tokens. Checkpoints every 1,000 updates (4,313 and 3,576 updates in all).
+- **Where.** Both on the A6000 server's second GPU, one after the other, the platform every task-specific baseline was trained on.
+- **Evaluation** (next). The unified models and the task-specific baselines are evaluated on the same dev panels on one GPU type. The stop is chosen per model by the best mean dev accuracy over tasks, as B0's rule 1.
+
+## 47. Unified evaluation and selective execution
+
+The study asks whether one translator and one solver transfer across task types, then whether small checks improve selective answering. U0 reproduced 6,912 development items. MuSiQue accounted for 500 of those with gold hop answers supplied. The archived B1 run used a neural merge and its reported uncertainty treats the two renderings of each problem as separate passages. For U3, bootstrap readouts resample complete underlying problem or theory groups.
+
+- **U1.** Select translator checkpoints by macro development accuracy with the final solver fixed, then choose the solver checkpoint with the selected translator fixed. Break ties in favor of the earliest checkpoint. Compare code and learned child operations on the same panel with a code merge. The first baseline set includes the four existing task-specific translators and matched frozen MuSiQue controls. MedCalc remains parameter extraction with a code calculator.
+- **U2.** Compare final-output probability, structural validity, lexical support, own probability, self-review, independent two-seed cross-scoring, the synthetic verifier and the two-boundary ranking score on matched outputs. The optional real-error verifier replaces a capped share of synthetic pairs with labelled errors from parent-disjoint training folds at the same example count. Its mining adapters are separate from the U1 production adapters. The primary verifier retains the synthetic-only training specified in Section 46.
+- **Calibration.** Fit per-task cutoffs for empirical errors of 5%, 10% and 20% on 60% of the development groups. Read out coverage and error on the remaining groups. The two-boundary score multiplies two minima for ranking. The reported confidence intervals and observed errors are empirical. These development results guide policy selection.
+- **U3.** Record the selected method, weights, inference protocol, code, dev data and holdout in the freeze receipt. On an explicitly reserved holdout, compare early stopping with full execution at the same cutoff and with a dev-calibrated final-output baseline. Count graph failures and stops in the full-coverage denominator. Report error, coverage, pointing with labelled support, calls and token counts. Verification stops and explains. The main pipeline has no repair arm.
+
+The [feedback draft](NEXT_STEP_FEEDBACK_DRAFT.md) gives the paper framing. The [Part 10 run guide](../experiments/10-unified/README.md) lists the scripts and run specs. Whole-question SFT, a reproduction of CGRiC, intervention analysis and a second open-text dataset are follow-up comparisons.

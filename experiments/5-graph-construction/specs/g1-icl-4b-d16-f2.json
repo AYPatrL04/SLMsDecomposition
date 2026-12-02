@@ -1,0 +1,58 @@
+{
+ "run_id": "g1-icl-4b-d16-f2-1",
+ "stage": "G1",
+ "image": "base",
+ "expected_output_gb": 0.05,
+ "purpose": "Plan Section 40.1, G1 (exploratory, development panels only): the untuned 4B with T1a's eight worked examples scores every G1 candidate of D16-F2-dev",
+ "inputs": {
+  "out/units/D16-F2-dev.json.gz": "runs/local/g1-units/D16-F2-dev.json.gz"
+ },
+ "after": {
+  "1": [],
+  "2": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.graph_review",
+   "--config",
+   "configs/translate.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "none",
+   "--shots",
+   "8",
+   "--units",
+   "{out}/units/D16-F2-dev.json.gz",
+   "--output",
+   "{out}/scores",
+   "--label",
+   "icl-4b",
+   "--shard",
+   "1/2"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.graph_review",
+   "--config",
+   "configs/translate.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "none",
+   "--shots",
+   "8",
+   "--units",
+   "{out}/units/D16-F2-dev.json.gz",
+   "--output",
+   "{out}/scores",
+   "--label",
+   "icl-4b",
+   "--shard",
+   "2/2"
+  ]
+ ]
+}

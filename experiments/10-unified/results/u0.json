@@ -1,0 +1,75 @@
+{
+ "MathGAP": {
+  "items": 960,
+  "reproduced": 960,
+  "share": 1.0,
+  "errors": {},
+  "line_kinds": {
+   "quantity": 33728,
+   "none": 1088
+  },
+  "step_ops": {
+   "anchor": 1920,
+   "update": 30720,
+   "compare": 960
+  },
+  "misses": []
+ },
+ "CLUTRR": {
+  "items": 900,
+  "reproduced": 900,
+  "share": 1.0,
+  "errors": {},
+  "line_kinds": {
+   "kinship": 16200,
+   "none": 616
+  },
+  "step_ops": {
+   "compose": 8100,
+   "name": 900
+  },
+  "misses": []
+ },
+ "ProofWriter": {
+  "items": 4004,
+  "reproduced": 4004,
+  "share": 1.0,
+  "errors": {},
+  "line_kinds": {
+   "property": 42884,
+   "rule": 25272
+  },
+  "step_ops": {
+   "given": 4424,
+   "lookup": 4004,
+   "apply_rule": 3265
+  },
+  "misses": []
+ },
+ "MuSiQue": {
+  "items": 500,
+  "reproduced": 500,
+  "share": 1.0,
+  "errors": {},
+  "line_kinds": {
+   "hop": 1324
+  },
+  "step_ops": {
+   "read": 1324
+  },
+  "misses": []
+ },
+ "MedCalc": {
+  "items": 548,
+  "reproduced": 548,
+  "share": 1.0,
+  "errors": {},
+  "line_kinds": {
+   "parameter": 2763
+  },
+  "step_ops": {
+   "calculate": 548
+  },
+  "misses": []
+ }
+}

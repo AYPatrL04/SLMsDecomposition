@@ -1,0 +1,71 @@
+{
+ "run_id": "c1v-08b-1",
+ "stage": "C1-dev",
+ "image": "base",
+ "expected_output_gb": 0.15000000000000002,
+ "purpose": "Plan Section 41, C1-dev (exploratory, development panels only): V100 check: the trained 0.8B step solver (update 800) on D16-F1 and D16-F2 graphs from the 0.8B translator and D16-F2 from gold; the same-GPU partner of c1v-4b-1 and a reproduction of c1-08b-1",
+ "inputs": {
+  "out/weights/0.8b-T.pt": "runs/a6000/sb-b0-0.8b-T-2/out/0.8b-T/checkpoint-800.pt",
+  "out/inputs/0.8b/D16-F1-dev.inputs.json.gz": "runs/local/c1-inputs/0.8b/D16-F1-dev.inputs.json.gz",
+  "out/inputs/0.8b/D16-F2-dev.inputs.json.gz": "runs/local/c1-inputs/0.8b/D16-F2-dev.inputs.json.gz",
+  "out/inputs/gold/D16-F2-dev.inputs.json.gz": "runs/local/c1-inputs/gold/D16-F2-dev.inputs.json.gz"
+ },
+ "after": {
+  "1": [],
+  "2": [],
+  "3": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "0.8b",
+   "--weights",
+   "{out}/weights/0.8b-T.pt",
+   "--inputs",
+   "{out}/inputs/0.8b/D16-F1-dev.inputs.json.gz",
+   "--output",
+   "{out}/0.8b/D16-F1-dev",
+   "--arms",
+   "step1",
+   "step2",
+   "step4"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "0.8b",
+   "--weights",
+   "{out}/weights/0.8b-T.pt",
+   "--inputs",
+   "{out}/inputs/0.8b/D16-F2-dev.inputs.json.gz",
+   "--output",
+   "{out}/0.8b/D16-F2-dev",
+   "--arms",
+   "step1",
+   "step2",
+   "step4"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.stepsolve",
+   "--model",
+   "0.8b",
+   "--weights",
+   "{out}/weights/0.8b-T.pt",
+   "--inputs",
+   "{out}/inputs/gold/D16-F2-dev.inputs.json.gz",
+   "--output",
+   "{out}/gold/D16-F2-dev",
+   "--arms",
+   "step1",
+   "step2",
+   "step4"
+  ]
+ ]
+}

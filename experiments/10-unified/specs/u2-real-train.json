@@ -1,0 +1,111 @@
+{
+ "run_id": "u2-real-train-1",
+ "stage": "U2",
+ "image": "kernels",
+ "purpose": "Train mining-only adapters on parent-disjoint folds and build a count-matched real-error verifier.",
+ "expected_output_gb": 0.5,
+ "inputs": {
+  "out/mix/translator.json.gz": "runs/local/u1/translator.json.gz",
+  "out/mix/solver.json.gz": "runs/local/u1/solver.json.gz"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/make_u2.py",
+   "fold",
+   "--source",
+   "{out}/mix/translator.json.gz",
+   "--output",
+   "{out}/fold-translator"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--model",
+   "0.8b",
+   "--config",
+   "{out}/fold-translator/config.yaml",
+   "--data",
+   "{out}/fold-translator/examples.json.gz",
+   "--output",
+   "{out}/fold-translator/adapter"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/make_u2.py",
+   "mine",
+   "--fold",
+   "{out}/fold-translator",
+   "--adapter",
+   "{out}/fold-translator/adapter/adapter.pt",
+   "--boundary",
+   "translation",
+   "--output",
+   "{out}/mined-translator.json"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/make_u2.py",
+   "fold",
+   "--source",
+   "{out}/mix/solver.json.gz",
+   "--output",
+   "{out}/fold-solver"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--model",
+   "0.8b",
+   "--config",
+   "{out}/fold-solver/config.yaml",
+   "--data",
+   "{out}/fold-solver/examples.json.gz",
+   "--output",
+   "{out}/fold-solver/adapter"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/make_u2.py",
+   "mine",
+   "--fold",
+   "{out}/fold-solver",
+   "--adapter",
+   "{out}/fold-solver/adapter/adapter.pt",
+   "--boundary",
+   "execution",
+   "--output",
+   "{out}/mined-solver.json"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/make_u2.py",
+   "mixture",
+   "--translator",
+   "{out}/mix/translator.json.gz",
+   "--solver",
+   "{out}/mix/solver.json.gz",
+   "--output",
+   "{out}/verifiers",
+   "--mined",
+   "{out}/mined-translator.json",
+   "--mined",
+   "{out}/mined-solver.json"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--model",
+   "0.8b",
+   "--config",
+   "{out}/verifiers/v-real/config.yaml",
+   "--data",
+   "{out}/verifiers/v-real/examples.json.gz",
+   "--output",
+   "{out}/v-real"
+  ]
+ ]
+}

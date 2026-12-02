@@ -14,7 +14,7 @@ A one-page summary of the findings is in [docs/SUMMARY.md](docs/SUMMARY.md); the
 | `src/slm_decomposition/` | All model, training, inference, translation, verification and scoring code, shared by every part |
 | `configs/` | Model, training and decoding settings per task |
 | [`data/`](data/README.md) | Every panel and test set, built deterministically, with manifests and checksums |
-| `tests/` | `python -m pytest -q` (98 tests, CPU only) |
+| `tests/` | `python -m pytest -q` (104 tests, CPU only) |
 | `runs/` | Run outputs (not in Git): `runs/a6000/`, `runs/v100/` by the GPU type a run used, `runs/local/` for local runs |
 
 ## The parts
@@ -26,6 +26,12 @@ A one-page summary of the findings is in [docs/SUMMARY.md](docs/SUMMARY.md); the
 | [2. Fuzzy-text translation](experiments/2-fuzzy-text/README.md) | Model size needed to translate loosely worded sentences | T1a complete |
 | [3. Translation layer](experiments/3-translation/README.md) | Small translators, checked choice among samples, rules first, confidence and pointing at errors, on CLUTRR, ProofWriter and MedCalc | Complete |
 | [4. Step solving](experiments/4-step-solving/README.md) | A small trained model does the solving steps, and each step is checked | In progress |
+| [5. Graph construction](experiments/5-graph-construction/README.md) | Whether the graph built by code from translated facts is right, and which of its errors a review catches | G0 and G1 done |
+| [6. Solving built graphs](experiments/6-solve-built-graphs/README.md) | The trained step solver on graphs that code builds from translated facts (C1-dev) | Done |
+| [7. Re-translation](experiments/7-retranslation/README.md) | Re-translating the sentences the translators disagree on (TR) | TR1 done |
+| [8. B1 on translated graphs](experiments/8-b1-translated/README.md) | The step solver's pre-registered test, end to end, on fresh panels | Done: all four tests hold |
+| [9. MuSiQue (Stage D)](experiments/9-musique/README.md) | A task whose steps code cannot express: multi-hop reading comprehension | D0 pilot done |
+| [10. Unified across tasks](experiments/10-unified/README.md) | One IR, graph builder and executor, with shared translator, solver and verification | U0 and U1 training done |
 
 ## Getting started
 

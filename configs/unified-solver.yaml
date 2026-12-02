@@ -1,0 +1,36 @@
+# Plan Section 46 (U1): the unified translator and the unified step solver, each trained from a prebuilt mixture
+# of gold examples of every task (experiments/10-unified/analysis/make_u1.py). LoRA settings copy A1's recipe
+# (configs/translate.yaml, configs/stepsolve.yaml); the sequence limit is raised for MedCalc notes and the
+# reading hops' ten paragraphs. This file trains the step solver; configs/unified-translator.yaml the translator.
+model:
+  checkpoint: Qwen/Qwen3.5-4B
+  revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  device: auto
+  dtype: auto
+  attn_implementation: sdpa
+  local_files_only: false
+
+models:
+  0.8b: {checkpoint: Qwen/Qwen3.5-0.8B, revision: 2fc06364715b967f1860aea9cf38778875588b17}
+  2b: {checkpoint: Qwen/Qwen3.5-2B, revision: 15852e8c16360a2fea060d615a32b45270f8a8fc}
+  4b: {checkpoint: Qwen/Qwen3.5-4B, revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a}
+
+data:
+  train: ../runs/local/u1/solver.json.gz
+
+training:
+  roles: [examples]
+  seed: 17
+  epochs: 1
+  parents: 28603                   # examples in the solver mixture (checked)
+  rank: 16
+  alpha: 32
+  targets: [q_proj, k_proj, v_proj, o_proj]
+  learning_rate: 0.00006
+  final_lr_fraction: 0.25
+  warmup_updates: 12
+  weight_decay: 0.01
+  accumulation: 8
+  max_grad_norm: 1.0
+  max_sequence_tokens: 4096
+  gradient_checkpointing: true

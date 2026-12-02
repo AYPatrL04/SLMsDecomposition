@@ -1,6 +1,6 @@
 # Component Ladder: Results Report (P1–P5)
 
-*Status on November 30, 2026, 12:55 pm PST for the translation phase (Section 11; what is running now is in Section 11.12). The ladder sections are as of November 25, 2026, 21:30. Phases P1–P5 are complete. Section 7 reports the P5 confirmation: Holm-corrected tests for seeds 17, 2 and 3 on D8 and D16, and seed 17 on the descriptive D32, U16a and U16b panels. Two related bugs in how chunk traces are read were found and fixed on November 25 (Section 7.7). They handicapped the feedback merger in L1, L1p and Flat, and affect how H3b, H5 and H6 should be read. The frozen results are reported as run. Exploratory re-runs with the fixes (L1 and L1m on D8; L1, L1p and Flat on D16) are complete and reported next to the frozen results (Section 7.7). Every other ladder number comes from **development panels**. These panels were used to choose settings, so they are not confirmatory evidence. Panels have 64–128 questions, so one question is worth 0.8–1.6 points. Section 11 (added November 28) reports two later translation-phase studies: more samples for the V3 verifier on CLUTRR (V6), and the same recipe on a second task, ProofWriter. Section 11.1 adds a second, clearer test of 8 against 4 samples on CLUTRR's released test, and a third on the release's generalisation stories (A6000 server), where 16 samples beat 4. Section 11.7 describes where the 0.8B translator's errors fall on both tasks, and how often the pipeline's least confident sentence points at the error. Section 11.8 measures what each signal of the score is worth. Section 11.9 reports two pre-registered tests on fresh stories: rules first with a neural fallback (94.4%, against 87.6% for the neural pipeline alone), and ranking with both translators' probability. Section 11.2 adds the ProofWriter translators trained longer (the 4B rises from 94.8% to 96.9% and leads on three training seeds) and the pipeline with that 4B, where only both translators' probability adds anything. Section 11.6 shows that V3's and V4's CLUTRR gains hold for translators trained with two more seeds, and that the CLUTRR 4B trained on its full schedule lifts N4 to 91.9–93.3% on test3. Section 11.8 adds both-translator rows to the ledger: they halve the General-only gap. Section 11.10 tests the full-schedule CLUTRR 4B on a fifth fresh set with three training seeds: it lifts the neural pipeline on every seed, by 2.5–5.4 points to 92.1–92.6%, and the rules-first hybrid only slightly (+0.4 to +0.9 points, significant for two seeds of three; 94.8–95.5%). Section 11.12 lists the studies of November 28–30. Section 11.13 reports MedCalc reliability (MA, pre-registered): neither test holds. Section 11.14 reports what the first step-solving readiness runs (B0) found: a gap in the training data, the fix, and the rerun's trained 0.8B, which reaches 100%, 100% and 98.4% on dev at steps of 1, 2 and 4 updates, the rerun's 0.8B trained in full (60–62%), and SBD, a difficulty probe running on the V100 cluster. Section 11.15 reads the evidence so far as a design: which parts of a translate–graph–solve–check–merge–gate framework need a model, which need code, and the smallest neural setup that has given reliable results. Section 11.16 reports R1 and R2 on fresh set 6 (pre-registered): all four tests hold.*
+*Status on December 1, 2026, 3:50 pm PST for the translation phase (Section 11; what is running now is in Section 11.12). The ladder sections are as of November 25, 2026, 21:30. Phases P1–P5 are complete. Section 7 reports the P5 confirmation: Holm-corrected tests for seeds 17, 2 and 3 on D8 and D16, and seed 17 on the descriptive D32, U16a and U16b panels. Two related bugs in how chunk traces are read were found and fixed on November 25 (Section 7.7). They handicapped the feedback merger in L1, L1p and Flat, and affect how H3b, H5 and H6 should be read. The frozen results are reported as run. Exploratory re-runs with the fixes (L1 and L1m on D8; L1, L1p and Flat on D16) are complete and reported next to the frozen results (Section 7.7). Every other ladder number comes from **development panels**. These panels were used to choose settings, so they are not confirmatory evidence. Panels have 64–128 questions, so one question is worth 0.8–1.6 points. Section 11 (added November 28) reports two later translation-phase studies: more samples for the V3 verifier on CLUTRR (V6), and the same recipe on a second task, ProofWriter. Section 11.1 adds a second, clearer test of 8 against 4 samples on CLUTRR's released test, and a third on the release's generalisation stories (A6000 server), where 16 samples beat 4. Section 11.7 describes where the 0.8B translator's errors fall on both tasks, and how often the pipeline's least confident sentence points at the error. Section 11.8 measures what each signal of the score is worth. Section 11.9 reports two pre-registered tests on fresh stories: rules first with a neural fallback (94.4%, against 87.6% for the neural pipeline alone), and ranking with both translators' probability. Section 11.2 adds the ProofWriter translators trained longer (the 4B rises from 94.8% to 96.9% and leads on three training seeds) and the pipeline with that 4B, where only both translators' probability adds anything. Section 11.6 shows that V3's and V4's CLUTRR gains hold for translators trained with two more seeds, and that the CLUTRR 4B trained on its full schedule lifts N4 to 91.9–93.3% on test3. Section 11.8 adds both-translator rows to the ledger: they halve the General-only gap. Section 11.10 tests the full-schedule CLUTRR 4B on a fifth fresh set with three training seeds: it lifts the neural pipeline on every seed, by 2.5–5.4 points to 92.1–92.6%, and the rules-first hybrid only slightly (+0.4 to +0.9 points, significant for two seeds of three; 94.8–95.5%). Section 11.12 lists the studies of November 28–30. Section 11.13 reports MedCalc reliability (MA, pre-registered): neither test holds. Section 11.14 reports what the first step-solving readiness runs (B0) found: a gap in the training data, the fix, and the rerun's trained 0.8B, which reaches 100%, 100% and 98.4% on dev at steps of 1, 2 and 4 updates, the rerun's 0.8B trained in full (60–62%), the rerun's 2B LoRA (100%, 100% and 99.2% at its chosen stop), the rerun's 2B frozen (84.4% at one update per call, the frozen bar under the dev rule), the rerun's 4B LoRA (100%, 100% and 99.2%) and 4B frozen (8.6% at one update per call, through a format slip, and 70.3% at two), and three probes on the V100 cluster: SBD (harder panels of the same kind leave the trained 0.8B near the ceiling) SBD2 (where solvers do make errors, the weakest step's probability ranks answers far better than the final step alone), and SBD3 (the same probes with the trained 2B: also at the ceiling, and the same ranking pattern). Section 11.15 reads the evidence so far as a design: which parts of a translate–graph–solve–check–merge–gate framework need a model, which need code, and the smallest neural setup that has given reliable results. Section 11.16 reports R1 and R2 on fresh set 6 (pre-registered): all four tests hold. Section 11.21 reports B1 on translated graphs (pre-registered, 768 fresh passages): all four tests hold. The trained 0.8B step solver beats the frozen 2B (69.8% vs 61.8%) and matches the trained 4B (69.7%); ranking by weakest step × weakest sentence beats the final step (AURC 0.141 vs 0.251); the weakest sentence points at a mistranslated one in 40.5% of wrong answers (3.4% by chance). Section 11.20 reports D0 on MuSiQue and Section 11.22 the seed check. Section 11.18 reports C1-dev: on graphs built from translations, the trained step solver adds no errors at one update per call (83.8% against code's 83.6% on the same graphs), the frozen 2B falls to 74.1%, and ranking by the weakest step and weakest sentence together gives the lowest ranking error. Section 11.17 reports G0 and G1: the graph built from translated facts, and its neuro-symbolic review (code checks catch every structural error; other translators' probabilities find the flipped comparisons, and repair helps the 2B and 4B translators but not the 0.8B).*
 
 For the design, see the [experiment plan](LEARNED_PIPELINE_EXPERIMENT_PLAN.md); for the frozen tests, see the [analysis specification](../experiments/1-ladder/LADDER_ANALYSIS_SPEC.md).
 
@@ -1476,9 +1476,9 @@ python experiments/3-translation/analysis/diagnose_pw_n4.py --dir test=RUNS/p1-t
     --dir test=RUNS/p1-score-1/out/test --output experiments/3-translation/results/diagnose_pw_n4.json
 ```
 
-### 11.12 Where things stand (November 30, 2026, 12:55 pm PST)
+### 11.12 Where things stand (December 1, 2026, 3:50 pm PST)
 
-Twelve studies have finished since the evening of November 28 (the latest, R1 and R2 on fresh set 6, at noon on November 30; Section 11.16), and two are running: the step-solving readiness stage B0 (A6000 server, first GPU), which restarted at 7 am after its first runs exposed a gap in the training data (Section 11.14), and SBD, a difficulty probe for B0's trained 0.8B (V100 cluster). Each was written into the plan before its results existed; the pre-registered ones fixed their tests in advance.
+Twenty-one studies have finished since the evening of November 28, and none is running. The latest are C1-dev (Section 11.18), TR1 (Section 11.19), D0 on MuSiQue (Section 11.20), B1 on translated graphs, pre-registered, where all four tests hold (Section 11.21), and C1S (Section 11.22). The last two were G1, the neural half of the review of graphs built from translated facts (V100 cluster, all ten jobs fetched by 10:09 pm on November 30; Section 11.17), and the step-solving readiness stage B0 (A6000 server, first GPU; its last run fetched at 1:00 am on December 1; Section 11.14), which restarted at 7 am on November 30 after its first runs exposed a gap in the training data. Each was written into the plan before its results existed; the pre-registered ones fixed their tests in advance.
 
 | Study | Plan section | Kind | Status | Results expected (PST) | What it decides |
 |---|---|---|---|---|---|
@@ -1494,8 +1494,14 @@ Twelve studies have finished since the evening of November 28 (the latest, R1 an
 | F5 with training seeds 2 and 3 | 36.1 | Pre-registered | **Done** (4:06 and 5:21 pm): HF1, HF2 and HF3 hold for both seeds. Over three seeds HF1 and HF3 are robust; HF2 is not (it failed for seed 17); Section 11.10 | – | Whether HF1–HF3 hold for all three training seeds |
 | R1 and R2 on fresh set 6: answers with a checked derivation, and sampling only where unsure | 37 | Pre-registered | **Done** (12:02 pm, November 30; the test scoring job started at 10:58 am, hours early, after its limit was cut to 1 hour 15 minutes): HR1, HR2, HR3 and HR4 all hold. The least confident path sentence is the wrong one in 60% of N8u's wrong answers (14% by chance); one fix repairs 55%; the cascade is within 0.1 point of N16u (92.6% vs 92.7%) at 23% of the generations, and within 0.2 with rules first (94.9% vs 95.1%) at 26%; Section 11.16 | – | Whether the derivation points at the wrong sentence (HR1) and one fix repairs at least 35% of wrong answers (HR2); whether sampling only where unsure matches sampling everywhere at under half the cost (HR3, HR4) |
 | MedCalc reliability: a pool of samples, a ranking signal and abstention (MA) | 38 | Pre-registered | **Done** (dev 10:40 pm, test 2:34 am): HM1 and HM2 do not hold. MA\* (the pool ranked by S×Lb, chosen on dev) 77.8% vs C4 78.5% (47 vs 55 items, p = 0.49); AURC 0.066 vs 0.063; Section 11.13 | – | Whether a pool of samples beats the greedy pair's 78.5% (HM1), and whether its score tells when to stop better than the translators' own confidence (HM2), on text that rules cannot cover |
-| A small model solves step by step, and each step is checked (SB, Stage B0) | 39 (draft) | Development only | **Rerunning** (first runs from 11:04 pm; halted at 6:45 am after four of seven; all seven restarted at 7 am with a fixed training mixture, on the A6000 server's first GPU): Qwen3.5 0.8B, 2B and 4B, frozen with worked examples and trained (LoRA for each size, all weights for the 0.8B), on dev at steps of 1, 2 and 4 updates. The first runs found that every training answer was positive; with the fix, the rerun's 0.8B LoRA (done 9:15 am) answers 100%, 100% and 98.4% at k = 1, 2, 4 at its chosen stop (update 800). The rerun's 0.8B trained in full (done 11:13 am) reaches only 60.2%, 60.9% and 62.5% at its chosen stop (the final weights), still rising. The 0.8B frozen (done 12:39 pm) answers 1.6% of D16-dev at every k. At 12:48 pm the 2B LoRA was training; Section 11.14 | 2B LoRA about 3 pm, 2B frozen about 5–5:30 pm, 4B LoRA about 10 pm, 4B frozen about 1:30 am Tuesday (10:30 pm–4 am; the 4B runs are not yet timed) | Readiness (at least 95% of step outputs parse), each trained solver's checkpoint, and the dev choices (step size, the frozen bar, the step signal) before Section 39 is frozen and its test panels are built |
-| How the trained 0.8B holds up on harder chains (SBD) | 39 (exploratory note) | Exploratory, development only | **Running** (four jobs submitted at 10:23 am, one V100 and a 75-minute limit each; all four started between 12:32 and 12:41 pm, about seven hours ahead of the prediction): the rerun's 0.8B LoRA at update 800 on D16-dev and D16n-dev (new names), D32-dev (32 updates per chain), U16a-dev and U16b-dev (unequal chains), and D32-dev at k = 4 with the extra step checks; Section 11.14 | About 1:30–1:45 pm | How hard B1's test panels must be to leave errors for HS2 and HS3, and whether the step checks find errors once errors exist |
+| A small model solves step by step, and each step is checked (SB, Stage B0) | 39 (draft) | Development only | **Done** (first runs from 11:04 pm; halted at 6:45 am after four of seven; all seven rerun from 7 am with a fixed training mixture on the A6000 server's first GPU, the last fetched at 1:00 am on December 1). Qwen3.5 0.8B, 2B and 4B, frozen with worked examples and trained, on dev at steps of 1, 2 and 4 updates. Trained with LoRA, every size is at the ceiling at its chosen stop: 0.8B 100%, 100%, 98.4% (update 800); 2B 100%, 100%, 99.2% (update 900); 4B 100%, 100%, 99.2% (update 800). The 0.8B trained in full reaches 60.2–62.5%. Frozen: 0.8B 1.6% at every k; 2B 84.4%, 2.3%, 9.4%; 4B 8.6%, 70.3%, 46.1%. The dev rule picks the frozen 2B at k = 1 (84.4%) as the bar for B1; Section 11.14 | – | Readiness (at least 95% of step outputs parse), each trained solver's checkpoint, and the dev choices (step size, the frozen bar, the step signal) before Section 39 is frozen and its test panels are built |
+| How the trained 0.8B and 2B hold up on harder chains (SBD, SBD3), and whether the step checks rank answers where there are errors (SBD2, SBD3) | 39 (exploratory notes) | Exploratory, development only | **Done** (SBD: four jobs, fetched 12:53 pm–1:09 pm; SBD2: four jobs, run from about 2:27 to 3:04 pm; SBD3: six jobs, fetched 6:32–6:58 pm; all on the V100 cluster). SBD and SBD3: the trained 0.8B and 2B stay at 93.8–100% on 32-update, unequal and new-name chains. SBD2 and SBD3: on solvers that err (earlier checkpoints, the full fine-tune), the weakest step's probability cuts the ranking error (AURC) of the final step alone by 27–82%; the code check does best; the model's own review is near random for the 0.8B and better than random but never best for the 2B. The V100 cluster gives the A6000's answers on 93–100% of questions; Section 11.14 | – | How hard B1's test panels must be to leave errors for HS2 and HS3, and which step signal dev rule 4 is likely to pick |
+| The graph built from translated facts, and its review (G0, G1) | 40, 40.1 | Exploratory, development only | **Done.** G0 (CPU, 4:34 pm): code checks catch all 98 structural errors in graphs built from T1a's translations, with 1 false alarm in 1,105 correct graphs, but only 10 of 715 value errors, nearly all one comparison's direction flipped. G1 (V100 cluster, ten jobs, fetched 7:45–10:09 pm): the other translators' probability separates wrong comparison sentences from right ones with AUROC 0.95–0.99 and points at the wrong sentence in 50–90% of wrong graphs (5–6% by chance). Repair when both other translators prefer the flip raises the 2B from 52.8% to 60.5% and the 4B from 45.0% to 63.0%, but lowers the 0.8B (the best translator, 75.5%); Section 11.17 | – | Whether the graph's values can be reviewed neuro-symbolically well enough to start C1 |
+| The step solver on graphs built from translated facts (C1-dev) | 41 | Exploratory, development only | **Done** (A6000 server, both GPUs, 1:31–8:57 am; two checks on the V100 cluster). At one update per call the trained 0.8B and 2B solvers add no errors: on the 0.8B translator's graphs they score 83.8%, against 83.6% for code on the same graphs (100% on gold facts). The frozen 2B scores 74.1% (87.8% on gold facts). Ranking by P × P\_other gives AURC 0.093 against 0.244 at random on F1 and F2; Section 11.18 | – | How much is lost when the graph is built from translation instead of supplied, whether the solver adds its own errors, and whether the weakest step or sentence points at the cause |
+| Re-translating the sentences the translators disagree on (TR1) | 42 | Exploratory, development only | **Done** (A6000 server, second GPU, 9:30–11:45 am). The best chooser, the 0.8B's own probability, gains 1.1 points (75.5% to 76.6%); choosers that include the 2B and 4B fall to 50–60%. Not adopted under B1's rule; Section 11.19 | – | Whether re-translation repairs the flipped comparisons before B1 |
+| B1 on translated graphs: the step solver's test on fresh panels | 43 | Pre-registered | **Done** (A6000 server, second GPU, 11:55 am–3:49 pm): all four tests hold. Trained 0.8B 69.8% vs frozen 2B 61.8% (HB1) and trained 4B 69.7% (HB2); AURC 0.141 vs 0.251 for the final step (HB3); pointing 40.5% vs 3.4% (HB4); Section 11.21 | – | HB1–HB4 |
+| D0: frozen models on MuSiQue multi-hop questions | 44 | Exploratory, development only | **Done** (V100 cluster, by 1:52 pm): exact match directly / reasoning first / hop by hop: 0.8B 16.4 / 20.2 / 24.6%, 2B 28.2 / 36.4 / 36.4%, 4B 34.0 / 46.0 / 40.2%; Section 11.20 | – | The headroom of hop-by-hop answering, and whether the weakest hop points at errors where no code check exists |
+| C1S: the step solver's training seeds | 45 | Exploratory, development only | **Done** (V100 cluster, 1:00–3:15 pm): own loss at k = 1 of 0.0%, 0.2% and 0.6–0.8% for seeds 17, 2 and 3; Section 11.22 | – | Whether the trained solver adds no errors for seeds 2 and 3 too |
 
 **How results arrive.** A script on the Mac checks the servers every 5 minutes, fetches each finished run with verification, runs its analysis where one exists and removes the server copy. The analyses write `verify_scaling_a6000.json` (Section 11.1), `verify_hybrid_test4.json` and `verify_cross_test4.json` (Section 11.9), `verify_long_pw.json` and `verify_long_l4.json` (Sections 11.2 and 11.6). SBD's analysis, `verify_sbd.py`, was checked on the A6000 copy of D16-dev (it reproduces 100%, 100% and 98.4%) and writes `verify_sbd.json`. The PW2, PWS and VXE analyses were written after those runs were fetched, and checked on earlier data first: `verify_pw2_a6000.json`, `verify_long_pws.json` (Section 11.2) and `r0_ledger_cross.json` (Section 11.8). F5's analysis was written and checked on test4 before its runs started, and writes `verify_f5_test5.json` (Section 11.10) and, for seeds 2 and 3, `verify_f5_test5_seed2.json` and `verify_f5_test5_seed3.json`.
 
@@ -1583,18 +1589,122 @@ B0 is the readiness stage before Section 39's test: on the ladder's dev panels (
 
   The fix helps here too (from about 22% to 61%), and the signs are now balanced (at k = 1: 23 positive, 29 zero and 25 negative questions right), so the shortfall is no longer the sign. It is arithmetic late in the chain: at k = 1, 97.9% of steps are right given the value carried in, but small slips accumulate, so 77% of chains end on the right amount, and in 41 of the 51 wrong answers the first wrong step is at position 10–16 of 16. Accuracy was still rising at the last checkpoint, so this run is probably undertrained at this learning rate rather than at a ceiling. Trained in full on the same data and schedule, the 0.8B is far behind LoRA (61% against 99.5%); this argues for LoRA in B1 and against fine-tuning the 2B in full (still an open decision).
 - **The rerun's 0.8B frozen** (three worked examples showing both signs; done 12:39 pm): 1.6% of D16-dev answers right at k = 1, 2 and 4, and 5.5%, 3.9% and 1.6% on D8-dev. It follows the format, and at k = 1 gets 78% of steps right given the value carried in, but only 8% of chains end on the right amount. Its whole-question arms are no better (direct answer 1.6%, 4-sample vote 1.6%, worked solution 2.3%, program 0.8%, with 30% of programs not running). The frozen bar for B1 will come from the 2B or 4B.
-- **SBD: a difficulty probe on the V100 cluster (running since 12:32–12:41 pm; exploratory, development only).** Because the trained 0.8B leaves almost no errors on D16-dev, four one-hour jobs test the same weights (the rerun's LoRA at update 800) on harder dev panels before B1's panels are designed. Each job uses one V100 with a 75-minute limit; the probe was written into plan Section 39 at 10:25 am, before any of its data existed, and has no test or decision rule.
+- **The rerun's 2B LoRA** (fetched 3:04 pm; D16-dev, question accuracy):
 
-| Job | Panels (questions) | What it shows | Started |
+| Update | k = 1 | k = 2 | k = 4 | Mean over k (rule 1) |
+|---|---|---|---|---|
+| 100 | 96.1% | 95.3% | 85.9% | 92.4% |
+| 200 | 99.2% | 99.2% | 96.1% | 98.2% |
+| 300 | 100% | 100% | 90.6% | 96.9% |
+| 400 | 100% | 100% | 95.3% | 98.4% |
+| 500 | 100% | 100% | 93.0% | 97.7% |
+| 600 | 100% | 99.2% | 83.6% | 94.3% |
+| 700 | 100% | 99.2% | 99.2% | 99.5% |
+| 800 | 100% | 99.2% | 96.9% | 98.7% |
+| **900 (chosen)** | **100%** | **100%** | **99.2%** | **99.7%** |
+| final (966) | 99.2% | 100% | 99.2% | 99.5% |
+| *0.8B LoRA, update 800 (chosen)* | *100%* | *100%* | *98.4%* | *99.5%* |
+
+  Rule 1 picks update 900. The 2B learns faster than the 0.8B (a mean of 92.4% at update 100, against 67.4%), and it answers negative questions from the first checkpoint (39 of 43 at k = 1), but four updates per call swing between checkpoints (83.6–99.2% from update 300 on). At the chosen stops the two sizes cannot be told apart on this panel: 383 of 384 question-and-k cases right for the 2B and 382 for the 0.8B. This is the ceiling problem again, now for HS2 (0.8B against the 4B).
+- **The rerun's 2B frozen** (three worked examples showing both signs; done 5:15 pm; question accuracy):
+
+| Arm | D16-dev | D8-dev |
+|---|---|---|
+| Step by step, k = 1 | **84.4%** | 94.5% |
+| Step by step, k = 2 | 2.3% | 14.8% |
+| Step by step, k = 4 | 9.4% | 32.0% |
+| Worked solution | 4.7% | 14.1% |
+| Direct answer | 2.3% | 6.2% |
+| Vote of 4 samples | 2.3% | 6.2% |
+| Program | 0.8% | 0.0% |
+
+  Frozen, the 2B solves one update per call well (the frozen 0.8B got 1.6%), but collapses when asked for two or four at once and on every whole-question arm. At k = 1 its misses are mostly negative answers: 43 of 43 positive, 41 of 42 zero, 24 of 43 negative, the same sign weakness the trained models had before the training fix. The 4B frozen did not beat it (below), so under dev rule 3 the frozen bar for B1 is the 2B at k = 1, 84.4% on D16-dev, and HS1 (trained 0.8B vs the frozen bar) is a real comparison rather than a formality.
+- **The rerun's 4B LoRA** (fetched 8:48 pm; D16-dev, question accuracy):
+
+| Update | k = 1 | k = 2 | k = 4 | Mean over k (rule 1) |
+|---|---|---|---|---|
+| 100 | 100% | 100% | 86.7% | 95.6% |
+| 200 | 100% | 100% | 93.8% | 97.9% |
+| 300 | 100% | 99.2% | 97.7% | 99.0% |
+| 400 | 100% | 100% | 95.3% | 98.4% |
+| 500 | 100% | 100% | 94.5% | 98.2% |
+| 600 | 100% | 99.2% | 96.9% | 98.7% |
+| 700 | 100% | 100% | 97.7% | 99.2% |
+| **800 (chosen)** | **100%** | **100%** | **99.2%** | **99.7%** |
+| 900 | 100% | 100% | 98.4% | 99.5% |
+| final (966) | 100% | 100% | 99.2% | 99.7% |
+
+  Rule 1 picks update 800 (it ties the final weights; ties go to the earlier checkpoint). The 4B solves one and two updates per call from the first checkpoint, and answers every negative question at k = 1 and 2 from update 100. At the chosen stops the three sizes are indistinguishable on this panel (382, 383 and 383 of 384 question-and-k cases right for the 0.8B, 2B and 4B), so HS2 (0.8B against the 4B) needs harder panels.
+- **The rerun's 4B frozen** (three worked examples showing both signs; fetched 1:00 am on December 1; question accuracy):
+
+| Arm | D16-dev | D8-dev | 2B frozen, D16-dev |
 |---|---|---|---|
-| `sbd-anchor-1` | D16-dev (128), D16n-dev (64, names not seen in training) | Whether the V100 cluster reproduces the A6000 answers, and whether new names hurt | 12:32 pm |
-| `sbd-d32-1` | D32-dev (64; 32 updates per chain) | Whether chains twice as long break it | 12:38 pm |
-| `sbd-unequal-1` | U16a-dev, U16b-dev (64 each; chains of 4 + 12 and 2 + 14 updates) | Whether unequal chains break it | 12:39 pm |
-| `sbd-signals-1` | D32-dev at k = 4, with a second sample and the model's own review of each step as well as its probability and the code checks | Whether the step checks rank answers once there are errors to rank (a preview of HS3) | 12:41 pm |
+| Step by step, k = 1 | 8.6% | 25.8% | 84.4% |
+| Step by step, k = 2 | **70.3%** | **85.9%** | 2.3% |
+| Step by step, k = 4 | 46.1% | 78.1% | 9.4% |
+| Worked solution | 22.7% | 48.4% | 4.7% |
+| Direct answer | 0.8% | 6.2% | 2.3% |
+| Vote of 4 samples | 3.1% | 14.1% | 2.3% |
+| Program | 1.6% | 0.8% | 0.8% |
 
-  The readout (`verify_sbd.py`) gives, per panel and k, accuracy by answer sign, the share of steps and chains right, where the first wrong step falls, and how well each signal ranks answers (AURC of the weakest step against the final step alone). It was checked on the A6000 copy of D16-dev, where it reproduces 100%, 100% and 98.4%. All four started hours ahead of their predicted times and should finish about 1:30–1:45 pm.
-- **What reruns.** All seven B0 runs (0.8B, 2B and 4B, each trained with LoRA and frozen, plus the 0.8B trained in full) restarted at 7 am on the A6000 server's first GPU, one after another, and should finish about 1 am on December 1. The first runs are kept as the record of the gap and feed no decision; the 2B LoRA run of the first round finished just after the halt and is kept for the same reason.
-- **Already clear.** Trained step by step, the 0.8B gets essentially every chain step right on 16-update chains, so the remaining question is the final comparison and whether the step checks predict the rest. The frozen 0.8B scores about 1%, so the frozen bar (the best frozen arm on dev) will most likely come from the 2B or 4B frozen runs, which have not run yet.
+  The 4B is the opposite of the 2B: weak at one update per call, best at two. The k = 1 failure is a format slip, not arithmetic. In 105 of its 117 wrong D16-dev answers, the first wrong step computes the new amount correctly (`S1: Sophia = John 4 + 51 = 55`) and then writes the `Value:` line for the person carried in (`Value: John = 51`), so the chain stops moving. At k = 2 and 4 this slip almost never happens (1 answer each), and the misses are wrong values (19 and 51) or a wrong merge (18 and 17). Dev rule 3 takes the frozen arm with the highest D16-dev accuracy, so F\* is the 2B at k = 1 (84.4%) over the 4B at k = 2 (70.3%). A code check would catch the 4B's slip (the step's own line disagrees with its `Value:` line), so a frozen 4B read leniently, or given a check, could score higher; under the frozen rule it is reported as run. The frozen 4B costs about twice the 2B's time per question (17.4 s against 7.7 s at k = 1 on D16-dev).
+- **SBD: a difficulty probe on the V100 cluster (done; fetched 12:53 pm–1:09 pm; exploratory, development only).** Because the trained 0.8B leaves almost no errors on D16-dev, four one-hour jobs tested the same weights (the rerun's LoRA at update 800) on harder dev panels before B1's panels are designed. Each used one V100. The probe was written into plan Section 39 at 10:25 am, before any of its data existed, and has no test or decision rule. Question accuracy:
+
+| Panel (questions) | What it changes | k = 1 | k = 2 | k = 4 |
+|---|---|---|---|---|
+| D16-dev (128) | nothing (reproduction) | 100% | 99.2% | 97.7% |
+| D16n-dev (64) | names not seen in training | 100% | 100% | 98.4% |
+| D32-dev (64) | 32 updates per chain | 100% | 100% | 93.8% |
+| U16a-dev (64) | unequal chains, 4 + 12 updates | 100% | 98.4% | 96.9% |
+| U16b-dev (64) | unequal chains, 2 + 14 updates | 100% | 100% | 98.4% |
+
+  On D16-dev the V100 cluster gives the A6000's answer on 100%, 99.2% and 99.2% of questions at k = 1, 2 and 4 (the V100s compute in float32, as they cannot run bfloat16). Twice the chain length, unequal chains and new names leave the trained 0.8B at 93.8–100%: every miss is at k = 2 or 4, and at k = 1 it makes no error at all. Harder panels of this kind will not leave HS2 and HS3 enough errors. The one panel with several errors, D32-dev at k = 4 (4 of 64 wrong), was also run with every step signal (`sbd-signals-1`). Ranking error (AURC; lower is better, and a random ranking scores the error rate, 0.062) is 0.088 for the final step alone, 0.055 for the weakest step's probability (P), 0.057 for a second sample (A), 0.012 for the model's own review (R) and 0.002 for the code checks (C). Four errors are too few to read much into.
+- **SBD2: do the step checks rank answers where errors exist? (V100 cluster, run from about 2:27 to 3:04 pm; exploratory, development only).** SBD left too few errors, so SBD2 (written into plan Section 39 at 12:55 pm, before its data) ran the same signals on solvers that do err on D16-dev: the rerun's 0.8B LoRA at updates 100 and 300, and its full fine-tune (final weights). Each answer is ranked by its weakest step under each signal. The table gives AURC (the mean error rate over all coverage levels; lower is better); a random ranking scores the error rate, shown as "Random".
+
+| Solver, k | Accuracy | Random | Final step only | P | A | R | C | P×C |
+|---|---|---|---|---|---|---|---|---|
+| Update 100, k = 1 | 96.1% | 0.039 | 0.034 | 0.014 | – | – | 0.001 | 0.002 |
+| Update 100, k = 2 | 60.9% | 0.391 | 0.352 | 0.205 | 0.208 | 0.426 | 0.098 | 0.094 |
+| Update 100, k = 4 | 46.1% | 0.539 | 0.566 | 0.415 | 0.424 | 0.574 | 0.200 | 0.195 |
+| Update 300, k = 2 | 83.6% | 0.164 | 0.206 | 0.046 | 0.044 | 0.168 | 0.017 | 0.018 |
+| Update 300, k = 4 | 87.5% | 0.125 | 0.159 | 0.028 | 0.028 | 0.106 | 0.009 | 0.009 |
+| Full fine-tune, k = 1 | 60.2% | 0.398 | 0.480 | 0.195 | 0.187 | 0.404 | 0.099 | 0.100 |
+| Full fine-tune, k = 2 | 61.7% | 0.383 | 0.466 | 0.214 | 0.202 | 0.378 | 0.097 | 0.094 |
+| Full fine-tune, k = 4 | 62.5% | 0.375 | 0.457 | 0.220 | 0.209 | 0.371 | 0.090 | 0.089 |
+
+  A and R were not run at k = 1 for update 100; update 300 answers every question at k = 1, so it has nothing to rank there.
+  - **Checking every step ranks answers better than the final step alone.** With P the AURC is 27–82% lower than final-only in all eight rows, and with C 65–97% lower.
+  - **The final step alone is worse than random in six of eight rows** (and on D32-dev in SBD). It is the merge step, which sees only the two carried amounts, so its confidence says how sure the model is of one subtraction, not whether the chains were right. HS3's comparator is weak by construction, which the B1 review should note.
+  - **A second sample adds nothing over P.** A and P are within 0.012 of each other in every row, and A costs a second generation per step.
+  - **The model's own review (R) is near random** on D16-dev: within 0.035 of the error rate in every row, and worse than random in four. On D32-dev it was second-best, but on four errors.
+  - **The code check (C) is best, and adding P to it changes little** (P×C within 0.005 of C). C exists only because each step here is arithmetic that code can recompute; where code cannot check a step, P is the signal to use.
+  - **Reproduction.** The V100 cluster gives the A6000's answer on 93.0–100% of questions (lowest at update 100, k = 4, where the solver is least sure), and the A6000 stop screens of the same weights give close AURCs (update 100, k = 2: P 0.202 and C 0.098 on the A6000, against 0.205 and 0.098 here).
+  - **Pointing (computed December 1 from the same outputs; `pointing_sbd.py` → `pointing_sbd.json`).** Among wrong answers, the step with the lowest P is a step that is wrong given the value carried in for 48–89% of them (0.8B; 68–81% for the 2B at k = 4), against 5–18% by chance. The code check flags a wrong step in every wrong answer, and the first step it flags is always a wrong one, because it recomputes each step's arithmetic.
+  - **Reading.** Development panels and deliberately weak solvers only, so this is not a claim. It suggests that dev rule 4 will pick P over A and R, that HS3 would likely hold wherever there are errors, and that B1's problem is producing errors, not detecting them. It does not show higher accuracy: ranking decides which answers to keep, and turning a flag into a better answer needs another step (for example re-solving the flagged step), which no study has tested yet.
+- **SBD3: the trained 2B on the same probes (V100 cluster, fetched 6:32–6:58 pm; exploratory, development only; written into plan Section 39 at 4:24 pm, before its data).**
+  - *Part A, the chosen 2B (update 900) on SBD's panels*, question accuracy at k = 1 / 2 / 4, with the 0.8B's SBD numbers in brackets:
+
+| Panel | 2B | 0.8B (SBD) |
+|---|---|---|
+| D16-dev | 100 / 100 / 98.4 | (100 / 99.2 / 97.7) |
+| D16n-dev, new names | 100 / 100 / 98.4 | (100 / 100 / 98.4) |
+| D32-dev, 32 updates | 100 / 98.4 / 96.9 | (100 / 100 / 93.8) |
+| U16a-dev, 4 + 12 | 100 / 100 / 96.9 | (100 / 98.4 / 96.9) |
+| U16b-dev, 2 + 14 | 100 / 100 / 100 | (100 / 100 / 98.4) |
+
+  The 2B is also at the ceiling, so panels of this kind cannot separate the sizes (HS2). On D16-dev the V100 cluster gives the A6000's answers on 100%, 100% and 99.2% of questions.
+  - *Part C, earlier 2B checkpoints with every signal* (D16-dev; AURC, lower is better; Random is the error rate):
+
+| Solver, k | Accuracy | Random | Final step only | P | A | R | C | P×C |
+|---|---|---|---|---|---|---|---|---|
+| Update 100, k = 1 | 96.1% | 0.039 | 0.025 | 0.005 | – | – | 0.001 | 0.001 |
+| Update 100, k = 2 | 95.3% | 0.047 | 0.039 | 0.010 | 0.011 | 0.063 | 0.002 | 0.001 |
+| Update 100, k = 4 | 85.2% | 0.148 | 0.202 | 0.088 | 0.077 | 0.128 | 0.014 | 0.013 |
+| Update 600, k = 4 | 82.8% | 0.172 | 0.258 | 0.123 | 0.123 | 0.117 | 0.018 | 0.017 |
+
+  SBD2's pattern holds for the 2B. Path-minimum P cuts final-only AURC by 52–80%; the code check is best; A adds nothing over P; final-only is worse than random wherever errors are plentiful. One difference: the 2B's own review (R) is better than random at k = 4 (0.128 against 0.148, and 0.117 against 0.172, where it matches P), whereas the 0.8B's was near random. R is still never the best signal: its AURC is 6 to 30 times C's, so the decision to leave it out of the design stands.
+- **What reran.** All seven B0 runs (0.8B, 2B and 4B, each trained with LoRA and frozen, plus the 0.8B trained in full) restarted at 7 am on the A6000 server's first GPU, one after another, and all seven are done (the last fetched at 1:00 am on December 1; the stop screens are in `experiments/4-step-solving/results/sb_stop.json`). The first runs are kept as the record of the gap and feed no decision; the 2B LoRA run of the first round finished just after the halt and is kept for the same reason.
+- **Already clear.** Trained step by step with LoRA, the 0.8B, 2B and 4B get essentially every chain step right on 16-update chains and stay there on 32-update, unequal and new-name chains (SBD, SBD3), so panels of this kind cannot separate the sizes and leave the step checks almost nothing to rank. Where errors do exist, the weakest step's probability ranks them far better than the final step alone (SBD2, SBD3). The frozen bar is no longer near zero: the frozen 2B answers 84.4% at one update per call and is F\* under dev rule 3 (the frozen 4B's best is 70.3%, at two updates per call), so B1's trained-vs-frozen test (HS1) has a real opponent.
 
 ### 11.15 Design reading: model, code or both for each part, and the smallest neural setup so far (November 30, 2026)
 
@@ -1603,9 +1713,9 @@ The framework: translate a long-chain problem into structured steps; build a gra
 | Part | Choice | Why, and the evidence |
 |---|---|---|
 | 1. Translate the text into structured steps | **Model**, with rules first where the text is regular | Code cannot read free text: MedCalc's clinical notes have no rule translator. Where text follows patterns, rules first with the neural pipeline as fallback beat the neural pipeline alone on unseen CLUTRR stories (94.4–95.5% vs 87.6–92.6%; Sections 11.9, 11.10), and the rules are about 99.6% right when they answer. |
-| 2. Build the graph | **Code** | Once the facts are structured, the graph follows mechanically (shared people or quantities are the edges). A model would only add errors. Deciding that two names are the same person belongs to translation. |
+| 2. Build the graph | **Code** | Once the facts are structured, the graph follows mechanically (shared people or quantities are the edges). A model would only add errors. Deciding that two names are the same person belongs to translation. On MathGAP's loosely worded passages, code checks catch every structural error of the built graph (98 of 98), but almost none of the value errors, which are flipped comparison directions (Section 11.17). |
 | 3. Solve each child problem | **Both** | Code executes formal steps (arithmetic, kinship composition) exactly. Steps with no formal operation (clinical judgement) need a model. A trained small model also solves formal steps reliably and gives each step a confidence: B0's trained 0.8B answers 100% at k = 1, the frozen 0.8B about 1% (Section 11.14). |
-| 4. Check each step and component | **Both** | Code checks consistency (arithmetic, units, types, allowed values) and separates wrong steps best: on the frozen 0.8B's D16-dev steps, AUROC 0.91 for the code check, 0.93 combined with the model's probability, 0.78 for the probability alone. Only a model can judge whether a fact is supported by the text (both translators' probability, sample agreement, an inference model). Neither kind suffices alone: on CLUTRR the general signals alone fall 11–12 points short, 5–6 with both translators' probability (Section 11.8); on MedCalc the public inference model did not help and both translators' probability was the best signal (AUROC 0.878; Section 11.13). |
+| 4. Check each step and component | **Both** | Code checks consistency (arithmetic, units, types, allowed values) and separates wrong steps best: on the frozen 0.8B's D16-dev steps, AUROC 0.91 for the code check, 0.93 combined with the model's probability, 0.78 for the probability alone. Only a model can judge whether a fact is supported by the text (both translators' probability, sample agreement, an inference model). Neither kind suffices alone: on CLUTRR the general signals alone fall 11–12 points short, 5–6 with both translators' probability (Section 11.8); on MedCalc the public inference model did not help and both translators' probability was the best signal (AUROC 0.878; Section 11.13). On the built graph's comparison sentences, the other translators' probability finds flipped directions with AUROC 0.95–0.99 (Section 11.17). |
 | 5. Merge the child results | **Code** | A formal operation over checked values. The trained model's merge was about 98% right (Section 11.14's k = 1 breakdown at update 100), so code removes a 2% error source at no cost. A model only if the combining rule is not formal. |
 | 6. Gate the answer | **Code**, over model and code scores | A fixed, auditable rule: the weakest step's score against a threshold set on dev. The scores going in are mostly from models. Dev thresholds held on fresh stories (fresh set 5: 93% answered at 94.7% with the full pipeline; Section 11.10). |
 | 7. Point at the cause in the graph | **Both** | A failing code check names its node exactly. Otherwise the least confident step points at the error: CLUTRR 61–64% of wrong answers against 15–16% by chance (Section 11.7 and plan Section 37's exploratory runs); MedCalc 61% against 33% (Section 11.13). Spreading blame along the graph is code; the repair is a model (re-sampling the flagged step fixed 50–55% of wrong answers on CLUTRR). |
@@ -1625,7 +1735,7 @@ The framework: translate a long-chain problem into structured steps; build a gra
 
 **The minimal recipe.** A 0.8B translator with LoRA (rules first where the text is regular); a 0.8B step solver with LoRA, trained on gold data covering every answer type the test can contain; a second scorer (code checks, otherwise a second translator); and the weakest step's confidence against a dev-fixed threshold.
 
-**Not yet known.** (1) Solving was shown with the structure supplied; building it with a model is Stage C1, untested. (2) Free text caps accuracy: MedCalc's best is about 78–80% at full coverage, about 97% only on about half the items. (3) CLUTRR and ProofWriter are generated text; MedCalc is the only real-world task. (4) The step solver's test (B1) has not run, and D16-dev is now too easy to show whether step checks tell when to stop (Section 11.14).
+**Not yet known.** (1) Solving was shown with the structure supplied. On MathGAP's dev panels, building the graph from translations (C1-dev, Section 11.18) costs only what the translation gets wrong: the trained solver adds no errors at one update per call; untested on other tasks. (2) Free text caps accuracy: MedCalc's best is about 78–80% at full coverage, about 97% only on about half the items. (3) CLUTRR and ProofWriter are generated text; MedCalc is the only real-world task. (4) The step solver's test (B1) has not run, and D16-dev is now too easy to show whether step checks tell when to stop (Section 11.14). (5) Repairing a flagged graph edge raised the 2B and 4B translators' graphs but lowered the 0.8B's (Section 11.17), so repair is not yet part of the recipe; flagging is.
 
 ### 11.16 R1 and R2 on fresh set 6: answers with a checked derivation, and sampling only where unsure (plan Section 37, pre-registered)
 
@@ -1668,3 +1778,183 @@ The rules answer 85.3% of stories and are right on 99.9% of those. The cascade s
 - **What is still open.** Confident errors: about 94 of N8u's 141 wrong answers pass the dev 95% threshold, so pointing only helps once a wrong answer is caught. The comparison with the frozen 4B's chain-of-thought explanations (readouts 1–2) was not run. The choice of operating point (32.9.1) stays open.
 
 Source: [`verify_r12.py`](../experiments/3-translation/analysis/verify_r12.py) → `verify_r12_test6.json`.
+
+### 11.17 The graph built from translated facts, and its review (plan Section 40; G0 and G1; exploratory, development only)
+
+So far the step solver has been given each problem's true structure. In the full system, code builds that structure, the graph, from the translator's facts: people and quantities are the nodes, and each stated comparison is an edge with a signed difference. The graph is also meant to be the final verification layer and the explanation layer. G0 and G1 measure whether the built graph is right, and which of its errors a review catches. Here the review is neuro-symbolic: code checks plus model probabilities, never a model reviewing its own work. Both were written into the plan before their data (Section 40 at 4:32 pm and Section 40.1 at 4:58 pm on November 30). The panels are MathGAP passages from Part 2's T1a sweep: D8, D16 and D32 chains, in template wording (F0) and two looser wordings (F1, F2), dev only. Code: [`experiments/5-graph-construction/`](../experiments/5-graph-construction/README.md).
+
+**G0: code builds the graph and checks it (CPU, 4:34 pm).** The code checks are K1 (every line parses), K2 (names and numbers occur in the text), K3 (both queried people are reachable from an anchor) and K4 (the question's unit forms exactly two anchored paths). On template wording the built graph is exact for 959 of 960 passages. On F1 and F2 together (640 passages per translator size):
+
+| Translator | Exact (flagged) | Wrong off the answer's path | Wrong value (flagged) | Wrong structure (flagged) |
+|---|---|---|---|---|
+| 0.8B | 485 (1) | 0 | 112 (1) | 43 (43) |
+| 2B | 336 (0) | 1 | 270 (1) | 33 (33) |
+| 4B | 284 (0) | 1 (1) | 333 (8) | 22 (22) |
+
+Code catches every structural error (98 of 98) with 1 false alarm in 1,105 exact graphs, but only 10 of 715 value errors. The value errors are nearly all one comparison's direction flipped by wordings such as "X would need N more to match Y". Gold graphs fail no check.
+
+**G1: the neural half of the review (V100 cluster, ten jobs, fetched 7:45–10:09 pm).** For each comparison sentence of the F1 and F2 panels, the candidates are the three translators' translations plus one copy per comparison line with that line's direction flipped by code (40,335 texts). Four frozen scorers give each candidate its mean token log-probability: the trained T1a translators at 0.8B, 2B and 4B, and the untuned 4B with T1a's eight worked examples (ICL). Nothing is trained. Signals for each sentence of a translator's graph:
+- P\_own, P\_other, P\_icl: the probability of the translation under its own translator, the other two translators (mean), or the ICL 4B.
+- M\_own, M\_other, M\_icl, M\_min: the margin of the translation over its best direction flip under the same scorers, and the smallest of the three.
+- Agree: whether the translators agree on the sentence.
+
+A passage is ranked by its weakest sentence on the answer's path. Repair rules flip a line when (r1) the ICL 4B prefers the flip, (r2) both other trained translators prefer it, or (r3) at least 3 of the 4 scorers prefer it. Every candidate was scored (no missing scores).
+
+| Translator (graphs right) | Best signal, AUROC on wrong sentences | Ranking error (AURC), best vs random | Points at the wrong sentence (chance) | r1 | r2 | r3 |
+|---|---|---|---|---|---|---|
+| 0.8B (75.5%) | P\_own 0.948; P\_other 0.949 | 0.065 (P\_own, after the code checks) vs 0.245 | 74% with P\_own, 50% with P\_other (5%) | 48.9% | 62.8% | 72.8% |
+| 2B (52.8%) | P\_other 0.979 | 0.192 (P\_other, after the code checks) vs 0.472 | 78% with P\_other (5%) | 45.9% | **60.5%** | 58.9% |
+| 4B (45.0%) | P\_other 0.993 | 0.220 (M\_other, after the code checks) vs 0.550 | 90% with P\_other, 93% with M\_other (6%) | 49.2% | **63.0%** | 60.9% |
+
+The repair columns give the share of graphs right after the rule (before: 75.5%, 52.8% and 45.0%). Under r2, 63 of the 2B's graphs are repaired and 14 damaged; 127 of the 4B's are repaired and 12 damaged. For the 0.8B, r2 repairs 13 and damages 94.
+
+- **Neural review finds the value errors code misses.** Every signal separates wrong comparison sentences from right ones far better than chance (AUROC 0.78–0.99), and the best one points at the actual wrong sentence in 74–93% of wrong graphs, against 5–6% by chance.
+- **A second opinion is the dependable signal.** The other translators' probability (P\_other, M\_other) is the best signal for the 2B and 4B and close to the best for the 0.8B. A translator's own probability is mixed: the best for the 0.8B, the weakest for the 4B (AUROC 0.777). The untuned 4B with worked examples is weaker than the other trained translators at every size.
+- **Code checks and neural signals are complementary.** Adding the code checks lowers every signal's ranking error (for example the 0.8B's M\_own from 0.099 to 0.071), because they remove the structural errors that the probabilities score less sharply.
+- **Repair helps only when the reviewers translate better than the translator under review.** It raises the 2B by 7.7 points and the 4B by 18.0 (r2), but every rule lowers the 0.8B, the best translator, because the weaker models "correct" its right sentences. Repair by the ICL 4B alone (r1) hurts at every size.
+- **The best graph is still the 0.8B's.** The 4B with repair (63.0%) stays below the 0.8B without it (75.5%). The practical design is therefore the 0.8B translator with neural review used to rank and flag graphs, not to rewrite them; repair needs a reviewer stronger than the translator.
+- **Reading.** Development panels, loosely worded passages from one generator, and rules chosen with the results in view, so none of this is a claim. It supports starting C1 with code building the graph, code checks for structure, and other translators' probabilities for each edge's direction.
+
+Source: [`graph_g0.py`](../experiments/5-graph-construction/analysis/graph_g0.py) → `graph_g0.json`; [`graph_g1.py`](../experiments/5-graph-construction/analysis/graph_g1.py) → `graph_g1.json` (runs `runs/v100/g1-*`).
+
+### 11.18 C1-dev: the step solver on graphs built from translated facts (plan Section 41; exploratory, development only)
+
+Sections 11.14 and 11.17 measured the step solver with the structure supplied, and the graph built from translations, separately. C1-dev joins them: text, then the translator's facts, then code finds each queried person's chain in those facts, then the trained step solver works the chain, then the merge step compares. Design written into the plan at 1:20 am on December 1, before any data. All runs finished between 4:53 and 8:57 am (A6000 server, both GPUs; two checks on the V100 cluster).
+
+**Inputs.** The nine dev panels of Part 2 (D8, D16 and D32 × F0, F1 and F2; 960 passages). Each passage becomes one canonical line per fact in the question's unit, from one of four sources: the gold facts (the control), or the greedy translations of the trained T1a translators at 0.8B, 2B and 4B. Where code finds no chain in the facts, the answer is missing and counts as wrong. "Code on the built graph" is code's answer from the same translations (Part 2's T0), the upper bound for a perfect solver.
+
+**Accuracy at one update per call (k = 1), all 960 passages:**
+
+| Solver | Gold facts | 0.8B translator | 2B translator | 4B translator |
+|---|---|---|---|---|
+| Trained 0.8B (LoRA, update 800) | 100% | 83.8% | 69.2% | 63.6% |
+| Trained 2B (LoRA, update 900) | 100% | 83.8% | – | – |
+| Frozen 2B with worked examples (F\*, the bar) | 87.8% | 74.1% | – | – |
+| Code on the built graph | 100% | 83.6% | 68.4% | 63.3% |
+
+On F0 (template wording) every source gives 99–100%. On the loosely worded F1 and F2 panels (640 passages), the 0.8B translator's graphs give 75.6% with the trained 0.8B solver; the 2B's 53.9% and the 4B's 45.5%.
+
+- **The trained solvers add no errors of their own at k = 1.** On the 0.8B translator's graphs, the trained 0.8B is never wrong where code is right (0 of 960 passages); its 2 wrong answers on graphs that are right along the path are wrong for code too. The trained 2B matches it. Every remaining error is the graph's: 45 passages where code finds no chain and 109 with a wrong value on the path (the flipped comparisons of G0). The solver occasionally lands on the right answer where code's own solve of the same translation does not (0.1–1.2% of passages, where the chain finder and code's solver treat a malformed graph differently).
+- **Larger steps cost accuracy on these passages, even with gold facts.** The trained 0.8B on gold facts: 100%, 99.5% and 92.9% at k = 1, 2 and 4; the trained 2B 100%, 99.9% and 97.4%. On the ladder's D16-dev the 0.8B had 98.4% at k = 4. These passages differ from training (other names and units, chains in a different sentence order), and four updates per call is where that shows.
+- **The frozen bar falls further than the trained solvers.** The frozen 2B at k = 1 gets 87.8% on gold facts (79.7–92.2% by panel; 84.4% on the ladder's D16-dev) and 74.1% on the 0.8B translator's graphs. It is wrong on a right graph in 9.9% of passages, where the trained solvers are wrong in 0%. The trained-vs-frozen gap (HS1's question) holds when the graph comes from translation: about 12 points on gold facts, 10 on translated ones.
+- **Solver size does not matter here (V100 check).** On three D16 panels, the trained 0.8B and 4B solvers give 75.8% and 75.4% on the 0.8B translator's graphs at k = 1, and 68.4% against 75.0% at k = 4. The V100 cluster gives the A6000's answers on 99.2–100% at k = 1, 96.9–99.2% at k = 2 and 99.2–100% at k = 4.
+
+**Ranking and pointing on F1 and F2** (the 0.8B translator's graphs, trained 0.8B solver, k = 1; AURC, lower is better; random = error rate 0.244):
+
+| Signal | AURC |
+|---|---|
+| Final step alone | 0.188 |
+| Weakest step's probability (P) | 0.115 |
+| P with the step code check (C) | 0.114 |
+| Weakest on-path sentence, other translators' probability (P\_other) | 0.102 |
+| P × P\_other | **0.093** |
+
+- **Graph signals and step signals add up.** Each alone more than halves the random ranking error; their product is the best ranking for both trained solvers at k = 1 and 2 on the 0.8B translator's graphs (0.092–0.098). At k = 4, where the solver makes errors of its own, the code check is as good or better (0.135 against 0.139 for the 0.8B). For the 2B and 4B translators, whose graphs are more often wrong, P\_other alone is close to the best (0.19 and 0.23, against 0.31 and 0.44 for P).
+- **The step check cannot see translation errors.** C recomputes each step against the statements it was given; a flipped statement gives a consistent step, so C adds almost nothing to P here (0.114 against 0.115), where on solver errors it was the best signal (Section 11.14). Catching translation errors needs the translation review.
+- **Pointing.** Among wrong answers with a wrong sentence on the path, the weakest on-path sentence under P\_other is a wrong one in 47–51% (0.8B translator, across solvers), 77% (2B) and 89% (4B), against 5–6% by chance; the same as on the graphs alone (Section 11.17).
+- **For the frozen 2B**, whose errors are partly its own, C helps again (0.162 against P 0.184 on F1 and F2).
+
+**Reading.** Development panels only. With one update per call, a trained small solver turns a built graph into the answer as reliably as code does, so the end-to-end loss is the translation's, and the translation review (P\_other) is what ranks and points at it. The frozen comparison model is weaker on these passages than on the ladder panel. B1 could be built on translated graphs, which leave errors at every solver size; its HS3 question (do step checks beat the final step) then needs a graph signal next to P, because C sees only the solver's errors.
+
+Source: [`verify_c1.py`](../experiments/6-solve-built-graphs/analysis/verify_c1.py) → `verify_c1.json` (runs `runs/a6000/c1-*`, `runs/v100/c1v-*`).
+
+### 11.19 TR1: re-translating the sentences the translators disagree on (plan Section 42; exploratory, development only)
+
+C1-dev left the translation as the only source of end-to-end error. TR1 tried CLUTRR's remedy on MathGAP:
+- **Flag** the sentences whose greedy translations differ among the three trained translators (0.8B, 2B, 4B), or whose 0.8B translation fails a code check. 843 of 22,763 sentences on the F1 and F2 dev panels; they include 140 of the 0.8B's 199 wrong sentences.
+- **Sample** 8 translations of each flagged sentence from the 0.8B.
+- **Choose** one candidate by translator probabilities or a vote.
+- **Rebuild** the graph and solve it with the trained 0.8B at k = 1.
+
+Ran on the A6000 server's second GPU, 9:30–11:45 am on December 1.
+
+| How the flagged sentence is chosen | Accuracy, code (solver) | Repaired / damaged | Sentences changed |
+|---|---|---|---|
+| No re-translation (baseline) | 75.5% | – | – |
+| The 0.8B's own probability | **76.6%** (76.7%) | 7 / 0 | 11 |
+| Vote over all candidates | 75.9% (76.1%) | 6 / 3 | 13 |
+| Mean probability of the three translators, greedy candidates only | 60.0% (60.5%) | 23 / 122 | 328 |
+| The same, all candidates | 60.0% (60.5%) | 23 / 122 | 329 |
+| Mean probability of the 2B and 4B | 50.3% (50.8%) | 22 / 183 | 505 |
+
+- **Weaker reviewers overrule a better author.** Whenever the 2B and 4B take part in the choice, they replace right 0.8B translations with their own wrong ones, as in G1 (Section 11.17). Only the 0.8B's own probability is safe, and it gains 1.1 points.
+- **The 0.8B's errors are confident.** Its 8 samples almost never differ from its greedy translation, so the candidates add almost nothing over the three greedy translations.
+- **Decision.** Under B1's adoption rule (plan Section 43, fixed before TR1's results: at least +2 points and at most half as many passages damaged as repaired), no re-translation is adopted. B1 runs without repair, and its HB5 is not tested.
+- **Reading.** Flipped comparisons on held-out wordings cannot be repaired by the same small translators. That needs a stronger reviewer, or training data that covers such wordings. The review's job stays flagging and ranking (C1-dev: AURC 0.093 against 0.244 at random).
+
+Source: [`verify_tr.py`](../experiments/7-retranslation/analysis/verify_tr.py) → `verify_tr.json` (run `runs/a6000/tr1-dev-1`).
+
+### 11.20 B1 on translated graphs, C1S and the first D0 result (plan Sections 43–45; December 1, 2026)
+
+**B1 (pre-registered, running).** This is the step solver's test redesigned for the full pipeline, frozen at 9:40 am with its analysis script fixed by SHA-256.
+- **Panels:** 768 fresh MathGAP passages (D16 and D32 cases rendered in the F1 and F2 wordings), excluding every case used before.
+- **Pipeline:** translator facts, then a code-built graph, then the step solver at k = 1.
+- **Tests:**
+  - HB1: trained 0.8B against the frozen 2B;
+  - HB2: 0.8B non-inferior to the 4B solver;
+  - HB3: weakest step × weakest sentence against the final step;
+  - HB4: pointing.
+- **Where it runs:** all on the A6000 server's second GPU (moved there from the V100 queue before any output). Translation started at 11:55 am; review and solve follow automatically.
+
+**C1S (exploratory, queued on the V100 cluster).** It retrains the 0.8B step solver with seeds 2 and 3 (update 800) and runs all three seeds on C1-dev's graphs and the ladder's D16-dev. This checks whether "the trained solver adds no errors" holds beyond seed 17.
+
+**D0: frozen models on MuSiQue (plan Section 44; exploratory; all three sizes done by 1:52 pm).** MuSiQue-Ans (Trivedi et al., TACL 2022; CC BY 4.0) has multi-hop questions over 20 Wikipedia paragraphs. Each hop is a reading step no code can execute, and each question comes with a gold decomposition: for example "Who is the spouse of the Green performer?" becomes "Green >> performer", then "#1 >> spouse". 500 dev questions (259 two-hop, 158 three-hop, 83 four-hop). Three ways to answer, all with frozen models:
+- **Directly:** the paragraphs and the question, one call, short answer.
+- **Reason first:** the same single call, told to think step by step before the answer. The model has to find and track the hops itself.
+- **Hop by hop:** one call per hop of the gold decomposition. Code puts each answer into the next hop's question ("What is the spouse of Steve Hillage?"); the last hop's answer is the answer, and each hop gets its own probability.
+
+| Frozen model | Directly | Reason first | Hop by hop (gold decomposition) |
+|---|---|---|---|
+| 0.8B | 16.4% | 20.2% | **24.6%** |
+| 2B | 28.2% | **36.4%** | **36.4%** |
+| 4B | 34.0% | **46.0%** | 40.2% |
+
+Exact match; F1 follows the same pattern (0.8B 0.243 / 0.260 / 0.330; 2B 0.377 / 0.418 / 0.454; 4B 0.457 / 0.538 / 0.521).
+- **A supplied structure helps most at small size.** It gives +8.2, +8.2 and +6.2 points over answering directly. Against reasoning first, it helps the 0.8B (+4.4 points), ties for the 2B, and loses for the 4B (−5.8). The 4B can track the hops in its own text, and in one pass it can recover from a wrong intermediate answer, which hop by hop cannot.
+- **The weakest hop barely points at the wrong one.** Among wrong answers with a wrong hop, it is a wrong one in 85%, 88% and 89% of cases (0.8B, 2B, 4B), against chance of 75%, 68% and 68%: most hops of a wrong answer are wrong. Ranking answers by the weakest hop is better than random at every size (AURC 0.625, 0.450 and 0.386, against 0.748, 0.608 and 0.558).
+- **The bar for D1.** A trained 0.8B pipeline that writes its own decomposition must beat the frozen 4B's 46.0%.
+
+Sources: [`verify_d0.py`](../experiments/9-musique/analysis/verify_d0.py) → `verify_d0.json`; plan Sections 43–45.
+
+### 11.21 B1 on translated graphs: all four tests hold (plan Section 43; pre-registered; fresh panels)
+
+**Setup.** The design was frozen at 9:40 am on December 1, with the analysis script, the re-translation code and the fresh data fixed by SHA-256 before any run.
+- **Panels:** 768 fresh MathGAP passages (D16 and D32 cases, each in the F1 and F2 wordings), excluding every case used before.
+- **Pipeline:**
+  - the trained 0.8B translator writes facts;
+  - code builds the graph (no repair: TR1 did not meet the adoption rule);
+  - the step solver works each chain one update per call;
+  - code merges the two chain answers.
+- **Where it ran:** the A6000 server's second GPU, from 11:55 am to 3:49 pm.
+
+| Test | Pre-registered bar | Result | Holds |
+|---|---|---|---|
+| HB1: trained 0.8B solver vs the frozen 2B (F\*) | McNemar, Holm | 69.8% vs 61.8% (+7.9 points; 62 passages only the trained solver gets right, 1 only the frozen); p = 3e-17 | **yes** |
+| HB2: trained 0.8B vs trained 4B solver, non-inferiority | lower bound above −2 points | 69.8% vs 69.7% (+0.1; lower bound 0.0) | **yes** |
+| HB3: ranking by weakest step × weakest sentence vs the final step | upper bound of the AURC difference below 0 | AURC 0.141 vs 0.251 (random 0.302; upper bound −0.073) | **yes** |
+| HB4: the weakest on-path sentence is a wrong one | at least 25 points above chance (lower bound) | 40.5% vs 3.4% by chance (+37.1; lower bound +30.5; 200 wrong answers) | **yes** |
+
+HB5 (repair) was not tested, as the plan required.
+
+**Descriptive.**
+- **The solver adds no errors.** Code solving the same built graphs gets 69.5%. Of the trained 0.8B's 232 wrong answers, 69 have no chain in the graph and 163 are wrong for code too; none is the solver's own. As in C1-dev, the loss is the translation's.
+- **By panel** (trained 0.8B / frozen 2B / trained 4B): D16-F1 83.6 / 75.4 / 83.6%; D16-F2 67.6 / 57.4 / 67.6%; D32-F1 73.4 / 66.4 / 72.7%; D32-F2 43.0 / 39.1 / 43.0%. The loosest wording on the longest chains is where translation fails most.
+- **Keeping the most confident answers.** At 50% coverage, ranking by P × P\_other keeps answers that are 85.4% right; by the final step, 77.1%. The 4B solver ranks about as well (AURC 0.147); the frozen 2B is worse (0.236).
+
+**Reading.** This is the first confirmatory test of the full translate–graph–solve–check pipeline on unseen passages. A trained 0.8B step solver beats the best frozen model given the same structure, and is as good as a trained 4B. Ranking by the weakest step together with the weakest translated sentence lowers the ranking error from 0.251 (final step) to 0.141 (random: 0.302). The weakest sentence points at a mistranslated one in 40% of wrong answers, about 12 times chance. What remains is the translation itself: 30% of these passages are wrong, all because the graph is wrong, and repair by the same small translators does not work (TR1).
+
+Source: [`verify_b1.py`](../experiments/8-b1-translated/analysis/verify_b1.py) (frozen) → `verify_b1.json` (runs `runs/a6000/b1-*`).
+
+### 11.22 C1S: the solver's result holds for other training seeds (plan Section 45; exploratory, development only)
+
+The trained 0.8B step solver was retrained with seeds 2 and 3 (B0's recipe, update 800), and all three seeds ran on one GPU type (V100 cluster, 1:00–3:15 pm). The panels were C1-dev's F1 and F2 graphs (640 passages) and the ladder's D16-dev.
+
+| Seed | Gold facts, k = 1 / 2 | 0.8B translator's graphs, k = 1 / 2 (code: 75.5%) | Own loss at k = 1 | Ladder D16-dev, k = 1 / 2 |
+|---|---|---|---|---|
+| 17 | 100% / 99.4% | 75.6% / 75.2% | 0.0% | 100% / 99.2% |
+| 2 | 99.8% / 98.9% | 75.6% / 74.8% | 0.2% | 99.2% / 99.2% |
+| 3 | 99.2% / 99.2% | 75.2% / 75.6% | 0.6–0.8% | 99.2% / 99.2% |
+
+At one update per call, every seed adds at most 0.8% errors of its own, so B1's result does not rest on one lucky seed. On the translated graphs the seeds give the same answer on 95% of passages; of the 29 and 35 passages where seeds 2 and 3 differ from seed 17, 28 and 31 have a graph that code also answers wrongly, so the seeds differ mainly in which wrong answer they give.
+
+Source: [`verify_c1s.py`](../experiments/6-solve-built-graphs/analysis/verify_c1s.py) → `verify_c1s.json` (run `runs/v100/c1s-seeds-1`).

@@ -1,0 +1,43 @@
+{
+ "run_id": "u1-train-1",
+ "stage": "U1",
+ "image": "kernels",
+ "expected_output_gb": 0.3,
+ "purpose": "Plan Section 46, U1 (exploratory): train the unified 0.8B translator and the unified 0.8B step solver (LoRA) on the gold mixtures of MathGAP, CLUTRR, ProofWriter, MuSiQue and MedCalc",
+ "inputs": {
+  "out/u1/translator.json.gz": "runs/local/u1/translator.json.gz",
+  "out/u1/solver.json.gz": "runs/local/u1/solver.json.gz"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "configs/unified-translator.yaml",
+   "--model",
+   "0.8b",
+   "--data",
+   "{out}/u1/translator.json.gz",
+   "--output",
+   "{out}/translator",
+   "--save-at",
+   "1000,2000,3000,4000"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "configs/unified-solver.yaml",
+   "--model",
+   "0.8b",
+   "--data",
+   "{out}/u1/solver.json.gz",
+   "--output",
+   "{out}/solver",
+   "--save-at",
+   "1000,2000,3000"
+  ]
+ ]
+}

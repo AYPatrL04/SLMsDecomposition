@@ -1,0 +1,18 @@
+{
+ "source": "MuSiQue-Ans v1.0 dev (musique_ans_v1.0_dev.jsonl)",
+ "source_sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+ "n": 500,
+ "seed": "d0|musique-ans-dev|2026-12-01",
+ "by_kind": {
+  "2hop": 259,
+  "3hop1": 118,
+  "3hop2": 40,
+  "4hop1": 51,
+  "4hop2": 13,
+  "4hop3": 19
+ },
+ "sha256_of_decompressed_json": {
+  "dev500.inputs.json.gz": "3a5fc6fdde09c36698619bd60a99abda74204a186494d4bcc1b8d655e18c0264",
+  "dev500.references.json.gz": "55dac02515318c807f4df072a41e12ddd3a3a5afe380a97d5f90f376bc135b3d"
+ }
+}

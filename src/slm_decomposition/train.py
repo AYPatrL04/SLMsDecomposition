@@ -40,6 +40,11 @@ def translation_training(source, spec):
 
 
 def training_examples(source, spec):
+    if spec.get("roles") == ["examples"]:  # plan Section 46: a prebuilt mixture of {id, prompt, target, task} rows
+        rows = read_json(source)
+        if len(rows) != spec["parents"] or len({(r["task"], r["id"]) for r in rows}) != len(rows):
+            raise ValueError("Example count or IDs differ from the configured allocation")
+        return [{"id": f"{r['task']}:{r['id']}/{r['task']}", "prompt": r["prompt"], "target": r["target"]} for r in rows]
     if spec.get("roles") == ["entail"]:
         from .verify import training_examples as entail_examples
         return entail_examples(source, spec)

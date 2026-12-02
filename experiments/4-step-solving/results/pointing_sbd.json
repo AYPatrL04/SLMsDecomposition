@@ -1,0 +1,89 @@
+{
+ "0.8B update 100, k = 1": {
+  "n": 2,
+  "P_weakest_is_wrong": 0.5,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.03125
+ },
+ "0.8B update 100, k = 2": {
+  "n": 48,
+  "P_weakest_is_wrong": 0.6666666666666666,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.09244791666666667
+ },
+ "0.8B update 100, k = 4": {
+  "n": 67,
+  "P_weakest_is_wrong": 0.47761194029850745,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.1828358208955224
+ },
+ "0.8B update 300, k = 1": {
+  "n": 0
+ },
+ "0.8B update 300, k = 2": {
+  "n": 21,
+  "P_weakest_is_wrong": 0.7619047619047619,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.07738095238095238
+ },
+ "0.8B update 300, k = 4": {
+  "n": 16,
+  "P_weakest_is_wrong": 0.6875,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.1796875
+ },
+ "0.8B all weights, k = 1": {
+  "n": 47,
+  "P_weakest_is_wrong": 0.723404255319149,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.05319148936170213
+ },
+ "0.8B all weights, k = 2": {
+  "n": 45,
+  "P_weakest_is_wrong": 0.8888888888888888,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.09861111111111111
+ },
+ "0.8B all weights, k = 4": {
+  "n": 44,
+  "P_weakest_is_wrong": 0.8863636363636364,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.17613636363636365
+ },
+ "2B update 100, k = 1": {
+  "n": 1,
+  "P_weakest_is_wrong": 1.0,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.03125
+ },
+ "2B update 100, k = 2": {
+  "n": 2,
+  "P_weakest_is_wrong": 0.0,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.0625
+ },
+ "2B update 100, k = 4": {
+  "n": 16,
+  "P_weakest_is_wrong": 0.8125,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.125
+ },
+ "2B update 600, k = 4": {
+  "n": 22,
+  "P_weakest_is_wrong": 0.6818181818181818,
+  "C_first_flag_is_wrong": 1.0,
+  "C_flags_any": 1.0,
+  "chance": 0.125
+ }
+}

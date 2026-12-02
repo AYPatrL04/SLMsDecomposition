@@ -1,0 +1,56 @@
+{
+ "run_id": "g1-a3-4b-long-1",
+ "stage": "G1",
+ "image": "base",
+ "expected_output_gb": 0.05,
+ "purpose": "Plan Section 40.1, G1 (exploratory, development panels only): the trained T1a translator A3 at 4b scores every G1 candidate (translations and their direction flips) of D32-F1-dev, D32-F2-dev",
+ "inputs": {
+  "out/units/D32-F1-dev.json.gz": "runs/local/g1-units/D32-F1-dev.json.gz",
+  "out/units/D32-F2-dev.json.gz": "runs/local/g1-units/D32-F2-dev.json.gz",
+  "out/weights/a3-4b.pt": "runs/a6000/t1a-sweep-1/out/a3-4b/adapter.pt"
+ },
+ "after": {
+  "1": [],
+  "2": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.graph_review",
+   "--config",
+   "configs/translate.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "{out}/weights/a3-4b.pt",
+   "--shots",
+   "0",
+   "--units",
+   "{out}/units/D32-F1-dev.json.gz",
+   "--output",
+   "{out}/scores",
+   "--label",
+   "a3-4b"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.graph_review",
+   "--config",
+   "configs/translate.yaml",
+   "--model",
+   "4b",
+   "--adapter",
+   "{out}/weights/a3-4b.pt",
+   "--shots",
+   "0",
+   "--units",
+   "{out}/units/D32-F2-dev.json.gz",
+   "--output",
+   "{out}/scores",
+   "--label",
+   "a3-4b"
+  ]
+ ]
+}

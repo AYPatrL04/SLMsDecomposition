@@ -1,0 +1,39 @@
+{
+ "generator": "experiments/8-b1-translated/analysis/make_fresh.py",
+ "prefix": "b1|<panel>|fresh1",
+ "exclude": [
+  "data/train.json.gz",
+  "data/inputs.json.gz",
+  "data/ladder/D16-confirm.inputs.json.gz",
+  "data/ladder/D16-dev.inputs.json.gz",
+  "data/ladder/D16n-dev.inputs.json.gz",
+  "data/ladder/D32-confirm.inputs.json.gz",
+  "data/ladder/D32-dev.inputs.json.gz",
+  "data/ladder/D8-confirm.inputs.json.gz",
+  "data/ladder/D8-dev.inputs.json.gz",
+  "data/ladder/U16a-confirm.inputs.json.gz",
+  "data/ladder/U16a-dev.inputs.json.gz",
+  "data/ladder/U16b-confirm.inputs.json.gz",
+  "data/ladder/U16b-dev.inputs.json.gz",
+  "data/phase2/D16-F0-dev.references.json.gz",
+  "data/phase2/D16-F1-dev.references.json.gz",
+  "data/phase2/D16-F2-dev.references.json.gz",
+  "data/phase2/D32-F0-dev.references.json.gz",
+  "data/phase2/D32-F1-dev.references.json.gz",
+  "data/phase2/D32-F2-dev.references.json.gz",
+  "data/phase2/D8-F0-dev.references.json.gz",
+  "data/phase2/D8-F1-dev.references.json.gz",
+  "data/phase2/D8-F2-dev.references.json.gz",
+  "data/phase2/train.json.gz"
+ ],
+ "sha256_of_decompressed_json": {
+  "D16-F1-test.inputs.json.gz": "3eb57ecc5a9921bc083b72781030a1b34559fcdc67df9e517d3d6ad49ee35548",
+  "D16-F1-test.references.json.gz": "2da5f993908ce89e8b0fd228ce3a47caef5bc0f798c877e5d29b7f5b6843d15f",
+  "D16-F2-test.inputs.json.gz": "837b2ccc051607dd186bd840456cb9396c6a98e2d8b290734930578aeef33363",
+  "D16-F2-test.references.json.gz": "4cce64a1fb8caf57fa053d468b16f11300be732555243f80fe172b02852be99e",
+  "D32-F1-test.inputs.json.gz": "e53142978116e0cd2f5980af0f7cd0a920060d61e5278ab6d9bc8f102f2d3791",
+  "D32-F1-test.references.json.gz": "97cb3bc406907068e3edcd680cce10811f3bb9b71d1578d6f146181262044f1f",
+  "D32-F2-test.inputs.json.gz": "11c038f3eadeeda0b7612b5bcade3a4c8f5f1e413dc7adbf39ad2b7a45ef916e",
+  "D32-F2-test.references.json.gz": "31116125c164c82070ce07dcb2ee4464ae3fb40dda411ffaabf2948a4ab04e00"
+ }
+}

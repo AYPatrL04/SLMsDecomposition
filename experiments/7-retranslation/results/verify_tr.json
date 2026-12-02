@@ -1,0 +1,78 @@
+{
+ "n": 640,
+ "flagged_sentences": 843,
+ "samples_per_passage": 10.5375,
+ "baseline_code": 0.7546875,
+ "arms": {
+  "pair": {
+   "code": 0.6,
+   "repaired": 23,
+   "damaged": 122,
+   "changed_sentences": 328,
+   "solver": 0.6046875,
+   "ranking": {
+    "aurc": 0.2006660214512554,
+    "random": 0.3953125,
+    "acc_at_50": 0.78125,
+    "acc_at_80": 0.673828125
+   }
+  },
+  "lb3": {
+   "code": 0.6,
+   "repaired": 23,
+   "damaged": 122,
+   "changed_sentences": 329,
+   "solver": 0.6046875,
+   "ranking": {
+    "aurc": 0.20085297828758128,
+    "random": 0.3953125,
+    "acc_at_50": 0.78125,
+    "acc_at_80": 0.671875
+   }
+  },
+  "own": {
+   "code": 0.765625,
+   "repaired": 7,
+   "damaged": 0,
+   "changed_sentences": 11,
+   "solver": 0.7671875,
+   "ranking": {
+    "aurc": 0.09113674418632824,
+    "random": 0.2328125,
+    "acc_at_50": 0.909375,
+    "acc_at_80": 0.849609375
+   }
+  },
+  "other": {
+   "code": 0.503125,
+   "repaired": 22,
+   "damaged": 183,
+   "changed_sentences": 505,
+   "solver": 0.5078125,
+   "ranking": {
+    "aurc": 0.23550019207657996,
+    "random": 0.4921875,
+    "acc_at_50": 0.753125,
+    "acc_at_80": 0.60546875
+   }
+  },
+  "vote": {
+   "code": 0.759375,
+   "repaired": 6,
+   "damaged": 3,
+   "changed_sentences": 13,
+   "solver": 0.7609375,
+   "ranking": {
+    "aurc": 0.09471132501518037,
+    "random": 0.2390625,
+    "acc_at_50": 0.909375,
+    "acc_at_80": 0.841796875
+   }
+  }
+ },
+ "adoption": {
+  "best_arm": "own",
+  "gain": 0.010937500000000044,
+  "adopted": "base"
+ }
+}

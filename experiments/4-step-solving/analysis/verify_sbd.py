@@ -3,7 +3,7 @@
 Readout per panel and k: question accuracy (overall and by answer sign), node and chain accuracy, where the first
 wrong node falls, and AURC of path-min vs final-only confidence for each signal present. Where the same weights were
 scored on the A6000 server (B0's stop screens), the share of identical answers is reported. SBD2 (solvers that make
-errors, every signal) is read the same way. Descriptive only.
+errors, every signal) and SBD3 (the same probes with the trained 2B) are read the same way. Descriptive only.
 
     python experiments/4-step-solving/analysis/verify_sbd.py --runs runs/v100 --output experiments/4-step-solving/results/verify_sbd.json
 """
@@ -20,6 +20,7 @@ import verify_sb as v  # noqa: E402
 from slm_decomposition.common import read_json  # noqa: E402
 
 T, U = "runs/a6000/sb-b0-0.8b-T-2/out/0.8b-T/stop", "runs/a6000/sb-b0-0.8b-U-2/out/0.8b-U/stop"
+T2 = "runs/a6000/sb-b0-2b-T-2/out/2b-T/stop"
 # label -> (run, output folder, reference panel, A6000 outputs of the same weights or None)
 PANELS = {
     "D16-dev": ("sbd-anchor-1", "D16-dev", "D16-dev", f"{T}/D16-dev-800/outputs.json"),
@@ -33,6 +34,16 @@ PANELS = {
        for c in (100, 300) for k in (1, 2, 4)},
     "full-D16-dev-step1": ("sbd2-full-k1-1", "D16-dev-step1", "D16-dev", f"{U}/D16-dev-final/outputs.json"),
     **{f"full-D16-dev-step{k}": ("sbd2-full-k24-1", f"D16-dev-step{k}", "D16-dev", f"{U}/D16-dev-final/outputs.json") for k in (2, 4)},
+    # SBD3: the trained 2B (update 900) on SBD's panels, and its earlier checkpoints with every signal
+    "2b-D16-dev": ("sbd3-2b-anchor-1", "D16-dev", "D16-dev", f"{T2}/D16-dev-900/outputs.json"),
+    "2b-D16n-dev": ("sbd3-2b-anchor-1", "D16n-dev", "D16n-dev", None),
+    "2b-D32-dev": ("sbd3-2b-d32-1", "D32-dev", "D32-dev", None),
+    "2b-U16a-dev": ("sbd3-2b-unequal-1", "U16a-dev", "U16a-dev", None),
+    "2b-U16b-dev": ("sbd3-2b-unequal-1", "U16b-dev", "U16b-dev", None),
+    "2b-D32-dev-signals": ("sbd3-2b-signals-1", "D32-dev-signals", "D32-dev", None),
+    **{f"2b-ck100-D16-dev-step{k}": ("sbd3-2b-ck100-1", f"D16-dev-step{k}", "D16-dev", f"{T2}/D16-dev-100/outputs.json")
+       for k in (1, 2, 4)},
+    "2b-ck600-D16-dev-step4": ("sbd3-2b-ck600-1", "D16-dev-step4", "D16-dev", f"{T2}/D16-dev-600/outputs.json"),
 }
 
 

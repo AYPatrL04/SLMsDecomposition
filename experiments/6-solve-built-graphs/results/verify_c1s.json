@@ -1,0 +1,106 @@
+{
+ "seed 17 step1 gold": {
+  "n": 640,
+  "accuracy": 1.0,
+  "code": 1.0,
+  "own_loss": 0.0
+ },
+ "seed 17 step1 0.8b": {
+  "n": 640,
+  "accuracy": 0.75625,
+  "code": 0.7546875,
+  "own_loss": 0.0
+ },
+ "seed 17 step1 ladder D16-dev": {
+  "n": 128,
+  "accuracy": 1.0
+ },
+ "seed 17 step2 gold": {
+  "n": 640,
+  "accuracy": 0.99375,
+  "code": 1.0,
+  "own_loss": 0.00625
+ },
+ "seed 17 step2 0.8b": {
+  "n": 640,
+  "accuracy": 0.7515625,
+  "code": 0.7546875,
+  "own_loss": 0.00625
+ },
+ "seed 17 step2 ladder D16-dev": {
+  "n": 128,
+  "accuracy": 0.9921875
+ },
+ "seed 2 step1 gold": {
+  "n": 640,
+  "accuracy": 0.9984375,
+  "code": 1.0,
+  "own_loss": 0.0015625
+ },
+ "seed 2 step1 0.8b": {
+  "n": 640,
+  "accuracy": 0.75625,
+  "code": 0.7546875,
+  "own_loss": 0.0015625
+ },
+ "seed 2 step1 ladder D16-dev": {
+  "n": 128,
+  "accuracy": 0.9921875
+ },
+ "seed 2 step2 gold": {
+  "n": 640,
+  "accuracy": 0.9890625,
+  "code": 1.0,
+  "own_loss": 0.0109375
+ },
+ "seed 2 step2 0.8b": {
+  "n": 640,
+  "accuracy": 0.7484375,
+  "code": 0.7546875,
+  "own_loss": 0.009375
+ },
+ "seed 2 step2 ladder D16-dev": {
+  "n": 128,
+  "accuracy": 0.9921875
+ },
+ "seed 3 step1 gold": {
+  "n": 640,
+  "accuracy": 0.9921875,
+  "code": 1.0,
+  "own_loss": 0.0078125
+ },
+ "seed 3 step1 0.8b": {
+  "n": 640,
+  "accuracy": 0.7515625,
+  "code": 0.7546875,
+  "own_loss": 0.00625
+ },
+ "seed 3 step1 ladder D16-dev": {
+  "n": 128,
+  "accuracy": 0.9921875
+ },
+ "seed 3 step2 gold": {
+  "n": 640,
+  "accuracy": 0.9921875,
+  "code": 1.0,
+  "own_loss": 0.0078125
+ },
+ "seed 3 step2 0.8b": {
+  "n": 640,
+  "accuracy": 0.75625,
+  "code": 0.7546875,
+  "own_loss": 0.00625
+ },
+ "seed 3 step2 ladder D16-dev": {
+  "n": 128,
+  "accuracy": 0.9921875
+ },
+ "agreement with seed 17, step1, 0.8b translator": {
+  "2": 0.9546875,
+  "3": 0.9453125
+ },
+ "agreement with seed 17, step2, 0.8b translator": {
+  "2": 0.9453125,
+  "3": 0.9515625
+ }
+}

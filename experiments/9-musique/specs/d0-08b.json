@@ -1,0 +1,60 @@
+{
+ "run_id": "d0-08b-1",
+ "stage": "D0",
+ "image": "base",
+ "expected_output_gb": 0.2,
+ "purpose": "Plan Section 44, D0 pilot (exploratory, MuSiQue-Ans dev sample of 500): the frozen 0.8b answers directly, with step-by-step reasoning, and hop by hop along the gold decomposition",
+ "inputs": {},
+ "after": {
+  "1": [],
+  "2": [],
+  "3": []
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.musique",
+   "--model",
+   "0.8b",
+   "--inputs",
+   "data/musique-d0/dev500.inputs.json.gz",
+   "--output",
+   "{out}/0.8b/direct",
+   "--arms",
+   "direct",
+   "--batch-size",
+   "16"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.musique",
+   "--model",
+   "0.8b",
+   "--inputs",
+   "data/musique-d0/dev500.inputs.json.gz",
+   "--output",
+   "{out}/0.8b/cot",
+   "--arms",
+   "cot",
+   "--batch-size",
+   "16"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.musique",
+   "--model",
+   "0.8b",
+   "--inputs",
+   "data/musique-d0/dev500.inputs.json.gz",
+   "--output",
+   "{out}/0.8b/step",
+   "--arms",
+   "step",
+   "--batch-size",
+   "16"
+  ]
+ ]
+}
