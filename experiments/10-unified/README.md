@@ -2,7 +2,7 @@
 
 Every task (MathGAP, CLUTRR, ProofWriter, MuSiQue, MedCalc) is translated into one intermediate representation (IR): typed lines tied to their source sentence. One graph builder turns them into steps (child problems), and one executor runs the formal steps with code: the general formal-logic verifier. The same graph is the step-by-step visualisation of what happened. The aim is to train **one** 0.8B translator and **one** 0.8B step solver on all tasks, with a small verifier for word matching and confidence, and to measure how far this generalizes and what a small model can verify.
 
-**Status:** U0 reproduced all 6,912 dev answers, with gold hop answers supplied for MuSiQue. The U1 training adapters and checkpoints are available in the fetched run. U1 evaluation, U2 training and held-out U3 results are pending.
+**Status:** U0 reproduced all 6,912 dev answers, with gold hop answers supplied for MuSiQue. The selected U1 comparison, MathGAP cap intervention, U2 verifier comparison and MuSiQue development follow-ups are complete. [Development results and error audits](../../docs/REPORT.md#1123-u1-development-results-and-the-two-checks-before-u3-december-2-2026)
 
 ## Files
 
@@ -29,6 +29,9 @@ Run from the repository root.
 |---|---|---|
 | [U1 checkpoint sweep](specs/u1-sweep.json) | Fetched seed-17 checkpoints | Macro development accuracy by checkpoint and selected translator and solver weights |
 | [U1 baseline evaluation](specs/u1-eval.json) | Selected weights and the existing task adapters | Matched code and learned execution arms, four task-specific translators, the B0 MathGAP solver and frozen MuSiQue controls |
+| [U1 MathGAP cap intervention](specs/u1-mathgap-uncapped.json) | Original translator mixture, full capped translator and fixed solver | Matched capped versus uncapped development comparison, broken down by wording and task |
+| [MuSiQue retrieval comparison](specs/u1-musique-retrieval-dev.json) | Full-epoch U1 adapters, MuSiQue dev | Matched top-10 and all-paragraph results with frozen 4B CoT on the same GPU |
+| [MuSiQue hop controls](specs/u1-musique-hop-controls-dev.json) | Full-epoch U1 solver, MuSiQue dev annotations | Gold decomposition and bridge controls with and without guaranteed annotated support |
 | [U2 seed 2 and synthetic verifier](specs/u2-train.json) | U1 gold mixtures | Two second-seed adapters and V-synth |
 | [U2 real-error verifier](specs/u2-real-train.json) | The same U1 mixtures | Parent-disjoint mining folds, predictions from their held-out parents, and matched-size V-real |
 | [U2 evaluation](specs/u2-eval.json) or [with V-real](specs/u2-eval-real.json) | Selected U1 weights and the U2 reviewers | Per-boundary AUROC, full accuracy, AURC, pointing, calibration and compute on shared outputs |
@@ -36,6 +39,9 @@ Run from the repository root.
 Run each spec with the repository’s [local launcher](../../pipeline/README.md). The default inputs point to the fetched U1 run and to upstream runs under the default local root. Pass dependency files through the launcher’s input overrides for another run root. Use a new run ID when changing a spec. The checkpoint sweep and baseline evaluation are development experiments.
 
 The panel builder, `analysis/make_u_eval.py`, produces `inputs.json.gz` for inference and `references.json.gz` for scoring. Inference runs through `slm_decomposition.unified_eval` and writes a manifest, prediction events, dependency graphs and resource counts. `slm_decomposition.unified_metrics` scores the outputs and keeps MathGAP renderings and ProofWriter theory questions together when splitting or bootstrapping. The verifier-training builder uses the U1 training mixtures. The graph visualizer accepts a run’s `outputs.json` and highlights the stopping step for review. U2 compares checks on shared predictions and keeps the coverage of hop labels visible when generated and annotated decompositions differ.
+
+- Build the uncapped mixture with `python experiments/10-unified/analysis/uncap_mathgap.py --output runs/local/u1-mathgap-uncapped` before launching the MathGAP intervention.
+- Run `python experiments/10-unified/analysis/read_u_dev.py u2 --root PATH/TO/OUT --output comparison.json` on fetched U2 output for paired boundary AUROC and task-level risk-coverage results against two-seed cross-scoring.
 
 ### Freeze and replay U3
 

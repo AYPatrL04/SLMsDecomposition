@@ -1,10 +1,107 @@
-# Component Ladder: Results Report (P1–P5)
+# Small Language Models for Long Reasoning Chains: Results Report
 
-*Status on December 1, 2026, 3:50 pm PST for the translation phase (Section 11; what is running now is in Section 11.12). The ladder sections are as of November 25, 2026, 21:30. Phases P1–P5 are complete. Section 7 reports the P5 confirmation: Holm-corrected tests for seeds 17, 2 and 3 on D8 and D16, and seed 17 on the descriptive D32, U16a and U16b panels. Two related bugs in how chunk traces are read were found and fixed on November 25 (Section 7.7). They handicapped the feedback merger in L1, L1p and Flat, and affect how H3b, H5 and H6 should be read. The frozen results are reported as run. Exploratory re-runs with the fixes (L1 and L1m on D8; L1, L1p and Flat on D16) are complete and reported next to the frozen results (Section 7.7). Every other ladder number comes from **development panels**. These panels were used to choose settings, so they are not confirmatory evidence. Panels have 64–128 questions, so one question is worth 0.8–1.6 points. Section 11 (added November 28) reports two later translation-phase studies: more samples for the V3 verifier on CLUTRR (V6), and the same recipe on a second task, ProofWriter. Section 11.1 adds a second, clearer test of 8 against 4 samples on CLUTRR's released test, and a third on the release's generalisation stories (A6000 server), where 16 samples beat 4. Section 11.7 describes where the 0.8B translator's errors fall on both tasks, and how often the pipeline's least confident sentence points at the error. Section 11.8 measures what each signal of the score is worth. Section 11.9 reports two pre-registered tests on fresh stories: rules first with a neural fallback (94.4%, against 87.6% for the neural pipeline alone), and ranking with both translators' probability. Section 11.2 adds the ProofWriter translators trained longer (the 4B rises from 94.8% to 96.9% and leads on three training seeds) and the pipeline with that 4B, where only both translators' probability adds anything. Section 11.6 shows that V3's and V4's CLUTRR gains hold for translators trained with two more seeds, and that the CLUTRR 4B trained on its full schedule lifts N4 to 91.9–93.3% on test3. Section 11.8 adds both-translator rows to the ledger: they halve the General-only gap. Section 11.10 tests the full-schedule CLUTRR 4B on a fifth fresh set with three training seeds: it lifts the neural pipeline on every seed, by 2.5–5.4 points to 92.1–92.6%, and the rules-first hybrid only slightly (+0.4 to +0.9 points, significant for two seeds of three; 94.8–95.5%). Section 11.12 lists the studies of November 28–30. Section 11.13 reports MedCalc reliability (MA, pre-registered): neither test holds. Section 11.14 reports what the first step-solving readiness runs (B0) found: a gap in the training data, the fix, and the rerun's trained 0.8B, which reaches 100%, 100% and 98.4% on dev at steps of 1, 2 and 4 updates, the rerun's 0.8B trained in full (60–62%), the rerun's 2B LoRA (100%, 100% and 99.2% at its chosen stop), the rerun's 2B frozen (84.4% at one update per call, the frozen bar under the dev rule), the rerun's 4B LoRA (100%, 100% and 99.2%) and 4B frozen (8.6% at one update per call, through a format slip, and 70.3% at two), and three probes on the V100 cluster: SBD (harder panels of the same kind leave the trained 0.8B near the ceiling) SBD2 (where solvers do make errors, the weakest step's probability ranks answers far better than the final step alone), and SBD3 (the same probes with the trained 2B: also at the ceiling, and the same ranking pattern). Section 11.15 reads the evidence so far as a design: which parts of a translate–graph–solve–check–merge–gate framework need a model, which need code, and the smallest neural setup that has given reliable results. Section 11.16 reports R1 and R2 on fresh set 6 (pre-registered): all four tests hold. Section 11.21 reports B1 on translated graphs (pre-registered, 768 fresh passages): all four tests hold. The trained 0.8B step solver beats the frozen 2B (69.8% vs 61.8%) and matches the trained 4B (69.7%); ranking by weakest step × weakest sentence beats the final step (AURC 0.141 vs 0.251); the weakest sentence points at a mistranslated one in 40.5% of wrong answers (3.4% by chance). Section 11.20 reports D0 on MuSiQue and Section 11.22 the seed check. Section 11.18 reports C1-dev: on graphs built from translations, the trained step solver adds no errors at one update per call (83.8% against code's 83.6% on the same graphs), the frozen 2B falls to 74.1%, and ranking by the weakest step and weakest sentence together gives the lowest ranking error. Section 11.17 reports G0 and G1: the graph built from translated facts, and its neuro-symbolic review (code checks catch every structural error; other translators' probabilities find the flipped comparisons, and repair helps the 2B and 4B translators but not the 0.8B).*
+*Status: December 2, 2026, 8:45 pm PST. Nothing is running; Section 11.12 lists every study. Development results are labelled as such; pre-registered tests used unseen data.*
 
 For the design, see the [experiment plan](LEARNED_PIPELINE_EXPERIMENT_PLAN.md); for the frozen tests, see the [analysis specification](../experiments/1-ladder/LADDER_ANALYSIS_SPEC.md).
 
-## 1. Summary
+## How this report is organised
+
+The section numbers are kept stable because the plan, the READMEs and the web report cite them.
+
+| Part | Sections | What it covers |
+|---|---|---|
+| Component ladder (P1–P5, November 22–25) | 1–10 | One 4B adapter replaces programmed parts of a MathGAP solver one at a time; three seeds; Holm-corrected confirmation |
+| Translation: the model only translates, code solves | 11.1–11.11, 11.13 | CLUTRR, ProofWriter and MedCalc; choice among sampled translations; rules first; fresh test sets |
+| Reliability: knowing when to stop and where it went wrong | 11.7, 11.8, 11.16 | The risk–coverage ledger, pointing at the wrong sentence, sampling only where unsure |
+| Step solving with the structure supplied | 11.14 | B0: trained and frozen step solvers at 0.8B, 2B and 4B; the step checks (SBD, SBD2, SBD3) |
+| Design reading | 11.15 | Model, code or both for each part, and the smallest neural setup |
+| The graph built from translations, end to end | 11.17–11.19, 11.21, 11.22 | G0/G1 (graph checks and review), C1-dev (solver on translated graphs), TR1 (re-translation), B1 (pre-registered, fresh passages), C1S (seeds) |
+| A task code cannot solve | 11.20, 11.23 | MuSiQue: frozen-model pilot (D0) and the unified pipeline |
+| One pipeline across five task families | 11.23, 11.24 | U0 (one format), U1 (one translator and one step solver), U2 (which signal predicts failure), MuSiQue retrieval and hop controls |
+| Status | 11.12 | Every study since November 28, with status and what it decides |
+| Appendix | – | The status note this report carried until December 2 |
+
+## Key findings, with the numbers
+
+**Decomposition and the ladder (Sections 1–10).**
+- Short chunks beat answering the whole question: at D16, L1 95.3% against Direct 3.1% (three seeds, Holm p < 10⁻¹⁰⁰); at D32, L1 96.9% against Direct 2.7%.
+- An executed (code) merge scores 96.5–96.9% on all five panels for seed 17.
+- Learned routing, a learned final evaluator and learned-versus-code checking were not supported (Section 10.2).
+- Two trace-reading bugs found on November 25 handicapped the feedback merger. The frozen results stand as run; the re-runs with the fixes are in Section 7.7.
+
+**Translation, with code solving (11.1–11.10, 11.13).**
+- **Small trained translators work:**
+  - ProofWriter: 0.8B 95.6%, 4B 96.9–98.9%;
+  - MedCalc: 0.8B 74.5%, 4B 77.5%;
+  - for comparison, a frozen 4B reasoning step by step gets 40.8% on CLUTRR and 68.9% on ProofWriter.
+- **On unseen CLUTRR stories:**
+  - choosing among sampled translations reaches 92.1–92.6% (fresh set 5, three training seeds);
+  - rules first with a neural fallback reaches 94.4% (fresh set 4) and 94.8–95.5% (fresh set 5).
+- **MedCalc:** neither pre-registered reliability test held. It is about 97% accurate on the half of items it answers.
+
+**Reliability (11.7, 11.8, 11.16; pre-registered on fresh set 6).**
+- **Pointing:** the least confident sentence on a wrong answer's path is the mistranslated one in 60% of cases, against 14% by chance.
+- **Repair:** correcting that one sentence fixes 55% of wrong answers.
+- **Cost:** sampling only uncertain sentences matches sampling every sentence 16 times (92.6% against 92.7%) with 23% of the generations. Rules first, the cascade reaches 94.9%.
+
+**Step solving with the structure supplied (11.14).**
+- **Trained solvers reach the ceiling.** The trained 0.8B (LoRA) answers 100%, 100% and 98.4% of 16-update dev questions at 1, 2 and 4 updates per call; the 2B and 4B do the same.
+- **Frozen models do not:**
+  - frozen 0.8B: 1.6%;
+  - frozen 2B at one update per call: 84.4%, the frozen bar;
+  - frozen 4B: 70.3% at best, held back by a format slip.
+- **LoRA beats full fine-tuning:** training all weights reaches only 61%.
+- **Step checks rank errors.** On solvers that err, the weakest step's probability cuts the final step's ranking error by 27–82%, and the code check by 65–97%. The model reviewing its own step is near random for the 0.8B.
+
+**The graph built from translations (11.17–11.19, 11.21, 11.22).**
+- **Code checks catch structure, not direction.** They flag all 98 structurally wrong graphs but only 10 of 715 flipped comparisons (G0).
+- **Other translators catch direction.** Their probability finds the flipped comparisons (AUROC 0.95–0.99, G1).
+- **Repair by weaker models hurts the best translator.** Repair by the other translators' vote helps the 2B and 4B translators but hurts the 0.8B. Re-translation with the same small models gains at most 1.1 points (TR1).
+- **The trained solver adds no errors at one update per call.** On translated graphs it scores 83.8% against code's 83.6% (C1-dev). This holds for three training seeds: at most 0.8% of errors are its own (C1S).
+- **B1, pre-registered, 768 fresh passages: all four tests hold.**
+  - trained 0.8B solver 69.8% against the frozen 2B's 61.8%, and the trained 4B's 69.7%;
+  - ranking error 0.141 by weakest step × weakest sentence, against 0.251 by the final step;
+  - pointing 40.5% against 3.4% by chance.
+
+  Caveats: its passages are 384 problems in two wordings, so its intervals are too narrow, and its merge was a model call.
+
+**A task code cannot solve, and one pipeline for five task families (11.20, 11.23, 11.24).**
+- **D0, frozen models on MuSiQue** (500 dev questions, exact match, directly / reasoning first / hop by hop with the gold decomposition):
+
+  | Frozen model | Directly | Reasoning first | Hop by hop |
+  |---|---|---|---|
+  | 0.8B | 16.4% | 20.2% | 24.6% |
+  | 2B | 28.2% | 36.4% | 36.4% |
+  | 4B | 34.0% | 46.0% | 40.2% |
+
+- **U0:** one shared line format, graph builder and code executor reproduce all 6,912 gold dev answers of MathGAP, CLUTRR, ProofWriter, MuSiQue and MedCalc.
+- **U1: one 0.8B translator against each task's own translator:**
+  - CLUTRR +0.9 points;
+  - MedCalc −2.0;
+  - ProofWriter −2.2;
+  - **MathGAP −29.5**: a held-out wording is lost to interference between tasks, and adding the 814 capped MathGAP examples changes nothing.
+- **Formal steps stay in code.** Letting the 0.8B do kinship composition costs 30.7 points.
+- **MuSiQue:** the unified 0.8B pipeline reaches 34.6% (selected checkpoints; 38.8% for the full-epoch pair), against 20.2% for a frozen 0.8B and 46.0% for a frozen 4B.
+- **Where the MuSiQue gap comes from** (development controls, Section 11.23):
+  - giving each hop all paragraphs instead of the top ten changes little (39.4% against 38.0%; +1.4, −1.0 to +4.0) at 86% more input tokens;
+  - the gold decomposition adds 5.6 points (to 44.4%);
+  - gold answers to the earlier hops add another 11.8 (to 56.2%);
+  - guaranteeing the supporting paragraph adds 1.0 (57.2%).
+
+  So the losses are mostly in decomposition and in errors carried from hop to hop. Reading itself still misses a third of hops (67.1% of reads right).
+- **U2, which signal predicts failure:** two-seed cross-scoring had the higher AUROC at every boundary, for example MuSiQue reads 0.845 against 0.699 and 0.703 for the synthetic and real-error 0.8B verifiers. It also ranked answers better on CLUTRR, MedCalc and MuSiQue. The verifiers ranked better only on MathGAP (AURC 0.192 against 0.219), and pointed at errors half as often there (21.1% against 42.9%). On learned ProofWriter rule steps the synthetic verifier's AUROC was 0.001: it was confident on exactly the failed steps. The real-error verifier (1.6% real pairs) showed no consistent gain over the synthetic one.
+
+**What did not work, consistently.** Every small-model judge either lost to plain token probabilities or failed outright:
+- the learned 0.8B verifiers V1 and V2 lost to them on real errors;
+- self-review is near random at 0.8B;
+- feedback repair was no better than another sample;
+- repair by weaker reviewers hurt the best translator;
+- re-translating with the same small translators gained at most 1.1 points (TR1).
+
+The review's role is to flag, rank and stop early, not to rewrite.
+
+
+## 1. Summary of the component ladder (P1–P5)
 
 1. **Splitting each chain into short chunks holds up with depth, and whole-question methods fail.** The reference pipeline L1 answers 63/64 questions at depth 32 (D32). L0, which uses the same chunks with no carry check and an executed merge, answers 64/64, so in development the carry check did not look necessary at depth. The larger D32 confirmation panel (256 questions) qualifies this: L1 gets 96.9% and L0 93.4%, and all 17 of L0's wrong answers come from wrong amounts that L1's check repairs. Trained Direct gets 1/64, a vote of three samples 0/64, and Review 2/64. The flat one-call-per-operand baseline falls from 42/64 at U16a to 20/64 at D32. The prompts are short (about 1,190 input tokens for Direct at D32, instructions included), so the failure comes from depth, not from the length of the input.
 2. **A single whole-question program fails at depth.** The PAL baseline (B6) gets 0–3/64 on every 64-question panel. Programs written one chunk at a time and then executed (L0p) get 56–63/64.
@@ -692,7 +789,7 @@ If the true difference were zero, H1 and H3b would have power of only 0.25 and 0
 | `p5x-l1p-fix-1` | Exploratory | L1p on D16 for seeds 17, 2 and 3 with both trace fixes (fetched November 25; Section 7.7) |
 | `p5x-l1d16-fix-1` | Exploratory | L1 on D16 for seeds 17, 2 and 3 with both trace fixes (fetched November 25; Section 7.7) |
 
-## 10. Main findings so far, and next steps
+## 10. Ladder: main findings and next steps (as of November 25)
 
 This section draws together Sections 3–7.
 - **Development findings** come from one seed on 64–128 questions per panel.
@@ -753,7 +850,7 @@ The results above set the direction. Everything the 4B model did reliably was lo
 
 **Rules:** none of steps 2–9 may change the frozen P5 analysis. Steps 2 and 6 are exploratory ladder runs on development panels. Phase 2 has its own development panels, gate and analysis spec, frozen before its confirmation run, and is reported separately from the ladder.
 
-## 11. Translation phase, November 28: more samples on CLUTRR (V6) and a second task (ProofWriter)
+## 11. After the ladder: translation, reliability, step solving and one pipeline for all tasks (November 28 – December 2)
 
 *Added November 28, 2026, 11:05 PST. This section belongs to the translation phase, not the ladder: after the Phase 2 pivot the model only translates each sentence into fixed-form facts, code solves the problem, and a verifier (V3) chooses among candidate translations. Designs, hypotheses and the earlier V, V3, V4 and V5 results are in the [experiment plan](LEARNED_PIPELINE_EXPERIMENT_PLAN.md), Sections 15–22, each frozen before its data existed. Both studies ran on a V100 cluster, with every condition of a study on the same hardware. Nothing learned was trained or fitted on our own data or our translators' outputs, except that each task's translators were trained on the task's public training split.*
 
@@ -1437,7 +1534,7 @@ Sources: [`verify_hybrid.py`](../experiments/3-translation/analysis/verify_hybri
 
 Source: [`verify_f5.py`](../experiments/3-translation/analysis/verify_f5.py) → `verify_f5_test5.json` (seed 17), `verify_f5_test5_seed2.json` and `verify_f5_test5_seed3.json`. It was checked on test4 before test5 was read, and it checks the frozen rule and solver hashes first.
 
-### 11.11 Reading and next steps
+### 11.11 Reading and next steps (as of November 29)
 
 - **The full-schedule CLUTRR 4B is the better translator for the neural pipeline on fresh stories, on all three training seeds (Section 11.10; HF1 robust).** N8u rises by 5.4, 3.4 and 2.5 points, to 92.1–92.6%; for seed 17 it answers 93% of stories at the dev 95% threshold, against 59%. The rules-first hybrid gains 0.4–0.9 points, significant for two seeds of three (HF2 not robust), and still leads N8u by 2.6–3.2 points on every seed (HF3 robust), at 94.8–95.5%.
 - **Rules first, then the neural pipeline, is confirmed on fresh stories (Section 11.9).** 94.4% on test4 against 87.6% for N8u and 83.8% for the rules alone. When the rules answer, they are right 99.6% of the time. Both-translator probability (Lb) also held up: the best right-from-wrong signal on fresh stories (AUROC 0.909), +5.6 points over L with no outside model, and a small but significant gain inside V3 (+0.4). In the ledger it halves the General-only gap on three CLUTRR sets, from 11–12 points to 5–6 (Section 11.8).
@@ -1476,9 +1573,9 @@ python experiments/3-translation/analysis/diagnose_pw_n4.py --dir test=RUNS/p1-t
     --dir test=RUNS/p1-score-1/out/test --output experiments/3-translation/results/diagnose_pw_n4.json
 ```
 
-### 11.12 Where things stand (December 1, 2026, 3:50 pm PST)
+### 11.12 Where things stand (December 2, 2026, 4:10 pm PST)
 
-Twenty-one studies have finished since the evening of November 28, and none is running. The latest are C1-dev (Section 11.18), TR1 (Section 11.19), D0 on MuSiQue (Section 11.20), B1 on translated graphs, pre-registered, where all four tests hold (Section 11.21), and C1S (Section 11.22). The last two were G1, the neural half of the review of graphs built from translated facts (V100 cluster, all ten jobs fetched by 10:09 pm on November 30; Section 11.17), and the step-solving readiness stage B0 (A6000 server, first GPU; its last run fetched at 1:00 am on December 1; Section 11.14), which restarted at 7 am on November 30 after its first runs exposed a gap in the training data. Each was written into the plan before its results existed; the pre-registered ones fixed their tests in advance.
+Twenty-five studies have finished since the evening of November 28, and none is running. The latest are U1 (one 0.8B translator and one 0.8B step solver across five task families), U2 (which signal predicts failure) and two MuSiQue development runs on paragraph retrieval and hop controls (Sections 11.23–11.24). Before them came C1-dev (11.18), TR1 (11.19), D0 on MuSiQue (11.20), B1 on translated graphs, pre-registered, where all four tests hold (11.21), and C1S (11.22). The last two were G1, the neural half of the review of graphs built from translated facts (V100 cluster, all ten jobs fetched by 10:09 pm on November 30; Section 11.17), and the step-solving readiness stage B0 (A6000 server, first GPU; its last run fetched at 1:00 am on December 1; Section 11.14), which restarted at 7 am on November 30 after its first runs exposed a gap in the training data. Each was written into the plan before its results existed; the pre-registered ones fixed their tests in advance.
 
 | Study | Plan section | Kind | Status | Results expected (PST) | What it decides |
 |---|---|---|---|---|---|
@@ -1502,6 +1599,9 @@ Twenty-one studies have finished since the evening of November 28, and none is r
 | B1 on translated graphs: the step solver's test on fresh panels | 43 | Pre-registered | **Done** (A6000 server, second GPU, 11:55 am–3:49 pm): all four tests hold. Trained 0.8B 69.8% vs frozen 2B 61.8% (HB1) and trained 4B 69.7% (HB2); AURC 0.141 vs 0.251 for the final step (HB3); pointing 40.5% vs 3.4% (HB4); Section 11.21 | – | HB1–HB4 |
 | D0: frozen models on MuSiQue multi-hop questions | 44 | Exploratory, development only | **Done** (V100 cluster, by 1:52 pm): exact match directly / reasoning first / hop by hop: 0.8B 16.4 / 20.2 / 24.6%, 2B 28.2 / 36.4 / 36.4%, 4B 34.0 / 46.0 / 40.2%; Section 11.20 | – | The headroom of hop-by-hop answering, and whether the weakest hop points at errors where no code check exists |
 | C1S: the step solver's training seeds | 45 | Exploratory, development only | **Done** (V100 cluster, 1:00–3:15 pm): own loss at k = 1 of 0.0%, 0.2% and 0.6–0.8% for seeds 17, 2 and 3; Section 11.22 | – | Whether the trained solver adds no errors for seeds 2 and 3 too |
+| U1: one translator and one step solver across five task families | 46, 47 | Exploratory, development only | **Done** (trained on the A6000 server December 1; evaluated on the V100 cluster December 2): unified vs task-specific translators MathGAP −29.5, CLUTRR +0.9, ProofWriter −2.2, MedCalc −2.0 points; the uncapped MathGAP mixture changes nothing; learned kinship execution −30.7 against code; MuSiQue 34.6% vs frozen 0.8B 20.2% and frozen 4B 46.0%; Sections 11.23–11.24 | – | Whether one small pipeline transfers across task types (Gates 1 and 2) |
+| U2: which signal predicts failure | 46, 47 | Exploratory, development only | **Done** (V100 cluster, December 2): two-seed cross-scoring has the higher AUROC at every boundary (MuSiQue reads 0.845 against 0.699–0.703 for the 0.8B verifiers) and the better ranking on CLUTRR, MedCalc and MuSiQue; the verifiers rank better only on MathGAP (AURC 0.192 vs 0.219) and point at errors half as often; Section 11.23 | – | Gate 3 |
+| MuSiQue development runs: paragraph retrieval and hop controls | 47 | Exploratory, development only | **Done** (A6000 server and V100 cluster, December 2): all paragraphs 39.4% vs top ten 38.0% (frozen 4B 45.6% on the same GPU); gold decomposition +5.6 points, gold bridge answers +11.8 (56.2%), guaranteed support +1.0 (57.2%); Section 11.23 | – | Why the unified pipeline trails the frozen 4B on MuSiQue |
 
 **How results arrive.** A script on the Mac checks the servers every 5 minutes, fetches each finished run with verification, runs its analysis where one exists and removes the server copy. The analyses write `verify_scaling_a6000.json` (Section 11.1), `verify_hybrid_test4.json` and `verify_cross_test4.json` (Section 11.9), `verify_long_pw.json` and `verify_long_l4.json` (Sections 11.2 and 11.6). SBD's analysis, `verify_sbd.py`, was checked on the A6000 copy of D16-dev (it reproduces 100%, 100% and 98.4%) and writes `verify_sbd.json`. The PW2, PWS and VXE analyses were written after those runs were fetched, and checked on earlier data first: `verify_pw2_a6000.json`, `verify_long_pws.json` (Section 11.2) and `r0_ledger_cross.json` (Section 11.8). F5's analysis was written and checked on test4 before its runs started, and writes `verify_f5_test5.json` (Section 11.10) and, for seeds 2 and 3, `verify_f5_test5_seed2.json` and `verify_f5_test5_seed3.json`.
 
@@ -1703,6 +1803,10 @@ B0 is the readiness stage before Section 39's test: on the ladder's dev panels (
 | Update 600, k = 4 | 82.8% | 0.172 | 0.258 | 0.123 | 0.123 | 0.117 | 0.018 | 0.017 |
 
   SBD2's pattern holds for the 2B. Path-minimum P cuts final-only AURC by 52–80%; the code check is best; A adds nothing over P; final-only is worse than random wherever errors are plentiful. One difference: the 2B's own review (R) is better than random at k = 4 (0.128 against 0.148, and 0.117 against 0.172, where it matches P), whereas the 0.8B's was near random. R is still never the best signal: its AURC is 6 to 30 times C's, so the decision to leave it out of the design stands.
+- **Cost per question** (D16-dev, A6000 server, GPU-seconds per question inside batches of 16):
+  - trained 0.8B, 2B and 4B at one update per call: 2.0, 2.2 and 3.3 s (33 calls, about 960 output tokens), all at 100%;
+  - frozen 2B answering the whole question: 3.7 s, at 2.3%;
+  - frozen 2B and 4B step by step: 7.7 and 17.4 s. These are not comparable with the trained runs, because the frozen runs also made a second sample and a self-review call at every step, and their prompts carry worked examples.
 - **What reran.** All seven B0 runs (0.8B, 2B and 4B, each trained with LoRA and frozen, plus the 0.8B trained in full) restarted at 7 am on the A6000 server's first GPU, one after another, and all seven are done (the last fetched at 1:00 am on December 1; the stop screens are in `experiments/4-step-solving/results/sb_stop.json`). The first runs are kept as the record of the gap and feed no decision; the 2B LoRA run of the first round finished just after the halt and is kept for the same reason.
 - **Already clear.** Trained step by step with LoRA, the 0.8B, 2B and 4B get essentially every chain step right on 16-update chains and stay there on 32-update, unequal and new-name chains (SBD, SBD3), so panels of this kind cannot separate the sizes and leave the step checks almost nothing to rank. Where errors do exist, the weakest step's probability ranks them far better than the final step alone (SBD2, SBD3). The frozen bar is no longer near zero: the frozen 2B answers 84.4% at one update per call and is F\* under dev rule 3 (the frozen 4B's best is 70.3%, at two updates per call), so B1's trained-vs-frozen test (HS1) has a real opponent.
 
@@ -1718,7 +1822,7 @@ The framework: translate a long-chain problem into structured steps; build a gra
 | 4. Check each step and component | **Both** | Code checks consistency (arithmetic, units, types, allowed values) and separates wrong steps best: on the frozen 0.8B's D16-dev steps, AUROC 0.91 for the code check, 0.93 combined with the model's probability, 0.78 for the probability alone. Only a model can judge whether a fact is supported by the text (both translators' probability, sample agreement, an inference model). Neither kind suffices alone: on CLUTRR the general signals alone fall 11–12 points short, 5–6 with both translators' probability (Section 11.8); on MedCalc the public inference model did not help and both translators' probability was the best signal (AUROC 0.878; Section 11.13). On the built graph's comparison sentences, the other translators' probability finds flipped directions with AUROC 0.95–0.99 (Section 11.17). |
 | 5. Merge the child results | **Code** | A formal operation over checked values. The trained model's merge was about 98% right (Section 11.14's k = 1 breakdown at update 100), so code removes a 2% error source at no cost. A model only if the combining rule is not formal. |
 | 6. Gate the answer | **Code**, over model and code scores | A fixed, auditable rule: the weakest step's score against a threshold set on dev. The scores going in are mostly from models. Dev thresholds held on fresh stories (fresh set 5: 93% answered at 94.7% with the full pipeline; Section 11.10). |
-| 7. Point at the cause in the graph | **Both** | A failing code check names its node exactly. Otherwise the least confident step points at the error: CLUTRR 61–64% of wrong answers against 15–16% by chance (Section 11.7 and plan Section 37's exploratory runs); MedCalc 61% against 33% (Section 11.13). Spreading blame along the graph is code; the repair is a model (re-sampling the flagged step fixed 50–55% of wrong answers on CLUTRR). |
+| 7. Point at the cause in the graph | **Both** | A failing code check names its node exactly. Otherwise the least confident step points at the error: CLUTRR 61–64% of wrong answers against 15–16% by chance (Section 11.7 and plan Section 37's exploratory runs); MedCalc 61% against 33% (an exploratory figure whose source table could not be re-located on December 2; treat it as unverified). Spreading blame along the graph is code; the repair is a model (re-sampling the flagged step fixed 50–55% of wrong answers on CLUTRR). |
 
 **In short.** Only a model can read free text, judge whether a fact is supported by the text, and solve steps with no formal operation. Only code should build the graph, merge and apply the gating rule. Solving, checking and blame work best with both. In a production system every formal step would go to code; our study deliberately has a model solve, because the question is whether a small model can, and its bar is a frozen model given the same structure (plan Section 39), not code.
 
@@ -1884,7 +1988,7 @@ Ran on the A6000 server's second GPU, 9:30–11:45 am on December 1.
 
 Source: [`verify_tr.py`](../experiments/7-retranslation/analysis/verify_tr.py) → `verify_tr.json` (run `runs/a6000/tr1-dev-1`).
 
-### 11.20 B1 on translated graphs, C1S and the first D0 result (plan Sections 43–45; December 1, 2026)
+### 11.20 D0: frozen models on MuSiQue, and the designs of B1 and C1S (plan Sections 43–45; December 1, 2026)
 
 **B1 (pre-registered, running).** This is the step solver's test redesigned for the full pipeline, frozen at 9:40 am with its analysis script fixed by SHA-256.
 - **Panels:** 768 fresh MathGAP passages (D16 and D32 cases rendered in the F1 and F2 wordings), excluding every case used before.
@@ -1924,7 +2028,7 @@ Sources: [`verify_d0.py`](../experiments/9-musique/analysis/verify_d0.py) → `v
   - the trained 0.8B translator writes facts;
   - code builds the graph (no repair: TR1 did not meet the adoption rule);
   - the step solver works each chain one update per call;
-  - code merges the two chain answers.
+  - the step solver also does the final merge of the two chain answers (a model call, as in B0; U3 merges in code).
 - **Where it ran:** the A6000 server's second GPU, from 11:55 am to 3:49 pm.
 
 | Test | Pre-registered bar | Result | Holds |
@@ -1935,6 +2039,8 @@ Sources: [`verify_d0.py`](../experiments/9-musique/analysis/verify_d0.py) → `v
 | HB4: the weakest on-path sentence is a wrong one | at least 25 points above chance (lower bound) | 40.5% vs 3.4% by chance (+37.1; lower bound +30.5; 200 wrong answers) | **yes** |
 
 HB5 (repair) was not tested, as the plan required.
+
+**Caveat on the units.** The 768 passages are 384 problems, each rendered in the F1 and F2 wordings. The frozen analysis treats them as independent passages, so its p-values and bounds are somewhat too narrow. Every test except HB2 clears its bar by a wide margin, but HB2's lower bound (0.0 against −2) should be read with this in mind. U3 resamples whole problems (plan Section 47).
 
 **Descriptive.**
 - **The solver adds no errors.** Code solving the same built graphs gets 69.5%. Of the trained 0.8B's 232 wrong answers, 69 have no chain in the graph and 163 are wrong for code too; none is the solver's own. As in C1-dev, the loss is the translation's.
@@ -1958,3 +2064,130 @@ The trained 0.8B step solver was retrained with seeds 2 and 3 (B0's recipe, upda
 At one update per call, every seed adds at most 0.8% errors of its own, so B1's result does not rest on one lucky seed. On the translated graphs the seeds give the same answer on 95% of passages; of the 29 and 35 passages where seeds 2 and 3 differ from seed 17, 28 and 31 have a graph that code also answers wrongly, so the seeds differ mainly in which wrong answer they give.
 
 Source: [`verify_c1s.py`](../experiments/6-solve-built-graphs/analysis/verify_c1s.py) → `verify_c1s.json` (run `runs/v100/c1s-seeds-1`).
+
+### 11.23 U1 development results and the two checks before U3 (December 2, 2026)
+
+These comparisons use the same development inputs and V100 inference protocol. The full-epoch seed-17 translator and solver are the `u1-tr-final` pair. Macro development selection chose translator checkpoint 3,000 and solver checkpoint 1,000. The U2 reviewers score predictions from those selected checkpoints.
+
+**MathGAP.** The single-task 0.8B translator with code execution reached 84.3% on 960 items. With the same execution approach, the full-epoch U1 translator reached 46.7% (−37.6 percentage points, paired 95% CI [−40.3, −34.9]). Checkpoint 3,000 reached 54.8% (−29.5 points, CI [−32.3, −26.8]). All three reached 100% on F0. On F1/F2 the single-task translator reached 84.7%/68.1%, the full-epoch U1 translator reached 22.2%/17.8%, and checkpoint 3,000 reached 36.9%/27.5%. The transfer loss is concentrated in the looser wordings.
+
+**Kinship.** With translator checkpoint 3,000 held fixed, code composition reached 67.3% and the selected learned composer reached 36.7% on 900 items. The gain was 30.7 points (paired 95% CI [27.6, 33.7]). Both arms used the code-built reasoning path. The single-task translator with code reached 66.4%. U1 should retain code composition for kinship.
+
+**MuSiQue.** The full-epoch U1 pair reached 38.8% exact match and 46.2% token F1 on 500 questions. Frozen 0.8B reached 16.4% EM with direct answering and 20.2% with CoT. The paired gain over same-size CoT was 18.6 points (95% CI [13.8, 23.4]). Frozen 4B CoT reached 46.0% EM and 53.8% F1, leaving U1 7.2 points behind in EM (paired 95% CI [−12.0, −2.2] for U1 minus frozen 4B). Matching 46.0% takes 36 net additional correct answers on this panel. Exceeding it takes 37. The gain over frozen 0.8B is for the full supervised pipeline. It combines task training, question decomposition and filtered hop reading.
+
+#### MuSiQue Gate 2 error attribution
+
+The replay partitions the 306 final-answer misses by the first issue visible in the saved trace. Five had invalid decompositions. In 248 the next predicted hop could not be aligned to the annotated template under conservative positional matching. Two reached an aligned hop that did not run. Among the first wrong answers on aligned hops, the annotated supporting paragraph had been retrieved in 44 cases and was absent in seven. The 248 unaligned cases include both wrong decompositions and legitimate rephrasings. In a single-reviewer sample of 24, 14 had a clear semantic or dependency error, five were plausible paraphrases and five were ambiguous. The sample takes the lowest SHA-256 hashes of `u1-hop-semantic-review|` followed by the case ID. In one clear case, the prediction used the county as the city whose council term was requested.
+
+Replaying the top-10 word-overlap filter with annotated hop questions and gold prior answers retrieved the annotated paragraph for 799 of 842 hops (94.9%). It retrieved every annotated support in 265 of 306 missed cases (86.6%). In the actual traces, among aligned hops with correct answers to their bridge dependencies and the annotated support available, 87 of 148 reached 0.8 token F1 against the annotated answer (58.8%). This puts decomposition and answer extraction ahead of retrieval depth as candidates for a controlled test of final-answer accuracy. [Trace replay and per-case labels](../experiments/10-unified/results/u1-hops-misses.json)
+
+#### MathGAP intervention
+
+The intervention restores all 814 MathGAP translation examples excluded by the 8,000 cap. The seed-17 translator still trains for one epoch with the same LoRA settings, moving from 34,503 to 35,317 examples and from 4,313 to 4,415 scheduled optimizer updates. The other task rows are identical. Both full-epoch translators ran on the A6000 server with one fixed solver and identical dev cases. This compares the practical full-epoch recipes, including the extra updates. [Run spec](../experiments/10-unified/specs/u1-mathgap-uncapped.json)
+
+Both arms answered 449 of 960 MathGAP cases correctly (46.8%). The paired change was 0.0 points (95% CI [−0.8, +0.8]), with nine gains and nine losses. F1 gained three answers and F2 lost three. Kinship gained 7.3 points in this run (paired 95% CI [4.9, 9.9]), a single-seed cross-task effect. The cap change did not address the MathGAP transfer loss. The completed V100 U1 comparison reinforces the translator bottleneck. With the selected translator fixed, code, the unified solver, and the task-specific B0 solver reached 54.8%, 55.3%, and 55.2%, respectively. [Paired intervention results](../runs/a6000/u1-mathgap-uncapped-1/out/comparison.json) · [Selected U1 comparison](../runs/v100/u1-v100-eval-1/out/u1-evaluation.json)
+
+#### U2 verifier comparison and mining audit
+
+Two-seed cross-scoring is the primary U2 comparator. It takes the geometric mean of the two adapters' token-normalized scores for each generated candidate. Each trained verifier scores that same candidate using its normalized Yes/No choice. The readout compares AURC, assessed coverage and error at group-disjoint dev-calibrated thresholds, and per-boundary AUROC on the same labelled events. It reports the labelled event counts and scoring cost for each method. MuSiQue hop labels cover aligned cases, and formal steps executed entirely in code have no learned execution score. Both arms finished in V100 cluster job `56192735`. [Cross-scoring readout](../experiments/10-unified/results/u2-cross-comparison.json)
+
+The mining replay recovered all 66 translation negatives out of 2,500 scanned rows and six execution negatives out of 2,000. Every generation ended normally. MathGAP translation matched the gold text on 499 of 500 rows, and formal execution matched it on all 1,500 scanned rows with gold child premises. The hop translation rule checked syntax and admitted zero negatives despite 443 nonexact outputs. The hop execution rule accepted any normalized answer span in the prompt for purposes of mining. It left 91 outputs below 0.8 token F1 against the extracted gold value unlabelled. V-real replaced 72 of 4,500 pairs (1.6%), including 43 MedCalc translation pairs. V-synth trained on the A6000 server and V-real trained on the V100 cluster. U2 can compare the two trained reviewers individually with cross-scoring. Their direct contrast is a small, domain-skewed substitution with a training-platform difference. [Mining replay and verifier mixture counts](../experiments/10-unified/results/u2-mining-audit.json)
+
+**U2 dev assessment.** Cross-scoring had higher AUROC at every boundary with both correct and incorrect matched labels. On 137 aligned MuSiQue reads (46 errors), AUROC was 0.845 for cross-scoring, 0.699 for V-synth and 0.703 for V-real. At the 10% dev-calibrated error threshold those methods answered 0, 1 and 0 of the 200 assessed MuSiQue questions. For formal-neural ProofWriter, V-synth assigned higher median confidence to the 16 failed rule steps than to the 1,190 successful ones. The failed steps all had an empty parsed value, and the resulting V-synth AUROC was 0.001.
+
+Both verifiers reduced hybrid case-level AURC on MathGAP. Lower values indicate better risk–coverage rankings.
+
+| Task | Assessment N | Cross-scoring | V-synth | V-real |
+|---|---:|---:|---:|---:|
+| MathGAP | 384 | 0.2186 | 0.1918 | 0.1927 |
+| CLUTRR | 360 | 0.0890 | 0.1241 | 0.1214 |
+| ProofWriter | 1,612 | 0.0125 | 0.0125 | 0.0125 |
+| MedCalc | 219 | 0.0771 | 0.0999 | 0.0911 |
+| MuSiQue | 200 | 0.4559 | 0.4958 | 0.5151 |
+
+On MathGAP, the 10% dev-calibrated threshold gave V-synth 39.3% coverage and 6.6% observed error, against cross-scoring's 41.9% coverage and 11.2% error. Cross-scoring was better at pointing to labelled errors (42.9% versus 21.1%, on 147 eligible misses). It requested twice as many scoring calls. With longer prompts, V-synth had a higher measured batch-time share on MathGAP (2.04 versus 1.85 seconds per assessed example). V-real showed no consistent gain over V-synth.
+
+#### MuSiQue retrieval and hop controls
+
+The selected U1 pair reached 34.6% EM, compared with 38.8% for the earlier full-epoch pair and 46.0% for frozen 4B CoT on V100. The next two experiments use the same 500 development questions. The A6000 server run compares top-10 retrieval and all available paragraphs with the original full-epoch adapters. It includes a same-GPU frozen 4B CoT arm. Readouts are paired EM, token F1, AURC, coverage and observed error at dev-calibrated thresholds, and inference cost. This tests whether the plan’s fallback to all paragraphs improves final answers with predicted decompositions. [Retrieval spec](../experiments/10-unified/specs/u1-musique-retrieval-dev.json)
+
+With predicted decompositions on the A6000 server, all paragraphs reached 39.4% EM versus 38.0% for the top ten (difference +1.4 points, paired 95% CI [−1.0, +4.0]). Frozen 4B CoT on the same GPU reached 45.6%. Giving the hop reader all paragraphs increased input tokens per item by 86% and run wall time by 35%. [Retrieval results](../runs/a6000/u1-musique-retrieval-dev-1/out/comparison.json)
+
+On the V100 cluster, the original full-epoch solver with gold decomposition and generated bridges reached 44.4% EM with the top ten and 44.2% with all paragraphs. Compared with the archived 38.8% predicted-decomposition run on the same V100 protocol and cases, the annotated questions raised EM by 5.6 points (paired 95% CI [2.2, 9.4]). Supplying gold bridge answers raised the top-ten result by another 11.8 points to 56.2% (paired 95% CI [9.0, 15.0]). That intervention also increased annotated support recall from 91.5% to 96.0%. Guaranteeing access to the support with gold bridges added 1.0 point to 57.2% final-hop EM, and 889 of 1,324 individual reads met the 0.8 token-F1 criterion (67.1%). These oracle controls quantify the effect of bridge quality and the remaining reading errors. [Attribution results](../runs/v100/u1-musique-hop-controls-dev-1/out/controls/comparison.json)
+
+### 11.24 U1 across all five task families: summary (plan Sections 46–47; development only)
+
+This section puts all five tasks of the matched V100 comparison in one place; Section 11.23 has the detail on MathGAP, kinship and MuSiQue (including MuSiQue's error attribution), the mining audit and the scheduled MuSiQue runs.
+
+**U0, one format for every task (CPU, December 1).**
+- Every task's gold data was converted to one line format: quantity, kinship, property, rule, hop, parameter and none lines, each tied to its source sentence.
+- One graph builder and one code executor (`src/slm_decomposition/unified.py`) reproduce every gold dev answer: MathGAP 960, CLUTRR 900, ProofWriter 4,004 questions, MuSiQue 500 (with the gold hop answers) and MedCalc 548, **6,912 items in all** (`experiments/10-unified/results/u0.json`).
+- Formal steps are recomputed by code: arithmetic, the kinship composition table, rule chaining and the calculators. Reading hops are the only model-only steps.
+
+**What ran.**
+- **Training.** One 0.8B LoRA translator (34,503 gold examples) and one 0.8B LoRA step solver (28,603), trained on a mixture of MathGAP, CLUTRR, ProofWriter, MuSiQue and MedCalc (A6000 server, December 1).
+- **Checkpoint choice (plan Section 47).** By macro dev accuracy: translator checkpoint 3,000 (macro 65.4%; the final weights 63.9%), then solver checkpoint 1,000 (58.7%).
+- **The matched comparison (`u1-v100-eval-1`, V100 cluster).** It scores, on the same dev panels:
+  - the unified models with code for the formal steps (hybrid);
+  - the same models with learned execution of the formal steps (neural);
+  - B0's MathGAP solver;
+  - the four task-specific translators;
+  - frozen MuSiQue controls.
+
+  Sizes: MathGAP 960 passages in three wordings (320 problems), CLUTRR 900, ProofWriter 4,004 questions, MedCalc 548, MuSiQue 500. Intervals are bootstraps over problem groups.
+
+**Translation transfer** (hybrid execution, so every formal step is code):
+
+| Task | Unified 0.8B | Task-specific 0.8B | Difference (95% CI) |
+|---|---|---|---|
+| MathGAP | 54.8% | 84.3% | **−29.5** (−32.3 to −26.8) |
+| CLUTRR | 67.3% | 66.4% | +0.9 (−1.8 to +3.6) |
+| ProofWriter | 96.6% | 98.8% | −2.2 (−3.4 to −1.0) |
+| MedCalc | 71.4% | 73.4% | −2.0 (−5.1 to +1.1) |
+
+- **CLUTRR and MedCalc transfer; ProofWriter loses a little; MathGAP fails badly** (Gate 1 of the team's plan).
+- **The MathGAP loss is one wording.** On template wording (F0) the unified translator is right on all 320 passages. On the held-out loose wordings (F1, F2) it falls to 5–48% by panel, against 55–91% for the task-specific translator. Sentence by sentence, it flips the direction of "X would need N more to match Y" 797 times, against 129 for the task-specific translator. That wording is held out of every training set. The task-specific translator partly generalized to it; the five-task mixture lost that.
+- **Not the per-task cap (`u1-mathgap-uncapped-1`, A6000).** Restoring the 814 MathGAP examples that the 8,000 cap left out, with execution held fixed, changed nothing: 46.8% against 46.8% (final weights; −0.8 to +0.8). The loss is interference between tasks, not too little MathGAP data. The same retraining moved CLUTRR by +7.3 points (4.9 to 9.9), so retraining the unified translator also varies noticeably between runs on the other tasks.
+
+**Learned against code execution of formal steps** (same graphs, unified solver):
+
+| Formal step | Code (hybrid) | Learned (neural) | Difference |
+|---|---|---|---|
+| MathGAP arithmetic update | 54.8% | 55.3% | −0.5 (−1.4 to +0.2) |
+| ProofWriter rule application | 96.6% | 95.5% | +1.1 (+0.5 to +1.9) |
+| CLUTRR relation composition | 67.3% | 36.7% | **+30.7** (+27.6 to +33.7) |
+
+The unified solver does MathGAP arithmetic as well as B0's dedicated solver (55.2%; difference −0.4, −1.1 to +0.3), so it lost nothing there. But it cannot compose kinship relations reliably. That backs the hybrid design: code for formal steps, the model for steps code cannot express.
+
+**MuSiQue, where no code can execute the hops** (exact match; the selected solver checkpoint):
+
+| System | Exact match | Unified hybrid minus it |
+|---|---|---|
+| Unified 0.8B: own decomposition, 10 code-filtered paragraphs per hop | 34.6% | – |
+| Frozen 0.8B, direct | 16.4% | +18.2 (+13.4 to +22.8) |
+| Frozen 0.8B, reasoning first | 20.2% | +14.4 (+9.8 to +18.8) |
+| Frozen 4B, reasoning first | 46.0% | −11.4 (−16.0 to −6.8) |
+
+The trained 0.8B pipeline beats the same-size frozen model by 14–18 points, on a task code cannot solve, but stays 11 points below the frozen 4B (Gate 2 not met). The final solver weights gave 37.0% in the checkpoint sweep.
+
+**Confidence and pointing (unified hybrid).** Ranking answers by the pipeline's own token probabilities, against the final step's probability (AURC; lower is better):
+- **MathGAP:** 0.183 against 0.369. The weakest element is the wrong one in 56% of wrong answers with a labelled error, against 6% by chance.
+- **MedCalc:** 0.088 against 0.156; pointing 64% against 36%.
+- **MuSiQue:** 0.477 against 0.427, so own probability ranks worse than the final step. Reading hops remain the weak point for confidence.
+
+**U2 reviewers.** The U2 reviewers are trained:
+- **A second-seed translator and solver**, for two-seed cross-scoring.
+- **A synthetic-only 0.8B verifier.** Its training loss reached 0.0, so the code-made corruptions were easy to separate; the earlier ProofWriter verifier with that profile scored 0.998 on synthetic errors and 0.823 on real ones.
+- **A count-matched real-error verifier.** Mining found only 72 clear real errors (66 translation, 6 execution) in 4,500 held-out items, so about 1% of its 9,000 pairs are real.
+
+U2's comparison of signals finished on December 2; its results are in Section 11.23 (two-seed cross-scoring beats both 0.8B verifiers almost everywhere).
+
+**Reading.** One shared format and one 0.8B translator carry four of five task families to within about 2 points of their own translators. MathGAP shows that a held-out wording can be lost to cross-task interference, and that adding data does not recover it. Code must execute the formal steps, at least kinship composition. On reading-based multi-hop questions, the trained 0.8B pipeline clearly beats a frozen model of its size, but not yet a frozen 4B.
+
+Sources: `runs/v100/u1-v100-eval-1/out/u1-evaluation.json`, `runs/a6000/u1-mathgap-uncapped-1/out/comparison.json`, `runs/v100/u1-sweep-*` (checkpoint selection), `runs/a6000/u2-*` and `runs/v100/u2-real-train-1` (U2 training).
+
+## Appendix: the status note this report carried until December 2, 2026
+
+Kept verbatim; every result it lists is reported in the sections it names.
+
+*Status on December 2, 2026, 4:10 pm PST for the translation phase (Section 11; what is running now is in Section 11.12). The ladder sections are as of November 25, 2026, 21:30. Phases P1–P5 are complete. Section 7 reports the P5 confirmation: Holm-corrected tests for seeds 17, 2 and 3 on D8 and D16, and seed 17 on the descriptive D32, U16a and U16b panels. Two related bugs in how chunk traces are read were found and fixed on November 25 (Section 7.7). They handicapped the feedback merger in L1, L1p and Flat, and affect how H3b, H5 and H6 should be read. The frozen results are reported as run. Exploratory re-runs with the fixes (L1 and L1m on D8; L1, L1p and Flat on D16) are complete and reported next to the frozen results (Section 7.7). Every other ladder number comes from **development panels**. These panels were used to choose settings, so they are not confirmatory evidence. Panels have 64–128 questions, so one question is worth 0.8–1.6 points. Section 11 (added November 28) reports two later translation-phase studies: more samples for the V3 verifier on CLUTRR (V6), and the same recipe on a second task, ProofWriter. Section 11.1 adds a second, clearer test of 8 against 4 samples on CLUTRR's released test, and a third on the release's generalisation stories (A6000 server), where 16 samples beat 4. Section 11.7 describes where the 0.8B translator's errors fall on both tasks, and how often the pipeline's least confident sentence points at the error. Section 11.8 measures what each signal of the score is worth. Section 11.9 reports two pre-registered tests on fresh stories: rules first with a neural fallback (94.4%, against 87.6% for the neural pipeline alone), and ranking with both translators' probability. Section 11.2 adds the ProofWriter translators trained longer (the 4B rises from 94.8% to 96.9% and leads on three training seeds) and the pipeline with that 4B, where only both translators' probability adds anything. Section 11.6 shows that V3's and V4's CLUTRR gains hold for translators trained with two more seeds, and that the CLUTRR 4B trained on its full schedule lifts N4 to 91.9–93.3% on test3. Section 11.8 adds both-translator rows to the ledger: they halve the General-only gap. Section 11.10 tests the full-schedule CLUTRR 4B on a fifth fresh set with three training seeds: it lifts the neural pipeline on every seed, by 2.5–5.4 points to 92.1–92.6%, and the rules-first hybrid only slightly (+0.4 to +0.9 points, significant for two seeds of three; 94.8–95.5%). Section 11.12 lists the studies of November 28–30. Section 11.13 reports MedCalc reliability (MA, pre-registered): neither test holds. Section 11.14 reports what the first step-solving readiness runs (B0) found: a gap in the training data, the fix, and the rerun's trained 0.8B, which reaches 100%, 100% and 98.4% on dev at steps of 1, 2 and 4 updates, the rerun's 0.8B trained in full (60–62%), the rerun's 2B LoRA (100%, 100% and 99.2% at its chosen stop), the rerun's 2B frozen (84.4% at one update per call, the frozen bar under the dev rule), the rerun's 4B LoRA (100%, 100% and 99.2%) and 4B frozen (8.6% at one update per call, through a format slip, and 70.3% at two), and three probes on the V100 cluster: SBD (harder panels of the same kind leave the trained 0.8B near the ceiling) SBD2 (where solvers do make errors, the weakest step's probability ranks answers far better than the final step alone), and SBD3 (the same probes with the trained 2B: also at the ceiling, and the same ranking pattern). Section 11.15 reads the evidence so far as a design: which parts of a translate–graph–solve–check–merge–gate framework need a model, which need code, and the smallest neural setup that has given reliable results. Section 11.16 reports R1 and R2 on fresh set 6 (pre-registered): all four tests hold. Sections 11.23–11.24 report U1: one unified 0.8B translator matches the task-specific translators on CLUTRR and MedCalc, loses 2 points on ProofWriter and 29.5 on MathGAP (a held-out wording lost to cross-task interference, not to the data cap), code must execute kinship steps, and on MuSiQue the trained 0.8B pipeline beats a frozen 0.8B by 14–18 points but trails a frozen 4B by 11. Section 11.21 reports B1 on translated graphs (pre-registered, 768 fresh passages): all four tests hold. The trained 0.8B step solver beats the frozen 2B (69.8% vs 61.8%) and matches the trained 4B (69.7%); ranking by weakest step × weakest sentence beats the final step (AURC 0.141 vs 0.251); the weakest sentence points at a mistranslated one in 40.5% of wrong answers (3.4% by chance). Section 11.20 reports D0 on MuSiQue and Section 11.22 the seed check. Section 11.18 reports C1-dev: on graphs built from translations, the trained step solver adds no errors at one update per call (83.8% against code's 83.6% on the same graphs), the frozen 2B falls to 74.1%, and ranking by the weakest step and weakest sentence together gives the lowest ranking error. Section 11.17 reports G0 and G1: the graph built from translated facts, and its neuro-symbolic review (code checks catch every structural error; other translators' probabilities find the flipped comparisons, and repair helps the 2B and 4B translators but not the 0.8B).*

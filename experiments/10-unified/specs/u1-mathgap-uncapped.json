@@ -1,0 +1,21 @@
+{
+ "run_id": "u1-mathgap-uncapped-1",
+ "stage": "U1",
+ "image": "kernels",
+ "purpose": "Restore the 814 excluded MathGAP translations and compare matched seed-17 full-epoch translators on the same dev panels, with execution held fixed.",
+ "expected_output_gb": 0.7,
+ "inputs": {
+  "out/variant/translator.json.gz": "runs/local/u1-mathgap-uncapped/translator.json.gz",
+  "out/variant/config.yaml": "runs/local/u1-mathgap-uncapped/config.yaml",
+  "out/variant/mixture.json": "runs/local/u1-mathgap-uncapped/mixture.json",
+  "out/weights/capped.pt": "runs/a6000/u1-train-1/out/translator/adapter.pt",
+  "out/weights/selected-solver.pt": "runs/v100/u1-sweep-solvers-1/out/selected-solver.pt"
+ },
+ "steps": [
+  ["python", "-m", "slm_decomposition.train", "--config", "{out}/variant/config.yaml", "--model", "0.8b", "--data", "{out}/variant/translator.json.gz", "--output", "{out}/uncapped-translator"],
+  ["python", "experiments/10-unified/analysis/make_u_eval.py", "--output", "{out}/panels"],
+  ["python", "-m", "slm_decomposition.unified_eval", "--inputs", "{out}/panels/inputs.json.gz", "--arm", "hybrid", "--output", "{out}/capped", "--translator", "{out}/weights/capped.pt", "--solver", "{out}/weights/selected-solver.pt"],
+  ["python", "-m", "slm_decomposition.unified_eval", "--inputs", "{out}/panels/inputs.json.gz", "--arm", "hybrid", "--output", "{out}/uncapped", "--translator", "{out}/uncapped-translator/adapter.pt", "--solver", "{out}/weights/selected-solver.pt"],
+  ["python", "experiments/10-unified/analysis/read_u_dev.py", "mathgap", "--root", "{out}", "--output", "{out}/comparison.json"]
+ ]
+}

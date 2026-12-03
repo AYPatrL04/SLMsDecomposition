@@ -1,0 +1,1553 @@
+{
+  "primary_baseline": "cross",
+  "arms": {
+    "full": {
+      "quantity": {
+        "cross": {
+          "aurc": 0.21859607174669735,
+          "raw_score_ece": 0.37136671008449584,
+          "pointing": {
+            "wrong_with_labelled_error": 182,
+            "eligible": 147,
+            "hit": 0.42857142857142855,
+            "chance": 0.05900529751606076
+          },
+          "calibration_n": 576,
+          "assessment_n": 384,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9988370138088313,
+              "answered": 119,
+              "coverage": 0.3098958333333333,
+              "error": 0.09243697478991597,
+              "error_ci95": [
+                0.048379342431761785,
+                0.14049909607438016
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.9971305193663819,
+              "answered": 161,
+              "coverage": 0.4192708333333333,
+              "error": 0.11180124223602485,
+              "error_ci95": [
+                0.06875,
+                0.15342001748251743
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.9865973234115478,
+              "answered": 207,
+              "coverage": 0.5390625,
+              "error": 0.2222222222222222,
+              "error_ci95": [
+                0.17435323383084575,
+                0.2681818181818182
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 73.1875,
+            "scoring_tokens": 776.375,
+            "input_tokens": 11918.526041666666,
+            "batch_seconds_share": 1.8543376761123607
+          }
+        },
+        "verifier": {
+          "aurc": 0.19179589741068978,
+          "raw_score_ece": 0.3252641562812926,
+          "pointing": {
+            "wrong_with_labelled_error": 182,
+            "eligible": 147,
+            "hit": 0.2108843537414966,
+            "chance": 0.05900529751606076
+          },
+          "calibration_n": 576,
+          "assessment_n": 384,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9947876040739759,
+              "answered": 139,
+              "coverage": 0.3619791666666667,
+              "error": 0.02158273381294964,
+              "error_ci95": [
+                0.0,
+                0.04827586206896552
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.9916540307695704,
+              "answered": 151,
+              "coverage": 0.3932291666666667,
+              "error": 0.06622516556291391,
+              "error_ci95": [
+                0.033783783783783786,
+                0.10457516339869281
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.9756814429682278,
+              "answered": 198,
+              "coverage": 0.515625,
+              "error": 0.21212121212121213,
+              "error_ci95": [
+                0.16304347826086957,
+                0.2613159254215
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 36.59375,
+            "scoring_tokens": 73.1875,
+            "input_tokens": 15841.963541666666,
+            "batch_seconds_share": 2.0426037748745025
+          },
+          "delta_aurc": -0.026800174336007565,
+          "delta_coverage": {
+            "0.05": 0.05208333333333337,
+            "0.1": -0.02604166666666663,
+            "0.2": -0.0234375
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 13232,
+              "n_errors": 404,
+              "cross_auroc": 0.9268499523011234,
+              "verifier_auroc": 0.8315083496188721,
+              "delta_auroc": -0.09534160268225134
+            },
+            "step": {
+              "n_matched": 0,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            }
+          }
+        },
+        "verifier_real": {
+          "aurc": 0.1926716897785893,
+          "raw_score_ece": 0.17301391553756446,
+          "pointing": {
+            "wrong_with_labelled_error": 182,
+            "eligible": 147,
+            "hit": 0.1836734693877551,
+            "chance": 0.05900529751606076
+          },
+          "calibration_n": 576,
+          "assessment_n": 384,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9092438953274768,
+              "answered": 144,
+              "coverage": 0.375,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.021739130434782608,
+                0.09090909090909091
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.6769002798992413,
+              "answered": 164,
+              "coverage": 0.4270833333333333,
+              "error": 0.12195121951219512,
+              "error_ci95": [
+                0.07792207792207792,
+                0.1657380952380951
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.11737913410339496,
+              "answered": 210,
+              "coverage": 0.546875,
+              "error": 0.23809523809523808,
+              "error_ci95": [
+                0.19071551300932743,
+                0.28310704327797304
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 36.59375,
+            "scoring_tokens": 73.1875,
+            "input_tokens": 15841.963541666666,
+            "batch_seconds_share": 2.0384600743873307
+          },
+          "delta_aurc": -0.025924381968108035,
+          "delta_coverage": {
+            "0.05": 0.06510416666666669,
+            "0.1": 0.0078125,
+            "0.2": 0.0078125
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 13232,
+              "n_errors": 404,
+              "cross_auroc": 0.9268499523011234,
+              "verifier_auroc": 0.8965420629995647,
+              "delta_auroc": -0.0303078893015587
+            },
+            "step": {
+              "n_matched": 0,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            }
+          }
+        }
+      },
+      "kinship": {
+        "cross": {
+          "aurc": 0.08903724667941706,
+          "raw_score_ece": 0.017245414544121714,
+          "pointing": {
+            "wrong_with_labelled_error": 120,
+            "eligible": 15,
+            "hit": 0.9333333333333333,
+            "chance": 0.23261497761497765
+          },
+          "calibration_n": 540,
+          "assessment_n": 360,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.7324791779694231,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.7324791779694231,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.7324791779694231,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 17.444444444444443,
+            "scoring_tokens": 292.7055555555556,
+            "input_tokens": 3534.016666666667,
+            "batch_seconds_share": 0.6648435741756759
+          }
+        },
+        "verifier": {
+          "aurc": 0.12406196975177611,
+          "raw_score_ece": 0.07939937637415614,
+          "pointing": {
+            "wrong_with_labelled_error": 120,
+            "eligible": 15,
+            "hit": 0.5333333333333333,
+            "chance": 0.23261497761497765
+          },
+          "calibration_n": 540,
+          "assessment_n": 360,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.0009952944968151993,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.0009952944968151993,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.0009952944968151993,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 8.722222222222221,
+            "scoring_tokens": 17.444444444444443,
+            "input_tokens": 4576.833333333333,
+            "batch_seconds_share": 0.582068949379997
+          },
+          "delta_aurc": 0.03502472307235904,
+          "delta_coverage": {
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.2": 0.0
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 2948,
+              "n_errors": 252,
+              "cross_auroc": 0.8727995030851113,
+              "verifier_auroc": 0.6513691653713909,
+              "delta_auroc": -0.22143033771372045
+            },
+            "step": {
+              "n_matched": 0,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            }
+          }
+        },
+        "verifier_real": {
+          "aurc": 0.12143901807201958,
+          "raw_score_ece": 0.08446967467007427,
+          "pointing": {
+            "wrong_with_labelled_error": 120,
+            "eligible": 15,
+            "hit": 0.4666666666666667,
+            "chance": 0.23261497761497765
+          },
+          "calibration_n": 540,
+          "assessment_n": 360,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.00018444917305539314,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.00018444917305539314,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.00018444917305539314,
+              "answered": 252,
+              "coverage": 0.7,
+              "error": 0.05555555555555555,
+              "error_ci95": [
+                0.0297315766455281,
+                0.08511050634999173
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 8.722222222222221,
+            "scoring_tokens": 17.444444444444443,
+            "input_tokens": 4576.833333333333,
+            "batch_seconds_share": 0.5815333836773384
+          },
+          "delta_aurc": 0.032401771392602516,
+          "delta_coverage": {
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.2": 0.0
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 2948,
+              "n_errors": 252,
+              "cross_auroc": 0.8727995030851113,
+              "verifier_auroc": 0.6642983726626159,
+              "delta_auroc": -0.2085011304224954
+            },
+            "step": {
+              "n_matched": 0,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            }
+          }
+        }
+      },
+      "rules": {
+        "cross": {
+          "aurc": 0.01251730449075236,
+          "raw_score_ece": 0.17950227928869017,
+          "pointing": {
+            "wrong_with_labelled_error": 45,
+            "eligible": 16,
+            "hit": 1.0,
+            "chance": 0.19166666666666665
+          },
+          "calibration_n": 2392,
+          "assessment_n": 1612,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.5205945493292954,
+              "answered": 711,
+              "coverage": 0.44106699751861045,
+              "error": 0.0014064697609001407,
+              "error_ci95": [
+                0.0,
+                0.004392709025354582
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.5205945493292954,
+              "answered": 711,
+              "coverage": 0.44106699751861045,
+              "error": 0.0014064697609001407,
+              "error_ci95": [
+                0.0,
+                0.004392709025354582
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.5205945493292954,
+              "answered": 711,
+              "coverage": 0.44106699751861045,
+              "error": 0.0014064697609001407,
+              "error_ci95": [
+                0.0,
+                0.004392709025354582
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 19.503722084367247,
+            "scoring_tokens": 250.03473945409428,
+            "input_tokens": 2777.712158808933,
+            "batch_seconds_share": 0.461477064890683
+          }
+        },
+        "verifier": {
+          "aurc": 0.012512860717185052,
+          "raw_score_ece": 0.16881831337728753,
+          "pointing": {
+            "wrong_with_labelled_error": 45,
+            "eligible": 16,
+            "hit": 1.0,
+            "chance": 0.19166666666666665
+          },
+          "calibration_n": 2392,
+          "assessment_n": 1612,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.0025459382104247286,
+              "answered": 712,
+              "coverage": 0.44168734491315137,
+              "error": 0.0014044943820224719,
+              "error_ci95": [
+                0.0,
+                0.00438644794806399
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.0025459382104247286,
+              "answered": 712,
+              "coverage": 0.44168734491315137,
+              "error": 0.0014044943820224719,
+              "error_ci95": [
+                0.0,
+                0.00438644794806399
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.0025459382104247286,
+              "answered": 712,
+              "coverage": 0.44168734491315137,
+              "error": 0.0014044943820224719,
+              "error_ci95": [
+                0.0,
+                0.00438644794806399
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 9.751861042183624,
+            "scoring_tokens": 19.503722084367247,
+            "input_tokens": 3866.406947890819,
+            "batch_seconds_share": 0.5088950990463512
+          },
+          "delta_aurc": -4.443773567308976e-06,
+          "delta_coverage": {
+            "0.05": 0.000620347394540921,
+            "0.1": 0.000620347394540921,
+            "0.2": 0.000620347394540921
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 2117,
+              "n_errors": 151,
+              "cross_auroc": 0.8191574649842016,
+              "verifier_auroc": 0.6113566390223198,
+              "delta_auroc": -0.20780082596188176
+            },
+            "step": {
+              "n_matched": 0,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            }
+          }
+        },
+        "verifier_real": {
+          "aurc": 0.012512860717185052,
+          "raw_score_ece": 0.20501367415972105,
+          "pointing": {
+            "wrong_with_labelled_error": 45,
+            "eligible": 16,
+            "hit": 1.0,
+            "chance": 0.19166666666666665
+          },
+          "calibration_n": 2392,
+          "assessment_n": 1612,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.00024685020110056666,
+              "answered": 712,
+              "coverage": 0.44168734491315137,
+              "error": 0.0014044943820224719,
+              "error_ci95": [
+                0.0,
+                0.00438644794806399
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.00024685020110056666,
+              "answered": 712,
+              "coverage": 0.44168734491315137,
+              "error": 0.0014044943820224719,
+              "error_ci95": [
+                0.0,
+                0.00438644794806399
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.00024685020110056666,
+              "answered": 712,
+              "coverage": 0.44168734491315137,
+              "error": 0.0014044943820224719,
+              "error_ci95": [
+                0.0,
+                0.00438644794806399
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 9.751861042183624,
+            "scoring_tokens": 19.503722084367247,
+            "input_tokens": 3866.406947890819,
+            "batch_seconds_share": 0.5080095992889255
+          },
+          "delta_aurc": -4.443773567308976e-06,
+          "delta_coverage": {
+            "0.05": 0.000620347394540921,
+            "0.1": 0.000620347394540921,
+            "0.2": 0.000620347394540921
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 2117,
+              "n_errors": 151,
+              "cross_auroc": 0.8191574649842016,
+              "verifier_auroc": 0.7108257597704014,
+              "delta_auroc": -0.1083317052138002
+            },
+            "step": {
+              "n_matched": 0,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            }
+          }
+        }
+      },
+      "calculator": {
+        "cross": {
+          "aurc": 0.07705063981227989,
+          "raw_score_ece": 0.21270760283209245,
+          "pointing": {
+            "wrong_with_labelled_error": 61,
+            "eligible": 54,
+            "hit": 0.7037037037037037,
+            "chance": 0.33735429909265036
+          },
+          "calibration_n": 329,
+          "assessment_n": 219,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9669936178521192,
+              "answered": 112,
+              "coverage": 0.5114155251141552,
+              "error": 0.017857142857142856,
+              "error_ci95": [
+                0.0,
+                0.045454545454545456
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.9508023070917668,
+              "answered": 126,
+              "coverage": 0.5753424657534246,
+              "error": 0.03968253968253968,
+              "error_ci95": [
+                0.00847457627118644,
+                0.07874015748031496
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.9063491487827137,
+              "answered": 180,
+              "coverage": 0.821917808219178,
+              "error": 0.20555555555555555,
+              "error_ci95": [
+                0.15134360923423423,
+                0.2673812336774033
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 12.484018264840183,
+            "scoring_tokens": 155.0593607305936,
+            "input_tokens": 13212.219178082192,
+            "batch_seconds_share": 2.004211823856798
+          }
+        },
+        "verifier": {
+          "aurc": 0.09987807867953903,
+          "raw_score_ece": 0.20632165655827764,
+          "pointing": {
+            "wrong_with_labelled_error": 61,
+            "eligible": 54,
+            "hit": 0.5185185185185185,
+            "chance": 0.33735429909265036
+          },
+          "calibration_n": 329,
+          "assessment_n": 219,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9985909328336933,
+              "answered": 96,
+              "coverage": 0.4383561643835616,
+              "error": 0.03125,
+              "error_ci95": [
+                0.0,
+                0.07142857142857142
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.9961264168642397,
+              "answered": 114,
+              "coverage": 0.5205479452054794,
+              "error": 0.043859649122807015,
+              "error_ci95": [
+                0.009009009009009009,
+                0.08572660098522161
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.1710863502108337,
+              "answered": 168,
+              "coverage": 0.7671232876712328,
+              "error": 0.20238095238095238,
+              "error_ci95": [
+                0.14705882352941177,
+                0.2659043990691389
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 6.242009132420091,
+            "scoring_tokens": 12.484018264840183,
+            "input_tokens": 13904.091324200914,
+            "batch_seconds_share": 1.7105002379237322
+          },
+          "delta_aurc": 0.022827438867259145,
+          "delta_coverage": {
+            "0.05": -0.0730593607305936,
+            "0.1": -0.0547945205479452,
+            "0.2": -0.0547945205479452
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 1367,
+              "n_errors": 235,
+              "cross_auroc": 0.8595857454326742,
+              "verifier_auroc": 0.677137057364108,
+              "delta_auroc": -0.18244868806856618
+            },
+            "step": {
+              "n_matched": 0,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            }
+          }
+        },
+        "verifier_real": {
+          "aurc": 0.09112624350887999,
+          "raw_score_ece": 0.21085981446621374,
+          "pointing": {
+            "wrong_with_labelled_error": 61,
+            "eligible": 54,
+            "hit": 0.5370370370370371,
+            "chance": 0.33735429909265036
+          },
+          "calibration_n": 329,
+          "assessment_n": 219,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9730167768354263,
+              "answered": 112,
+              "coverage": 0.5114155251141552,
+              "error": 0.03571428571428571,
+              "error_ci95": [
+                0.008547008547008548,
+                0.07368421052631578
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.9251280257767218,
+              "answered": 120,
+              "coverage": 0.547945205479452,
+              "error": 0.05,
+              "error_ci95": [
+                0.016125806451612903,
+                0.09245655889474423
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.1596317346792162,
+              "answered": 156,
+              "coverage": 0.7123287671232876,
+              "error": 0.17307692307692307,
+              "error_ci95": [
+                0.11723242274966413,
+                0.23636670761670758
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 6.242009132420091,
+            "scoring_tokens": 12.484018264840183,
+            "input_tokens": 13904.091324200914,
+            "batch_seconds_share": 1.7089707115776709
+          },
+          "delta_aurc": 0.014075603696600103,
+          "delta_coverage": {
+            "0.05": 0.0,
+            "0.1": -0.0273972602739726,
+            "0.2": -0.1095890410958904
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 1367,
+              "n_errors": 235,
+              "cross_auroc": 0.8595857454326742,
+              "verifier_auroc": 0.6659800015036463,
+              "delta_auroc": -0.19360574392902785
+            },
+            "step": {
+              "n_matched": 0,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            }
+          }
+        }
+      },
+      "hops": {
+        "cross": {
+          "aurc": 0.4559366341123946,
+          "raw_score_ece": 0.3783517811686459,
+          "pointing": {
+            "wrong_with_labelled_error": 35,
+            "eligible": 17,
+            "hit": 0.8235294117647058,
+            "chance": 0.7352941176470589
+          },
+          "calibration_n": 300,
+          "assessment_n": 200,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9788865491542444,
+              "answered": 0,
+              "coverage": 0.0,
+              "error": null,
+              "error_ci95": null
+            },
+            "0.1": {
+              "cutoff": 0.9788865491542444,
+              "answered": 0,
+              "coverage": 0.0,
+              "error": null,
+              "error_ci95": null
+            },
+            "0.2": {
+              "cutoff": 0.9517005795470657,
+              "answered": 5,
+              "coverage": 0.025,
+              "error": 0.2,
+              "error_ci95": [
+                0.0,
+                0.6666666666666666
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 6.91,
+            "scoring_tokens": 96.93,
+            "input_tokens": 6748.63,
+            "batch_seconds_share": 1.0551321073322713
+          }
+        },
+        "verifier": {
+          "aurc": 0.495782985660222,
+          "raw_score_ece": 0.586159350303751,
+          "pointing": {
+            "wrong_with_labelled_error": 35,
+            "eligible": 21,
+            "hit": 0.7619047619047619,
+            "chance": 0.7857142857142857
+          },
+          "calibration_n": 300,
+          "assessment_n": 200,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9998933448943333,
+              "answered": 1,
+              "coverage": 0.005,
+              "error": 0.0,
+              "error_ci95": null
+            },
+            "0.1": {
+              "cutoff": 0.9998933448943333,
+              "answered": 1,
+              "coverage": 0.005,
+              "error": 0.0,
+              "error_ci95": null
+            },
+            "0.2": {
+              "cutoff": 0.9998933448943333,
+              "answered": 1,
+              "coverage": 0.005,
+              "error": 0.0,
+              "error_ci95": null
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 3.455,
+            "scoring_tokens": 6.91,
+            "input_tokens": 7142.69,
+            "batch_seconds_share": 0.8956622723764407
+          },
+          "delta_aurc": 0.0398463515478274,
+          "delta_coverage": {
+            "0.05": 0.005,
+            "0.1": 0.005,
+            "0.2": -0.02
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 26,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            },
+            "step": {
+              "n_matched": 137,
+              "n_errors": 46,
+              "cross_auroc": 0.8451982799808887,
+              "verifier_auroc": 0.6989966555183946,
+              "delta_auroc": -0.14620162446249407
+            }
+          }
+        },
+        "verifier_real": {
+          "aurc": 0.5150816084976563,
+          "raw_score_ece": 0.5644729190195948,
+          "pointing": {
+            "wrong_with_labelled_error": 35,
+            "eligible": 23,
+            "hit": 0.9130434782608695,
+            "chance": 0.8043478260869565
+          },
+          "calibration_n": 300,
+          "assessment_n": 200,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9996964697002286,
+              "answered": 0,
+              "coverage": 0.0,
+              "error": null,
+              "error_ci95": null
+            },
+            "0.1": {
+              "cutoff": 0.9996964697002286,
+              "answered": 0,
+              "coverage": 0.0,
+              "error": null,
+              "error_ci95": null
+            },
+            "0.2": {
+              "cutoff": 0.9996964697002286,
+              "answered": 0,
+              "coverage": 0.0,
+              "error": null,
+              "error_ci95": null
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 3.455,
+            "scoring_tokens": 6.91,
+            "input_tokens": 7142.69,
+            "batch_seconds_share": 0.8955601291523115
+          },
+          "delta_aurc": 0.05914497438526167,
+          "delta_coverage": {
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.2": -0.025
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 26,
+              "n_errors": 0,
+              "cross_auroc": null,
+              "verifier_auroc": null,
+              "delta_auroc": null
+            },
+            "step": {
+              "n_matched": 137,
+              "n_errors": 46,
+              "cross_auroc": 0.8451982799808887,
+              "verifier_auroc": 0.7032967032967034,
+              "delta_auroc": -0.14190157668418535
+            }
+          }
+        }
+      }
+    },
+    "formal-neural": {
+      "quantity": {
+        "cross": {
+          "aurc": 0.20647932021223017,
+          "raw_score_ece": 0.2532975124252614,
+          "pointing": {
+            "wrong_with_labelled_error": 182,
+            "eligible": 147,
+            "hit": 0.564625850340136,
+            "chance": 0.04136810711837458
+          },
+          "calibration_n": 576,
+          "assessment_n": 384,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.9972716359689406,
+              "answered": 143,
+              "coverage": 0.3723958333333333,
+              "error": 0.09090909090909091,
+              "error_ci95": [
+                0.04929577464788732,
+                0.13513513513513514
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.9909516969950528,
+              "answered": 173,
+              "coverage": 0.4505208333333333,
+              "error": 0.11560693641618497,
+              "error_ci95": [
+                0.07227833489647212,
+                0.1627939639404233
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.9505439506446713,
+              "answered": 232,
+              "coverage": 0.6041666666666666,
+              "error": 0.22844827586206898,
+              "error_ci95": [
+                0.18140639304241685,
+                0.27386898821716826
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 130.52083333333334,
+            "scoring_tokens": 2355.140625,
+            "input_tokens": 20907.307291666668,
+            "batch_seconds_share": 3.332074643750832
+          }
+        },
+        "verifier": {
+          "aurc": 0.1796266222797671,
+          "raw_score_ece": 0.22030743150300539,
+          "pointing": {
+            "wrong_with_labelled_error": 182,
+            "eligible": 147,
+            "hit": 0.4421768707482993,
+            "chance": 0.04136810711837458
+          },
+          "calibration_n": 576,
+          "assessment_n": 384,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.994400721499908,
+              "answered": 135,
+              "coverage": 0.3515625,
+              "error": 0.022222222222222223,
+              "error_ci95": [
+                0.0,
+                0.05
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.9842025466182538,
+              "answered": 158,
+              "coverage": 0.4114583333333333,
+              "error": 0.0949367088607595,
+              "error_ci95": [
+                0.05405405405405406,
+                0.1366524327122153
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.939059318914193,
+              "answered": 212,
+              "coverage": 0.5520833333333334,
+              "error": 0.23113207547169812,
+              "error_ci95": [
+                0.17787912436548223,
+                0.2792825914149443
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 65.26041666666667,
+            "scoring_tokens": 130.52083333333334,
+            "input_tokens": 28874.84375,
+            "batch_seconds_share": 3.6688982511628896
+          },
+          "delta_aurc": -0.02685269793246306,
+          "delta_coverage": {
+            "0.05": -0.020833333333333315,
+            "0.1": -0.0390625,
+            "0.2": -0.05208333333333326
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 13232,
+              "n_errors": 404,
+              "cross_auroc": 0.9268507241276045,
+              "verifier_auroc": 0.8315083496188721,
+              "delta_auroc": -0.0953423745087324
+            },
+            "step": {
+              "n_matched": 11008,
+              "n_errors": 87,
+              "cross_auroc": 0.989646647237685,
+              "verifier_auroc": 0.5318299553638619,
+              "delta_auroc": -0.4578166918738231
+            }
+          }
+        },
+        "verifier_real": {
+          "aurc": 0.17899488570643604,
+          "raw_score_ece": 0.16392992661869696,
+          "pointing": {
+            "wrong_with_labelled_error": 182,
+            "eligible": 147,
+            "hit": 0.42857142857142855,
+            "chance": 0.04136810711837458
+          },
+          "calibration_n": 576,
+          "assessment_n": 384,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.635590060327659,
+              "answered": 155,
+              "coverage": 0.4036458333333333,
+              "error": 0.07741935483870968,
+              "error_ci95": [
+                0.04081632653061224,
+                0.11539634146341457
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.19066457127297876,
+              "answered": 180,
+              "coverage": 0.46875,
+              "error": 0.1388888888888889,
+              "error_ci95": [
+                0.0946606334841629,
+                0.18229238604972375
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.017114960491480202,
+              "answered": 233,
+              "coverage": 0.6067708333333334,
+              "error": 0.2532188841201717,
+              "error_ci95": [
+                0.2046485200845666,
+                0.30001028806584357
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 65.26041666666667,
+            "scoring_tokens": 130.52083333333334,
+            "input_tokens": 28874.84375,
+            "batch_seconds_share": 3.6710210442878792
+          },
+          "delta_aurc": -0.02748443450579413,
+          "delta_coverage": {
+            "0.05": 0.03125,
+            "0.1": 0.018229166666666685,
+            "0.2": 0.0026041666666667407
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 13232,
+              "n_errors": 404,
+              "cross_auroc": 0.9268507241276045,
+              "verifier_auroc": 0.8965420629995647,
+              "delta_auroc": -0.03030866112803976
+            },
+            "step": {
+              "n_matched": 11008,
+              "n_errors": 87,
+              "cross_auroc": 0.989646647237685,
+              "verifier_auroc": 0.6580141391624488,
+              "delta_auroc": -0.33163250807523625
+            }
+          }
+        }
+      },
+      "kinship": {
+        "cross": {
+          "aurc": 0.3139504553352477,
+          "raw_score_ece": 0.18271761561984784,
+          "pointing": {
+            "wrong_with_labelled_error": 224,
+            "eligible": 119,
+            "hit": 1.0,
+            "chance": 0.31077525036371045
+          },
+          "calibration_n": 540,
+          "assessment_n": 360,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.7091397120729409,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.7091397120729409,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.7091397120729409,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 26.844444444444445,
+            "scoring_tokens": 378.1333333333333,
+            "input_tokens": 4290.205555555555,
+            "batch_seconds_share": 0.7981157337810145
+          }
+        },
+        "verifier": {
+          "aurc": 0.3287795758640839,
+          "raw_score_ece": 0.29693950396220553,
+          "pointing": {
+            "wrong_with_labelled_error": 224,
+            "eligible": 119,
+            "hit": 0.9831932773109243,
+            "chance": 0.31077525036371045
+          },
+          "calibration_n": 540,
+          "assessment_n": 360,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.0002181300757846014,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.0002181300757846014,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.0002181300757846014,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 13.422222222222222,
+            "scoring_tokens": 26.844444444444445,
+            "input_tokens": 5822.65,
+            "batch_seconds_share": 0.7564564055284588
+          },
+          "delta_aurc": 0.014829120528836226,
+          "delta_coverage": {
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.2": 0.0
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 2948,
+              "n_errors": 252,
+              "cross_auroc": 0.8727995030851113,
+              "verifier_auroc": 0.6513691653713909,
+              "delta_auroc": -0.22143033771372045
+            },
+            "step": {
+              "n_matched": 1692,
+              "n_errors": 760,
+              "cross_auroc": 0.8743590467585273,
+              "verifier_auroc": 0.7582378021233341,
+              "delta_auroc": -0.11612124463519313
+            }
+          }
+        },
+        "verifier_real": {
+          "aurc": 0.3283013547735976,
+          "raw_score_ece": 0.27970100690764543,
+          "pointing": {
+            "wrong_with_labelled_error": 224,
+            "eligible": 119,
+            "hit": 0.9831932773109243,
+            "chance": 0.31077525036371045
+          },
+          "calibration_n": 540,
+          "assessment_n": 360,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 5.622296667909721e-05,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            },
+            "0.1": {
+              "cutoff": 5.622296667909721e-05,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            },
+            "0.2": {
+              "cutoff": 5.622296667909721e-05,
+              "answered": 103,
+              "coverage": 0.2861111111111111,
+              "error": 0.06796116504854369,
+              "error_ci95": [
+                0.02380252100840336,
+                0.11818426197458454
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 13.422222222222222,
+            "scoring_tokens": 26.844444444444445,
+            "input_tokens": 5822.65,
+            "batch_seconds_share": 0.7559618608356686
+          },
+          "delta_aurc": 0.01435089943834994,
+          "delta_coverage": {
+            "0.05": 0.0,
+            "0.1": 0.0,
+            "0.2": 0.0
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 2948,
+              "n_errors": 252,
+              "cross_auroc": 0.8727995030851113,
+              "verifier_auroc": 0.6642998445669068,
+              "delta_auroc": -0.2084996585182045
+            },
+            "step": {
+              "n_matched": 1692,
+              "n_errors": 760,
+              "cross_auroc": 0.8743590467585273,
+              "verifier_auroc": 0.7579413259543709,
+              "delta_auroc": -0.11641772080415635
+            }
+          }
+        }
+      },
+      "rules": {
+        "cross": {
+          "aurc": 0.01580919082618461,
+          "raw_score_ece": 0.18439646372849747,
+          "pointing": {
+            "wrong_with_labelled_error": 61,
+            "eligible": 32,
+            "hit": 1.0,
+            "chance": 0.14384469696969698
+          },
+          "calibration_n": 2392,
+          "assessment_n": 1612,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.5205945144207118,
+              "answered": 695,
+              "coverage": 0.4311414392059553,
+              "error": 0.0014388489208633094,
+              "error_ci95": [
+                0.0,
+                0.0045050140638375905
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.5205945144207118,
+              "answered": 695,
+              "coverage": 0.4311414392059553,
+              "error": 0.0014388489208633094,
+              "error_ci95": [
+                0.0,
+                0.0045050140638375905
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.5205945144207118,
+              "answered": 695,
+              "coverage": 0.4311414392059553,
+              "error": 0.0014388489208633094,
+              "error_ci95": [
+                0.0,
+                0.0045050140638375905
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 21.0,
+            "scoring_tokens": 258.9528535980149,
+            "input_tokens": 2906.2047146401983,
+            "batch_seconds_share": 0.4689272015074455
+          }
+        },
+        "verifier": {
+          "aurc": 0.01580098021574633,
+          "raw_score_ece": 0.17271318143661926,
+          "pointing": {
+            "wrong_with_labelled_error": 61,
+            "eligible": 32,
+            "hit": 1.0,
+            "chance": 0.14384469696969698
+          },
+          "calibration_n": 2392,
+          "assessment_n": 1612,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.0025459382104247286,
+              "answered": 696,
+              "coverage": 0.4317617866004963,
+              "error": 0.0014367816091954023,
+              "error_ci95": [
+                0.0,
+                0.004497919958939448
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.0025459382104247286,
+              "answered": 696,
+              "coverage": 0.4317617866004963,
+              "error": 0.0014367816091954023,
+              "error_ci95": [
+                0.0,
+                0.004497919958939448
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.0025459382104247286,
+              "answered": 696,
+              "coverage": 0.4317617866004963,
+              "error": 0.0014367816091954023,
+              "error_ci95": [
+                0.0,
+                0.004497919958939448
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 10.5,
+            "scoring_tokens": 21.0,
+            "input_tokens": 4068.1575682382136,
+            "batch_seconds_share": 0.534455763554
+          },
+          "delta_aurc": -8.210610438281335e-06,
+          "delta_coverage": {
+            "0.05": 0.0006203473945409765,
+            "0.1": 0.0006203473945409765,
+            "0.2": 0.0006203473945409765
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 2117,
+              "n_errors": 151,
+              "cross_auroc": 0.8191574649842016,
+              "verifier_auroc": 0.6113566390223198,
+              "delta_auroc": -0.20780082596188176
+            },
+            "step": {
+              "n_matched": 1206,
+              "n_errors": 16,
+              "cross_auroc": 0.9610294117647059,
+              "verifier_auroc": 0.0012605042016806723,
+              "delta_auroc": -0.9597689075630252
+            }
+          }
+        },
+        "verifier_real": {
+          "aurc": 0.01580098021574633,
+          "raw_score_ece": 0.21374089845936264,
+          "pointing": {
+            "wrong_with_labelled_error": 61,
+            "eligible": 32,
+            "hit": 1.0,
+            "chance": 0.14384469696969698
+          },
+          "calibration_n": 2392,
+          "assessment_n": 1612,
+          "operating_points": {
+            "0.05": {
+              "cutoff": 0.00024685020110056666,
+              "answered": 696,
+              "coverage": 0.4317617866004963,
+              "error": 0.0014367816091954023,
+              "error_ci95": [
+                0.0,
+                0.004497919958939448
+              ]
+            },
+            "0.1": {
+              "cutoff": 0.00024685020110056666,
+              "answered": 696,
+              "coverage": 0.4317617866004963,
+              "error": 0.0014367816091954023,
+              "error_ci95": [
+                0.0,
+                0.004497919958939448
+              ]
+            },
+            "0.2": {
+              "cutoff": 0.00024685020110056666,
+              "answered": 696,
+              "coverage": 0.4317617866004963,
+              "error": 0.0014367816091954023,
+              "error_ci95": [
+                0.0,
+                0.004497919958939448
+              ]
+            }
+          },
+          "mean_scoring_cost": {
+            "scoring_calls": 10.5,
+            "scoring_tokens": 21.0,
+            "input_tokens": 4068.1575682382136,
+            "batch_seconds_share": 0.5340224903435232
+          },
+          "delta_aurc": -8.210610438281335e-06,
+          "delta_coverage": {
+            "0.05": 0.0006203473945409765,
+            "0.1": 0.0006203473945409765,
+            "0.2": 0.0006203473945409765
+          },
+          "matched_boundary": {
+            "translation": {
+              "n_matched": 2117,
+              "n_errors": 151,
+              "cross_auroc": 0.8191574649842016,
+              "verifier_auroc": 0.7108257597704014,
+              "delta_auroc": -0.1083317052138002
+            },
+            "step": {
+              "n_matched": 1206,
+              "n_errors": 16,
+              "cross_auroc": 0.9610294117647059,
+              "verifier_auroc": 0.5307773109243697,
+              "delta_auroc": -0.43025210084033616
+            }
+          }
+        }
+      }
+    }
+  }
+}

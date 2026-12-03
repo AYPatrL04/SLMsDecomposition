@@ -1926,6 +1926,12 @@ Choosing by the mean of the three translators (`lb3`), or by the other two (`oth
 
 Code on the same graphs: 69.5%. All 232 wrong answers trace to the graph (69 with no chain, 163 wrong for code too).
 
+*Found after the analysis (December 1, 11:50 pm), in the team's review:*
+- Step 5 above said that code merges. The runs used the step solver's own merge (a model call, as in B0).
+- The analysis treats the two renderings of each of the 384 problems as independent passages, so its p-values and bounds are too narrow.
+
+The frozen results stand as run. Section 47's U3 merges in code and resamples whole problems.
+
 **D0 result (all sizes fetched by 1:52 pm; `verify_d0.json`; REPORT Section 11.20).** Exact match, directly / reasoning first / hop by hop with the gold decomposition: 0.8B 16.4 / 20.2 / 24.6%; 2B 28.2 / 36.4 / 36.4%; 4B 34.0 / 46.0 / 40.2%. Hop pointing is barely above chance (85–89% against 68–75%). D1's bar is the frozen 4B reasoning first (46.0%).
 
 **C1S result (fetched 3:15 pm; `verify_c1s.json`; REPORT Section 11.22).** The own loss at k = 1 on the 0.8B translator's F1 and F2 graphs is 0.0%, 0.2% and 0.6% for seeds 17, 2 and 3 (gold facts: 0.0%, 0.2% and 0.8%). The finding that the trained solver adds almost no errors holds across seeds.

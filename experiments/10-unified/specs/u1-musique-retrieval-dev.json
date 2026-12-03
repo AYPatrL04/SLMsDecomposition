@@ -1,0 +1,18 @@
+{
+ "run_id": "u1-musique-retrieval-dev-1",
+ "stage": "U1",
+ "image": "kernels",
+ "purpose": "Test whether giving the unchanged U1 pipeline all available paragraphs improves MuSiQue dev accuracy over top 10, with frozen 4B CoT on the same GPU.",
+ "expected_output_gb": 0.4,
+ "inputs": {
+  "out/weights/translator.pt": "runs/a6000/u1-train-1/out/translator/adapter.pt",
+  "out/weights/solver.pt": "runs/a6000/u1-train-1/out/solver/adapter.pt"
+ },
+ "steps": [
+  ["python", "experiments/10-unified/analysis/make_u_eval.py", "--panel", "hops", "data/musique-d0", "dev500", "--output", "{out}/panels"],
+  ["python", "-m", "slm_decomposition.unified_eval", "--inputs", "{out}/panels/inputs.json.gz", "--arm", "hybrid", "--translator", "{out}/weights/translator.pt", "--solver", "{out}/weights/solver.pt", "--keep", "10", "--output", "{out}/top10"],
+  ["python", "-m", "slm_decomposition.unified_eval", "--inputs", "{out}/panels/inputs.json.gz", "--arm", "hybrid", "--translator", "{out}/weights/translator.pt", "--solver", "{out}/weights/solver.pt", "--keep", "20", "--output", "{out}/all"],
+  ["python", "-m", "slm_decomposition.unified_eval", "--inputs", "{out}/panels/inputs.json.gz", "--arm", "cot", "--model", "4b", "--output", "{out}/cot-4b"],
+  ["python", "-m", "slm_decomposition.unified_metrics", "score", "--inputs", "{out}/panels/inputs.json.gz", "--references", "{out}/panels/references.json.gz", "--calibrate", "--run", "all={out}/all", "--run", "top10={out}/top10", "--run", "cot-4b={out}/cot-4b", "--output", "{out}/comparison.json"]
+ ]
+}

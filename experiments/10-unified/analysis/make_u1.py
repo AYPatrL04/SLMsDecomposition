@@ -43,8 +43,7 @@ def musique_rows(path):
         return [json.loads(line) for line in f]
 
 
-def translator(musique):
-    out = {}
+def quantity_translations():
     rows = read_json(ROOT / "data/phase2/train.json.gz")
     ex = []
     for r in rows:
@@ -52,7 +51,11 @@ def translator(musique):
         for i, e in enumerate(translation_examples(r["reference"])):
             ex.append({"id": f"{r['id']}/" + ("question" if i == n else f"s{i}"), "prompt": U.translation_prompt("quantity", e["prompt"]),
                        "target": e["target"]})
-    out["quantity"] = ex
+    return ex
+
+
+def translator(musique):
+    out = {"quantity": quantity_translations()}
     cfg = {t: load_config(ROOT / f"configs/{t}.yaml")["training"] for t in ("clutrr", "proofwriter", "medcalc")}
     out["kinship"] = [dict(e, prompt=U.translation_prompt("kinship", e["prompt"]))
                       for e in xtasks.training_examples("clutrr", ROOT / "data/clutrr/train.json.gz", cfg["clutrr"])]

@@ -1,0 +1,14 @@
+{
+ "run_id": "u1-musique-hop-controls-dev-1",
+ "stage": "U1",
+ "image": "kernels",
+ "purpose": "Separate decomposition, bridge propagation, paragraph filtering and reading on all 500 MuSiQue dev cases using the original full-epoch solver.",
+ "expected_output_gb": 0.4,
+ "inputs": {
+  "out/weights/solver.pt": "runs/a6000/u1-train-1/out/solver/adapter.pt"
+ },
+ "steps": [
+  ["python", "experiments/10-unified/analysis/make_u_eval.py", "--panel", "hops", "data/musique-d0", "dev500", "--output", "{out}/panels"],
+  ["python", "experiments/10-unified/analysis/run_u1_hop_controls.py", "--inputs", "{out}/panels/inputs.json.gz", "--references", "{out}/panels/references.json.gz", "--solver", "{out}/weights/solver.pt", "--output", "{out}/controls"]
+ ]
+}

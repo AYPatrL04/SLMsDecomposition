@@ -1,0 +1,158 @@
+{
+  "roles": {
+    "translator": {
+      "boundary": "translation",
+      "fit": 27677,
+      "held": 6727,
+      "cap_per_task": 500,
+      "scanned": 2500,
+      "mined": 66,
+      "ledger_requests": 2500,
+      "tasks": {
+        "calculator": {
+          "held": 1034,
+          "eligible": 944,
+          "scanned": 500,
+          "mined": 43,
+          "exact_gold": 451,
+          "other_unlabelled": 6,
+          "stop_eos": 500,
+          "unique_requests": 500
+        },
+        "hops": {
+          "held": 1507,
+          "eligible": 1507,
+          "scanned": 500,
+          "mined": 0,
+          "exact_gold": 57,
+          "other_unlabelled": 443,
+          "stop_eos": 500,
+          "unique_requests": 500
+        },
+        "kinship": {
+          "held": 993,
+          "eligible": 871,
+          "scanned": 500,
+          "mined": 9,
+          "exact_gold": 295,
+          "other_unlabelled": 196,
+          "stop_eos": 500,
+          "unique_requests": 500
+        },
+        "quantity": {
+          "held": 1596,
+          "eligible": 1513,
+          "scanned": 500,
+          "mined": 1,
+          "exact_gold": 499,
+          "other_unlabelled": 0,
+          "stop_eos": 500,
+          "unique_requests": 500
+        },
+        "rules": {
+          "held": 1597,
+          "eligible": 1597,
+          "scanned": 500,
+          "mined": 13,
+          "exact_gold": 368,
+          "other_unlabelled": 119,
+          "stop_eos": 500,
+          "unique_requests": 500
+        }
+      }
+    },
+    "solver": {
+      "boundary": "execution",
+      "fit": 22747,
+      "held": 4857,
+      "cap_per_task": 500,
+      "scanned": 2000,
+      "mined": 6,
+      "ledger_requests": 1963,
+      "tasks": {
+        "hops": {
+          "held": 1615,
+          "eligible": 1613,
+          "scanned": 500,
+          "mined": 6,
+          "exact_gold": 387,
+          "other_unlabelled": 107,
+          "stop_eos": 500,
+          "unlabelled_hop_value_f1_below_0.8": 91,
+          "unique_requests": 500
+        },
+        "kinship": {
+          "held": 961,
+          "eligible": 678,
+          "scanned": 500,
+          "mined": 0,
+          "exact_gold": 500,
+          "other_unlabelled": 0,
+          "stop_eos": 500,
+          "unique_requests": 500
+        },
+        "quantity": {
+          "held": 1649,
+          "eligible": 1151,
+          "scanned": 500,
+          "mined": 0,
+          "exact_gold": 500,
+          "other_unlabelled": 0,
+          "stop_eos": 500,
+          "unique_requests": 500
+        },
+        "rules": {
+          "held": 632,
+          "eligible": 632,
+          "scanned": 500,
+          "mined": 0,
+          "exact_gold": 500,
+          "other_unlabelled": 0,
+          "stop_eos": 500,
+          "unique_requests": 463
+        }
+      }
+    }
+  },
+  "verifier_pairs": 4500,
+  "real_pair_replacements": 72,
+  "real_fraction": 0.016,
+  "mixture_cells": {
+    "execution/hops": {
+      "pairs": 500,
+      "real_replacements": 6
+    },
+    "execution/kinship": {
+      "pairs": 500,
+      "real_replacements": 0
+    },
+    "execution/quantity": {
+      "pairs": 500,
+      "real_replacements": 0
+    },
+    "execution/rules": {
+      "pairs": 500,
+      "real_replacements": 0
+    },
+    "translation/calculator": {
+      "pairs": 500,
+      "real_replacements": 43
+    },
+    "translation/hops": {
+      "pairs": 500,
+      "real_replacements": 0
+    },
+    "translation/kinship": {
+      "pairs": 500,
+      "real_replacements": 9
+    },
+    "translation/quantity": {
+      "pairs": 500,
+      "real_replacements": 1
+    },
+    "translation/rules": {
+      "pairs": 500,
+      "real_replacements": 13
+    }
+  }
+}
