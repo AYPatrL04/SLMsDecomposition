@@ -53,6 +53,9 @@ def unit_correct(task, item, text, gold, world):
     if item["kind"] == "question":
         return fuzzy.question_correct(text, gold[0])
     if task == "quantity":
+        if any(line.startswith("Action:") for line in text.splitlines()):
+            lines = [u.parse_line(line) for line in text.splitlines() if line.strip()]
+            text = "\n".join(line.data.canonical() if line.kind == "action" else line.text for line in lines)
         return fuzzy.sentence_correct(text, gold)
     if task == "kinship":
         return xtasks.relations_correct(text, gold, world)
@@ -87,11 +90,14 @@ def event_labels(case, result, ref):
                 label = False
         elif event.get("op") == "read":
             index = int(event["id"].split("#")[-1]) - 1
-            if index < len(ref["hop_questions"]):
-                canonical = ref["hop_questions"][index].split(": ", 1)[1]
+            questions = ref.get("hop_questions") or []
+            # MuSiQue keeps gold hop answers in answer["hops"]; 2WikiMultiHopQA (E7) in gold_hops.
+            gold = ref["answer"].get("hops") or ref.get("gold_hops") or []
+            if index < len(questions) and index < len(gold):
+                canonical = questions[index].split(": ", 1)[1]
                 # An aligned template with a wrong bridge is an end-to-end hop error.
                 if normalize(canonical) == normalize(event["question"]):
-                    label = token_f1(event["value"] or "", ref["answer"]["hops"][index]["answer"]) >= 0.8
+                    label = token_f1(event["value"] or "", gold[index]["answer"]) >= 0.8
         elif event.get("op") and event["signals"]:
             label = event["code"]
         if label is not None:

@@ -1,0 +1,426 @@
+%%%%%%%% Sample paper in the ICML 2026 format (blind-review mode) %%%%%%%%
+% Build: tectonic main.tex   (or: pdflatex main; bibtex main; pdflatex main; pdflatex main)
+% Every number comes from docs/REPORT.md or the result files named in README.md.
+
+\documentclass{article}
+
+% T1 encoding makes XeTeX-based builds (tectonic) use Times like pdfLaTeX does.
+\usepackage[T1]{fontenc}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Initial blind submission. For a preprint use [preprint]; for camera-ready use [accepted].
+\usepackage{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\newcommand{\dev}{\textsuperscript{dev}}
+\newcommand{\pre}{\textsuperscript{pre}}
+\newcommand{\cross}{\mathrm{cross}}
+\newcommand{\own}{\mathrm{own}}
+
+\icmltitlerunning{Small Models That Know Where They Are Wrong}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Small Models That Know Where They Are Wrong:\\
+    Translate-Then-Execute Graphs and Weakest-Element Scoring for Sub-1B Reasoning}
+
+  \icmlsetsymbol{equal}{*}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Author 1}{inst}
+    \icmlauthor{Anonymous Author 2}{inst}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{inst}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author 1}{anonymous@example.com}
+
+  \icmlkeywords{Small language models, selective prediction, error localization, neuro-symbolic reasoning, uncertainty}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Language models below one billion parameters fail at long multi-step reasoning when they answer whole questions, and they cannot check themselves. We study a system in which a 0.8B model only \emph{translates} each sentence into a typed line, code builds a dependency graph and executes every formal step, a second 0.8B model handles the steps code cannot express, and every line and learned step is scored by its token probability, under the producing adapter alone or together with an independently trained second adapter. On two pre-registered tests on fresh data, the least confident element of a wrong answer's derivation is the wrong one in 60\% of cases against 14\% by chance (CLUTRR, with a 0.8B and a 4B translator) and in 40.5\% against 3.4\% (MathGAP, 0.8B only), and ranking answers by their weakest step and sentence lowers the area under the risk--coverage curve from 0.251 to 0.141 (MathGAP). On development data, these probabilities separate wrong lines better than self-review and trained Yes/No verifiers on every task, and ranking by the weakest element beats 8-sample self-consistency on MathGAP at about 12 times less added compute and is inconclusive against it on four other tasks. The second adapter is not what makes this work: it improves answer ranking over the producing adapter's own probability only on multi-hop reading, and worsens it on MathGAP. Against the same 0.8B fine-tuned on whole questions with a matched training budget, the pipeline is more accurate on three of four formal tasks when that model answers directly and on all four when it is trained to reason step by step first, and ranks its own answers far better. A held-out MathGAP wording that multi-task training breaks is repaired by 400 counterexample sentences, which also transfer to three wordings never trained on (95.0--99.5\% of sentences right across two seeds, development data); with that translator the pipeline leads the matched model on all four formal tasks for both seeds, and against the same recipe without counterexamples, averaged over two seeds each, it stays within 2 points on every other task. Multi-hop reading on MuSiQue remains below a frozen 4B model; on 2WikiMultiHopQA (development data), the same pipeline trained with the same budget is 11.6 points above the 4B, and its weakest element points at the error above chance.
+\end{abstract}
+
+%=====================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Small language models are what runs on local hardware, privately and cheaply. Yet a frozen 0.8B model asked to solve a 16-update arithmetic chain, even one update at a time with the chain's structure supplied, is right 1.6\% of the time, and the same model reviewing its own step is near random. A small system that is to be trusted must therefore do two things: be accurate where it can, and say when it is likely wrong and \emph{where}.
+
+We argue that both follow from changing what the small model is asked to do. If a sub-1B model only translates text, one sentence at a time, into typed lines; if code builds the dependency graph from those lines \emph{before} anything is solved and executes every formal step; and if every line and learned step is scored by its token probability, then (i) each step of the answer has a single source sentence, (ii) every translated line and every learned step carries a token probability, and (iii) the weakest of them both ranks the answer and points at the likely error (\cref{fig:pipeline}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_pipeline.pdf}
+  \caption{\textbf{The pipeline on a MathGAP-style passage, showing the failure that dominates our error analysis.} A trained 0.8B translator writes one typed line per sentence; code builds the dependency graph and executes the arithmetic; every line and step is scored by its token probability (the producing adapter's own, or its geometric mean with a second-seed adapter's). Here the translator reads the held-out wording ``would need 3 more to match'' as ``3 more than'', so code computes 8 instead of 2 (training with counterexample wordings removes this failure; \cref{sec:interference}). The gate ranks the answer by its weakest line and step, abstains below a threshold set on development data, and returns the weakest element (S2) as the explanation. On MuSiQue, reading hops are executed by a trained 0.8B step solver instead of code.}
+  \label{fig:pipeline}
+\end{figure*}
+
+\textbf{Contributions.}
+\begin{enumerate}
+  \item \textbf{A translate-then-execute graph for sub-1B models} with one typed format across five task families (MathGAP, CLUTRR, ProofWriter, MedCalc, MuSiQue). The gold format reproduces all 6,912 development answers. We show where code is required (learning kinship composition costs 30.7 points) and where a 0.8B step solver is enough (it adds at most 0.8\% errors of its own on translated graphs over three seeds, and beats a frozen 2B by 7.9 points in a pre-registered test).
+  \item \textbf{A measured answer to ``who checks a small model?''} Token probabilities on typed lines separate wrong translated lines and wrong reading hops better than self-review and two trained 0.8B Yes/No verifiers on all five tasks (\cref{fig:checks}). Ranking answers by their weakest element beats 8-sample self-consistency on MathGAP and is inconclusive on the other four tasks, at 5--15 times less added compute; P(True) is the weakest signal on every task. A second-seed adapter (cross-scoring) improves answer ranking over the producing adapter's own probability only on MuSiQue and is worse on MathGAP (\cref{tab:aurc}), so we report it as a tested variant, not as the source of the gain.
+  \item \textbf{Selective answering with localization, confirmed on fresh data.} Two pre-registered studies hold on every test (\cref{tab:prereg}): the weakest element points at the error 4 to 12 times more often than chance, correcting only that sentence repairs 55\% of wrong CLUTRR answers, and sampling only where the model is unsure matches sampling everywhere at 23\% of the generations.
+\end{enumerate}
+We also report a ledger of negative results that shaped the design: self-review, Yes/No verifiers, repair by weaker reviewers and re-translation all fail at this scale (\cref{sec:negative}). Throughout, results are marked \pre\ (pre-registered test on data first read after the analysis was frozen) or \dev\ (development data, used to choose settings); only the former are claims.
+
+%=====================================================================================
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Language to structure to execution.} Program-aided and neuro-symbolic methods let a language model write a program or formal specification that a solver executes \citep{gao2023pal,chen2023pot,lyu2023faithful,pan2023logiclm,olausson2023linc,ye2023satlm,kirtania2024logiclmpp}. They use large prompted models and target formal tasks. We train a 0.8B translator, keep a single typed format that also covers reading steps no solver can execute, and use the graph to decide which steps run and to localize errors, not only to compute answers. Decomposition methods \citep{zhou2023leasttomost,khot2023decomposed} split questions into sub-questions; our MuSiQue hops follow this pattern with a trained decomposer.
+
+\textbf{Checking a model's reasoning.} Self-consistency \citep{wang2023selfconsistency}, P(True) \citep{kadavath2022language} and semantic entropy \citep{kuhn2023semantic} estimate answer-level uncertainty; trained verifiers and process reward models score solutions or steps \citep{cobbe2021verifiers,lightman2024verify}. Self-correction without external feedback is unreliable even for large models \citep{huang2024cannot,madaan2023selfrefine}. We find the same and worse at 0.8B, and show that token probabilities on typed lines are a cheaper and stronger check than a judge. CGRiC \citep{shihab2026cgric} composes calibrated risks over a claim graph extracted from a large model's output; a frozen 0.8B's whole-question reasoning is mostly cut off or wrong (\cref{tab:accuracy}), leaving little to extract, so our graph is built from the input before solving. Scored by our 0.8B adapters, such a gate over a frozen 4B's reasoning ranks answers near chance (\cref{sec:limits}).
+
+\textbf{Selective prediction.} We evaluate with risk--coverage curves \citep{elyaniv2010foundations,geifman2017selective,geifman2019selectivenet}. Our thresholds are fixed on development data. We test a finite-sample guarantee in the style of Learn-then-Test \citep{angelopoulos2021ltt} and claim risk control only on the tasks where it certifies a threshold (\cref{sec:limits}).
+
+%=====================================================================================
+\section{Method}
+\label{sec:method}
+
+\textbf{Typed lines.} A problem is a list of lines, each tied to its source sentence, and one question line. Line kinds are \emph{quantity} (``Mia has 3 apples fewer than Ava.''), \emph{kinship} (``Leona is Leola's daughter.''), \emph{property} and \emph{rule} (``If someone is red and young then they are cold.''), \emph{hop} (``\#2: Who is the spouse of \#1?''), \emph{parameter} (a clinical value and unit) and \emph{none}. The translator sees each sentence with up to three earlier ones and writes its lines; for MuSiQue it writes the hop lines for the question.
+
+\textbf{Graph and execution.} One builder turns lines into a dependency graph of steps, each with its inputs and the lines it rests on, and runs structural checks (parse, grounding, reachability, shape). Formal steps run in code: arithmetic updates, the kinship composition table, rule chaining and the clinical calculators. A reading hop is the only model-only step: a trained 0.8B step solver receives the hop question with earlier answers substituted and the ten paragraphs with the highest word overlap.
+
+\textbf{Scores.} For an element $e$ (a translated line or a learned step) with tokens $t_1,\dots,t_n$, let $p_A(e)=\big(\prod_i p_A(t_i\mid t_{<i})\big)^{1/n}$ be its length-normalized probability under adapter $A$. With two adapters $A$ (which produced $e$) and $B$ (trained identically with another seed),
+\begin{equation}
+  \own(e)=p_A(e),\qquad \cross(e)=\sqrt{p_A(e)\,p_B(e)}.
+\end{equation}
+An answer $y$ with path $\pi(y)$ (the lines and steps it was derived from) is scored by its weakest element; the \emph{combined} score multiplies the weakest translated line by the weakest learned step:
+\begin{equation}
+  s_q(y)=\min_{e\in\pi_{\text{tr}}(y)}q(e)\cdot\min_{e\in\pi_{\text{ex}}(y)}q(e),\qquad q\in\{\own,\cross\},
+\end{equation}
+where the second factor is 1 when code executes every step. Cross-scoring tests a specific hypothesis: an independently trained adapter should doubt some lines the producer is confidently wrong about. We report both scores throughout. These scores rank answers; because step errors are correlated, we do not read them as probabilities of correctness.
+
+\textbf{Gate and explanation.} Answers whose score falls below a threshold fixed on development data are withheld. Every answer, kept or not, is returned with $\arg\min_{e\in\pi(y)}$ of the score, the element a person should check first.
+
+\textbf{Training.} All adapters are rank-16 LoRA \citep{hu2022lora} on the attention projections of Qwen3.5-0.8B \citep{qwen35}, trained for one epoch on gold data only (the unified translator on 34,503 examples from the five training splits, the unified step solver on 28,603); the higher-capacity translators of \cref{sec:interference} use rank 32 on attention and MLP projections for two epochs. Nothing is trained on the system's own outputs. Checkpoints are chosen by macro development accuracy.
+
+%=====================================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\textbf{Tasks.} MathGAP-style two-chain comparison problems \citep{opedal2025mathgap} at 8, 16 and 32 updates, in a template wording (F0) and two looser wordings (F1, F2) containing constructions held out of all training data; CLUTRR kinship stories \citep{sinha2019clutrr}; ProofWriter rule reasoning \citep{tafjord2021proofwriter}; MedCalc-Bench clinical calculations \citep{khandekar2024medcalc}, the only real-world text; MuSiQue multi-hop reading \citep{trivedi2022musique}, where no code can execute the hops; and 2WikiMultiHopQA \citep{ho2020constructing} (500 items), where code executes comparison hops. Development panels have 960, 900, 4,004, 548 and 500 items.
+
+\textbf{Pre-registration.} For each confirmatory study, the hypotheses, bars, analysis script and fresh data were fixed by hash before any model read the data: \emph{fresh set 6} (1,800 new CLUTRR stories) and \emph{B1} (768 fresh MathGAP passages: 384 problems in wordings F1 and F2, at 16 and 32 updates).
+
+\textbf{Metrics.} Accuracy at full coverage; the area under the risk--coverage curve (AURC; lower is better; tied scores share their average error; unanswered items count as errors); boundary AUROC for detecting a wrong line or hop; and \emph{pointing}, the share of wrong answers whose weakest path element is a wrong one, against the rate of picking a path element at random. On the four code-executed tasks the ``final'' baseline is the last translated line's probability, since code makes the answer; only on MuSiQue is it a final-step probability.
+
+\textbf{Statistics.} Intervals are paired bootstraps over problem groups (renderings of one problem, or questions on one ProofWriter theory, stay together). Uncertainty comparisons use a fixed 60/40 group-disjoint split: thresholds are set on the first part and every number is read on the second. Each table uses one GPU type.
+
+%=====================================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Accuracy: translation, not solving, is the bottleneck}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_accuracy.pdf}
+  \caption{\textbf{Accuracy on the development panels\dev.} (a) The frozen 0.8B answering whole questions (better of direct and reasoning-first prompts; 2,048 output tokens on MathGAP and ProofWriter, 512 elsewhere), the same 0.8B fine-tuned to answer whole questions with the pipeline's training budget (no MuSiQue arm yet), the unified 0.8B pipeline (one translator and one step solver for all tasks, selected checkpoints) and the four task-specific 0.8B translators with the same code execution; diamonds are a frozen 4B reasoning first with 2,048 output tokens (cut off on 67\% of MathGAP and 42\% of CLUTRR items). \dag: even at 2,048 tokens the frozen 0.8B is cut off on 796 of 960 MathGAP passages, so this bar is a lower bound, although it gets only 6 of the passages it finishes right. (b) MuSiQue exact match for the full-epoch pipeline (38.8\%) and oracle controls: gold decompositions, then gold answers to earlier hops, then a guaranteed supporting paragraph. Oracle bars measure headroom, not system results.}
+  \label{fig:accuracy}
+\end{figure*}
+
+\begin{table}[t]
+  \caption{\textbf{Unified pipeline against frozen and same-size baselines\dev} (V100, same panels). Frozen: 0.8B on the whole question, direct/reasoning first (2,048 output tokens on MathGAP and ProofWriter, 512 elsewhere; \dag\ still cut off on 77--83\% of passages, a lower bound). 4B: a frozen 4B reasoning first, 2,048 output tokens (\ddag\ cut off on 67\% and 42\% of items, lower bounds; MuSiQue 46.0 at 512 tokens). Tuned: the same 0.8B fine-tuned to answer whole questions on the same training problems with the same number of optimizer updates (one seed). CoT: the same, trained on gold step-by-step reasoning before the answer (one seed; 4,096, 2,048, 2,048 and 3,645 output tokens). Formal: the pipeline's own translator and code, no learned fallback, and no answer when any line fails to parse or the code cannot finish. Hybrid: the unified pipeline, with code executing the formal steps; brackets give the 95\% paired CI of hybrid minus tuned. Task-specific translators are in \cref{fig:accuracy}a.}
+  \label{tab:accuracy}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{1.05pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Task & Frozen & 4B & Tuned & CoT & Formal & Hybrid \\
+    \midrule
+    MathGAP     & 0.2/0.6\dag   & 25.9\ddag & 26.0 & 4.3 & 54.8 & 54.8 \scriptsize[+23.7,+33.6] \\
+    CLUTRR      & 5.2/8.8       & 30.8\ddag & 63.3 & 56.3 & 65.2 & 67.3 \scriptsize[0.0,+8.1] \\
+    ProofWriter & 53.9/48.6     & 70.9 & 89.2 & 86.7 & 93.6 & 96.6 \scriptsize[+5.4,+9.3] \\
+    MedCalc     & 0.9/16.2      & 60.6 & 15.7 & 21.9 & 70.6 & 71.4 \scriptsize[+51.1,+60.2] \\
+    MuSiQue     & 16.4/20.4     & 53.2 & --   & --   & --   & 34.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{The fair bar is the same model fine-tuned on whole questions.} The pipeline far exceeds the frozen 0.8B on every task, but most of that gap on CLUTRR and ProofWriter is training, not structure: fine-tuning the 0.8B to answer whole questions, with the same training problems and the same number of optimizer updates, lifts CLUTRR from 8.8\% to 63.3\% and ProofWriter from 53.9\% (with 2,048 output tokens) to 89.2\% (\cref{tab:accuracy}). Against this tuned model the pipeline leads by 28.8 points on MathGAP, 7.3 on ProofWriter and 55.7 on MedCalc, but only by 4.0 on CLUTRR (CI 0.0 to 8.1). The tuned model learned no arithmetic on MathGAP, answering ``0'' on 750 of 960 passages (248 of its 250 right answers), and no clinical calculators on MedCalc. Its own answer probability also ranks its answers far worse than the pipeline's weakest-element score (answer AUROC 0.63, 0.70 and 0.50 against 0.86, 0.96 and 0.88 for the cross-score on MathGAP, CLUTRR and MedCalc; the own score is within 0.03), although it is 7--28 times cheaper per item. Training the same model on gold step-by-step reasoning before the answer, with the same problems and budget, does not close the gap: it scores 4.3, 56.3, 86.7 and 21.9\% on MathGAP, CLUTRR, ProofWriter and MedCalc, below direct answers on three of them, and the pipeline leads it by 9.8 to 50.5 points on every formal task (each interval above zero). On MathGAP, 166 of its 268 answers cut off at 4,096 tokens are repeating loops. One translator carries CLUTRR, ProofWriter and MedCalc to within about 2 points of their own translators, but loses 29.5 points on MathGAP, a loss we trace to a single held-out wording (\cref{sec:interference}). A translator trained with counterexample wordings removes that loss and leads the tuned model on all four formal tasks on one GPU type: MathGAP +67.5, CLUTRR +21.6 (CI +17.8 to +25.2), ProofWriter +8.4 and MedCalc +64.2 points with seed 17, and +61.7, +23.0, +9.9 and +63.0 with seed 2 (selected on these panels; \cref{app:e2}).
+
+\textbf{Code must execute formal steps, and a small solver is enough elsewhere.} Letting the unified 0.8B compose kinship relations costs 30.7 points (CI 27.6 to 33.7) against the composition table; on MathGAP arithmetic and ProofWriter rules learned execution is within about 1 point of code. With the structure supplied, a trained 0.8B step solver answers 100\% of 16-update MathGAP chains one update per call\dev, where the frozen 0.8B gets 1.6\%. On graphs built from its own translations, it adds at most 0.8\% errors of its own over three training seeds\dev; every remaining error is the translation's. The pre-registered B1 test confirms this on fresh passages (\cref{tab:prereg}): the trained 0.8B solver reaches 69.8\% against 61.8\% for the best frozen model (2B) given the same graphs, and matches a trained 4B solver (69.7\%).
+
+\textbf{The translator and code carry the accuracy.} A formal-only pipeline in the style of Logic-LM \citep{pan2023logiclm,kirtania2024logiclmpp} uses the same translator and code with one parse retry, but rejects a question when any translated line still fails to parse, and gives no answer when the code cannot finish. It is never right where the hybrid is wrong, and the hybrid leads it by 0.0, 2.1, 3.0 and 0.7 points on MathGAP, CLUTRR, ProofWriter and MedCalc (\cref{tab:accuracy}; the last three intervals exclude zero). This does not isolate the learned fallback: a learned step lies on the hybrid's answer path in only 5 of the 144 questions it alone gets right. The rest it answered by code, chiefly 121 ProofWriter questions where the malformed line was not on the answer path. The comparison therefore mostly measures how malformed translations are handled. It shares our translator, so it is not an independent formal system. A frozen 4B reasoning first with 2,048 output tokens trails the hybrid on all four formal tasks, by 10.8 to 36.6 points. On ProofWriter and MedCalc the hybrid would lead even if every cut-off 4B answer were right; on MathGAP and CLUTRR it would not (93.3\% and 72.3\%), because the 4B is still reasoning when cut off on 67\% and 42\% of items, almost never in a repeating loop. A rerun of those items with 8,192 tokens is running, so those two comparisons are open.
+
+\textbf{MuSiQue is the open problem.} The pipeline beats the same-size frozen model by 14--18 points but stays below a frozen 4B reasoning first: 53.2\% with 2,048 output tokens, 46.0\% with 512 (\cref{fig:accuracy}b). Oracle controls locate the gap: gold decompositions add 5.6 points, gold answers to earlier hops another 11.8, while giving each hop all paragraphs instead of ten changes little (+1.4, CI $-$1.0 to +4.0). The losses are in decomposition and in errors carried from hop to hop. Neither 2.5 times more decomposer data (+2.0 and $-$2.8 points, two seeds, both CIs including zero), nor a hop reader trained on about 45,000 reads, nor cross-scored selection between two candidate hop answers helped: with these chosen on one half, the pipeline scores 41.6\% on the other (U1 42.0\%), 7.2 points below the 4B at 512 tokens (CI $-$14.4 to $-$0.8).
+
+\textbf{A second multi-hop dataset} (2WikiMultiHopQA, one A6000; \cref{app:e7})\dev. Trained with the same budget, the pipeline scores 78.2\% with either seed answering, 11.6 points above the frozen 4B (CI +7.7 to +15.6), and for both seeds its weakest element points at the error above chance (63\% against 45\%); ranking does not beat the final hop's probability.
+
+\subsection{Which check to trust}
+\label{sec:checks}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig4_checks.pdf}
+  \caption{\textbf{Detecting a wrong translated line (four tasks) or a wrong reading hop (MuSiQue)\dev.} AUROC on every labelled line or read of the development panels. Self-review: the 0.8B asked whether its own line is right. Verifiers: 0.8B Yes/No models trained on code-made corruptions (filled) or with mined real errors added (open). Own: the producing adapter's probability. Cross: geometric mean with a second-seed adapter.}
+  \label{fig:checks}
+\end{figure}
+
+\textbf{Probabilities beat judges at this scale.} \Cref{fig:checks} compares every check on the same labelled lines. Self-review ranges from 0.35 (MathGAP, worse than random) to 0.74, and both trained verifiers lose to the plain token probabilities on every task. The verifier trained on synthetic corruptions scored 0.998 AUROC on synthetic errors in an earlier ProofWriter study but 0.823 on real ones; here, on learned ProofWriter rule steps, it was confidently wrong on exactly the failed steps (AUROC 0.001). Mining real errors did not fix this: only 72 clear real errors (1.6\% of pairs) were found in 4,500 held-out items. Own probability and cross-scoring are close; neither wins everywhere (own on MathGAP and ProofWriter lines, cross on the other three).
+
+\begin{table*}[t]
+  \caption{\textbf{Ranking answers: AURC on the assessment half\dev} (lower is better). Last: last-line probability (final-step probability on MuSiQue). SC: agreement among 8 sampled whole runs. MuSiQue's cross column is the combined score. Cross$-$SC and Cross$-$Own: differences with 95\% CI (2,000 group resamples); a positive Cross$-$Own means the second adapter makes ranking worse. Cost: SC's added batch time over cross-scoring's.}
+  \label{tab:aurc}
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lcccccrrc}
+    \toprule
+    Task ($n$) & Last & Own & Cross & SC & P(True) & Cross$-$SC [95\% CI] & Cross$-$Own [95\% CI] & Cost \\
+    \midrule
+    MathGAP (384)  & .382 & \textbf{.198} & .219 & .275 & .528 & $-$.057 [$-$.080, $-$.032] & +.021 [+.012, +.031] & 12$\times$ \\
+    CLUTRR (360)   & .084 & .091 & .089 & \textbf{.077} & .112 & +.012 [$-$.007, +.035] & $-$.002 [$-$.026, +.015] & 14$\times$ \\
+    ProofWriter (1,612)& .013 & .013 & .013 & \textbf{.009} & .022 & +.003 [$-$.006, +.014] & .000 [$-$.001, .000] & 15$\times$ \\
+    MedCalc (219)  & .132 & .078 & \textbf{.077} & .085 & .302 & $-$.008 [$-$.030, +.012] & $-$.001 [$-$.009, +.007] & 5$\times$ \\
+    MuSiQue (200)  & .454 & .499 & \textbf{.437} & .440 & .541 & $-$.003 [$-$.055, +.050] & $-$.061 [$-$.098, $-$.021] & 5$\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\textbf{Against standard baselines, a MathGAP win and inconclusive elsewhere.} \Cref{tab:aurc} and \cref{fig:rc} score the same fixed answers with self-consistency and P(True). Cross-scoring beats 8-sample self-consistency on MathGAP ($-$0.057, CI $-$0.080 to $-$0.032) at about 12 times less added batch time. On the other four tasks every interval includes zero, so the comparison is inconclusive; it does not show parity, which needs a non-inferiority test with a margin fixed in advance. P(True) is the weakest signal on every task, with answer-level AUROC below 0.5 on three of them (MathGAP 0.36, CLUTRR 0.38, MedCalc 0.45). Unlike self-consistency, the pipeline's score also names the element to check.
+
+\textbf{The second adapter adds little at the answer level.} The producing adapter's own probability is enough on the formal tasks. On MathGAP it ranks better than cross-scoring (0.198 against 0.219; CI of the difference +0.012 to +0.031) and beats self-consistency by more ($-$0.077, CI $-$0.101 to $-$0.054); on CLUTRR, ProofWriter and MedCalc the two are within 0.002. Only on MuSiQue does the second adapter help ($-$0.061 for the combined score, CI $-$0.098 to $-$0.021), and there no score beats the final step's probability (0.454) by a clear margin. At the line level the two are also close (\cref{fig:checks}). The MathGAP loss may come from the shared ``to match'' error, which both seeds make with confidence; whether cross-scoring helps once that error is removed is tested next (\cref{sec:limits}).
+
+On ProofWriter, 1,998 of 4,004 answers are a code-produced ``Unknown'' with no line on the derivation path, so the pipeline left them unscored while self-consistency scored them. On the answers the pipeline does score, cross-scoring's AURC is 0.0017 against self-consistency's 0.0057. Treating every theory sentence as on the path for ``Unknown'' answers, a rule chosen on development data and now frozen for the held-out test, lowers cross-scoring's overall AURC from 0.0125 to 0.0050 (against 0.0090; inconclusive), though self-consistency still answers more questions at each target error (\cref{app:proofwriter}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_risk_coverage.pdf}
+  \caption{\textbf{Risk--coverage curves on the assessment half\dev.} Error among answered items as answers are kept in order of confidence. ProofWriter is in \cref{app:proofwriter}. AURC values are in \cref{tab:aurc}. On CLUTRR, the final 30\% of coverage is the block of answers the pipeline could not produce (invalid graph), which all methods must eventually include.}
+  \label{fig:rc}
+\end{figure*}
+
+\subsection{Localization and selective answering on fresh data}
+\label{sec:prereg}
+
+\begin{table}[t]
+  \caption{\textbf{Pre-registered tests\pre.} Bars and analysis fixed before the data were read. One-sided bootstrap bounds; B1 tests Holm-corrected. Every test holds.}
+  \label{tab:prereg}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.9cm}}
+    \toprule
+    Test (bar) & Result \\
+    \midrule
+    \multicolumn{2}{l}{\emph{CLUTRR fresh set 6, 1,800 stories}} \\
+    HR1 pointing ($\geq$30 pts above chance) & 60\% vs 14\%; +45 (lower bound +37) \\
+    HR2 one-fix repair ($\geq$35\%) & 55\% of 141 wrong (lower bound 46\%) \\
+    HR3 cascade vs 16 samples ($>{-}0.5$ pts, $\leq$50\% cost) & 92.6\% vs 92.7\% ($-$0.1, bound $-$0.28) at 23\% of the generations \\
+    HR4 same, rules first & 94.9\% vs 95.1\% at 26\% \\
+    \midrule
+    \multicolumn{2}{l}{\emph{MathGAP B1, 768 fresh passages}} \\
+    HB1 trained 0.8B vs frozen 2B solver & 69.8\% vs 61.8\%; 62 vs 1 discordant, $p=3\times10^{-17}$ \\
+    HB2 vs trained 4B ($>{-}2$ pts) & 69.8\% vs 69.7\% (bound 0.0) \\
+    HB3 weakest step $\times$ line vs final step & AURC 0.141 vs 0.251 (random 0.302) \\
+    HB4 pointing ($\geq$25 pts above chance) & 40.5\% vs 3.4\%; +37.1 (bound +30.5) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_localization.pdf}
+  \caption{\textbf{Pointing at the error and ranking answers.} (a) Share of wrong answers whose weakest path element is a wrong one (circles with outline: pre-registered fresh data; squares: development, cross-scoring, assessment half; $n$ = wrong answers with a labelled error), against random choice of a path element (grey). The ProofWriter development value uses the ``Unknown'' rule of \cref{sec:checks}. (b) B1\pre: AURC on 768 fresh MathGAP passages for the pipeline with each step solver, against the final step's probability and random order.}
+  \label{fig:localization}
+\end{figure*}
+
+Both pre-registered studies hold on every test (\cref{tab:prereg}, \cref{fig:localization}). On unseen CLUTRR stories, the least confident sentence on a wrong answer's derivation is the mistranslated one 4 times more often than chance, and correcting that sentence alone repairs 55\% of wrong answers. Replacing a sentence off the derivation path never changed the answer (23 of 23), while replacing one on the path changed it in 48\% of cases, so the path is faithful to the computation. On fresh MathGAP passages the weakest sentence is a mistranslated one in 40.5\% of wrong answers, 12 times chance, and ranking by weakest step and line keeps answers that are 85.4\% right at 50\% coverage, against 77.1\% when ranking by the final step. Sampling only uncertain sentences (\cref{app:cascade}) matches sampling every sentence 16 times at under a quarter of the cost.
+
+Two caveats apply. The CLUTRR study pools a 0.8B and a 4B translator, so its pointing result is not purely sub-1B; B1 is. And B1's 768 passages are 384 problems in two wordings, analysed as independent, so its bounds are somewhat narrow; every test but HB2 clears its bar by a wide margin.
+
+%=====================================================================================
+\section{Analysis}
+\label{sec:analysis}
+
+\subsection{Interference: one held-out wording, and its repair}
+\label{sec:interference}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig6_wording.pdf}
+  \caption{\textbf{MathGAP's loss is one held-out construction, and counterexamples repair it\dev.} Sentence accuracy on ``X would need N more to match Y'' (X has fewer; held out of all training data) and passage accuracy on wording F1, for six 0.8B translators (E2-d with two seeds), and pooled sentence accuracy on three new frames held out of E2-d's training (1,219 clauses; not scored for E2-a). E2-d is E2-b with 400 MathGAP training sentences reworded into three other frames in which ``more'' goes with having fewer. Every wording seen in training is translated 100\% correctly by the first four.}
+  \label{fig:wording}
+\end{figure}
+
+A sentence-level audit of every MathGAP translation finds that the unified translator's loss is almost entirely one construction (\cref{fig:wording}): ``Mia would need 12 more mugs to match Charlotte'' means Mia has 12 \emph{fewer}, but the translator writes ``more than''. One flipped sentence on the path makes the answer wrong; reading this wording correctly alone would lift F1 to about 98\% for the unified translator. The task-specific translator reads it 89\% right; the five-task translator 32\%; a higher-capacity unified translator (rank 32 on attention and MLP, two epochs) only 7\%, although it gains 9.5 points on MedCalc and 4.6 on MuSiQue. None of the 1,613 training clauses containing ``more'' maps to ``fewer'', and the untuned 0.8B reads the construction right only 31\% of the time, so we hypothesise the mixture teaches a word-level shortcut with no counterexample. 
+
+\textbf{Counterexamples repair it, including on unseen frames.} We wrote six new frames in which a surplus word goes with the subject having \emph{fewer} (for example ``It would take N more for X to reach Y''), split them by a hash of their names into three for training and three held out, and replaced 400 of MathGAP's training sentences with the training frames, keeping the mixture size, recipe, seed and number of updates of the rank-32 translator (E2-b); we call the result E2-d. All four translators were then scored on the same GPU type on copies of the dev panels whose ``to match'' clauses were reworded into the held-out frames (\cref{fig:wording}). The held-out frames are read right 99.5\%, 98.2\% and 97.5\% of the time (E2-b: 1.2\%, 5.8\% and 2.3\%), ``to match'' 99.8\%, and MathGAP passages 94.6\%, 11.0 points above the task-specific translator (CI +8.6 to +13.4). A second seed repeats the repair (98.4\%, 98.7\% and 95.0\% on the held-out frames, 99.8\% on ``to match'') but reaches 88.8\% on MathGAP, losing on other wordings (``lacks'' 91.6\%) and graph shape rather than polarity. Our pre-set limit, no other task more than 2 points below E2-b, was written for one seed: seed for seed, each E2-d seed misses it on one task (seed 17 on MuSiQue, $-$2.2; seed 2 on MedCalc, $-$3.5), within E2-b's own seed-to-seed spread (3.2 points on MuSiQue). After seeing both seeds we apply it to two-seed means, under which every other task is within 2 points (MuSiQue $-$0.9, CI $-$2.7 to +0.8; MedCalc $-$1.9, CI $-$3.6 to $-$0.3; \cref{app:e2}). E2-b's second seed still reads ``to match'' right only 37.5\% of the time. Because the counterexamples were designed after seeing the failure, this is a development result; fresh ``to match'' panels are needed before it becomes a claim. It supports the shortcut hypothesis: a few counterexamples, not a hand-coded rule, remove the failure on frames never trained on.
+
+\textbf{Representation matters more than context scope.} On 128 paired worlds (256 questions, 8 to 24 relations; \cref{app:e9}), a frozen 4B asked to write each sentence as literal action fields completes 84.8\% of chains, against 54.7\% as signed equations (+33.2 points, CI +24.8 to +41.8); adding the previous sentence as context costs 11.3 points, and the two do not clearly interact (+6.3, CI $-$5.9 to +18.4). Per relation the gap is small (98.9\% against 96.1\%), but it compounds over about 17 relations per question. A trained 0.8B translator writing action fields still copied ``more'' from ``to match'' in 1,035 of about 1,080 facts (E2-a), so for trained translators we keep signed lines and teach the sign with counterexamples.
+
+\subsection{Negative results}
+\label{sec:negative}
+
+At 0.8B, every judge we tried either lost to plain token probabilities or failed outright: step self-review is near random; whole-answer P(True) is below 0.5 AUROC on three tasks; Yes/No verifiers lose on real errors (\cref{sec:checks}). Repair fared no better. Re-translating the sentences two translators disagree on gained at most 1.1 points; when 2B and 4B translators voted on repairs they overruled the better 0.8B and accuracy fell; and feedback repair was no better than drawing another sample. The design rule we adopt is that the check \emph{flags and ranks}; it does not rewrite.
+
+%=====================================================================================
+\section{Limitations and Ongoing Work}
+\label{sec:limits}
+
+\textbf{Scope.} Three of five tasks are generated text; MedCalc is the only real-world task, and there two pre-registered reliability tests did not hold. All models are from one family (Qwen3.5). Development results were selected on the same panels they are reported on. \textbf{MuSiQue} remains below a frozen 4B, the levers we tried did not close the gap (\cref{sec:results}), and its pointing there is not yet above chance (68\% against 63\%); on 2WikiMultiHopQA it is, in development data (\cref{app:e7}); a held-out split of 641 questions sharing no hop or paragraph with development data is reserved, though a 3-point difference is not detectable there. \textbf{Baselines.} At 2,048 tokens the frozen 0.8B (77--83\% of MathGAP passages) and 4B (67\% of MathGAP, 42\% of CLUTRR items) are often cut off, so those bars are lower bounds; the 4B's rerun at 8,192 tokens is running. Both tuned whole-question models are single seeds. \textbf{Post-hoc gating.} A claim gate over the frozen 4B's reasoning, scored by the same two adapters, ranks answers near chance (AUROC 0.48--0.58), below the 4B's own answer probability on every task. \textbf{Abstention.} The formal-only arm abstains whenever its code fails; at matched coverage on development data, the pipeline's scores clearly beat that rule only on CLUTRR and on ProofWriter up to 44\% coverage. \textbf{Guarantees.} A Learn-then-Test calibration on development data \citep{angelopoulos2021ltt}, one question per independent group at 90\% family-wise confidence, certifies thresholds only on CLUTRR (54.2\% answered for a 10\% risk target) and MedCalc (45.1\% for 20\%); elsewhere we claim only selective prediction with development-calibrated thresholds. \textbf{Not yet shown:} non-inferiority to self-consistency, a tuned whole-question control on MuSiQue, and fresh panels for the counterexample translator, whether its small MedCalc cost against E2-b ($-$1.9 points over two seeds each) holds, and whether cross-scoring beats the own probability on formal tasks once the shared ``to match'' error is removed.
+
+%=====================================================================================
+\section{Conclusion}
+
+A 0.8B model that only translates, with code executing what it can and every line scored by its token probability, is both far more accurate than the same model answering directly and able to say where it is likely wrong. On fresh data its weakest element points at the error 4 to 12 times more often than chance, and ranking by it lowers selective risk substantially. Token probabilities on typed lines, not a judge and not self-review, are the check a sub-1B system can rely on. Multi-hop reading below a 4B remains open on MuSiQue, not on 2WikiMultiHopQA.
+
+\section*{Impact Statement}
+
+This work aims to make small, locally runnable language models more reliable by letting them abstain and point at the likely source of an error. Better-calibrated abstention can reduce harm from confident mistakes, but development-calibrated thresholds carry no guarantee, and selective accuracy on synthetic tasks does not transfer automatically to real use. MedCalc results in particular are a benchmark measurement and not evidence of clinical readiness; such a system should not inform medical decisions without independent validation.
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+%=====================================================================================
+\newpage
+\appendix
+\onecolumn
+
+\section{Reproducibility and Compute}
+\label{app:repro}
+
+\textbf{Models.} Qwen3.5-0.8B, 2B and 4B at fixed revisions. All adapters are LoRA rank 16, $\alpha=32$, on the query, key, value and output projections; learning rate $6\times10^{-5}$ decaying to 25\%, 12 warm-up updates, weight decay 0.01, gradient accumulation 8, gradient clipping 1.0, sequences up to 4,096 tokens, one epoch, seed 17 (peer adapters: seed 2). The higher-capacity translator of \cref{sec:interference} uses rank 32 on attention and MLP projections for two epochs (10,000 updates). \textbf{Hardware.} NVIDIA V100 and RTX A6000 GPUs; every comparison within a table runs on one GPU type. The frozen 0.8B whole-question controls took 4.9 GPU-hours (direct) and 6.8 GPU-hours (reasoning first) on V100s at 512 output tokens, and the frozen 4B reasoning first 30.2 GPU-hours at 2,048. \textbf{Code and data.} The typed format, graph builder, executor, frozen analysis scripts, pre-registration receipts and every result file will be released with the camera-ready version.
+
+\section{Sampling Only Where Unsure (CLUTRR, Pre-registered)}
+\label{app:cascade}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.48\textwidth]{figures/fig7_cascade.pdf}
+  \caption{\textbf{Accuracy against translator generations on 1,800 fresh CLUTRR stories\pre.} N$k$: the greedy translation plus $k$ sampled translations of every sentence from each of the two translators (0.8B and 4B), with a trained ranker choosing among them. The cascade settles 81\% of sentences with the greedy pair and samples only the rest. Rules first: deterministic rules answer 85.3\% of stories (99.9\% right) and the neural pipeline the remainder.}
+  \label{fig:cascade}
+\end{figure}
+
+\section{B1 by Panel (Pre-registered)}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.48\textwidth]{figures/fig8_b1_panels.pdf}
+  \caption{\textbf{B1 accuracy by panel\pre.} D16/D32: 16 or 32 updates; F1/F2: the two loose wordings. The trained 0.8B solver matches the trained 4B on every panel. Code solving the same graphs gets 69.5\% overall: of the 0.8B's 232 wrong answers, 69 have no chain in the graph and 163 are wrong for code too, so none is the solver's own.}
+  \label{fig:b1panels}
+\end{figure}
+
+\section{ProofWriter's ``Unknown'' Answers}
+\label{app:proofwriter}
+
+\begin{table}[h]
+  \caption{\textbf{ProofWriter AURC on the assessment half\dev}, broken out by whether the pipeline scores the answer. ``Unknown'' answers come from a proof search that found no proof, so no line is on their path.}
+  \centering
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    Items & $n$ (errors) & Last line & Own & Cross & Self-consistency & P(True) \\
+    \midrule
+    All & 1,612 (45) & 0.0129 & 0.0128 & 0.0125 & \textbf{0.0090} & 0.0219 \\
+    Scored by the pipeline & 844 (16) & 0.0024 & 0.0022 & \textbf{0.0017} & 0.0057 & 0.0124 \\
+    Code-produced ``Unknown'' & 768 (29) & -- & -- & -- & \textbf{0.0125} & 0.0488 \\
+    \midrule
+    All, every theory sentence on the path for ``Unknown'' & 1,612 (45) & 0.0212 & 0.0136 & \textbf{0.0050} & 0.0090 & 0.0219 \\
+    \bottomrule
+  \end{tabular}
+  \vskip 0.05in
+  \begin{tabular}{lccc}
+    \toprule
+    Target error (cutoff from the fit half) & 1\% & 2\% & 5\% \\
+    \midrule
+    Self-consistency: coverage (observed error) & 93.5\% (0.86\%) & 96.0\% (1.03\%) & 100\% (2.79\%) \\
+    Cross-scoring, all-theory rule: coverage (observed error) & 58.7\% (0.21\%) & 83.1\% (0.82\%) & 90.9\% (1.64\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Cross-scoring ranks better under the all-theory rule, and points at the wrong sentence in 84.4\% of wrong answers against 13.4\% by chance, but its fit-half cutoffs are conservative: its observed error falls far below each target, so it answers fewer questions than self-consistency.
+
+\section{The Higher-Capacity and Counterexample Translators}
+\label{app:e2}
+
+\begin{table}[h]
+  \caption{\textbf{Unified translators against same-GPU controls\dev} (A6000; selected on these panels). Rank 32: rank-32 LoRA on attention and MLP, two epochs (E2-b, seed 17; its seed 2 is in the text below). Counterexamples: the same recipe with 400 MathGAP training sentences reworded into three polarity frames (E2-d), seeds 17 and 2; differences are for seed 17, with seed 2's against rank 32 in the last column. Brackets: paired 95\% CI over problem groups.}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.8pt}
+  \begin{tabular}{lcccccccc}
+    \toprule
+    Task & Rank 16 & Rank 32 & Counterex. & Seed 2 & Task-sp. & Counterex. $-$ rank 32 & Counterex. $-$ task-sp. & Seed 2 $-$ rank 32 \\
+    \midrule
+    MathGAP & 55.0 & 46.2 & \textbf{94.6} & 88.8 & 83.5 & +48.3 [+45.9, +50.7] & +11.0 [+8.6, +13.4] & +42.5 [+39.8, +45.1] \\
+    CLUTRR & 67.6 & 83.2 & 84.6 & \textbf{86.0} & 66.9 & +1.3 [$-$0.8, +3.3] & +17.7 [+14.8, +20.7] & +2.8 [+0.7, +5.0] \\
+    ProofWriter & 96.2 & 97.9 & 97.5 & \textbf{99.0} & 98.7 & $-$0.4 [$-$1.1, +0.2] & $-$1.2 [$-$2.3, $-$0.1] & +1.1 [+0.4, +1.9] \\
+    MedCalc & 70.8 & \textbf{80.3} & 79.9 & 78.6 & 73.0 & $-$0.4 [$-$2.7, +2.2] & +6.9 [+3.3, +10.6] & $-$1.6 [$-$4.4, +1.1] \\
+    MuSiQue & 34.6 & \textbf{39.2} & 37.0 & 36.4 & -- & $-$2.2 [$-$4.8, +0.4] & -- & $-$2.8 [$-$5.8, 0.0] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Rank 32 against rank 16: MathGAP $-$8.8 [$-$10.6, $-$7.0], CLUTRR +15.7 [+12.7, +18.7], ProofWriter +1.7, MedCalc +9.5, MuSiQue +4.6. Two retrainings of the rank-16 translator differed by 7.3 points on CLUTRR, so these gains needed a second seed; E2-b's seed 2 repeats them against rank 16 (CLUTRR +18.7, MedCalc +11.3, ProofWriter +1.7) except on MuSiQue (+1.4; seed 17 +4.6). E2-b seed 2 scores 56.2, 86.3, 97.9, 82.1 and 36.0 on the five tasks. Counterexamples against rank 32, seed for seed: seed 2 $-$ seed 2 is +32.5 [+29.6, +35.3] on MathGAP, $-$0.3 on CLUTRR, +1.1 on ProofWriter, $-$3.5 [$-$6.0, $-$1.1] on MedCalc and +0.4 [$-$2.2, +2.8] on MuSiQue; averaged over two seeds of each, +40.4, +0.5, +0.4, $-$1.9 [$-$3.6, $-$0.3] and $-$0.9 [$-$2.7, +0.8]. On the A6000, the counterexample translator beats the matched whole-question fine-tune (\cref{tab:accuracy}, re-scored on the same GPU type) by +67.5 [+62.9, +72.0] on MathGAP, +21.6 [+17.8, +25.2] on CLUTRR, +8.4 [+6.6, +10.2] on ProofWriter and +64.2 [+59.9, +68.4] on MedCalc; with seed 2 by +61.7 [+57.0, +66.4], +23.0 [+19.4, +26.8], +9.9 [+8.2, +11.6] and +63.0 [+58.6, +67.0].
+
+\section{Representation $\times$ Scope on Paired Worlds}
+\label{app:e9}
+
+\begin{table}[h]
+  \caption{\textbf{Chains completed by frozen producers\dev} (128 paired worlds, 256 questions at 8, 12, 16 and 24 relations; A6000). Each sentence is written as a signed equation or as literal action fields (with the sign set by code), from the target sentence alone or with the previous sentence as context; both prompts carry the same worked example and scope instruction. Effects for the 4B, with 95\% intervals resampling worlds: action $-$ equation +33.2 [+24.8, +41.8]; window $-$ target $-$11.3 [$-$18.2, $-$4.5]; interaction +6.3 [$-$5.9, +18.4]. Excluding the 4 worlds used to fix the prompts: +32.7, $-$10.1 and +4.8 [$-$7.7, +16.9].}
+  \centering
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    Producer & Equation, target & Equation, window & Action, target & Action, window & Relations right (target: eq. / action) \\
+    \midrule
+    Frozen 4B & 54.7 & 40.2 & \textbf{84.8} & 76.6 & 96.1 / 98.9 \\
+    Frozen 0.8B & 9.8 & 0.0 & 0.0 & 0.0 & 80.9 / 82.2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two-seed cross-scoring separates right from wrong 4B relations with AUROC 0.977--0.999 in every cell. A frozen 0.8B three-way judge accepts no wrong action-field relation but rejects about 27\% of correct ones, so a gate requiring every relation to be judged supported answers at most 7 of 256 questions. At depth 24 the 4B completes 90.6\% of chains with action fields and 37.5\% with equations.
+
+
+\section{A Second Multi-hop Dataset: 2WikiMultiHopQA}
+\label{app:e7}
+
+\begin{table}[h]
+  \caption{\textbf{2WikiMultiHopQA exact match\dev} (500 dev questions, 125 per type; every arm on one A6000). Zero-shot: the MuSiQue-trained pipeline. Trained: decomposer and hop reader trained on 8,000 examples each with 1,000 updates (U1's budget), seed 17, with seed-2 adapters for cross-scoring; seed 2: the seeds swapped. Frozen: reasoning first, 512 output tokens. Comparison hops run in code when the decomposition writes them.}
+  \label{tab:e7}
+  \centering
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    Arm & All & Comp. & Bridge comp. & Compos. & Inference \\
+    \midrule
+    Pipeline, zero-shot & 23.2 & 12.8 & 11.2 & 48.0 & 20.8 \\
+    Pipeline, trained & \textbf{78.2} & 92.8 & \textbf{96.0} & 58.4 & \textbf{65.6} \\
+    Pipeline, trained, seed 2 & \textbf{78.2} & \textbf{94.4} & \textbf{96.0} & \textbf{61.6} & 60.8 \\
+    Frozen 0.8B & 45.2 & 76.0 & 68.0 & 25.6 & 11.2 \\
+    Frozen 4B & 66.6 & 92.0 & 91.2 & 41.6 & 41.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The trained pipeline is 33.0 points above the frozen 0.8B (CI +28.1 to +37.7; our pre-set goal was +10) and 11.6 above the frozen 4B (CI +7.6 to +15.8), from compositional (+16.8) and inference chains (+24.0); comparisons, which the 4B already solves, are level because code compares the two read values. No dev question appears in the training data; without the 50 whose first hop also appears in training, the pipeline scores 77.6\% and the 4B 66.4\%. The 4B is cut off on 35 questions, so it could reach at most 73.6\%. Zero-shot, the MuSiQue-trained decomposer never writes a comparison, so comparisons go to the hop reader. Of the trained arm's eight failed code comparisons, five ask who lived longer (two dates cannot answer it), two are ties, and one was a bug, fixed after the run (an operator word inside a name); rescoring changes that one answer, to right.
+
+On the assessment half (202 questions), the weakest cross-scored element points at a wrong one in 63.3\% of wrong answers against 45.1\% by chance (+18.2, CI +1.1 to +35.6; on all 500, 70.1\% against 44.1\%). Chance is lower than on MuSiQue (63\%) because wrong answers here have fewer wrong elements. Ranking fails: the final hop's probability has AURC 0.080, the combined score 0.139 (+0.059, CI +0.011 to +0.112), and scores restricted to reading hops 0.096--0.102, within the interval of the final hop's but not below it. With the seeds swapped (seed 2 answering), accuracy is again 78.2\% (difference 0.0, CI $-$2.0 to +2.0; two-seed mean 11.6 points above the 4B, CI +7.7 to +15.6), pointing is 62.5\% against 45.4\% (+1.0 to +34.2), and the combined score again ranks worse than the final hop's (0.142 against 0.092). The adapters are A6000-trained; matched runs on the V100 and a held-out panel are pending.
+
+\end{document}

@@ -1,0 +1,119 @@
+"""Score standard uncertainty baselines on the saved U2 development predictions."""
+import argparse
+from collections import Counter
+import math
+from pathlib import Path
+import time
+
+from slm_decomposition import stepsolve, unified_eval as inference, unified_metrics as metrics
+from slm_decomposition.common import load_config, read_json, select_model, sha256, write_json
+from slm_decomposition.ladder import Ledger
+from slm_decomposition.musique import context, normalize_answer
+
+
+K = 8
+
+
+def sample_case(case, index):
+    pipe = inference.pipeline(case, "hybrid", {"reject_caps"}, 10)
+    received = None
+    while True:
+        try:
+            requests = pipe.send(received)
+        except StopIteration as done:
+            return done.value
+        received = yield [dict(request, sample=index) for request in requests]
+
+
+def p_true(case, answer):
+    if answer is None:
+        return {"score": None, "cost": {}}
+    task = case["task"]
+    if task == "hops":
+        evidence = f"{context(case['paragraphs'])}\n\nQuestion: {case['units'][0]['source']}"
+    else:
+        texts = "\n".join(dict.fromkeys(unit["source"] for unit in case["units"] if unit["kind"] != "question"))
+        question = case.get("question") or case["units"][-1]["source"]
+        evidence = f"{texts}\n\nQuestion: {question}"
+    (out,) = yield [inference.req("translator", inference.verifier_prompt("answer", evidence, str(answer)),
+                                  0, ("Yes", "No"))]
+    yes, no = out["choice_logprobs"]
+    score = math.exp(yes - max(yes, no))
+    return {"score": score / (score + math.exp(no - max(yes, no))),
+            "cost": inference.resources([out])}
+
+
+def matching(task, predicted, fixed):
+    if predicted is None or fixed is None:
+        return False
+    if task in ("hops", "kinship"):
+        return normalize_answer(str(predicted)) == normalize_answer(str(fixed))
+    return predicted == fixed
+
+
+def run(args):
+    root = args.u2 / "panels"
+    inputs, refs = root / "inputs.json.gz", root / "references.json.gz"
+    manifest, fixed = metrics.load_run(args.u2 / "full", inputs, refs)
+    weights = {"translator": args.translator, "solver": args.solver}
+    if {key: sha256(path) for key, path in weights.items()} != {
+        role: manifest["adapters"][role] for role in weights
+    }:
+        raise ValueError("E3 sampling weights differ from the U2 prediction generator")
+    fixed = {row["id"]: row for row in fixed if row["task"] == args.task}
+    cases = [row for row in read_json(inputs) if row["task"] == args.task]
+    answers = {row["id"]: row["answer"] for row in read_json(args.u2 / "full/outputs.json") if row["task"] == args.task}
+    config = Path("configs/unified-translator.yaml")
+    model = select_model(load_config(config), "0.8b")
+    args.output.mkdir(parents=True, exist_ok=True)
+    receipt = args.output / "protocol.json"
+    protocol = {"inputs": sha256(inputs), "references": sha256(refs), "u2": sha256(args.u2 / "full/manifest.json"),
+                "task": args.task, "k": K, "config": sha256(config),
+                "code": {**inference.code_hashes(), "pilot": sha256(Path(__file__))}}
+    if receipt.exists() and read_json(receipt) != protocol:
+        raise ValueError("E3 pilot protocol changed")
+    write_json(receipt, protocol)
+    runner = inference.AdapterRunner(model, weights, 8)
+    ledger = Ledger(args.output / "generations.jsonl")
+    start = time.perf_counter()
+    reviews = stepsolve.drive({case["id"]: p_true(case, answers[case["id"]]) for case in cases}, runner, ledger)
+    draws = stepsolve.drive({(case["id"], k): sample_case(case, k) for k in range(K) for case in cases},
+                            runner, ledger)
+    sample_cost, review_cost, raw = Counter(), Counter(), []
+    for id_, row in fixed.items():
+        sampling = [draws[(id_, k)] for k in range(K)]
+        agreement = sum(matching(args.task, sample["answer"], answers[id_]) for sample in sampling) / K
+        row["scores"]["self_consistency"] = (agreement, None)
+        row["scores"]["p_true"] = (reviews[id_]["score"], None)
+        for sample in sampling:
+            sample_cost.update(sample["cost"])
+        review_cost.update(reviews[id_]["cost"])
+        raw.append({"id": id_, "fixed_answer": answers[id_], "sample_answers": [x["answer"] for x in sampling],
+                    "agreement": agreement, "p_true": reviews[id_]["score"]})
+    methods = ("final", "own", "cross", "combined", "self_consistency", "p_true")
+    rows = list(fixed.values())
+    _, assessment = metrics.dev_split(rows)
+    write_json(args.output / "samples.json", raw)
+    write_json(args.output / "comparison.json", {
+        "scores": metrics.study(rows, methods, calibrate=True),
+        "answer_auroc": {method: metrics.auroc([
+            (score, row["right"]) for row in assessment if (score := metrics.score_of(row, method)) is not None
+        ]) for method in methods},
+        "baseline_cross_cost_per_item": {
+            field: sum(row["cost"].get(f"cross_{field}", 0) for row in rows) / len(rows)
+            for field in ("scoring_calls", "scoring_tokens", "input_tokens", "batch_seconds_share")
+        },
+        "incremental_cost_per_item": {
+            method: {key: value / len(cases) for key, value in costs.items()}
+            for method, costs in (("self_consistency", sample_cost), ("p_true", review_cost))
+        },
+        "evaluation_seconds": time.perf_counter() - start,
+    })
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for option in ("u2", "translator", "solver", "output"):
+        parser.add_argument(f"--{option}", type=Path, required=True)
+    parser.add_argument("--task", choices=sorted(inference.u.TASKS), required=True)
+    run(parser.parse_args())

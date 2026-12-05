@@ -1,0 +1,47 @@
+{
+ "run_id": "e9-paired-worlds-a6000-1",
+ "stage": "E9",
+ "image": "kernels",
+ "expected_output_gb": 0.4,
+ "purpose": "Full 128-pair representation x scope factorial with the matched equation prompt (December 4 fix), both frozen sizes, on A6000 GPU 1; replaces the queued V100 run e9-paired-worlds-1.",
+ "inputs": {
+  "code/experiments/10-unified/analysis/e9_factorial.py": "experiments/10-unified/analysis/e9_factorial.py",
+  "out/panels/inputs.json.gz": "runs/local/future-e9/paired-worlds/inputs.json.gz",
+  "out/panels/references.json.gz": "runs/local/future-e9/paired-worlds/references.json.gz",
+  "out/panels/manifest.json": "runs/local/future-e9/paired-worlds/manifest.json",
+  "out/weights/translator.pt": "runs/v100/u1-sweep-solvers-1/out/selected-translator.pt",
+  "out/weights/peer.pt": "runs/v100/u2-v100-eval-1/out/weights/seed2-translator.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e9_factorial.py",
+   "run",
+   "--model",
+   "0.8b",
+   "--panels",
+   "{out}/panels",
+   "--output",
+   "{out}/0.8b",
+   "--adapter",
+   "{out}/weights/translator.pt",
+   "--peer",
+   "{out}/weights/peer.pt"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e9_factorial.py",
+   "run",
+   "--model",
+   "4b",
+   "--panels",
+   "{out}/panels",
+   "--output",
+   "{out}/4b",
+   "--adapter",
+   "{out}/weights/translator.pt",
+   "--peer",
+   "{out}/weights/peer.pt"
+  ]
+ ]
+}

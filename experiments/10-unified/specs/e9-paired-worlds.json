@@ -1,0 +1,44 @@
+{
+  "run_id": "e9-paired-worlds-1",
+  "stage": "E9",
+  "image": "base",
+  "expected_output_gb": 0.4,
+  "purpose": "Independent 128-pair representation x scope factorial on both frozen Qwen sizes, scoring identical claims by cross-seed likelihood and a frozen three-way judge.",
+  "steps": [
+    [
+      "python",
+      "experiments/10-unified/analysis/e9_factorial.py",
+      "run",
+      "--model",
+      "0.8b",
+      "--panels",
+      "{out}/panels",
+      "--output",
+      "{out}/0.8b",
+      "--adapter",
+      "{runs}/u1-sweep-solvers-1/out/selected-translator.pt",
+      "--peer",
+      "{runs}/u2-v100-eval-1/out/weights/seed2-translator.pt"
+    ],
+    [
+      "python",
+      "experiments/10-unified/analysis/e9_factorial.py",
+      "run",
+      "--model",
+      "4b",
+      "--panels",
+      "{out}/panels",
+      "--output",
+      "{out}/4b",
+      "--adapter",
+      "{runs}/u1-sweep-solvers-1/out/selected-translator.pt",
+      "--peer",
+      "{runs}/u2-v100-eval-1/out/weights/seed2-translator.pt"
+    ]
+  ],
+  "inputs": {
+    "out/panels/inputs.json.gz": "runs/local/future-e9/paired-worlds/inputs.json.gz",
+    "out/panels/references.json.gz": "runs/local/future-e9/paired-worlds/references.json.gz",
+    "out/panels/manifest.json": "runs/local/future-e9/paired-worlds/manifest.json"
+  }
+}

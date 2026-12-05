@@ -1,0 +1,29 @@
+{
+ "run_id": "e7-read-s2-1",
+ "stage": "E7",
+ "image": "base",
+ "expected_output_gb": 0.2,
+ "purpose": "E7, 2WikiMultiHopQA (second non-formal task). Train the reader on 8,000 2WikiMultiHopQA examples (U1's MuSiQue budget, U1's config, 1,000 updates), seed 2.",
+ "inputs": {
+  "out/train/reader.json.gz": "runs/local/future-e7/train-u1budget/reader.json.gz",
+  "out/train/reader.yaml": "runs/local/future-e7/train-u1budget/reader.yaml",
+  "out/train/manifest.json": "runs/local/future-e7/train-u1budget/manifest.json"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "{out}/train/reader.yaml",
+   "--model",
+   "0.8b",
+   "--data",
+   "{out}/train/reader.json.gz",
+   "--output",
+   "{out}/adapter",
+   "--seed",
+   "2"
+  ]
+ ]
+}

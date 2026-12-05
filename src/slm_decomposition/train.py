@@ -102,7 +102,31 @@ def saved_state(model, state, full):
     return {"full": {name[len("lm."):]: p.to(torch.bfloat16) for name, p in state.items()}}
 
 
-def train(config, source, output, max_updates=None, save_at=(), stop_after=None, full=False):
+def epoch_order(examples, seed, balance_tasks=False):
+    rng = random.Random(seed)
+    if not balance_tasks:
+        order = list(range(len(examples)))
+        rng.shuffle(order)
+        return order
+    pools = {}
+    for index, row in enumerate(examples):
+        task = row["id"].rsplit("/", 1)[-1]
+        pools.setdefault(task, []).append(index)
+    size = max(map(len, pools.values()))
+    samples = []
+    for task in sorted(pools):
+        pool = pools[task]
+        draws = []
+        while len(draws) < size:
+            rng.shuffle(pool)
+            draws.extend(pool[:size - len(draws)])
+        samples.append(draws)
+    rng.shuffle(samples)
+    return [index for draw in zip(*samples, strict=True) for index in draw]
+
+
+def train(config, source, output, max_updates=None, save_at=(), stop_after=None, full=False,
+          segment_end=None, resume_state=None):
     """`save_at`: updates after which an intermediate adapter is saved as checkpoint-{update}.pt.
 
     `full`: train every weight of the decoder instead of a LoRA adapter (plan Section 39), with
@@ -110,6 +134,8 @@ def train(config, source, output, max_updates=None, save_at=(), stop_after=None,
     """
     if max_updates is not None and max_updates < 1:
         raise ValueError("--max-updates must be positive")
+    if (segment_end is not None or resume_state is not None) and (full or max_updates is not None):
+        raise ValueError("Segmented runs support planned LoRA training")
     spec = dict(config["training"], full=full) if full else config["training"]
     if full:
         os.environ["SLM_DTYPE"] = "float32"  # master weights; SLM_DTYPE would otherwise override the config
@@ -136,22 +162,54 @@ def train(config, source, output, max_updates=None, save_at=(), stop_after=None,
     trainable = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable, lr=base_rate, weight_decay=spec["weight_decay"])
     accumulation = spec["accumulation"]
-    total = math.ceil(len(examples) / accumulation) * spec["epochs"]
+    balance_tasks = spec.get("balance_tasks", False)
+    if balance_tasks and spec["roles"] != ["examples"]:
+        raise ValueError("Task balancing requires a prebuilt labelled mixture")
+    draws_per_epoch = max(counts.values()) * len(counts) if balance_tasks else len(examples)
+    updates_per_epoch = math.ceil(draws_per_epoch / accumulation)
+    available = updates_per_epoch * spec["epochs"]
+    total = spec.get("planned_updates", available)
+    if not 0 < total <= available:
+        raise ValueError("Planned updates exceed the scheduled epochs")
     stop = total if max_updates is None else min(total, max_updates)
     if stop_after is not None:  # a planned early stop (plan 13.14): the schedule stays that of the full run
         stop = min(stop, stop_after)
     if any(not 0 < u < stop for u in save_at):
         raise ValueError(f"--save-at updates must lie between 1 and {stop - 1}")
+    end = stop if segment_end is None else segment_end
+    if not 0 < end <= stop:
+        raise ValueError(f"Segment endpoint must lie between 1 and {stop}")
     device = next(model.parameters()).device
     autocast = (torch.autocast(device.type, dtype=torch.bfloat16)
                 if full and device.type == "cuda" and torch.cuda.is_bf16_supported() else contextlib.nullcontext())
     initial = lora.adapter_state(model)
-    started = time.perf_counter()
     history = []
+    used_tokens = Counter()
+    prior_seconds = 0.0
+    provenance = {"examples": mixture, "spec": spec, "stop": stop, "layout": layout,
+                  "model": config["model"]["checkpoint"], "revision": config["model"]["revision"],
+                  "device": str(device), "dtype": str(next(model.lm.parameters()).dtype)}
+    if resume_state is not None:
+        resume = torch.load(resume_state, map_location="cpu", weights_only=True)
+        if resume["provenance"] != provenance or not 0 < len(resume["history"]) < end:
+            raise ValueError("The continuation does not match the saved training state")
+        lora.restore(model, resume["adapter"])
+        optimizer.load_state_dict(resume["optimizer"])
+        torch.set_rng_state(resume["torch_rng"])
+        if device.type == "cuda":
+            torch.cuda.set_rng_state(resume["cuda_rng"], device)
+        history = resume["history"]
+        used_tokens.update(resume["optimizer_exposure"])
+        prior_seconds = resume["seconds"]
+    completed = len(history)
+    started = time.perf_counter()
     for epoch in range(spec["epochs"]):
-        order = list(range(len(examples)))
-        random.Random(seed + epoch).shuffle(order)
+        if (epoch + 1) * updates_per_epoch <= completed:
+            continue
+        order = epoch_order(examples, seed + epoch, balance_tasks)
         for index in range(0, len(order), accumulation):
+            if epoch * updates_per_epoch + index // accumulation < completed:
+                continue
             group = order[index:index + accumulation]
             step = len(history) + 1
             warmup = spec["warmup_updates"]
@@ -164,6 +222,8 @@ def train(config, source, output, max_updates=None, save_at=(), stop_after=None,
             optimizer.zero_grad(set_to_none=True)
             group_loss = 0.0
             for j in group:
+                prefix, target = encodings[j]
+                used_tokens.update(examples=1, input_tokens=len(prefix), target_tokens=len(target))
                 with autocast:
                     loss = target_loss(model, encodings[j]) / len(group)
                 loss.backward()
@@ -179,15 +239,24 @@ def train(config, source, output, max_updates=None, save_at=(), stop_after=None,
                             "model_id": config["model"]["checkpoint"], "revision": config["model"]["revision"],
                             "training_examples_sha256": mixture, "updates_completed": step},
                            output / f"checkpoint-{step}.pt")
-            if step == 1 or step % 24 == 0 or step == stop:
+            if step == completed + 1 or step % 24 == 0 or step == end:
                 print(f"Update {step}/{stop}: target loss {group_loss:.4f}", flush=True)
-            if step == stop:
+            if step == end:
                 break
-        if len(history) == stop:
+        if len(history) == end:
             break
     synchronize(device)
-    elapsed = time.perf_counter() - started
+    elapsed = prior_seconds + time.perf_counter() - started
     state = lora.adapter_state(model)
+    if end < stop:
+        temporary = output / "train-state.tmp"
+        torch.save({"provenance": provenance, "adapter": state, "optimizer": optimizer.state_dict(),
+                    "history": history, "optimizer_exposure": dict(used_tokens), "seconds": elapsed,
+                    "torch_rng": torch.get_rng_state(),
+                    "cuda_rng": torch.cuda.get_rng_state(device) if device.type == "cuda" else None}, temporary)
+        os.replace(temporary, output / "train-state.pt")
+        print(f"Saved continuation state after update {end}/{stop}", flush=True)
+        return
     change = math.sqrt(sum(float((p - initial[k]).double().square().sum()) for k, p in state.items()))
     if not math.isfinite(change) or change <= 0:
         raise RuntimeError("Adapter parameters did not acquire a finite update")
@@ -207,6 +276,7 @@ def train(config, source, output, max_updates=None, save_at=(), stop_after=None,
         "trainable_parameters": layout["trainable_parameters"], "adapter_l2_change": change,
         "training_input_tokens": sum(len(prefix) for prefix, _ in encodings),
         "training_target_tokens": sum(len(target) for _, target in encodings),
+        "optimizer_exposure": used_tokens,
         "device": str(device), "seconds": elapsed, "history": history,
         "checkpoint_sha256": sha256(temporary), "stopped_after": stop_after,
     }
@@ -225,6 +295,8 @@ def main():
     parser.add_argument("--model", help="An entry of the config's `models` (for example 0.8b); replaces the base model")
     parser.add_argument("--stop-after", type=int, help="Planned early stop: save adapter.pt after this many updates")
     parser.add_argument("--save-at", default="", help="Comma-separated updates after which to save checkpoint-{update}.pt")
+    parser.add_argument("--segment-end", type=int, help="Save an optimizer continuation at this global update")
+    parser.add_argument("--resume-state", type=Path, help="Continue from a prior segment's train-state.pt")
     parser.add_argument("--full", action="store_true", help="Train every weight instead of a LoRA adapter (plan Section 39)")
     args = parser.parse_args()
     config = select_model(load_config(args.config), args.model)
@@ -236,7 +308,7 @@ def main():
             raise FileExistsError(f"An adapter already exists in {args.output}. Use a new output directory.")
         save_at = tuple(sorted({int(u) for u in args.save_at.split(",") if u.strip()}))
         train(config, args.data or Path(config["data"]["train"]), args.output, args.max_updates, save_at, args.stop_after,
-              args.full)
+              args.full, args.segment_end, args.resume_state)
 
 
 if __name__ == "__main__":

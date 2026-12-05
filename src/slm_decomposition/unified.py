@@ -18,9 +18,12 @@ Question lines:
 """
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
+from datetime import datetime
 import json
 import re
+import unicodedata
 
+from . import action_fields
 from . import proofwriter as pw
 from . import xtasks
 from .source_check import parse_fact, query
@@ -30,6 +33,9 @@ ASK_PROPERTY = re.compile(r"^Is ([A-Z][a-z]+) (not )?([a-z]+)\?$")
 ASK_HOP = re.compile(r"^Answer:\s*#(\d+)$")
 ASK_CALC = re.compile(r"^Compute:\s*(\d+)$")
 REF = re.compile(r"#(\d+)")
+# 2WikiMultiHopQA comparisons (E7): the last hop restates the question and names the two values it compares.
+COMPARE = re.compile(r"^(.*\S)\s+The two relevant values in order are #(\d+) and #(\d+)\.$")
+HOP_SUBJECT = re.compile(r"^What is the (.+)\?$")
 
 
 @dataclass
@@ -57,6 +63,8 @@ def parse_line(text, source=None):
     fact = parse_fact(text)
     if fact is not None:
         return Line("quantity", text, source, fact)
+    if (action := action_fields.parse(text)) is not None:
+        return Line("action", text, source, action)
     kin = xtasks.STATEMENT.match(text)
     if kin and xtasks.unspell(kin.group(3)) in xtasks.WORD:
         return Line("kinship", text, source, (kin.group(2), xtasks.unspell(kin.group(3)), kin.group(1)))
@@ -93,6 +101,9 @@ def _quantity(g):
         return
     unit, left, right, sign = asked
     adj, anchors = defaultdict(list), {}
+    for i, line in enumerate(g.lines):
+        if line.kind == "action":
+            g.lines[i] = parse_line(line.data.canonical(), line.source)
     for i, line in enumerate(g.lines):
         f = line.data if line.kind == "quantity" else None
         if f is None or f.unit != unit:
@@ -239,12 +250,79 @@ def _hops(g):
         if any(r >= k or r not in hops for r in refs):
             g.error = "bad_reference"
             return
+        compare = COMPARE.match(text)
+        if compare:
+            # Executed in code: same value, or the earlier/later of two dates (E7, 2WikiMultiHopQA).
+            pair = [int(compare.group(2)), int(compare.group(3))]
+            g.steps.append({"id": f"#{k}", "op": "compare_values", "inputs": [f"#{r}" for r in pair], "lines": [i],
+                            "formal": True, "question": compare.group(1),
+                            "subjects": [_hop_subject(hops, r, compare.group(1)) for r in pair]})
+            continue
         g.steps.append({"id": f"#{k}", "op": "read", "inputs": [f"#{r}" for r in refs], "lines": [i], "formal": False,
                         "question": text})
     if int(m.group(1)) not in hops:
         g.error = "bad_reference"
         return
     g.answer_step = f"#{int(m.group(1))}"
+
+
+def _hop_subject(hops, k, question, depth=0):
+    """The entity a 'What is the <relation> of <X>?' hop asks about, following #j references back to their subject.
+    Relations and entities can both contain 'of', so the subject is the longest text after an ' of ' that the
+    comparison question names; failing that, the text after the last ' of '."""
+    if k not in hops or depth > len(hops):
+        return None
+    m = HOP_SUBJECT.match(hops[k][1].strip())
+    if not m:
+        return None
+    parts = m.group(1).split(" of ")
+    candidates = [" of ".join(parts[i:]).strip() for i in range(1, len(parts))]
+    if not candidates:
+        return None
+    ref = next((re.fullmatch(r"#(\d+)", c) for c in reversed(candidates) if re.fullmatch(r"#(\d+)", c)), None)
+    if ref:
+        return _hop_subject(hops, int(ref.group(1)), question, depth + 1)
+    named = [c for c in candidates if f" {_norm(c)} " in f" {_norm(question)} "]
+    return max(named, key=len) if named else candidates[-1]
+
+
+def _norm(text):
+    return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", str(text)).casefold()))
+
+
+def _date(text):
+    text = str(text).strip()
+    if re.fullmatch(r"\d{3,4}", text):
+        return int(text), 0, 0
+    for fmt in ("%d %B %Y", "%B %d, %Y", "%B %d %Y", "%Y-%m-%d", "%B %Y", "%b %d, %Y", "%d %b %Y"):
+        try:
+            d = datetime.strptime(text, fmt)
+            return d.year, d.month, d.day if "%d" in fmt else 0
+        except ValueError:
+            continue
+    return None
+
+
+def compare_values(question, subjects, values):
+    """A 2WikiMultiHopQA comparison in code: 'same ...?' gives yes/no; 'earlier/later/older/younger/first/last'
+    compares two dates and names the subject. None when the operator or a date cannot be read, or they tie."""
+    q = _norm(question)
+    if re.search(r"\bsame\b", q) and re.match(r"^(are|were|is|was|do|did|does|have)\b", q):
+        return "yes" if _norm(values[0]) == _norm(values[1]) else "no"
+    # Read the operator with the subjects' names removed: "Richard Westmacott (The Younger)" is not "younger".
+    for subject in subjects or ():
+        if subject:
+            q = q.replace(_norm(subject), " ")
+    latest = bool(re.search(r"\b(later|younger|recent|recently|last)\b", q))
+    earliest = bool(re.search(r"\b(earlier|older|first)\b", q))
+    if latest == earliest or not subjects or None in subjects:
+        return None
+    left, right = _date(values[0]), _date(values[1])
+    if left is None or right is None or left == right:
+        return None
+    if left[:2] == right[:2] and (left[2] == 0 or right[2] == 0) or left[0] == right[0] and (left[1] == 0 or right[1] == 0):
+        return None
+    return subjects[int((left < right) == latest)]
 
 
 def _calculator(g):
@@ -289,6 +367,8 @@ def execute_step(g, step, values):
         return True if all(v is True for v in args) else None
     if op == "lookup":
         return ("False" if step["negated"] else "True") if args and args[0] is True else "Unknown"
+    if op == "compare_values":
+        return compare_values(step["question"], step["subjects"], args)
     if op == "calculate":
         entities = {g.lines[i].data[0]: g.lines[i].data[1] for i in step["lines"] if g.lines[i].data[1] is not None}
         try:

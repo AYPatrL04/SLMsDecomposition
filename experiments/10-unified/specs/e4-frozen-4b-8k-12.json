@@ -1,0 +1,36 @@
+{
+ "run_id": "e4-frozen-4b-8k-12",
+ "stage": "E4",
+ "image": "kernels",
+ "expected_output_gb": 0.05,
+ "purpose": "Frozen 4B reasoning first, rerun with 8,192 output tokens on the 1,337 questions cut off at 2,048 plus 30 finished controls (e4-frozen-4b-cot-4-ids.json). Shard 11 of 14, one GPU, saved every 8 questions (16 until Dec 5, halved so a pre-empted job loses less; saved answers carry over); replaces the two 8-hour jobs e4-frozen-4b-cot-4a/4b (never started) so it can start sooner. Parts merged locally and spliced into e4-frozen-4b-cot-merged.",
+ "inputs": {
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/specs/e4-frozen-4b-cot-4-ids.json": "experiments/10-unified/specs/e4-frozen-4b-cot-4-ids.json"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "8192",
+   "--ids",
+   "experiments/10-unified/specs/e4-frozen-4b-cot-4-ids.json",
+   "--output",
+   "{out}/cot-4b/part-11",
+   "--shard",
+   "11",
+   "--shards",
+   "14",
+   "--chunk",
+   "8"
+  ]
+ ]
+}

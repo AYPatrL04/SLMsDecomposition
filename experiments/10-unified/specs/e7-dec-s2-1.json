@@ -1,0 +1,29 @@
+{
+ "run_id": "e7-dec-s2-1",
+ "stage": "E7",
+ "image": "base",
+ "expected_output_gb": 0.2,
+ "purpose": "E7, 2WikiMultiHopQA (second non-formal task). Train the decomposer on 8,000 2WikiMultiHopQA examples (U1's MuSiQue budget, U1's config, 1,000 updates), seed 2.",
+ "inputs": {
+  "out/train/decomposer.json.gz": "runs/local/future-e7/train-u1budget/decomposer.json.gz",
+  "out/train/decomposer.yaml": "runs/local/future-e7/train-u1budget/decomposer.yaml",
+  "out/train/manifest.json": "runs/local/future-e7/train-u1budget/manifest.json"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "{out}/train/decomposer.yaml",
+   "--model",
+   "0.8b",
+   "--data",
+   "{out}/train/decomposer.json.gz",
+   "--output",
+   "{out}/adapter",
+   "--seed",
+   "2"
+  ]
+ ]
+}

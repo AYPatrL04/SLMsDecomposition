@@ -1,0 +1,37 @@
+{
+ "run_id": "e4-b3cot-calculator-eval-2",
+ "stage": "E4",
+ "image": "base",
+ "expected_output_gb": 0.05,
+ "purpose": "B3-CoT: the 0.8B fine-tuned on gold step-by-step reasoning before the answer, with B3's source parents and update budget (FUTURE_EXPERIMENTS E4). Scores shard 1 of 3 of the calculator V100 dev panel with the adapter from e4-b3cot-calculator-s17-1.",
+ "inputs": {
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_whole_sft.py",
+   "eval",
+   "--task",
+   "calculator",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--config",
+   "{runs}/e4-b3cot-calculator-s17-1/out/train/calculator.yaml",
+   "--adapter",
+   "{runs}/e4-b3cot-calculator-s17-1/out/adapter/adapter.pt",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "3645",
+   "--shard",
+   "1",
+   "--shards",
+   "3",
+   "--output",
+   "{out}/eval/part-1"
+  ]
+ ]
+}

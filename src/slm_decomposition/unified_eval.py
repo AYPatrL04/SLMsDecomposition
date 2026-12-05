@@ -12,7 +12,7 @@ import time
 
 from filelock import FileLock
 
-from . import fuzzy, routing, stepsolve, unified as u, xtasks
+from . import action_fields, fuzzy, routing, stepsolve, unified as u, xtasks
 from .source_check import query
 from .common import load_config, read_json, select_model, sha256, write_json
 from .ladder import Ledger, parallel
@@ -22,7 +22,7 @@ from .musique import prompt as qa_prompt, read_answer
 CAPS = {"line": 128, "question": 64, "decomposition": 256, "parameter": 96}
 METHODS = ("final", "code", "own", "lexical", "self_review", "cross", "verifier", "verifier_real", "combined")
 KIN_QUERY = re.compile(r"^How is (.+) related to (.+)\?$")
-PROTOCOL_FILES = ("unified_eval", "unified", "unified_metrics", "stepsolve", "model", "fuzzy", "proofwriter",
+PROTOCOL_FILES = ("unified_eval", "unified", "unified_metrics", "action_fields", "stepsolve", "model", "fuzzy", "proofwriter",
                   "xtasks", "source_check", "musique", "common", "ladder", "lora", "routing", "clutrr", "prompts")
 
 
@@ -98,6 +98,40 @@ class AdapterRunner:
         return records
 
 
+class MixedAdapterRunner:
+    """Use a copy of the pinned decoder for each incompatible LoRA layout."""
+
+    def __init__(self, config, adapters, batch_size):
+        import torch
+
+        layouts = defaultdict(dict)
+        frozen = {}
+        for role, path in adapters.items():
+            if path is None:
+                frozen[role] = path
+                continue
+            checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+            key = json.dumps(checkpoint["metadata"], sort_keys=True)
+            layouts[key][role] = path
+        if not layouts:
+            layouts["frozen"] = frozen
+        else:
+            next(iter(layouts.values())).update(frozen)
+        self.runners = {}
+        self.hashes = {}
+        for roles in layouts.values():
+            runner = AdapterRunner(config, roles, batch_size)
+            self.hashes.update(runner.hashes)
+            self.runners.update({role: runner for role in roles})
+        self.weights_id = hashlib.sha256(json.dumps(self.hashes, sort_keys=True).encode()).hexdigest()
+
+    def generate(self, requests):
+        by_runner = defaultdict(list)
+        for request in requests:
+            by_runner[self.runners[request["role"]]].append(request)
+        return [row for runner, batch in by_runner.items() for row in runner.generate(batch)]
+
+
 def probability(record, key="mean_logprob"):
     value = record.get(key)
     return math.exp(value) if value is not None and math.isfinite(value) else None
@@ -152,7 +186,7 @@ def resources(trace):
 def parse_units(case, outputs, tagged):
     task, lines, question = case["task"], [], case.get("question")
     valid = []
-    expected = {"quantity": {"quantity"}, "kinship": {"kinship"}, "rules": {"property", "rule"},
+    expected = {"quantity": {"quantity", "action"}, "kinship": {"kinship"}, "rules": {"property", "rule"},
                 "calculator": {"parameter"}, "hops": {"hop"}}
     for i, (item, text) in enumerate(zip(case["units"], outputs, strict=True)):
         kind = item["kind"]
@@ -328,22 +362,24 @@ def ranked_score(entries, method):
     return min(valid) if valid else (None, None)
 
 
-def pipeline(case, arm, options, keep, gate=None):
+def pipeline(case, arm, options, keep, gate=None, hop_selector=None):
     task = case["task"]
     if arm == "direct" or arm == "cot":
         if task != "hops":
             raise ValueError("Whole-question arms currently support MuSiQue inputs")
         p = qa_prompt(case, case["units"][0]["source"], arm)
         (row,) = yield [req("whole", p, 512 if arm == "cot" else 32)]
-        answer = read_answer(row["text"]) or None
+        capped = "reject_caps" in options and row.get("stop") == "cap"
+        answer = None if capped else read_answer(row["text"]) or None
         events = [dict(id="final", boundary="step", code=None, signals={"own": probability(row, "line_logprob")})]
-        return dict(id=case["id"], task=task, answer=answer, error=None, events=events, cost=resources([row]))
+        return dict(id=case["id"], task=task, answer=answer, error="generation_cap" if capped else None,
+                    events=events, cost=resources([row]))
 
     tagged = arm != "task_specific"
     prompts = [unit_prompt(task, item, tagged) for item in case["units"]]
     generated = yield [req("translator", p, CAPS[item["kind"]])
                        for p, item in zip(prompts, case["units"], strict=True)]
-    outputs = [r["text"] for r in generated]
+    outputs = ["" if "reject_caps" in options and r.get("stop") == "cap" else r["text"] for r in generated]
     graph, valid = parse_units(case, outputs, tagged)
     trace, events, values = [], [], {}
     used = {graph.lines[i].source for step in active_steps(graph) for i in step["lines"]}
@@ -392,10 +428,16 @@ def pipeline(case, arm, options, keep, gate=None):
                                   "inputs": step["inputs"], "source_lines": step["lines"], "on_path": True}
             if learned:
                 p, cap, metadata = learned
-                (row,) = yield [req("solver", p, cap)]
+                if hop_selector is not None and step["op"] == "read":
+                    row, attempts = yield from hop_selector(p, cap)
+                    event["candidate_count"] = len({r["key"] for r in attempts if "choice_logprobs" not in r})
+                else:
+                    (row,) = yield [req("solver", p, cap)]
+                    attempts = []
                 signals, rows = yield from checks("execution", "solver", p, row, options)
-                trace.extend(rows)
-                value = child_value(step, row["text"], metadata)
+                trace.extend({r["key"]: r for r in [*attempts, *rows]}.values() if attempts else rows)
+                capped = "reject_caps" in options and row.get("stop") == "cap"
+                value = None if capped else child_value(step, row["text"], metadata)
                 event.update(text=row["text"])
                 if step["op"] == "read":
                     text = normalize(value or "")
@@ -435,12 +477,20 @@ def code_hashes():
     return protocol
 
 
-def run(args, runner=None):
+def run(args, runner=None, hop_selector=None):
     cases = read_json(args.inputs)
     if args.tasks:
         cases = [c for c in cases if c["task"] in args.tasks]
     if args.limit is not None:
         cases = cases[:args.limit]
+    if getattr(args, "action_fields", False):
+        if args.arm != "hybrid":
+            raise ValueError("Action fields require the hybrid arm")
+        for case in cases:
+            if case["task"] == "quantity":
+                for item in case["units"]:
+                    if item["kind"] == "line":
+                        item["prompt"] = action_fields.prompt(item["prompt"])
     ids = [c["id"] for c in cases]
     if not ids or len(set(ids)) != len(ids):
         raise ValueError("Expected nonempty input with unique case IDs")
@@ -449,7 +499,9 @@ def run(args, runner=None):
                    "verifier_real": args.verifier_real}
     model_paths = {k: v for k, v in model_paths.items() if v is not None}
     if args.arm in ("direct", "cot"):
-        model_paths = {"whole": None}
+        model_paths = {"whole": getattr(args, "whole_adapter", None)}
+    elif getattr(args, "whole_adapter", None) is not None:
+        raise ValueError("A whole-question adapter requires a direct or CoT arm")
     elif "translator" not in model_paths or (("hops" in {r["task"] for r in cases} or args.arm == "neural")
                                               and "solver" not in model_paths):
         raise ValueError("The selected arm requires translator and, for learned child steps, solver weights")
@@ -467,11 +519,19 @@ def run(args, runner=None):
         else:
             dtype = "float32"
     options = set(model_paths) | ({"self_review"} if args.self_review else set())
+    if getattr(args, "action_fields", False):
+        options.add("action_fields")
+    if getattr(args, "reject_caps", False):
+        options.add("reject_caps")
     manifest = dict(arm=args.arm, model=args.model, model_revision=cfg["model"]["revision"],
                     dtype=dtype, accelerator=accelerator, dependencies={p: version(p) for p in ("torch", "transformers")},
                     batch_size=args.batch_size,
                     code=code_hashes(), config=sha256(args.config), inputs=sha256(args.inputs), ids=ids, keep=args.keep,
                     options=sorted(options), adapters={k: sha256(v) if v else None for k, v in model_paths.items()})
+    if hop_selector is not None:
+        if args.arm != "hybrid" or args.peer_solver is None:
+            raise ValueError("Hop selection requires a hybrid pipeline and a peer solver")
+        manifest["hop_selection"] = hop_selector.protocol
     policy = None
     if args.policy:
         from .unified_metrics import load_policy
@@ -489,9 +549,11 @@ def run(args, runner=None):
         write_json(receipt, manifest)
         started = time.perf_counter()
         if runner is None:
-            runner = AdapterRunner(cfg, model_paths, args.batch_size)
+            runner_cls = MixedAdapterRunner if getattr(args, "mixed_adapter_layouts", False) else AdapterRunner
+            runner = runner_cls(cfg, model_paths, args.batch_size)
         tasks = {c["id"]: pipeline(c, args.arm, options, args.keep,
-                                   (policy["method"], policy["thresholds"][c["task"]][args.risk]) if policy else None)
+                                   (policy["method"], policy["thresholds"][c["task"]][args.risk]) if policy else None,
+                                   hop_selector)
                  for c in cases}
         records = stepsolve.drive(tasks, runner, Ledger(args.output / "generations.jsonl"))
         write_json(args.output / "outputs.json", [records[k] for k in ids])
@@ -506,10 +568,14 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--config", type=Path, default=Path("configs/unified-translator.yaml"))
     parser.add_argument("--model", default="0.8b")
-    for name in ("translator", "solver", "peer-translator", "peer-solver", "verifier", "verifier-real", "policy"):
+    for name in ("translator", "solver", "peer-translator", "peer-solver", "verifier", "verifier-real",
+                 "whole-adapter", "policy"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--arm", choices=("hybrid", "neural", "task_specific", "direct", "cot"), default="hybrid")
     parser.add_argument("--self-review", action="store_true")
+    parser.add_argument("--action-fields", action="store_true", help="Use literal action prompts for MathGAP statements")
+    parser.add_argument("--mixed-adapter-layouts", action="store_true", help="Allow per-role LoRA layouts")
+    parser.add_argument("--reject-caps", action="store_true", help="Count capped generations as failures")
     parser.add_argument("--risk", choices=("0.05", "0.1", "0.2"))
     parser.add_argument("--keep", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=8)

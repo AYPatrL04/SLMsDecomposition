@@ -1,0 +1,17 @@
+{
+ "run_id": "e4-frozen-dev-1",
+ "stage": "E4",
+ "image": "kernels",
+ "purpose": "Run the independent frozen B1 and B2 controls for all five development tasks under one V100 inference protocol.",
+ "expected_output_gb": 1.5,
+ "steps": [
+  ["python", "experiments/10-unified/analysis/e4_frozen_dev.py", "--panels", "{runs}/u1-v100-eval-1/out/panels", "--model", "0.8b", "--arm", "direct", "--output", "{out}/direct-0.8b"],
+  ["python", "experiments/10-unified/analysis/e4_frozen_dev.py", "--panels", "{runs}/u1-v100-eval-1/out/panels", "--model", "0.8b", "--arm", "cot", "--output", "{out}/cot-0.8b"],
+  ["python", "experiments/10-unified/analysis/e4_frozen_dev.py", "--panels", "{runs}/u1-v100-eval-1/out/panels", "--model", "4b", "--arm", "cot", "--output", "{out}/cot-4b"],
+  ["python", "-m", "slm_decomposition.unified_metrics", "score", "--calibrate",
+   "--inputs", "{runs}/u1-v100-eval-1/out/panels/inputs.json.gz", "--references", "{runs}/u1-v100-eval-1/out/panels/references.json.gz",
+   "--output", "{out}/comparison.json", "--run", "u1={runs}/u1-v100-eval-1/out/hybrid",
+   "--run", "direct-0.8b={out}/direct-0.8b", "--run", "cot-0.8b={out}/cot-0.8b", "--run", "cot-4b={out}/cot-4b"]
+ ],
+ "after": {"2": [], "3": [], "4": [1, 2, 3]}
+}

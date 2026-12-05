@@ -1,0 +1,300 @@
+{
+ "pilot_ids": [
+  "e9-000-0",
+  "e9-000-1",
+  "e9-001-0",
+  "e9-001-1",
+  "e9-002-0",
+  "e9-002-1",
+  "e9-003-0",
+  "e9-003-1"
+ ],
+ "0.8b": {
+  "all": {
+   "questions": 256,
+   "worlds": 128,
+   "accuracy": {
+    "equation-target": 0.0977,
+    "equation-window": 0.0,
+    "action-target": 0.0,
+    "action-window": 0.0,
+    "action_minus_equation": {
+     "mean": -0.0488,
+     "ci95": [
+      -0.0742,
+      -0.0254
+     ]
+    },
+    "window_minus_target": {
+     "mean": -0.0488,
+     "ci95": [
+      -0.0742,
+      -0.0254
+     ]
+    },
+    "interaction": {
+     "mean": 0.0977,
+     "ci95": [
+      0.0508,
+      0.1484
+     ]
+    }
+   },
+   "relation_fidelity": {
+    "equation-target": 0.8093,
+    "equation-window": 0.1905,
+    "action-target": 0.8219,
+    "action-window": 0.5417,
+    "action_minus_equation": {
+     "mean": 0.1819,
+     "ci95": [
+      0.1624,
+      0.2011
+     ]
+    },
+    "window_minus_target": {
+     "mean": -0.4495,
+     "ci95": [
+      -0.4624,
+      -0.4367
+     ]
+    },
+    "interaction": {
+     "mean": 0.3387,
+     "ci95": [
+      0.3115,
+      0.3659
+     ]
+    }
+   }
+  },
+  "without_pilot": {
+   "questions": 248,
+   "worlds": 124,
+   "accuracy": {
+    "equation-target": 0.0927,
+    "equation-window": 0.0,
+    "action-target": 0.0,
+    "action-window": 0.0,
+    "action_minus_equation": {
+     "mean": -0.0464,
+     "ci95": [
+      -0.0726,
+      -0.0222
+     ]
+    },
+    "window_minus_target": {
+     "mean": -0.0464,
+     "ci95": [
+      -0.0726,
+      -0.0222
+     ]
+    },
+    "interaction": {
+     "mean": 0.0927,
+     "ci95": [
+      0.0444,
+      0.1452
+     ]
+    }
+   },
+   "relation_fidelity": {
+    "equation-target": 0.8063,
+    "equation-window": 0.1892,
+    "action-target": 0.8224,
+    "action-window": 0.5424,
+    "action_minus_equation": {
+     "mean": 0.1847,
+     "ci95": [
+      0.1654,
+      0.2042
+     ]
+    },
+    "window_minus_target": {
+     "mean": -0.4486,
+     "ci95": [
+      -0.4613,
+      -0.4352
+     ]
+    },
+    "interaction": {
+     "mean": 0.3372,
+     "ci95": [
+      0.3093,
+      0.3652
+     ]
+    }
+   }
+  },
+  "accuracy_by_depth": {
+   "8": {
+    "equation-target": 0.2656,
+    "equation-window": 0.0,
+    "action-target": 0.0,
+    "action-window": 0.0
+   },
+   "12": {
+    "equation-target": 0.0938,
+    "equation-window": 0.0,
+    "action-target": 0.0,
+    "action-window": 0.0
+   },
+   "16": {
+    "equation-target": 0.0312,
+    "equation-window": 0.0,
+    "action-target": 0.0,
+    "action-window": 0.0
+   },
+   "24": {
+    "equation-target": 0.0,
+    "equation-window": 0.0,
+    "action-target": 0.0,
+    "action-window": 0.0
+   }
+  }
+ },
+ "4b": {
+  "all": {
+   "questions": 256,
+   "worlds": 128,
+   "accuracy": {
+    "equation-target": 0.5469,
+    "equation-window": 0.4023,
+    "action-target": 0.8477,
+    "action-window": 0.7656,
+    "action_minus_equation": {
+     "mean": 0.332,
+     "ci95": [
+      0.248,
+      0.418
+     ]
+    },
+    "window_minus_target": {
+     "mean": -0.1133,
+     "ci95": [
+      -0.1816,
+      -0.0449
+     ]
+    },
+    "interaction": {
+     "mean": 0.0625,
+     "ci95": [
+      -0.0586,
+      0.1836
+     ]
+    }
+   },
+   "relation_fidelity": {
+    "equation-target": 0.9611,
+    "equation-window": 0.9389,
+    "action-target": 0.9888,
+    "action-window": 0.9829,
+    "action_minus_equation": {
+     "mean": 0.0359,
+     "ci95": [
+      0.0276,
+      0.0443
+     ]
+    },
+    "window_minus_target": {
+     "mean": -0.0141,
+     "ci95": [
+      -0.0208,
+      -0.0075
+     ]
+    },
+    "interaction": {
+     "mean": 0.0163,
+     "ci95": [
+      0.0044,
+      0.0287
+     ]
+    }
+   }
+  },
+  "without_pilot": {
+   "questions": 248,
+   "worlds": 124,
+   "accuracy": {
+    "equation-target": 0.5403,
+    "equation-window": 0.4153,
+    "action-target": 0.8427,
+    "action-window": 0.7661,
+    "action_minus_equation": {
+     "mean": 0.3266,
+     "ci95": [
+      0.2399,
+      0.4133
+     ]
+    },
+    "window_minus_target": {
+     "mean": -0.1008,
+     "ci95": [
+      -0.1694,
+      -0.0323
+     ]
+    },
+    "interaction": {
+     "mean": 0.0484,
+     "ci95": [
+      -0.0766,
+      0.1694
+     ]
+    }
+   },
+   "relation_fidelity": {
+    "equation-target": 0.9603,
+    "equation-window": 0.9402,
+    "action-target": 0.9884,
+    "action-window": 0.9831,
+    "action_minus_equation": {
+     "mean": 0.0355,
+     "ci95": [
+      0.0271,
+      0.0444
+     ]
+    },
+    "window_minus_target": {
+     "mean": -0.0127,
+     "ci95": [
+      -0.0196,
+      -0.0059
+     ]
+    },
+    "interaction": {
+     "mean": 0.0147,
+     "ci95": [
+      0.0019,
+      0.0272
+     ]
+    }
+   }
+  },
+  "accuracy_by_depth": {
+   "8": {
+    "equation-target": 0.6719,
+    "equation-window": 0.3906,
+    "action-target": 0.8281,
+    "action-window": 0.7031
+   },
+   "12": {
+    "equation-target": 0.5938,
+    "equation-window": 0.4375,
+    "action-target": 0.8438,
+    "action-window": 0.7812
+   },
+   "16": {
+    "equation-target": 0.5469,
+    "equation-window": 0.4375,
+    "action-target": 0.8125,
+    "action-window": 0.7344
+   },
+   "24": {
+    "equation-target": 0.375,
+    "equation-window": 0.3438,
+    "action-target": 0.9062,
+    "action-window": 0.8438
+   }
+  }
+ }
+}

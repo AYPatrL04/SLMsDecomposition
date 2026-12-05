@@ -1,0 +1,31 @@
+{
+ "run_id": "e4-b3cot-quantity-s17-seg1",
+ "stage": "E4",
+ "image": "base",
+ "expected_output_gb": 0.3,
+ "purpose": "B3-CoT: the 0.8B fine-tuned on gold step-by-step reasoning before the answer, with B3's source parents and update budget (FUTURE_EXPERIMENTS E4). Training for quantity, first segment: updates 1-983 of 1966, saving the training state for e4-b3cot-quantity-s17-seg2.",
+ "inputs": {
+  "out/train/quantity.json.gz": "runs/local/future-e4-cot/quantity.json.gz",
+  "out/train/quantity.yaml": "runs/local/future-e4-cot/quantity.yaml",
+  "out/train/manifest.json": "runs/local/future-e4-cot/manifest.json"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "{out}/train/quantity.yaml",
+   "--model",
+   "0.8b",
+   "--data",
+   "{out}/train/quantity.json.gz",
+   "--output",
+   "{out}/adapter",
+   "--save-at",
+   "983",
+   "--segment-end",
+   "983"
+  ]
+ ]
+}

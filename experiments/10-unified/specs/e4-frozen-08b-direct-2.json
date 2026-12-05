@@ -1,0 +1,86 @@
+{
+ "run_id": "e4-frozen-08b-direct-2",
+ "stage": "E4",
+ "image": "kernels",
+ "expected_output_gb": 0.5,
+ "purpose": "Frozen 0.8B direct control on the V100 development panels, rerun with a 512-token output limit for both arms (the first direct run allowed 32 and cut off 5,462 of 6,912 answers), three shards on three GPUs, saved every 128 questions.",
+ "after": {
+  "1": [],
+  "2": [],
+  "3": [],
+  "4": [
+   1,
+   2,
+   3
+  ]
+ },
+ "inputs": {
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "0.8b",
+   "--arm",
+   "direct",
+   "--output",
+   "{out}/direct-0.8b/part-0",
+   "--shard",
+   "0",
+   "--shards",
+   "3"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "0.8b",
+   "--arm",
+   "direct",
+   "--output",
+   "{out}/direct-0.8b/part-1",
+   "--shard",
+   "1",
+   "--shards",
+   "3"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "0.8b",
+   "--arm",
+   "direct",
+   "--output",
+   "{out}/direct-0.8b/part-2",
+   "--shard",
+   "2",
+   "--shards",
+   "3"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "merge",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--parts",
+   "{out}/direct-0.8b/part-0",
+   "{out}/direct-0.8b/part-1",
+   "{out}/direct-0.8b/part-2",
+   "--output",
+   "{out}/direct-0.8b"
+  ]
+ ]
+}

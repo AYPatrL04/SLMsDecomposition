@@ -1,0 +1,32 @@
+{
+ "run_id": "e7-zs-a-1",
+ "stage": "E7",
+ "image": "base",
+ "expected_output_gb": 0.1,
+ "purpose": "E7, 2WikiMultiHopQA (second non-formal task). Evaluate dev half a (zero-shot: U1's selected translator and solver with U2's seed-2 peers).",
+ "inputs": {
+  "out/panels/inputs.json.gz": "runs/local/future-e7/prepared/dev-a/inputs.json.gz",
+  "out/panels/references.json.gz": "runs/local/future-e7/prepared/dev-a/references.json.gz"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.unified_eval",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--arm",
+   "hybrid",
+   "--output",
+   "{out}/eval",
+   "--translator",
+   "{runs}/u1-sweep-solvers-1/out/selected-translator.pt",
+   "--solver",
+   "{runs}/u1-sweep-solvers-1/out/selected-solver.pt",
+   "--peer-translator",
+   "{runs}/u2-v100-eval-1/out/weights/seed2-translator.pt",
+   "--peer-solver",
+   "{runs}/u2-v100-eval-1/out/weights/seed2-solver.pt"
+  ]
+ ]
+}

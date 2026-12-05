@@ -1,0 +1,40 @@
+{
+ "run_id": "e7-a6000-seed2-1",
+ "stage": "E7",
+ "image": "kernels",
+ "expected_output_gb": 0.1,
+ "purpose": "E7 second answering seed on A6000 GPU 0 (user, December 5): the seed-2 decomposer and reader from e7-a6000-1 answer the 500 2WikiMultiHopQA dev questions, with the seed-17 ones as cross-scoring peers (the seeds swapped). Same GPU type, image and panels as e7-a6000-1, so it pairs with its trained arm and frozen controls. Runs the code with the post-run compare_values fix (one seed-17 answer changes with it).",
+ "inputs": {
+  "out/panels/inputs.json.gz": "runs/local/future-e7/prepared/dev/inputs.json.gz",
+  "out/panels/references.json.gz": "runs/local/future-e7/prepared/dev/references.json.gz",
+  "out/weights/decomposer-s17/adapter.pt": "runs/a6000/e7-a6000-1/out/decomposer-s17/adapter.pt",
+  "out/weights/decomposer-s17/adapter-receipt.json": "runs/a6000/e7-a6000-1/out/decomposer-s17/adapter-receipt.json",
+  "out/weights/decomposer-s2/adapter.pt": "runs/a6000/e7-a6000-1/out/decomposer-s2/adapter.pt",
+  "out/weights/decomposer-s2/adapter-receipt.json": "runs/a6000/e7-a6000-1/out/decomposer-s2/adapter-receipt.json",
+  "out/weights/reader-s17/adapter.pt": "runs/a6000/e7-a6000-1/out/reader-s17/adapter.pt",
+  "out/weights/reader-s17/adapter-receipt.json": "runs/a6000/e7-a6000-1/out/reader-s17/adapter-receipt.json",
+  "out/weights/reader-s2/adapter.pt": "runs/a6000/e7-a6000-1/out/reader-s2/adapter.pt",
+  "out/weights/reader-s2/adapter-receipt.json": "runs/a6000/e7-a6000-1/out/reader-s2/adapter-receipt.json"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.unified_eval",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--arm",
+   "hybrid",
+   "--output",
+   "{out}/tr-s2",
+   "--translator",
+   "{out}/weights/decomposer-s2/adapter.pt",
+   "--solver",
+   "{out}/weights/reader-s2/adapter.pt",
+   "--peer-translator",
+   "{out}/weights/decomposer-s17/adapter.pt",
+   "--peer-solver",
+   "{out}/weights/reader-s17/adapter.pt"
+  ]
+ ]
+}

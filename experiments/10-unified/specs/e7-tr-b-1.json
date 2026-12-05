@@ -1,0 +1,32 @@
+{
+ "run_id": "e7-tr-b-1",
+ "stage": "E7",
+ "image": "base",
+ "expected_output_gb": 0.1,
+ "purpose": "E7, 2WikiMultiHopQA (second non-formal task). Evaluate dev half b (trained: the seed-17 E7 decomposer and reader with the seed-2 ones as peers).",
+ "inputs": {
+  "out/panels/inputs.json.gz": "runs/local/future-e7/prepared/dev-b/inputs.json.gz",
+  "out/panels/references.json.gz": "runs/local/future-e7/prepared/dev-b/references.json.gz"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.unified_eval",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--arm",
+   "hybrid",
+   "--output",
+   "{out}/eval",
+   "--translator",
+   "{runs}/e7-dec-s17-1/out/adapter/adapter.pt",
+   "--solver",
+   "{runs}/e7-read-s17-1/out/adapter/adapter.pt",
+   "--peer-translator",
+   "{runs}/e7-dec-s2-1/out/adapter/adapter.pt",
+   "--peer-solver",
+   "{runs}/e7-read-s2-1/out/adapter/adapter.pt"
+  ]
+ ]
+}

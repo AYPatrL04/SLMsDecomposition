@@ -1,0 +1,81 @@
+{
+ "run_id": "e4-frozen-4b-cot-4b",
+ "stage": "E4",
+ "image": "kernels",
+ "expected_output_gb": 0.3,
+ "purpose": "Frozen 4B reasoning first, rerun with 8,192 output tokens on the 1,337 questions it was cut off on at 2,048 (647 MathGAP, 374 CLUTRR, 214 ProofWriter, 39 MedCalc, 63 MuSiQue) plus 30 finished questions as a control for greedy decoding. Shards 3-5 of 6 on three GPUs, saved every 128 questions; the six parts are merged locally and spliced into e4-frozen-4b-cot-merged.",
+ "after": {
+  "1": [],
+  "2": [],
+  "3": []
+ },
+ "inputs": {
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/specs/e4-frozen-4b-cot-4-ids.json": "experiments/10-unified/specs/e4-frozen-4b-cot-4-ids.json"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "8192",
+   "--ids",
+   "experiments/10-unified/specs/e4-frozen-4b-cot-4-ids.json",
+   "--output",
+   "{out}/cot-4b/part-3",
+   "--shard",
+   "3",
+   "--shards",
+   "6"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "8192",
+   "--ids",
+   "experiments/10-unified/specs/e4-frozen-4b-cot-4-ids.json",
+   "--output",
+   "{out}/cot-4b/part-4",
+   "--shard",
+   "4",
+   "--shards",
+   "6"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "8192",
+   "--ids",
+   "experiments/10-unified/specs/e4-frozen-4b-cot-4-ids.json",
+   "--output",
+   "{out}/cot-4b/part-5",
+   "--shard",
+   "5",
+   "--shards",
+   "6"
+  ]
+ ]
+}

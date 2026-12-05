@@ -1,0 +1,86 @@
+{
+ "run_id": "e4-frozen-4b-cot-2",
+ "stage": "E4",
+ "image": "kernels",
+ "expected_output_gb": 0.5,
+ "purpose": "Frozen 4B reasoning-first control on the V100 development panels with the checkpointed script (512 output tokens, three shards on three GPUs, saved every 128 questions). Starts only if e4-frozen-4b-dev-1 (old script, nothing saved before the end) fails or hits its time limit.",
+ "after": {
+  "1": [],
+  "2": [],
+  "3": [],
+  "4": [
+   1,
+   2,
+   3
+  ]
+ },
+ "inputs": {
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--output",
+   "{out}/cot-4b/part-0",
+   "--shard",
+   "0",
+   "--shards",
+   "3"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--output",
+   "{out}/cot-4b/part-1",
+   "--shard",
+   "1",
+   "--shards",
+   "3"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--output",
+   "{out}/cot-4b/part-2",
+   "--shard",
+   "2",
+   "--shards",
+   "3"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "merge",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--parts",
+   "{out}/cot-4b/part-0",
+   "{out}/cot-4b/part-1",
+   "{out}/cot-4b/part-2",
+   "--output",
+   "{out}/cot-4b"
+  ]
+ ]
+}

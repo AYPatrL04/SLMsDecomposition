@@ -1,0 +1,29 @@
+{
+ "run_id": "e4-b3cot-kinship-s17-1",
+ "stage": "E4",
+ "image": "base",
+ "expected_output_gb": 0.3,
+ "purpose": "B3-CoT: the 0.8B fine-tuned on gold step-by-step reasoning before the answer, with B3's source parents and update budget (FUTURE_EXPERIMENTS E4). Training for kinship (1285 updates, checkpoint at the midpoint); scored by e4-b3cot-kinship-eval-1..3.",
+ "inputs": {
+  "out/train/kinship.json.gz": "runs/local/future-e4-cot/kinship.json.gz",
+  "out/train/kinship.yaml": "runs/local/future-e4-cot/kinship.yaml",
+  "out/train/manifest.json": "runs/local/future-e4-cot/manifest.json"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "{out}/train/kinship.yaml",
+   "--model",
+   "0.8b",
+   "--data",
+   "{out}/train/kinship.json.gz",
+   "--output",
+   "{out}/adapter",
+   "--save-at",
+   "642"
+  ]
+ ]
+}

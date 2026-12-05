@@ -1,0 +1,59 @@
+{
+  "run_id": "e7-frozen-dev-1",
+  "stage": "E7",
+  "image": "base",
+  "expected_output_gb": 0.2,
+  "purpose": "Frozen 0.8B direct and CoT plus frozen 4B CoT on 500 pinned 2WikiMultiHopQA development cases at 512 output tokens.",
+  "steps": [
+    [
+      "python",
+      "experiments/10-unified/analysis/e4_frozen_dev.py",
+      "run",
+      "--panels",
+      "{out}/panels",
+      "--arm",
+      "direct",
+      "--model",
+      "0.8b",
+      "--max-tokens",
+      "512",
+      "--output",
+      "{out}/0.8b-direct"
+    ],
+    [
+      "python",
+      "experiments/10-unified/analysis/e4_frozen_dev.py",
+      "run",
+      "--panels",
+      "{out}/panels",
+      "--arm",
+      "cot",
+      "--model",
+      "0.8b",
+      "--max-tokens",
+      "512",
+      "--output",
+      "{out}/0.8b-cot"
+    ],
+    [
+      "python",
+      "experiments/10-unified/analysis/e4_frozen_dev.py",
+      "run",
+      "--panels",
+      "{out}/panels",
+      "--arm",
+      "cot",
+      "--model",
+      "4b",
+      "--max-tokens",
+      "512",
+      "--output",
+      "{out}/4b-cot"
+    ]
+  ],
+  "inputs": {
+    "out/panels/inputs.json.gz": "runs/local/future-e7/prepared/dev/inputs.json.gz",
+    "out/panels/references.json.gz": "runs/local/future-e7/prepared/dev/references.json.gz",
+    "out/panels/data-manifest.json": "runs/local/future-e7/prepared/manifest.json"
+  }
+}

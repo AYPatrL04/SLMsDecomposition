@@ -1,0 +1,96 @@
+{
+  "run_id": "e1-cross-dev-2",
+  "stage": "E1",
+  "image": "kernels",
+  "expected_output_gb": 1.5,
+  "purpose": "Revised E1 evaluation (replaces e1-cross-dev-1): choose the reader, then the decomposer among U1, E1-b seeds 17 and 2 and E2-b on the fit half; measure candidate recall; compare greedy, two-candidate and sampled selection with the same pair; read out once on the assessment half against U1 and the frozen 4B.",
+  "inputs": {
+    "code/experiments/10-unified/analysis/evaluate_e1.py": "experiments/10-unified/analysis/evaluate_e1.py",
+    "out/weights/e2b-translator.pt": "runs/a6000/e2-capacity-s17-1/out/translator/adapter.pt"
+  },
+  "steps": [
+    [
+      "python",
+      "experiments/10-unified/analysis/evaluate_e1.py",
+      "split",
+      "--source",
+      "{runs}/future-e1-inputs-20261202",
+      "--output",
+      "{out}/panels"
+    ],
+    [
+      "python",
+      "experiments/10-unified/analysis/evaluate_e1.py",
+      "choose",
+      "--panels",
+      "{out}/panels",
+      "--output",
+      "{out}/choose",
+      "--reader-selection",
+      "s17={runs}/e1-reader-s17-selection/out/evaluation",
+      "--reader-selection",
+      "s2={runs}/e1-reader-s2-selection/out/evaluation",
+      "--decomposer",
+      "u1={runs}/u1-sweep-tr-b-1/out/weights/translator/adapter.pt",
+      "--decomposer",
+      "e1b-s17={runs}/e1-decomposer-s17-selection/out/evaluation/selected.pt",
+      "--decomposer",
+      "e1b-s2={runs}/e1-decomposer-s2-selection/out/evaluation/selected.pt",
+      "--decomposer",
+      "e2b={out}/weights/e2b-translator.pt"
+    ],
+    [
+      "python",
+      "experiments/10-unified/analysis/evaluate_e1.py",
+      "frozen",
+      "--panels",
+      "{out}/panels",
+      "--output",
+      "{out}/frozen"
+    ],
+    [
+      "python",
+      "experiments/10-unified/analysis/evaluate_e1.py",
+      "arms",
+      "--panels",
+      "{out}/panels",
+      "--output",
+      "{out}/arms",
+      "--choice",
+      "{out}/choose/choice.json",
+      "--u1-translator",
+      "{runs}/u1-sweep-tr-b-1/out/weights/translator/adapter.pt",
+      "--u1-solver",
+      "{runs}/u1-sweep-tr-b-1/out/weights/solver/adapter.pt"
+    ],
+    [
+      "python",
+      "experiments/10-unified/analysis/evaluate_e1.py",
+      "report",
+      "--panels",
+      "{out}/panels",
+      "--output",
+      "{out}",
+      "--arms",
+      "{out}/arms",
+      "--frozen",
+      "{out}/frozen"
+    ]
+  ],
+  "after": {
+    "1": [],
+    "2": [
+      1
+    ],
+    "3": [
+      1
+    ],
+    "4": [
+      2
+    ],
+    "5": [
+      3,
+      4
+    ]
+  }
+}

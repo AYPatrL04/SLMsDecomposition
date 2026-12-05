@@ -1,0 +1,1177 @@
+{
+  "task-specific-a6000": {
+    "accuracy": {
+      "F0": 1.0,
+      "F1": 0.8375,
+      "F2": 0.66875
+    },
+    "sentence_accuracy": {
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.9859976662777129
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.9743135518157662
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9999421664449714
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.9463220675944334
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.900990099009901
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.8881700554528651
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.9812446717817562
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 268,
+        "clean": 266,
+        "only_to_match": 47,
+        "with_to_match_error": 48,
+        "graph_error": 3
+      },
+      "F2": {
+        "n": 320,
+        "correct": 214,
+        "clean": 214,
+        "only_to_match": 36,
+        "with_to_match_error": 47,
+        "graph_error": 44
+      }
+    }
+  },
+  "u1-a6000": {
+    "accuracy": {
+      "F0": 1.0,
+      "F1": 0.375,
+      "F2": 0.275
+    },
+    "sentence_accuracy": {
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.9358226371061844
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.970770593445527
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9998264993349141
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.889662027833002
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.8811881188118812
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.3188539741219963
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.9096334185848253
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 120,
+        "clean": 117,
+        "only_to_match": 196,
+        "with_to_match_error": 202,
+        "graph_error": 2
+      },
+      "F2": {
+        "n": 320,
+        "correct": 88,
+        "clean": 84,
+        "only_to_match": 94,
+        "with_to_match_error": 193,
+        "graph_error": 79
+      }
+    }
+  },
+  "e2b-ck2500": {
+    "accuracy": {
+      "F0": 1.0,
+      "F1": 0.234375,
+      "F2": 0.165625
+    },
+    "sentence_accuracy": {
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.9066511085180864
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.9530558015943312
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 1.0
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.8717693836978131
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.9405940594059405
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.006469500924214418
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.9096334185848253
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 75,
+        "clean": 71,
+        "only_to_match": 241,
+        "with_to_match_error": 246,
+        "graph_error": 0
+      },
+      "F2": {
+        "n": 320,
+        "correct": 53,
+        "clean": 51,
+        "only_to_match": 139,
+        "with_to_match_error": 241,
+        "graph_error": 41
+      }
+    }
+  },
+  "e2b-ck5000": {
+    "accuracy": {
+      "F0": 1.0,
+      "F1": 0.2375,
+      "F2": 0.178125
+    },
+    "sentence_accuracy": {
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.9294049008168028
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.9317980513728964
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 1.0
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.8886679920477137
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.5643564356435643
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.11829944547134935
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.8994032395566922
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 76,
+        "clean": 69,
+        "only_to_match": 207,
+        "with_to_match_error": 239,
+        "graph_error": 0
+      },
+      "F2": {
+        "n": 320,
+        "correct": 57,
+        "clean": 54,
+        "only_to_match": 119,
+        "with_to_match_error": 229,
+        "graph_error": 43
+      }
+    }
+  },
+  "e2b-ck7500": {
+    "accuracy": {
+      "F0": 1.0,
+      "F1": 0.215625,
+      "F2": 0.15625
+    },
+    "sentence_accuracy": {
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.9200700116686115
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.9158547387068202
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9998843328899427
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.8846918489065606
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.46534653465346537
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.053604436229205174
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.9002557544757033
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 69,
+        "clean": 63,
+        "only_to_match": 205,
+        "with_to_match_error": 245,
+        "graph_error": 0
+      },
+      "F2": {
+        "n": 320,
+        "correct": 50,
+        "clean": 49,
+        "only_to_match": 119,
+        "with_to_match_error": 237,
+        "graph_error": 49
+      }
+    }
+  },
+  "e2b-final": {
+    "accuracy": {
+      "F0": 1.0,
+      "F1": 0.23125,
+      "F2": 0.15625
+    },
+    "sentence_accuracy": {
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.9247374562427071
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.937112488928255
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 1.0
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.8836978131212724
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.6138613861386139
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.07208872458410351
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.9036658141517476
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 74,
+        "clean": 70,
+        "only_to_match": 220,
+        "with_to_match_error": 243,
+        "graph_error": 0
+      },
+      "F2": {
+        "n": 320,
+        "correct": 50,
+        "clean": 47,
+        "only_to_match": 126,
+        "with_to_match_error": 235,
+        "graph_error": 47
+      }
+    }
+  },
+  "task-specific-v100": {
+    "accuracy": {
+      "F0": 1.0,
+      "F1": 0.846875,
+      "F2": 0.68125
+    },
+    "sentence_accuracy": {
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.9859976662777129
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.9734278122232064
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9999421664449714
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.9473161033797217
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.900990099009901
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.8946395563770795
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.9820971867007673
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 271,
+        "clean": 269,
+        "only_to_match": 44,
+        "with_to_match_error": 45,
+        "graph_error": 3
+      },
+      "F2": {
+        "n": 320,
+        "correct": 218,
+        "clean": 218,
+        "only_to_match": 35,
+        "with_to_match_error": 45,
+        "graph_error": 43
+      }
+    }
+  },
+  "u1-v100": {
+    "accuracy": {
+      "F0": 1.0,
+      "F1": 0.36875,
+      "F2": 0.275
+    },
+    "sentence_accuracy": {
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.9387397899649942
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.9698848538529672
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9998264993349141
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.8926441351888668
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.8811881188118812
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.32070240295748614
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.9104859335038363
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 118,
+        "clean": 115,
+        "only_to_match": 198,
+        "with_to_match_error": 204,
+        "graph_error": 1
+      },
+      "F2": {
+        "n": 320,
+        "correct": 88,
+        "clean": 84,
+        "only_to_match": 95,
+        "with_to_match_error": 196,
+        "graph_error": 78
+      }
+    }
+  },
+  "e2a-ck1000": {
+    "accuracy": {
+      "F0": 0.95,
+      "F1": 0.171875,
+      "F2": 0.025
+    },
+    "sentence_accuracy": {
+      "ahead_of": {
+        "n": 1046,
+        "accuracy": 0.9780114722753346
+      },
+      "behind": {
+        "n": 1071,
+        "accuracy": 0.9757236227824463
+      },
+      "count_is": {
+        "n": 285,
+        "accuracy": 1.0
+      },
+      "distractor": {
+        "n": 1088,
+        "accuracy": 0.9825367647058824
+      },
+      "exceeded_by": {
+        "n": 975,
+        "accuracy": 0.9774358974358974
+      },
+      "exceeds": {
+        "n": 1029,
+        "accuracy": 0.9766763848396501
+      },
+      "extra": {
+        "n": 1083,
+        "accuracy": 0.984302862419206
+      },
+      "fewer_does": {
+        "n": 1113,
+        "accuracy": 0.9667565139263252
+      },
+      "fewer_than": {
+        "n": 909,
+        "accuracy": 0.976897689768977
+      },
+      "filler": {
+        "n": 1088,
+        "accuracy": 1.0
+      },
+      "has": {
+        "n": 251,
+        "accuracy": 0.9960159362549801
+      },
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.8459743290548425
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.9468556244464128
+      },
+      "less_than": {
+        "n": 938,
+        "accuracy": 0.9701492537313433
+      },
+      "more_does": {
+        "n": 1079,
+        "accuracy": 0.9823911028730306
+      },
+      "more_than": {
+        "n": 1788,
+        "accuracy": 0.988255033557047
+      },
+      "number_words": {
+        "n": 5743,
+        "accuracy": 0.9005746125718266
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9855994447978718
+      },
+      "outnumber": {
+        "n": 904,
+        "accuracy": 0.9845132743362832
+      },
+      "outnumbered_by": {
+        "n": 971,
+        "accuracy": 0.9783728115345005
+      },
+      "owns": {
+        "n": 206,
+        "accuracy": 0.9951456310679612
+      },
+      "owns_more": {
+        "n": 1031,
+        "accuracy": 0.98545101842871
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.6222664015904572
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.900990099009901
+      },
+      "short_of": {
+        "n": 1091,
+        "accuracy": 0.9816681943171403
+      },
+      "surplus": {
+        "n": 1017,
+        "accuracy": 0.7738446411012783
+      },
+      "there_are": {
+        "n": 210,
+        "accuracy": 0.9857142857142858
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.0
+      },
+      "total": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.6990622335890878
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 55,
+        "clean": 52,
+        "only_to_match": 152,
+        "with_to_match_error": 247,
+        "graph_error": 143
+      },
+      "F2": {
+        "n": 320,
+        "correct": 8,
+        "clean": 7,
+        "only_to_match": 27,
+        "with_to_match_error": 241,
+        "graph_error": 280
+      }
+    }
+  },
+  "e2a-ck2000": {
+    "accuracy": {
+      "F0": 0.803125,
+      "F1": 0.053125,
+      "F2": 0.00625
+    },
+    "sentence_accuracy": {
+      "ahead_of": {
+        "n": 1046,
+        "accuracy": 0.9674952198852772
+      },
+      "behind": {
+        "n": 1071,
+        "accuracy": 0.9710550887021475
+      },
+      "count_is": {
+        "n": 285,
+        "accuracy": 0.9964912280701754
+      },
+      "distractor": {
+        "n": 1088,
+        "accuracy": 0.9917279411764706
+      },
+      "exceeded_by": {
+        "n": 975,
+        "accuracy": 0.9456410256410256
+      },
+      "exceeds": {
+        "n": 1029,
+        "accuracy": 0.966958211856171
+      },
+      "extra": {
+        "n": 1083,
+        "accuracy": 0.9409048938134811
+      },
+      "fewer_does": {
+        "n": 1113,
+        "accuracy": 0.9694519317160827
+      },
+      "fewer_than": {
+        "n": 909,
+        "accuracy": 0.976897689768977
+      },
+      "filler": {
+        "n": 1088,
+        "accuracy": 1.0
+      },
+      "has": {
+        "n": 251,
+        "accuracy": 0.9920318725099602
+      },
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.780630105017503
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.2949512843224092
+      },
+      "less_than": {
+        "n": 938,
+        "accuracy": 0.9712153518123667
+      },
+      "more_does": {
+        "n": 1079,
+        "accuracy": 0.9842446709916589
+      },
+      "more_than": {
+        "n": 1788,
+        "accuracy": 0.9781879194630873
+      },
+      "number_words": {
+        "n": 5743,
+        "accuracy": 0.8298798537349817
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9595165114799606
+      },
+      "outnumber": {
+        "n": 904,
+        "accuracy": 0.9745575221238938
+      },
+      "outnumbered_by": {
+        "n": 971,
+        "accuracy": 0.9783728115345005
+      },
+      "owns": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "owns_more": {
+        "n": 1031,
+        "accuracy": 0.979631425800194
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.6968190854870775
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.801980198019802
+      },
+      "short_of": {
+        "n": 1091,
+        "accuracy": 0.9761686526122824
+      },
+      "surplus": {
+        "n": 1017,
+        "accuracy": 0.5103244837758112
+      },
+      "there_are": {
+        "n": 210,
+        "accuracy": 0.9952380952380953
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.0
+      },
+      "total": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.5507246376811594
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 17,
+        "clean": 17,
+        "only_to_match": 35,
+        "with_to_match_error": 240,
+        "graph_error": 274
+      },
+      "F2": {
+        "n": 320,
+        "correct": 2,
+        "clean": 2,
+        "only_to_match": 8,
+        "with_to_match_error": 230,
+        "graph_error": 308
+      }
+    }
+  },
+  "e2a-ck3000": {
+    "accuracy": {
+      "F0": 0.825,
+      "F1": 0.10625,
+      "F2": 0.071875
+    },
+    "sentence_accuracy": {
+      "ahead_of": {
+        "n": 1046,
+        "accuracy": 0.97131931166348
+      },
+      "behind": {
+        "n": 1071,
+        "accuracy": 0.9775910364145658
+      },
+      "count_is": {
+        "n": 285,
+        "accuracy": 0.9964912280701754
+      },
+      "distractor": {
+        "n": 1088,
+        "accuracy": 0.9889705882352942
+      },
+      "exceeded_by": {
+        "n": 975,
+        "accuracy": 0.9794871794871794
+      },
+      "exceeds": {
+        "n": 1029,
+        "accuracy": 0.9727891156462585
+      },
+      "extra": {
+        "n": 1083,
+        "accuracy": 0.976915974145891
+      },
+      "fewer_does": {
+        "n": 1113,
+        "accuracy": 0.9712488769092543
+      },
+      "fewer_than": {
+        "n": 909,
+        "accuracy": 0.9812981298129813
+      },
+      "filler": {
+        "n": 1088,
+        "accuracy": 1.0
+      },
+      "has": {
+        "n": 251,
+        "accuracy": 0.9920318725099602
+      },
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.8430571761960327
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.9512843224092117
+      },
+      "less_than": {
+        "n": 938,
+        "accuracy": 0.976545842217484
+      },
+      "more_does": {
+        "n": 1079,
+        "accuracy": 0.9786839666357738
+      },
+      "more_than": {
+        "n": 1788,
+        "accuracy": 0.9759507829977628
+      },
+      "number_words": {
+        "n": 5743,
+        "accuracy": 0.8861222357652795
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9613093516858481
+      },
+      "outnumber": {
+        "n": 904,
+        "accuracy": 0.9745575221238938
+      },
+      "outnumbered_by": {
+        "n": 971,
+        "accuracy": 0.9794026776519053
+      },
+      "owns": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "owns_more": {
+        "n": 1031,
+        "accuracy": 0.9806013579049466
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.7813121272365805
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.5346534653465347
+      },
+      "short_of": {
+        "n": 1091,
+        "accuracy": 0.9770852428964253
+      },
+      "surplus": {
+        "n": 1017,
+        "accuracy": 0.49065880039331367
+      },
+      "there_are": {
+        "n": 210,
+        "accuracy": 0.9952380952380953
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.0
+      },
+      "total": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.7655583972719523
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 34,
+        "clean": 33,
+        "only_to_match": 78,
+        "with_to_match_error": 246,
+        "graph_error": 204
+      },
+      "F2": {
+        "n": 320,
+        "correct": 23,
+        "clean": 23,
+        "only_to_match": 37,
+        "with_to_match_error": 241,
+        "graph_error": 246
+      }
+    }
+  },
+  "e2a-ck4000": {
+    "accuracy": {
+      "F0": 0.825,
+      "F1": 0.09375,
+      "F2": 0.040625
+    },
+    "sentence_accuracy": {
+      "ahead_of": {
+        "n": 1046,
+        "accuracy": 0.9694072657743786
+      },
+      "behind": {
+        "n": 1071,
+        "accuracy": 0.9757236227824463
+      },
+      "count_is": {
+        "n": 285,
+        "accuracy": 0.9964912280701754
+      },
+      "distractor": {
+        "n": 1088,
+        "accuracy": 0.9806985294117647
+      },
+      "exceeded_by": {
+        "n": 975,
+        "accuracy": 0.9753846153846154
+      },
+      "exceeds": {
+        "n": 1029,
+        "accuracy": 0.9601554907677357
+      },
+      "extra": {
+        "n": 1083,
+        "accuracy": 0.974145891043398
+      },
+      "fewer_does": {
+        "n": 1113,
+        "accuracy": 0.9730458221024259
+      },
+      "fewer_than": {
+        "n": 909,
+        "accuracy": 0.9801980198019802
+      },
+      "filler": {
+        "n": 1088,
+        "accuracy": 1.0
+      },
+      "has": {
+        "n": 251,
+        "accuracy": 0.9920318725099602
+      },
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.8261376896149358
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.912311780336581
+      },
+      "less_than": {
+        "n": 938,
+        "accuracy": 0.9680170575692963
+      },
+      "more_does": {
+        "n": 1079,
+        "accuracy": 0.9768303985171455
+      },
+      "more_than": {
+        "n": 1788,
+        "accuracy": 0.9697986577181208
+      },
+      "number_words": {
+        "n": 5743,
+        "accuracy": 0.8660978582622323
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.9381180961193685
+      },
+      "outnumber": {
+        "n": 904,
+        "accuracy": 0.9756637168141593
+      },
+      "outnumbered_by": {
+        "n": 971,
+        "accuracy": 0.9691040164778579
+      },
+      "owns": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "owns_more": {
+        "n": 1031,
+        "accuracy": 0.979631425800194
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.7892644135188867
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.2871287128712871
+      },
+      "short_of": {
+        "n": 1091,
+        "accuracy": 0.9752520623281393
+      },
+      "surplus": {
+        "n": 1017,
+        "accuracy": 0.15339233038348082
+      },
+      "there_are": {
+        "n": 210,
+        "accuracy": 0.9952380952380953
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.0
+      },
+      "total": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.7459505541346974
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 30,
+        "clean": 28,
+        "only_to_match": 46,
+        "with_to_match_error": 246,
+        "graph_error": 240
+      },
+      "F2": {
+        "n": 320,
+        "correct": 13,
+        "clean": 12,
+        "only_to_match": 21,
+        "with_to_match_error": 241,
+        "graph_error": 271
+      }
+    }
+  },
+  "e2a-final": {
+    "accuracy": {
+      "F0": 0.815625,
+      "F1": 0.1,
+      "F2": 0.065625
+    },
+    "sentence_accuracy": {
+      "ahead_of": {
+        "n": 1046,
+        "accuracy": 0.9722753346080306
+      },
+      "behind": {
+        "n": 1071,
+        "accuracy": 0.9747899159663865
+      },
+      "count_is": {
+        "n": 285,
+        "accuracy": 0.9964912280701754
+      },
+      "distractor": {
+        "n": 1088,
+        "accuracy": 0.9806985294117647
+      },
+      "exceeded_by": {
+        "n": 975,
+        "accuracy": 0.9774358974358974
+      },
+      "exceeds": {
+        "n": 1029,
+        "accuracy": 0.9640427599611273
+      },
+      "extra": {
+        "n": 1083,
+        "accuracy": 0.974145891043398
+      },
+      "fewer_does": {
+        "n": 1113,
+        "accuracy": 0.9766397124887691
+      },
+      "fewer_than": {
+        "n": 909,
+        "accuracy": 0.9812981298129813
+      },
+      "filler": {
+        "n": 1088,
+        "accuracy": 1.0
+      },
+      "has": {
+        "n": 251,
+        "accuracy": 0.9960159362549801
+      },
+      "implicit_unit": {
+        "n": 1714,
+        "accuracy": 0.8424737456242707
+      },
+      "lacks": {
+        "n": 1129,
+        "accuracy": 0.8237378210806023
+      },
+      "less_than": {
+        "n": 938,
+        "accuracy": 0.9701492537313433
+      },
+      "more_does": {
+        "n": 1079,
+        "accuracy": 0.9805375347544022
+      },
+      "more_than": {
+        "n": 1788,
+        "accuracy": 0.970917225950783
+      },
+      "number_words": {
+        "n": 5743,
+        "accuracy": 0.8802019850252482
+      },
+      "other": {
+        "n": 17291,
+        "accuracy": 0.959921346365161
+      },
+      "outnumber": {
+        "n": 904,
+        "accuracy": 0.9789823008849557
+      },
+      "outnumbered_by": {
+        "n": 971,
+        "accuracy": 0.9711637487126673
+      },
+      "owns": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "owns_more": {
+        "n": 1031,
+        "accuracy": 0.9786614936954413
+      },
+      "pronoun": {
+        "n": 1006,
+        "accuracy": 0.8111332007952287
+      },
+      "q_short": {
+        "n": 101,
+        "accuracy": 0.4752475247524752
+      },
+      "short_of": {
+        "n": 1091,
+        "accuracy": 0.9761686526122824
+      },
+      "surplus": {
+        "n": 1017,
+        "accuracy": 0.5496558505408063
+      },
+      "there_are": {
+        "n": 210,
+        "accuracy": 0.9952380952380953
+      },
+      "to_match": {
+        "n": 1082,
+        "accuracy": 0.0
+      },
+      "total": {
+        "n": 206,
+        "accuracy": 1.0
+      },
+      "two_facts": {
+        "n": 1173,
+        "accuracy": 0.7485080988917306
+      }
+    },
+    "passages": {
+      "F1": {
+        "n": 320,
+        "correct": 32,
+        "clean": 31,
+        "only_to_match": 74,
+        "with_to_match_error": 245,
+        "graph_error": 237
+      },
+      "F2": {
+        "n": 320,
+        "correct": 21,
+        "clean": 20,
+        "only_to_match": 35,
+        "with_to_match_error": 242,
+        "graph_error": 260
+      }
+    }
+  }
+}

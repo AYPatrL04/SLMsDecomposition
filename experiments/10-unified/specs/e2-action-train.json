@@ -1,0 +1,14 @@
+{
+ "run_id": "e2-action-s17-v100-1",
+ "stage": "E2",
+ "image": "kernels",
+ "purpose": "Screen literal MathGAP action-field targets under the original unified translator training schedule.",
+ "expected_output_gb": 0.4,
+ "inputs": {
+  "out/train/translator.json.gz": "runs/local/future-e2-action/translator.json.gz",
+  "out/train/manifest.json": "runs/local/future-e2-action/manifest.json"
+ },
+ "steps": [
+  ["python", "-m", "slm_decomposition.train", "--config", "configs/unified-translator.yaml", "--model", "0.8b", "--data", "{out}/train/translator.json.gz", "--output", "{out}/translator", "--save-at", "1000,2000,3000,4000"]
+ ]
+}

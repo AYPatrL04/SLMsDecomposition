@@ -1,0 +1,74 @@
+{
+ "run_id": "e4-frozen-4b-cot-3a",
+ "stage": "E4",
+ "image": "kernels",
+ "expected_output_gb": 0.5,
+ "purpose": "Frozen 4B reasoning-first control on the V100 development panels with 2,048 output tokens (the 512-token 0.8B reruns were cut off mid-reasoning on 915-943 of 960 MathGAP passages). Shards 0-2 of 6 on three GPUs, saved every 128 questions; the six parts are merged locally after both halves are fetched. Replaces e4-frozen-4b-cot-2 (512 tokens, never started).",
+ "after": {
+  "1": [],
+  "2": [],
+  "3": []
+ },
+ "inputs": {
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "2048",
+   "--output",
+   "{out}/cot-4b/part-0",
+   "--shard",
+   "0",
+   "--shards",
+   "6"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "2048",
+   "--output",
+   "{out}/cot-4b/part-1",
+   "--shard",
+   "1",
+   "--shards",
+   "6"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{runs}/u1-v100-eval-1/out/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "2048",
+   "--output",
+   "{out}/cot-4b/part-2",
+   "--shard",
+   "2",
+   "--shards",
+   "6"
+  ]
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "run_id": "e2-capacity-s17-1",
+ "stage": "E2",
+ "image": "kernels",
+ "purpose": "Screen rank-32 attention and MLP LoRA with two epochs of task-balanced updates on the original U1 translator mixture.",
+ "expected_output_gb": 0.35,
+ "inputs": {"out/train/translator.json.gz": "runs/local/u1/translator.json.gz"},
+ "steps": [
+  ["python", "-m", "slm_decomposition.train", "--config", "configs/e2-capacity.yaml", "--data", "{out}/train/translator.json.gz", "--output", "{out}/translator", "--save-at", "2500,5000,7500"]
+ ]
+}
