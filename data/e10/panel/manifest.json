@@ -1,0 +1,102 @@
+{
+  "items": {
+    "quantity": 1280,
+    "kinship": 1800,
+    "rules": 8008,
+    "calculator": 1100,
+    "hops": 641
+  },
+  "groups": {
+    "quantity": 320,
+    "kinship": 1800,
+    "rules": 482,
+    "calculator": 1074,
+    "hops": 322
+  },
+  "sha256": {
+    "inputs": "04b28be228e6d575e2019a0c22302e3b35aac67f187ab8c37b25f0afbb747a6d",
+    "references": "db83131f7ffa98b7f5f7824d7a50133d313d997be73c68a1461b861607e713a1"
+  },
+  "sources": [
+    [
+      "quantity",
+      "data/e10/mathgap",
+      "D8-F1-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap",
+      "D8-F2-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap",
+      "D16-F1-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap",
+      "D16-F2-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap",
+      "D32-F1-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap",
+      "D32-F2-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap-frames",
+      "D8-F1P-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap-frames",
+      "D8-F2P-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap-frames",
+      "D16-F1P-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap-frames",
+      "D16-F2P-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap-frames",
+      "D32-F1P-e10"
+    ],
+    [
+      "quantity",
+      "data/e10/mathgap-frames",
+      "D32-F2P-e10"
+    ],
+    [
+      "kinship",
+      "data/e10/clutrr",
+      "e10"
+    ],
+    [
+      "rules",
+      "data/proofwriter",
+      "test"
+    ],
+    [
+      "calculator",
+      "data/medcalc",
+      "test"
+    ],
+    [
+      "hops",
+      "data/e10/musique",
+      "primary"
+    ]
+  ]
+}

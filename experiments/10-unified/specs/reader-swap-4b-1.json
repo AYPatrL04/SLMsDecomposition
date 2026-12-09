@@ -1,0 +1,24 @@
+{
+ "run_id": "reader-swap-4b-1",
+ "stage": "E1",
+ "image": "base",
+ "expected_output_gb": 0.1,
+ "purpose": "Diagnostic reader swap on MuSiQue: the first version's pipeline (selected 0.8B translator writes hop lines, code composes) on the same 500 V100 dev questions as u1-v100-eval-1/out/hybrid, with only the hop reader replaced by a frozen 4B (same read prompt, cap 64). Asked by the user to test whether the 0.8B reader is the limit.",
+ "inputs": {
+  "code/experiments/10-unified/analysis/reader_swap.py": "experiments/10-unified/analysis/reader_swap.py"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/reader_swap.py",
+   "--inputs",
+   "{runs}/u1-v100-eval-1/out/panels/inputs.json.gz",
+   "--translator",
+   "{runs}/u1-sweep-solvers-1/out/selected-translator.pt",
+   "--output",
+   "{out}/hybrid-4b-reader",
+   "--marker",
+   "{out}/frozen-4b-reader.json"
+  ]
+ ]
+}

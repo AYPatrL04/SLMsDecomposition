@@ -1,0 +1,34 @@
+{
+ "run_id": "reader-fit-1",
+ "stage": "E1",
+ "image": "base",
+ "expected_output_gb": 0.05,
+ "purpose": "MuSiQue hop reader: exact match on 1,000 of its own training reads against the 1,324 dev reads built the same way (gold hop questions, supporting paragraph in the top 10), for the first-version solver (the final version's reader) and E1's seed-17 reader. Asked by the user before any reader-swap test.",
+ "inputs": {
+  "code/experiments/10-unified/analysis/reader_fit.py": "experiments/10-unified/analysis/reader_fit.py",
+  "out/train/u1-hops-1000.json.gz": "/private/tmp/claude-501/-Volumes-Extreme-SSD-SLMsDecomposition/42794959-fca4-49c7-87da-13dccc3f3852/scratchpad/readerfit/u1-hops-1000.json.gz",
+  "out/train/e1-reader-1000.json.gz": "/private/tmp/claude-501/-Volumes-Extreme-SSD-SLMsDecomposition/42794959-fca4-49c7-87da-13dccc3f3852/scratchpad/readerfit/e1-reader-1000.json.gz"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/reader_fit.py",
+   "--adapter",
+   "{runs}/u1-sweep-solvers-1/out/selected-solver.pt",
+   "--train",
+   "{out}/train/u1-hops-1000.json.gz",
+   "--output",
+   "{out}/u1-solver.json"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/reader_fit.py",
+   "--adapter",
+   "{runs}/e1-reader-s17-selection/out/evaluation/selected.pt",
+   "--train",
+   "{out}/train/e1-reader-1000.json.gz",
+   "--output",
+   "{out}/e1-reader-s17.json"
+  ]
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "purpose": "E10 E7 addendum: held-out 2WikiMultiHopQA panel; built before any model read it",
+  "generator": "experiments/10-unified/analysis/make_e10_e7.py",
+  "generator_sha256": "78fbd3e3dd26ef03b308d7b7e521e678b6bb30c770f136213e5384b8281e22e1",
+  "converter_sha256": "80dc969414d5379b2e5823a39b700da100a29abd7c53778c38c380f708d1f505",
+  "draft_primary_sha256": "e6be1171200d54a65b7bf426d33423c9e744617e5ae0b9e9530c3edb55b05f97",
+  "raw_dev_sha256": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d",
+  "questions": 1000,
+  "by_kind": {
+    "compositional": 295,
+    "comparison": 294,
+    "inference": 295,
+    "bridge_comparison": 116
+  },
+  "groups": 944,
+  "gold_hops_labelled": 889,
+  "oracle_rejections": {
+    "gold_answer_mismatch": 22,
+    "comparison_bridges": 7,
+    "chain_shape": 44,
+    "comparison_shape": 37,
+    "oracle_unresolved": 1
+  },
+  "audit": {
+    "compositional": {
+      "selected": 295,
+      "oracle_exact": 281,
+      "source_grounded_all_read_hops": 261,
+      "rejected:chain_shape": 14
+    },
+    "inference": {
+      "selected": 295,
+      "oracle_exact": 265,
+      "source_grounded_all_read_hops": 253,
+      "rejected:chain_shape": 30
+    },
+    "bridge_comparison": {
+      "selected": 116,
+      "oracle_exact": 100,
+      "source_grounded_all_read_hops": 99,
+      "rejected:comparison_bridges": 7,
+      "rejected:gold_answer_mismatch": 3,
+      "rejected:comparison_shape": 6
+    },
+    "comparison": {
+      "selected": 294,
+      "oracle_exact": 243,
+      "source_grounded_all_read_hops": 243,
+      "rejected:gold_answer_mismatch": 19,
+      "rejected:comparison_shape": 31,
+      "rejected:oracle_unresolved": 1
+    }
+  },
+  "files": {
+    "inputs": "9971f420a1c9938337b96ee2457c0e879f0bbdf3736f16c27060ed98f93390e9",
+    "groups": "e3e4fbd336e6bc87a18f16df7c427d0b7e22fb231a34cc2d2c768d7c5c3f89b7",
+    "references": "27242d178b07340b35c502fa0779717724d37fccb3459249d002dae9c203f336"
+  },
+  "blindness": "references only in runs/local/e10-keys/e7 (git-ignored, never uploaded)"
+}

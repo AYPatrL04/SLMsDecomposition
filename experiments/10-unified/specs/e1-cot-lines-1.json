@@ -1,0 +1,20 @@
+{
+ "run_id": "e1-cot-lines-1",
+ "stage": "E1",
+ "image": "kernels",
+ "expected_output_gb": 0.05,
+ "purpose": "E1-d-CoT hop-line scores: the selected weights (midpoint) rerun greedily on both E1 halves with each output line's mean log-probability recorded (the first run lost the field to a role relabel). Answers must match e1-cot-selection-1 (fit/midpoint and assessment) exactly.",
+ "inputs": {
+  "out/weights/selected.pt": "runs/v100/e1-cot-selection-1/out/evaluation/selected.pt",
+  "out/panels/fit/inputs.json.gz": "runs/v100/e1-cot-selection-1/out/panels/fit/inputs.json.gz",
+  "out/panels/assessment/inputs.json.gz": "runs/v100/e1-cot-selection-1/out/panels/assessment/inputs.json.gz"
+ },
+ "steps": [
+  ["python", "-m", "slm_decomposition.unified_eval", "--arm", "cot", "--whole-adapter", "{out}/weights/selected.pt",
+   "--mixed-adapter-layouts", "--reject-caps", "--keep", "10", "--batch-size", "8",
+   "--inputs", "{out}/panels/fit/inputs.json.gz", "--output", "{out}/fit"],
+  ["python", "-m", "slm_decomposition.unified_eval", "--arm", "cot", "--whole-adapter", "{out}/weights/selected.pt",
+   "--mixed-adapter-layouts", "--reject-caps", "--keep", "10", "--batch-size", "8",
+   "--inputs", "{out}/panels/assessment/inputs.json.gz", "--output", "{out}/assessment"]
+ ]
+}

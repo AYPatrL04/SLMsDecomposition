@@ -33,6 +33,9 @@ from slm_decomposition import musique, stepsolve, unified_eval as inference, uni
 from slm_decomposition.common import load_config, read_json, select_model, sha256, write_json
 from slm_decomposition.ladder import Ledger
 
+# MedCalc notes for whole-question prompts: development rows, and the official test rows for E10 (December 7).
+MEDCALC_SOURCES = ("data/medcalc/dev.inputs.json.gz", "data/medcalc/test.inputs.json.gz")
+
 
 MAX_TOKENS, CHUNK = 512, 128
 ANSWER = re.compile(r"^Answer:\s*(.+)$", re.I | re.M)
@@ -87,7 +90,9 @@ def run_case(case, medcalc, arm, max_tokens=MAX_TOKENS):
     return {"id": case["id"], "task": kind, "answer": value,
             "error": "generation_cap" if row["stop"] == "cap" else ("malformed_answer" if value is None else None),
             "events": [{"id": "final", "boundary": "step", "code": None, "signals": {
-                "own": inference.probability(row, "line_logprob")
+                # "own": the last line ("Answer: X"); "sequence": the whole output (REPORT 11.37, E10 endpoint 3b).
+                "own": inference.probability(row, "line_logprob"),
+                "sequence": inference.probability(row, "mean_logprob")
             }}], "cost": inference.resources([row])}
 
 
@@ -96,14 +101,14 @@ def run(args):
     keep = set(read_json(args.ids)) if args.ids else None
     cases = [case for case in read_json(inputs) if (not args.tasks or case["task"] in args.tasks)
              and (keep is None or case["id"] in keep)][args.shard::args.shards]
-    medcalc_path = Path("data/medcalc/dev.inputs.json.gz")
-    medcalc = {row["id"]: row for row in read_json(medcalc_path)}
+    medcalc = {row["id"]: row for path in MEDCALC_SOURCES for row in read_json(Path(path))}
     cfg = args.config
     config = select_model(load_config(cfg), args.model)
     receipt = {
         "arm": args.arm, "model": args.model, "ids": [case["id"] for case in cases],
         "shard": [args.shard, args.shards], "max_new_tokens": args.max_tokens,
-        "inputs": sha256(inputs), "references": sha256(refs), "medcalc_source": sha256(medcalc_path),
+        "inputs": sha256(inputs), "references": sha256(refs) if refs.exists() else None,
+        "medcalc_source": {p: sha256(Path(p)) for p in MEDCALC_SOURCES},
         "options": [], "config": sha256(cfg), "model_revision": config["model"]["revision"],
         "batch_size": 4, "accelerator": ("mps" if config["model"]["device"] == "mps" else
                                           torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu"),
@@ -130,7 +135,7 @@ def run(args):
     write_json(args.output / "outputs.json", [results[id_] for id_ in receipt["ids"]])
     write_json(args.output / "runtime.json", {"wall_seconds": time.perf_counter() - start,
                                              "cuda_peak_bytes": torch.cuda.max_memory_allocated()})
-    if args.shards == 1:
+    if args.shards == 1 and refs.exists():  # a blind (held-out) panel is scored on the Mac
         _, items = metrics.load_run(args.output, inputs, refs)
         write_json(args.output / "summary.json", metrics.study(items, ("final",), calibrate=True))
 

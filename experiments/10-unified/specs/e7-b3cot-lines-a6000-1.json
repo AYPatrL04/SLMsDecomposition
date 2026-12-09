@@ -1,0 +1,19 @@
+{
+ "run_id": "e7-b3cot-lines-a6000-1",
+ "stage": "E7",
+ "image": "kernels",
+ "expected_output_gb": 0.05,
+ "purpose": "E7-B3-CoT hop-line pointing (user, December 5, 8:40 pm). Teacher-force B3-CoT's 500 saved 2WikiMultiHopQA dev outputs with its own adapter (e7-b3-a6000-1, seed 17) and record each line's mean token log-probability, so its weakest hop line can be tested as an error pointer against the pipeline's hops-only pointing (e7_b3cot_lines.py; readout on the Mac). Same GPU type as the E7 pipeline arms and B3-CoT.",
+ "inputs": {
+  "code/experiments/10-unified/analysis/e7_b3cot_lines.py": "experiments/10-unified/analysis/e7_b3cot_lines.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "out/panels/inputs.json.gz": "runs/local/future-e7/prepared/dev/inputs.json.gz",
+  "out/panels/references.json.gz": "runs/local/future-e7/prepared/dev/references.json.gz",
+  "out/texts.json.gz": "runs/local/future-e7/b3cot-lines/texts.json.gz",
+  "out/train/cot.yaml": "runs/local/future-e7/train-whole/cot.yaml",
+  "out/adapter.pt": "runs/a6000/e7-b3-a6000-1/out/cot/adapter/adapter.pt"
+ },
+ "steps": [
+  ["python", "experiments/10-unified/analysis/e7_b3cot_lines.py", "score", "--panels", "{out}/panels", "--texts", "{out}/texts.json.gz", "--config", "{out}/train/cot.yaml", "--adapter", "{out}/adapter.pt", "--output", "{out}/lines.json"]
+ ]
+}

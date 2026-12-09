@@ -1,0 +1,254 @@
+{
+  "mode": "development (v100)",
+  "pointer": "cross",
+  "tasks": {
+    "quantity": {
+      "seed17": {
+        "failures": 52,
+        "eligible_failures": 52,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 52,
+        "pointer_kind": {
+          "line": 22,
+          "step": 0,
+          "graph": 30,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 22,
+        "strict_pointer_on_line": 22,
+        "strict_repairs": 19,
+        "weakest_line_rate": 0.8076923076923077,
+        "weakest_line_repairs_per_total_failure": 0.8076923076923077,
+        "flagged_repairs": 19,
+        "flagged_rate": 0.36538461538461536,
+        "random_rate": 0.034515912487859304,
+        "ceiling_rate": 0.9423076923076923,
+        "flagged_repairs_per_total_failure": 0.36538461538461536,
+        "random_repairs_per_total_failure": 0.034515912487859304
+      },
+      "seed2": {
+        "failures": 108,
+        "eligible_failures": 108,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 108,
+        "pointer_kind": {
+          "line": 66,
+          "step": 0,
+          "graph": 42,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 66,
+        "strict_pointer_on_line": 66,
+        "strict_repairs": 56,
+        "weakest_line_rate": 0.8333333333333334,
+        "weakest_line_repairs_per_total_failure": 0.8333333333333334,
+        "flagged_repairs": 56,
+        "flagged_rate": 0.5185185185185185,
+        "random_rate": 0.03086827082090573,
+        "ceiling_rate": 0.8611111111111112,
+        "flagged_repairs_per_total_failure": 0.5185185185185185,
+        "random_repairs_per_total_failure": 0.03086827082090573
+      },
+      "flagged_minus_random_two_seed": {
+        "point": 0.4092594752971844,
+        "ci95": [
+          0.3154168911923451,
+          0.4999671242556076
+        ]
+      },
+      "weakest_minus_random_two_seed": {
+        "point": 0.787820728858438,
+        "ci95": [
+          0.7071120199129362,
+          0.8610655465669991
+        ]
+      }
+    },
+    "kinship": {
+      "seed17": {
+        "failures": 137,
+        "eligible_failures": 137,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 137,
+        "pointer_kind": {
+          "line": 21,
+          "step": 0,
+          "graph": 116,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 21,
+        "strict_pointer_on_line": 21,
+        "strict_repairs": 14,
+        "weakest_line_rate": 0.4233576642335766,
+        "weakest_line_repairs_per_total_failure": 0.4233576642335766,
+        "flagged_repairs": 14,
+        "flagged_rate": 0.10218978102189781,
+        "random_rate": 0.13094919099416175,
+        "ceiling_rate": 0.9051094890510949,
+        "flagged_repairs_per_total_failure": 0.10218978102189781,
+        "random_repairs_per_total_failure": 0.13094919099416175
+      },
+      "seed2": {
+        "failures": 125,
+        "eligible_failures": 125,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 125,
+        "pointer_kind": {
+          "line": 17,
+          "step": 0,
+          "graph": 108,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 17,
+        "strict_pointer_on_line": 17,
+        "strict_repairs": 10,
+        "weakest_line_rate": 0.424,
+        "weakest_line_repairs_per_total_failure": 0.424,
+        "flagged_repairs": 10,
+        "flagged_rate": 0.08,
+        "random_rate": 0.14350234763516498,
+        "ceiling_rate": 0.96,
+        "flagged_repairs_per_total_failure": 0.08,
+        "random_repairs_per_total_failure": 0.14350234763516498
+      },
+      "flagged_minus_random_two_seed": {
+        "point": -0.04613087880371444,
+        "ci95": [
+          -0.0769471584977261,
+          -0.013475066159961876
+        ]
+      },
+      "weakest_minus_random_two_seed": {
+        "point": 0.2864530628021249,
+        "ci95": [
+          0.22342344553089039,
+          0.34812339679710275
+        ]
+      }
+    },
+    "rules": {
+      "seed17": {
+        "failures": 104,
+        "eligible_failures": 104,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 104,
+        "pointer_kind": {
+          "line": 104,
+          "step": 0,
+          "graph": 0,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 104,
+        "strict_pointer_on_line": 104,
+        "strict_repairs": 68,
+        "weakest_line_rate": 0.6538461538461539,
+        "weakest_line_repairs_per_total_failure": 0.6538461538461539,
+        "flagged_repairs": 68,
+        "flagged_rate": 0.6538461538461539,
+        "random_rate": 0.29107489732489733,
+        "ceiling_rate": 0.9326923076923077,
+        "flagged_repairs_per_total_failure": 0.6538461538461539,
+        "random_repairs_per_total_failure": 0.29107489732489733
+      },
+      "seed2": {
+        "failures": 45,
+        "eligible_failures": 45,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 45,
+        "pointer_kind": {
+          "line": 45,
+          "step": 0,
+          "graph": 0,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 45,
+        "strict_pointer_on_line": 45,
+        "strict_repairs": 22,
+        "weakest_line_rate": 0.4888888888888889,
+        "weakest_line_repairs_per_total_failure": 0.4888888888888889,
+        "flagged_repairs": 22,
+        "flagged_rate": 0.4888888888888889,
+        "random_rate": 0.21800224466891133,
+        "ceiling_rate": 0.9111111111111111,
+        "flagged_repairs_per_total_failure": 0.4888888888888889,
+        "random_repairs_per_total_failure": 0.21800224466891133
+      },
+      "flagged_minus_random_two_seed": {
+        "point": 0.31682895037061704,
+        "ci95": [
+          0.15384373900855267,
+          0.5025604371878268
+        ]
+      },
+      "weakest_minus_random_two_seed": {
+        "point": 0.31682895037061704,
+        "ci95": [
+          0.15384373900855267,
+          0.5025604371878268
+        ]
+      }
+    },
+    "calculator": {
+      "seed17": {
+        "failures": 111,
+        "eligible_failures": 111,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 111,
+        "pointer_kind": {
+          "line": 108,
+          "step": 3,
+          "graph": 0,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 111,
+        "strict_pointer_on_line": 108,
+        "strict_repairs": 40,
+        "weakest_line_rate": 0.38738738738738737,
+        "weakest_line_repairs_per_total_failure": 0.38738738738738737,
+        "flagged_repairs": 40,
+        "flagged_rate": 0.36036036036036034,
+        "random_rate": 0.18637278879214364,
+        "ceiling_rate": 0.8558558558558559,
+        "flagged_repairs_per_total_failure": 0.36036036036036034,
+        "random_repairs_per_total_failure": 0.18637278879214364
+      },
+      "seed2": {
+        "failures": 117,
+        "eligible_failures": 117,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 117,
+        "pointer_kind": {
+          "line": 111,
+          "step": 6,
+          "graph": 0,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 117,
+        "strict_pointer_on_line": 111,
+        "strict_repairs": 45,
+        "weakest_line_rate": 0.39316239316239315,
+        "weakest_line_repairs_per_total_failure": 0.39316239316239315,
+        "flagged_repairs": 46,
+        "flagged_rate": 0.39316239316239315,
+        "random_rate": 0.17327489814048952,
+        "ceiling_rate": 0.8461538461538461,
+        "flagged_repairs_per_total_failure": 0.39316239316239315,
+        "random_repairs_per_total_failure": 0.17327489814048952
+      },
+      "flagged_minus_random_two_seed": {
+        "point": 0.1969375332950602,
+        "ci95": [
+          0.12932165964170433,
+          0.26582294132995454
+        ]
+      },
+      "weakest_minus_random_two_seed": {
+        "point": 0.21045104680857368,
+        "ci95": [
+          0.14406046101004427,
+          0.2784149318322739
+        ]
+      }
+    }
+  }
+}

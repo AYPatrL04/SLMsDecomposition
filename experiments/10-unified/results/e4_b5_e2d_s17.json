@@ -1,0 +1,218 @@
+{
+  "quantity": {
+    "source": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s17/quantity",
+    "n": 960,
+    "groups": 320,
+    "b5_accuracy": 0.9458333333333333,
+    "b5_ci95": [
+      0.9322916666666666,
+      0.959375
+    ],
+    "u1_accuracy": 0.9458333333333333,
+    "b5_minus_u1": 0.0,
+    "b5_minus_u1_ci95": [
+      -0.004166666666666667,
+      0.004166666666666667
+    ],
+    "only_b5_right": 2,
+    "only_u1_right": 2,
+    "b5_unanswered": 10,
+    "b5_errors": {
+      "no_chain": 10
+    },
+    "only_u1_right_by_b5_error": {
+      "answered wrong": 1,
+      "no_chain": 1
+    },
+    "only_u1_right_by_u1_route": {
+      "U1's answer path all code": 2
+    },
+    "retry": {
+      "items_retried": 1,
+      "repaired": 1,
+      "damaged": 0,
+      "accuracy_without_retry": 0.9447916666666667
+    },
+    "cost_per_item": {
+      "generation_calls": {
+        "b5": 36.045833333333334,
+        "u1": 36.04479166666667
+      },
+      "input_tokens": {
+        "b5": 5867.298958333334,
+        "u1": 5867.094791666666
+      },
+      "output_tokens": {
+        "b5": 418.621875,
+        "u1": 418.5989583333333
+      },
+      "batch_seconds_share": {
+        "b5": 4.370515037793181,
+        "u1": 2.9115069124064274
+      }
+    }
+  },
+  "kinship": {
+    "source": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s17/kinship",
+    "n": 900,
+    "groups": 900,
+    "b5_accuracy": 0.8233333333333334,
+    "b5_ci95": [
+      0.7977777777777778,
+      0.8477777777777777
+    ],
+    "u1_accuracy": 0.8455555555555555,
+    "b5_minus_u1": -0.022222222222222223,
+    "b5_minus_u1_ci95": [
+      -0.034444444444444444,
+      -0.011111111111111112
+    ],
+    "only_b5_right": 5,
+    "only_u1_right": 25,
+    "b5_unanswered": 114,
+    "b5_errors": {
+      "unsolved": 102,
+      "syntax_failure": 12
+    },
+    "only_u1_right_by_b5_error": {
+      "answered wrong": 4,
+      "syntax_failure": 9,
+      "unsolved": 12
+    },
+    "only_u1_right_by_u1_route": {
+      "U1's answer path all code": 18,
+      "learned step on U1's answer path": 7
+    },
+    "retry": {
+      "items_retried": 13,
+      "repaired": 1,
+      "damaged": 0,
+      "accuracy_without_retry": 0.8222222222222222
+    },
+    "cost_per_item": {
+      "generation_calls": {
+        "b5": 8.53,
+        "u1": 8.515555555555556
+      },
+      "input_tokens": {
+        "b5": 1727.8922222222222,
+        "u1": 1724.5744444444445
+      },
+      "output_tokens": {
+        "b5": 154.07777777777778,
+        "u1": 153.7888888888889
+      },
+      "batch_seconds_share": {
+        "b5": 1.888405891607205,
+        "u1": 1.3041949002198978
+      }
+    }
+  },
+  "rules": {
+    "source": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s17/rules",
+    "n": 4004,
+    "groups": 240,
+    "b5_accuracy": 0.9512987012987013,
+    "b5_ci95": [
+      0.9258606379657254,
+      0.9731306617534162
+    ],
+    "u1_accuracy": 0.975024975024975,
+    "b5_minus_u1": -0.023726273726273728,
+    "b5_minus_u1_ci95": [
+      -0.04292472065438933,
+      -0.008421281727294247
+    ],
+    "only_b5_right": 2,
+    "only_u1_right": 97,
+    "b5_unanswered": 120,
+    "b5_errors": {
+      "syntax_failure": 120
+    },
+    "only_u1_right_by_b5_error": {
+      "syntax_failure": 97
+    },
+    "only_u1_right_by_u1_route": {
+      "U1's answer path all code": 97
+    },
+    "retry": {
+      "items_retried": 120,
+      "repaired": 0,
+      "damaged": 0,
+      "accuracy_without_retry": 0.9512987012987013
+    },
+    "cost_per_item": {
+      "generation_calls": {
+        "b5": 9.854145854145854,
+        "u1": 9.824175824175825
+      },
+      "input_tokens": {
+        "b5": 1403.1038961038962,
+        "u1": 1397.963036963037
+      },
+      "output_tokens": {
+        "b5": 135.4035964035964,
+        "u1": 135.02597402597402
+      },
+      "batch_seconds_share": {
+        "b5": 1.6776925179447708,
+        "u1": 1.1544458254916847
+      }
+    }
+  },
+  "calculator": {
+    "source": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s17/calculator",
+    "n": 548,
+    "groups": 548,
+    "b5_accuracy": 0.7901459854014599,
+    "b5_ci95": [
+      0.7554744525547445,
+      0.8248175182481752
+    ],
+    "u1_accuracy": 0.7992700729927007,
+    "b5_minus_u1": -0.009124087591240875,
+    "b5_minus_u1_ci95": [
+      -0.01824817518248175,
+      0.0
+    ],
+    "only_b5_right": 1,
+    "only_u1_right": 6,
+    "b5_unanswered": 14,
+    "b5_errors": {
+      "syntax_failure": 10,
+      "calculator_error": 4
+    },
+    "only_u1_right_by_b5_error": {
+      "answered wrong": 1,
+      "syntax_failure": 5
+    },
+    "only_u1_right_by_u1_route": {
+      "U1's answer path all code": 1,
+      "learned step on U1's answer path": 5
+    },
+    "retry": {
+      "items_retried": 10,
+      "repaired": 0,
+      "damaged": 0,
+      "accuracy_without_retry": 0.7901459854014599
+    },
+    "cost_per_item": {
+      "generation_calls": {
+        "b5": 6.094890510948905,
+        "u1": 6.076642335766423
+      },
+      "input_tokens": {
+        "b5": 6559.859489051095,
+        "u1": 6546.655109489051
+      },
+      "output_tokens": {
+        "b5": 82.07299270072993,
+        "u1": 81.96167883211679
+      },
+      "batch_seconds_share": {
+        "b5": 1.1393236660969572,
+        "u1": 0.9165085203075496
+      }
+    }
+  }
+}

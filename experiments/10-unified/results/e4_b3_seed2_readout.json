@@ -1,0 +1,122 @@
+{
+  "quantity": {
+    "n": 960,
+    "accuracy": {
+      "B3 seed 17": 0.2708333333333333,
+      "B3 seed 2": 0.29375,
+      "final version, two-seed mean": 0.9166666666666666
+    },
+    "B3 seed 2 minus seed 17": {
+      "difference": 0.022916666666666665,
+      "ci95": [
+        0.007291666666666667,
+        0.03958333333333333
+      ]
+    },
+    "B3 seeds agree": 0.9375,
+    "final version minus B3, two-seed means": {
+      "difference": 0.634375,
+      "ci95": [
+        0.5874869791666667,
+        0.6802083333333333
+      ]
+    },
+    "final version seed 2 minus B3 seed 2": {
+      "difference": 0.59375,
+      "ci95": [
+        0.5416666666666666,
+        0.6427343749999999
+      ]
+    }
+  },
+  "kinship": {
+    "n": 900,
+    "accuracy": {
+      "B3 seed 17": 0.63,
+      "B3 seed 2": 0.6711111111111111,
+      "final version, two-seed mean": 0.8527777777777777
+    },
+    "B3 seed 2 minus seed 17": {
+      "difference": 0.04111111111111111,
+      "ci95": [
+        0.01888888888888889,
+        0.06336111111111097
+      ]
+    },
+    "B3 seeds agree": 0.8811111111111111,
+    "final version minus B3, two-seed means": {
+      "difference": 0.20222222222222222,
+      "ci95": [
+        0.16666666666666666,
+        0.23556944444444436
+      ]
+    },
+    "final version seed 2 minus B3 seed 2": {
+      "difference": 0.18888888888888888,
+      "ci95": [
+        0.15222222222222223,
+        0.2222222222222222
+      ]
+    }
+  },
+  "rules": {
+    "n": 4004,
+    "accuracy": {
+      "B3 seed 17": 0.8913586413586414,
+      "B3 seed 2": 0.8816183816183816,
+      "final version, two-seed mean": 0.9826423576423576
+    },
+    "B3 seed 2 minus seed 17": {
+      "difference": -0.00974025974025974,
+      "ci95": [
+        -0.01852104711464195,
+        -0.0004999501992031876
+      ]
+    },
+    "B3 seeds agree": 0.9333166833166833,
+    "final version minus B3, two-seed means": {
+      "difference": 0.09615384615384616,
+      "ci95": [
+        0.07998543717759522,
+        0.11184376159431811
+      ]
+    },
+    "final version seed 2 minus B3 seed 2": {
+      "difference": 0.10864135864135864,
+      "ci95": [
+        0.09302850888976454,
+        0.12450102285468903
+      ]
+    }
+  },
+  "calculator": {
+    "n": 548,
+    "accuracy": {
+      "B3 seed 17": 0.15693430656934307,
+      "B3 seed 2": 0.16605839416058393,
+      "final version, two-seed mean": 0.7928832116788321
+    },
+    "B3 seed 2 minus seed 17": {
+      "difference": 0.009124087591240875,
+      "ci95": [
+        -0.012773722627737226,
+        0.029242700729926758
+      ]
+    },
+    "B3 seeds agree": 0.9324817518248175,
+    "final version minus B3, two-seed means": {
+      "difference": 0.6313868613138686,
+      "ci95": [
+        0.5912408759124088,
+        0.6697080291970803
+      ]
+    },
+    "final version seed 2 minus B3 seed 2": {
+      "difference": 0.6204379562043796,
+      "ci95": [
+        0.5766423357664233,
+        0.6624087591240876
+      ]
+    }
+  }
+}

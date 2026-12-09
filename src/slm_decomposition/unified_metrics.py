@@ -11,7 +11,7 @@ import numpy as np
 from . import fuzzy, proofwriter, unified as u, xtasks
 from .common import read_json, sha256, write_json
 from .musique import normalize_answer as normalize
-from .unified_eval import METHODS, code_hashes, ranked_score
+from .unified_eval import METHODS, code_hashes, ranked_score, scored_path
 
 RISKS = (0.05, 0.10, 0.20)
 METHODS_ONLINE = tuple(m for m in METHODS if m != "final")
@@ -105,10 +105,15 @@ def event_labels(case, result, ref):
     return labels
 
 
+WHOLE_QUESTION_ARMS = ("direct", "cot", "e4-b3-whole-sft", "e4-b3-cot-sft")
+
+
 def available_methods(manifest):
     if manifest["arm"] in ("direct", "cot"):
-        return ("final",)
+        return ("final", "sequence")
     methods = ["final", "code", "own", "lexical", "combined"]
+    if manifest["arm"] in WHOLE_QUESTION_ARMS:
+        methods.append("sequence")
     options = manifest["options"]
     if "self_review" in options:
         methods.append("self_review")
@@ -118,7 +123,11 @@ def available_methods(manifest):
     return methods
 
 
-def load_run(folder, inputs, references):
+def load_run(folder, inputs, references, all_theory=False):
+    """Load one run's outputs as scored items.
+
+    all_theory=True applies the ProofWriter all-theory rule (`unified_eval.scored_path`) when ranking answers; it is
+    the E10 protocol. The default keeps the path used for every result reported before December 5, 9 pm."""
     manifest = read_json(folder / "manifest.json")
     if manifest["inputs"] != sha256(inputs):
         raise ValueError(f"{folder}: inputs do not match the inference receipt")
@@ -138,7 +147,7 @@ def load_run(folder, inputs, references):
         if case["task"] != row["task"] or len(case["units"]) != len(ref["units"]):
             raise ValueError(f"{row['id']}: case, result and reference disagree")
         labels = event_labels(case, row, ref)
-        path = [e for e in row["events"] if e.get("on_path", True) or e["code"] is False]
+        path = scored_path(row["task"], row["events"], all_theory)
         scores = {m: ranked_score(path, m) for m in methods}
         items.append(dict(id=row["id"], task=row["task"], group=ref["group"], answered=row["answer"] is not None,
                           right=correct(row["task"], row["answer"], ref["answer"]), scores=scores,

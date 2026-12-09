@@ -89,42 +89,64 @@ def replay(case, medcalc, base):
              for key in output["cost"].keys() | cost.keys()}, "claim_gate_added_cost": cost}
 
 
+def source_rows(path, args, wanted, medcalc, device):
+    """Yield (id, row, generation) for every wanted question in one saved whole-answer run, checked to replay."""
+    manifest = read_json(path / "manifest.json")
+    if manifest["inputs"] != sha256(args.panels / "inputs.json.gz"):
+        raise ValueError(f"Different panel in {path}")
+    if manifest["accelerator"] != device:
+        raise ValueError(f"Different accelerator in {path}")
+    rows = read_json(path / "outputs.json")
+    if [row["id"] for row in rows] != manifest["ids"]:
+        raise ValueError(f"Incomplete source generations in {path}")
+    if not set(wanted) & set(manifest["ids"]):
+        return
+    ledger = Ledger(path / "generations.jsonl")
+    weight = manifest.get("adapter_sha256", manifest["model_revision"])
+    weights = hashlib.sha256(json.dumps({"whole": weight}, sort_keys=True).encode()).hexdigest()
+    cap = manifest["max_new_tokens"]
+    arm = "direct" if manifest["arm"] == "e4-b3-whole-sft" else manifest["arm"]
+    if arm not in ("direct", "cot"):
+        raise ValueError(f"Unsupported source arm: {arm}")
+    for row in rows:
+        if row["id"] not in wanted:
+            continue
+        case = wanted[row["id"]]
+        request = infer.req("whole", frozen.prompt(case, medcalc, arm), cap)
+        generation = ledger.records[stepsolve.request_key(weights, request)]
+        if json.dumps(frozen.answer(case["task"], generation)) != json.dumps(row["answer"]):
+            raise ValueError(f"Logged answer does not replay: {row['id']}")
+        yield row["id"], row, generation
+
+
 def source_outputs(args, cases, medcalc):
+    """The base runs' answers; with --rerun, each cut-off answer replaced by the longer-limit rerun's (as
+    `e4_frozen_dev.py splice` does). Rerun answers to questions the base run finished are controls and are not used."""
     wanted = {c["id"]: c for c in cases}
     found, fingerprints = {}, []
     device = torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu"
+    names = ("manifest.json", "outputs.json", "generations.jsonl")
     for path in args.source:
-        manifest = read_json(path / "manifest.json")
-        if manifest["inputs"] != sha256(args.panels / "inputs.json.gz"):
-            raise ValueError(f"Different panel in {path}")
-        if manifest["accelerator"] != device:
-            raise ValueError(f"Different accelerator in {path}")
-        rows = read_json(path / "outputs.json")
-        if [row["id"] for row in rows] != manifest["ids"]:
-            raise ValueError(f"Incomplete source generations in {path}")
-        if not set(wanted) & set(manifest["ids"]):
-            continue
-        ledger = Ledger(path / "generations.jsonl")
-        weight = manifest.get("adapter_sha256", manifest["model_revision"])
-        weights = hashlib.sha256(json.dumps({"whole": weight}, sort_keys=True).encode()).hexdigest()
-        cap = manifest["max_new_tokens"]
-        arm = "direct" if manifest["arm"] == "e4-b3-whole-sft" else manifest["arm"]
-        if arm not in ("direct", "cot"):
-            raise ValueError(f"Unsupported source arm: {arm}")
-        for row in rows:
-            if row["id"] not in wanted:
-                continue
-            if row["id"] in found:
-                raise ValueError(f"Duplicate source generation: {row['id']}")
-            case = wanted[row["id"]]
-            request = infer.req("whole", frozen.prompt(case, medcalc, arm), cap)
-            generation = ledger.records[stepsolve.request_key(weights, request)]
-            if json.dumps(frozen.answer(case["task"], generation)) != json.dumps(row["answer"]):
-                raise ValueError(f"Logged answer does not replay: {row['id']}")
-            found[row["id"]] = row, generation
-        fingerprints.append({name: sha256(path / name) for name in ("manifest.json", "outputs.json", "generations.jsonl")})
+        for id_, row, generation in source_rows(path, args, wanted, medcalc, device):
+            if id_ in found:
+                raise ValueError(f"Duplicate source generation: {id_}")
+            found[id_] = row, generation
+        fingerprints.append({name: sha256(path / name) for name in names})
     if found.keys() != wanted.keys():
         raise ValueError(f"Missing {len(wanted.keys() - found.keys())} source predictions")
+    if args.rerun:
+        replaced = set()
+        for path in args.rerun:
+            for id_, row, generation in source_rows(path, args, wanted, medcalc, device):
+                if id_ in replaced:
+                    raise ValueError(f"Duplicate rerun generation: {id_}")
+                if found[id_][0]["error"] == "generation_cap":
+                    found[id_] = row, generation
+                    replaced.add(id_)
+            fingerprints.append({"rerun": True, **{name: sha256(path / name) for name in names}})
+        if left := [i for i, (row, _) in found.items() if row["error"] == "generation_cap" and i not in replaced]:
+            raise ValueError(f"{len(left)} cut-off answers were not rerun")
+        print(f"replaced {len(replaced)} cut-off answers with the rerun's")
     return found, fingerprints
 
 
@@ -132,6 +154,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inference_args(parser)
     parser.add_argument("--source", nargs="+", type=Path, required=True)
+    parser.add_argument("--rerun", nargs="+", type=Path, default=[],
+                        help="longer-limit reruns whose answers replace the sources' cut-off ones")
     parser.add_argument("--adapter", type=Path, required=True)
     parser.add_argument("--peer", type=Path, required=True)
     parser.add_argument("--config", type=Path, default=Path("configs/unified-solver.yaml"))

@@ -5,6 +5,10 @@ U2's group-disjoint split, tied scores averaged, unscored answers ranked last as
 
     PYTHONPATH=src .venv/bin/python docs/sample_paper/scripts/export_curves.py
     # writes docs/sample_paper/data/risk_coverage.json
+
+    PYTHONPATH=src .venv/bin/python docs/sample_paper/scripts/export_curves.py --final-version
+    # the final version, seed 17 (A6000 run e3e5-e2d-a6000-1, all-theory rule), as in
+    # experiments/10-unified/analysis/e3_final_version.py; writes docs/sample_paper/data/risk_coverage_final.json
 """
 import json, sys
 from collections import defaultdict
@@ -34,11 +38,18 @@ def curve(rows, method):
 
 
 def main():
-    U = ROOT / 'runs/v100/u2-v100-eval-1/out'
-    _, items = M.load_run(U / 'full', U / 'panels/inputs.json.gz', U / 'panels/references.json.gz')
+    final = '--final-version' in sys.argv[1:]
+    if final:
+        U = ROOT / 'runs/a6000/e3e5-e2d-a6000-1/out'
+        _, items = M.load_run(U / 'full', U / 'panels/inputs.json.gz', U / 'panels/references.json.gz', all_theory=True)
+        sample_path = lambda task: U / f'uncertainty-s17/{task}/samples.json'
+    else:
+        U = ROOT / 'runs/v100/u2-v100-eval-1/out'
+        _, items = M.load_run(U / 'full', U / 'panels/inputs.json.gz', U / 'panels/references.json.gz')
+        sample_path = lambda task: ROOT / f'runs/v100/e3-u1-{task}-pilot-1/out/uncertainty/samples.json'
     out = {}
     for task in ['quantity', 'kinship', 'rules', 'calculator', 'hops']:
-        samples = {r['id']: r for r in json.load(open(ROOT / f'runs/v100/e3-u1-{task}-pilot-1/out/uncertainty/samples.json'))}
+        samples = {r['id']: r for r in json.load(open(sample_path(task)))}
         rows = [r for r in items if r['task'] == task]
         for r in rows:
             r['scores']['self_consistency'] = (samples[r['id']]['agreement'], None)
@@ -52,7 +63,7 @@ def main():
             idx = sorted(set(list(range(0, len(cov), step)) + [len(cov) - 1]))
             out[task]['curves'][m] = {'coverage': [round(cov[i], 5) for i in idx], 'risk': [round(risk[i], 5) for i in idx]}
         print(task, out[task]['n'], {k: round(v, 4) for k, v in out[task]['aurc'].items()})
-    dest = ROOT / 'docs/sample_paper/data/risk_coverage.json'
+    dest = ROOT / f"docs/sample_paper/data/risk_coverage{'_final' if final else ''}.json"
     dest.write_text(json.dumps(out, indent=1))
     print('wrote', dest)
 

@@ -1,0 +1,285 @@
+{
+  "n": 250,
+  "E1-d-CoT": {
+    "accuracy": 0.484,
+    "ci95": [
+      0.424,
+      0.548
+    ],
+    "seconds_per_question": 0.6505359354562824,
+    "output_tokens": 48.924
+  },
+  "others": {
+    "E1's chosen pipeline": {
+      "accuracy": 0.416,
+      "seconds_per_question": 1.6279608694759735,
+      "E1-d-CoT minus this": {
+        "difference": 0.068,
+        "ci95": [
+          0.008,
+          0.128
+        ],
+        "only_first": 40,
+        "only_second": 23
+      }
+    },
+    "first version": {
+      "accuracy": 0.42,
+      "seconds_per_question": 0.6727987833519764,
+      "E1-d-CoT minus this": {
+        "difference": 0.064,
+        "ci95": [
+          -0.004,
+          0.128
+        ],
+        "only_first": 42,
+        "only_second": 26
+      }
+    },
+    "frozen 4B CoT, 512": {
+      "accuracy": 0.488,
+      "seconds_per_question": 6.679688237560007,
+      "E1-d-CoT minus this": {
+        "difference": -0.004,
+        "ci95": [
+          -0.076,
+          0.06
+        ],
+        "only_first": 38,
+        "only_second": 39
+      }
+    },
+    "frozen 4B CoT, 8,192": {
+      "accuracy": 0.596,
+      "seconds_per_question": 42.64979396978656,
+      "E1-d-CoT minus this": {
+        "difference": -0.112,
+        "ci95": [
+          -0.184,
+          -0.044
+        ],
+        "only_first": 26,
+        "only_second": 54
+      }
+    },
+    "E1-d (direct)": {
+      "accuracy": 0.516,
+      "seconds_per_question": 0.41816233937209474,
+      "E1-d-CoT minus this": {
+        "difference": -0.032,
+        "ci95": [
+          -0.096,
+          0.032
+        ],
+        "only_first": 28,
+        "only_second": 36
+      }
+    }
+  },
+  "surface": {
+    "E1-d-CoT": {
+      "right": 121,
+      "surface": 28,
+      "other": 96,
+      "partial": 5
+    },
+    "E1's chosen pipeline": {
+      "right": 104,
+      "other": 118,
+      "partial": 3,
+      "surface": 25
+    },
+    "first version": {
+      "right": 105,
+      "other": 112,
+      "surface": 29,
+      "partial": 4
+    },
+    "frozen 4B CoT, 512": {
+      "right": 122,
+      "other": 98,
+      "surface": 26,
+      "partial": 4
+    },
+    "frozen 4B CoT, 8,192": {
+      "right": 149,
+      "surface": 35,
+      "other": 61,
+      "partial": 5
+    },
+    "E1-d (direct)": {
+      "right": 129,
+      "other": 91,
+      "surface": 25,
+      "partial": 5
+    }
+  },
+  "gate": {
+    "E1-d-CoT": {
+      "final": {
+        "auroc": 0.6169197257992184,
+        "aurc": 0.4404837725102337
+      },
+      "sequence": {
+        "auroc": 0.7307963354474982,
+        "aurc": 0.34438140280974616
+      }
+    },
+    "E1's chosen pipeline": {
+      "final": {
+        "auroc": 0.8104300213675214,
+        "aurc": 0.3485252511244578
+      },
+      "cross": {
+        "auroc": 0.765357905982906,
+        "aurc": 0.3833064084207154
+      }
+    },
+    "frozen 4B CoT, 512": {
+      "final": {
+        "auroc": 0.7054833239118146,
+        "aurc": 0.2633889042286176
+      },
+      "sequence": {
+        "auroc": null,
+        "aurc": 0.5120000000000003
+      }
+    }
+  },
+  "trace": {
+    "hop_count_matches": 0.824,
+    "accuracy_when_count_matches": 0.5485436893203883,
+    "accuracy_when_count_differs": 0.18181818181818182,
+    "all_hops_right": 0.372,
+    "first_wrong_hop": {
+      "0": 43,
+      "None": 93,
+      "count": 44,
+      "1": 55,
+      "2": 13,
+      "3": 2
+    }
+  },
+  "pointing": {
+    "rerun_identical": 250,
+    "of": 250,
+    "assessment": {
+      "E1-d-CoT, least probable hop line": {
+        "n": 87,
+        "any": {
+          "points": 0.6666666666666666,
+          "chance": 0.6494252873563219,
+          "difference_ci95": [
+            -0.06226053639846742,
+            0.10347222222222212
+          ]
+        },
+        "first": {
+          "points": 0.367816091954023,
+          "chance": 0.40708812260536403,
+          "difference_ci95": [
+            -0.13122605363984674,
+            0.06420019157088112
+          ]
+        }
+      },
+      "E1's pipeline, weakest read (own)": {
+        "n": 86,
+        "any": {
+          "points": 0.8488372093023255,
+          "chance": 0.7102713178294573,
+          "difference_ci95": [
+            0.06879844961240311,
+            0.21511627906976744
+          ]
+        },
+        "first": {
+          "points": 0.4418604651162791,
+          "chance": 0.4292635658914729,
+          "difference_ci95": [
+            -0.08720930232558133,
+            0.1153343023255813
+          ]
+        }
+      },
+      "E1's pipeline, weakest read (cross)": {
+        "n": 86,
+        "any": {
+          "points": 0.8837209302325582,
+          "chance": 0.7102713178294573,
+          "difference_ci95": [
+            0.10755813953488372,
+            0.24517926356589137
+          ]
+        },
+        "first": {
+          "points": 0.4883720930232558,
+          "chance": 0.4292635658914729,
+          "difference_ci95": [
+            -0.03972868217054264,
+            0.16087693798449595
+          ]
+        }
+      }
+    },
+    "all 500": {
+      "E1-d-CoT, least probable hop line": {
+        "n": 176,
+        "any": {
+          "points": 0.6875,
+          "chance": 0.6444128787878788,
+          "difference_ci95": [
+            -0.013257575757575751,
+            0.09944365530303026
+          ]
+        },
+        "first": {
+          "points": 0.4375,
+          "chance": 0.4128787878787879,
+          "difference_ci95": [
+            -0.04924242424242419,
+            0.09802320075757572
+          ]
+        }
+      },
+      "E1's pipeline, weakest read (own)": {
+        "n": 192,
+        "any": {
+          "points": 0.8958333333333334,
+          "chance": 0.7196180555555555,
+          "difference_ci95": [
+            0.13020833333333331,
+            0.22223307291666664
+          ]
+        },
+        "first": {
+          "points": 0.4895833333333333,
+          "chance": 0.43359375,
+          "difference_ci95": [
+            -0.011284722222222203,
+            0.12544487847222222
+          ]
+        }
+      },
+      "E1's pipeline, weakest read (cross)": {
+        "n": 192,
+        "any": {
+          "points": 0.9010416666666666,
+          "chance": 0.7196180555555555,
+          "difference_ci95": [
+            0.1371419270833333,
+            0.22743055555555555
+          ]
+        },
+        "first": {
+          "points": 0.4895833333333333,
+          "chance": 0.43359375,
+          "difference_ci95": [
+            -0.014767795138888849,
+            0.12718098958333335
+          ]
+        }
+      }
+    }
+  }
+}

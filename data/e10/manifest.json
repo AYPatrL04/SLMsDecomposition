@@ -1,0 +1,177 @@
+{
+  "purpose": "E10 held-out panels (docs/E10_PREREGISTRATION.md); built December 7, 2026, before any model read them",
+  "generator": "experiments/10-unified/analysis/make_e10_panels.py",
+  "generator_sha256": "b7926db4ccea064bf0edb66274ac8532e2bd27bd090a16b430ee1fd24cd144a9",
+  "mathgap": {
+    "prefix": "e10|{panel}|heldout1",
+    "panels": {
+      "D8": [
+        [
+          8,
+          8
+        ],
+        128
+      ],
+      "D16": [
+        [
+          16,
+          16
+        ],
+        128
+      ],
+      "D32": [
+        [
+          32,
+          32
+        ],
+        64
+      ]
+    },
+    "tiers": [
+      "F1",
+      "F2"
+    ],
+    "exclude": [
+      "data/train.json.gz",
+      "data/inputs.json.gz",
+      "data/ladder/D16-confirm.inputs.json.gz",
+      "data/ladder/D16-dev.inputs.json.gz",
+      "data/ladder/D16n-dev.inputs.json.gz",
+      "data/ladder/D32-confirm.inputs.json.gz",
+      "data/ladder/D32-dev.inputs.json.gz",
+      "data/ladder/D8-confirm.inputs.json.gz",
+      "data/ladder/D8-dev.inputs.json.gz",
+      "data/ladder/U16a-confirm.inputs.json.gz",
+      "data/ladder/U16a-dev.inputs.json.gz",
+      "data/ladder/U16b-confirm.inputs.json.gz",
+      "data/ladder/U16b-dev.inputs.json.gz",
+      "data/phase2/D16-F0-dev.references.json.gz",
+      "data/phase2/D16-F1-dev.references.json.gz",
+      "data/phase2/D16-F2-dev.references.json.gz",
+      "data/phase2/D32-F0-dev.references.json.gz",
+      "data/phase2/D32-F1-dev.references.json.gz",
+      "data/phase2/D32-F2-dev.references.json.gz",
+      "data/phase2/D8-F0-dev.references.json.gz",
+      "data/phase2/D8-F1-dev.references.json.gz",
+      "data/phase2/D8-F2-dev.references.json.gz",
+      "data/b1-fresh/D16-F1-test.references.json.gz",
+      "data/b1-fresh/D16-F2-test.references.json.gz",
+      "data/b1-fresh/D32-F1-test.references.json.gz",
+      "data/b1-fresh/D32-F2-test.references.json.gz",
+      "data/phase2/train.json.gz"
+    ],
+    "signatures_excluded": 11136,
+    "files": {
+      "D8-F1-e10.inputs.json.gz": "cb084ad544844ce782115a1ffaefce6f928e92884b997be92fb6e87161598dc5",
+      "D8-F1-e10.references.json.gz": "7180e9f9a015266d68361e4cfb8d5c786cbd6623d314b7da048f8239b6608009",
+      "D8-F2-e10.inputs.json.gz": "ad2162408c77b1b70535b0b7b8300bc91eba27de168796a13cafdbadaa89e854",
+      "D8-F2-e10.references.json.gz": "27db9fdd96cb8cb406db081852e06c22372153049b6255d2c650f5df00ca6ecb",
+      "D16-F1-e10.inputs.json.gz": "3accfaaf2a9fc518c4fd49581e62c89da6bf974afad1ebed53c56bd752970f3b",
+      "D16-F1-e10.references.json.gz": "582dbf7997319d511816767e9537de2fa36dc4c731bd630dd1397eb6513d7fd0",
+      "D16-F2-e10.inputs.json.gz": "77210c2ddf88a2d78ef7c18d44323fdfbf8481ac60117b7abae7948f50d446a9",
+      "D16-F2-e10.references.json.gz": "48f964efe01f23c7390f5411485e33f8acc0098e17da825cf8b956a4bc474a9c",
+      "D32-F1-e10.inputs.json.gz": "fa98545d53a0dde3901b47513e2484fd96ab7ae9be453eeb0dac478aa3fb7095",
+      "D32-F1-e10.references.json.gz": "96a75b351374ffeb2e40fe75a9d637af87a199ad0fe912531bf89d386188dff8",
+      "D32-F2-e10.inputs.json.gz": "a049c8163773ecff74da6167c9e5cfffeab41d4e387de99af9584732fd320e07",
+      "D32-F2-e10.references.json.gz": "1ac6b411a926fda8680a1729197bb216fd9964a683fbd712c428a1feefca31c7"
+    },
+    "held_out_frames": {
+      "held_out_frames": [
+        "collect_before",
+        "take_for",
+        "only_with_extra"
+      ],
+      "salt": "e2d-polarity-v1",
+      "panels": {
+        "D8-F1P-e10": {
+          "passages": 128,
+          "reworded_clauses": 122,
+          "inputs_sha256": "760bb4879dfc6f276596dcb0f9babbc45360b6acdfcfb87948377d27522d105b",
+          "references_sha256": "1fcbc9598d4c70cf68b34239c5bb2c942430a509ec99f0592aef33a3e976ba22"
+        },
+        "D8-F2P-e10": {
+          "passages": 128,
+          "reworded_clauses": 116,
+          "inputs_sha256": "cad0f65b64d1141345059d001491b821ae9c866eead6b7f7b03a8377d725ef52",
+          "references_sha256": "0d0aee7df2772a735939f5228a8d6e2bf08d617d130db4048d39c8b946fb6787"
+        },
+        "D16-F1P-e10": {
+          "passages": 128,
+          "reworded_clauses": 241,
+          "inputs_sha256": "3d6014264534b4245657fa868158a8327c9fc962c0e2cda8cea7c8a513ca87f6",
+          "references_sha256": "5bf3c499e908f89eb015ffafeb43914a67edd076d42bd198769513d1e8467bd2"
+        },
+        "D16-F2P-e10": {
+          "passages": 128,
+          "reworded_clauses": 248,
+          "inputs_sha256": "3b5727edef102d0cd5844737fe57dd98c63d3a6bf10ef5ed9f4e0b716e87e8e3",
+          "references_sha256": "92232e7506fbd4b7d2b7eeb44e83998690b3b54c697ba91d70f099e9fa16cd76"
+        },
+        "D32-F1P-e10": {
+          "passages": 64,
+          "reworded_clauses": 222,
+          "inputs_sha256": "ffc65e0087163e4fe1d195852bb22491602809a99e3382b3eba89550fcbff8bc",
+          "references_sha256": "d7f1809e18570ef97e3aba87b766b092ee778a7688ff7e664b5dad09a911bbc3"
+        },
+        "D32-F2P-e10": {
+          "passages": 64,
+          "reworded_clauses": 240,
+          "inputs_sha256": "c475a62f940f2fb23950f6ac931db61ba36d531db39a062ae48c235c6d2497e5",
+          "references_sha256": "db77ab60f5e5d048ae681cccbd81c6831333c599c3071b1c0ec1739e079372f7"
+        }
+      }
+    }
+  },
+  "clutrr": {
+    "spec": {
+      "pool": "test",
+      "lengths": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        20
+      ],
+      "per_length": 200,
+      "seed": "clutrr|e10|0|k|i"
+    },
+    "excluded_splits": [
+      "dev",
+      "test",
+      "test2",
+      "test3",
+      "test4",
+      "test5",
+      "test6",
+      "train",
+      "verify/clutrr-mine"
+    ],
+    "stories": 1800,
+    "dropped_as_seen": 0,
+    "per_length": {
+      "2": 200,
+      "3": 200,
+      "4": 200,
+      "6": 200,
+      "8": 200,
+      "10": 200,
+      "12": 200,
+      "16": 200,
+      "20": 200
+    },
+    "files": {
+      "clutrr/e10.inputs.json.gz": "9f80cfc20757d60fc6d06f8425c60011b9cbf51ff43ca7f9700653e2aeb6d3b8",
+      "clutrr/e10.references.json.gz": "25fe8914cedd99a3b573e71f8b53788c5eef980be6b8bc7e9c6c89a4466aa983"
+    }
+  },
+  "existing": {
+    "data/proofwriter/test.inputs.json.gz": "02cb8c7fb2088fe56c99b585b2740a5ebbc749e04175903f83fc3fbc78676b5e",
+    "data/proofwriter/test.references.json.gz": "3af249dfc9b75868b7e87162a3ab56e60adaef479c30c2f4e71f54dee333c97d",
+    "data/medcalc/test.inputs.json.gz": "f1ed65762b61473372cce3ea8ae9b56a4739f791ecdc7a51be37dbd851aa3df5",
+    "data/medcalc/test.references.json.gz": "f9de36455012904b54699a92d6dd45c872a15bba5f4ba052b187c7ce10038a72"
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "run_id": "e10-musique-e1d-1",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 0.5,
+ "purpose": "E10 held-out inference (docs/E10_PREREGISTRATION.md; freeze receipt experiments/10-unified/e10/freeze.json, amendment 1). MuSiQue: E1-d, the 0.8B fine-tuned on whole questions answering directly, its checkpoint chosen by e1-whole-s17-selection's fit-half rule (declared in the receipt before its outputs existed); blind panel, as e1-whole-s17-selection's `direct` arm.",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/panel/inputs.json.gz",
+  "out/weights/e1d.pt": "runs/v100/e1-whole-s17-selection/out/evaluation/selected.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.unified_eval",
+   "--reject-caps",
+   "--mixed-adapter-layouts",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--arm",
+   "direct",
+   "--tasks",
+   "hops",
+   "--whole-adapter",
+   "{out}/weights/e1d.pt",
+   "--output",
+   "{out}/e1d"
+  ]
+ ]
+}

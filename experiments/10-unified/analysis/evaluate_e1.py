@@ -62,6 +62,10 @@ def select(args):
     eval_kwargs = {"translator": args.u1_translator, "solver": args.u1_solver}
     key = {"reader": "solver", "decomposer": "translator", "whole": "whole"}[args.role]
     scores = []
+    if getattr(args, "cot", False):  # E1-d-CoT: the whole-question model trained on gold hop traces (make_e1_cot.py)
+        if args.role != "whole":
+            raise ValueError("--cot applies to the whole-question role only")
+        eval_kwargs["cot"] = True
     for name, path in (("midpoint", args.midpoint), ("final", args.final)):
         eval_kwargs[key] = path
         rows = infer(panel, args.output / "fit" / name, **eval_kwargs)
@@ -374,6 +378,7 @@ if __name__ == "__main__":
             command.add_argument("--role", choices=("reader", "decomposer", "whole"), required=True)
             for option in ("midpoint", "final"):
                 command.add_argument(f"--{option}", type=Path, required=True)
+            command.add_argument("--cot", action="store_true", help="whole role trained reasoning-first")
         else:
             for option in ("e1-translator", "e1-solver", "peer-translator", "peer-solver"):
                 command.add_argument(f"--{option}", type=Path, required=True)

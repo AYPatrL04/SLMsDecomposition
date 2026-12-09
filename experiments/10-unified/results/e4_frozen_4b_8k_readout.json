@@ -1,0 +1,210 @@
+{
+  "by_task": {
+    "quantity": {
+      "n": 960,
+      "accuracy": 0.5489583333333333,
+      "ci95": [
+        0.5114322916666667,
+        0.584375
+      ],
+      "errors": {
+        "generation_cap": 203
+      },
+      "u1_accuracy": 0.5479166666666667,
+      "u1_minus_b2": {
+        "difference": -0.0010416666666666667,
+        "ci95": [
+          -0.03958333333333333,
+          0.03854166666666667
+        ],
+        "only_first_right": 179,
+        "only_second_right": 180
+      },
+      "output_tokens_per_item": 4101.803125
+    },
+    "kinship": {
+      "n": 900,
+      "accuracy": 0.4688888888888889,
+      "ci95": [
+        0.43552777777777774,
+        0.5011111111111111
+      ],
+      "errors": {
+        "malformed_answer": 18,
+        "generation_cap": 95
+      },
+      "u1_accuracy": 0.6733333333333333,
+      "u1_minus_b2": {
+        "difference": 0.20444444444444446,
+        "ci95": [
+          0.16111111111111112,
+          0.2489166666666665
+        ],
+        "only_first_right": 309,
+        "only_second_right": 125
+      },
+      "output_tokens_per_item": 2620.4555555555557
+    },
+    "rules": {
+      "n": 4004,
+      "accuracy": 0.7277722277722277,
+      "ci95": [
+        0.7115181646539276,
+        0.7442458114054649
+      ],
+      "errors": {
+        "generation_cap": 27,
+        "malformed_answer": 1
+      },
+      "u1_accuracy": 0.9657842157842158,
+      "u1_minus_b2": {
+        "difference": 0.238011988011988,
+        "ci95": [
+          0.21849956491498304,
+          0.2575
+        ],
+        "only_first_right": 1000,
+        "only_second_right": 47
+      },
+      "output_tokens_per_item": 782.8294205794206
+    },
+    "calculator": {
+      "n": 548,
+      "accuracy": 0.6186131386861314,
+      "ci95": [
+        0.5766423357664233,
+        0.656934306569343
+      ],
+      "errors": {
+        "generation_cap": 8,
+        "malformed_answer": 1
+      },
+      "u1_accuracy": 0.7135036496350365,
+      "u1_minus_b2": {
+        "difference": 0.0948905109489051,
+        "ci95": [
+          0.043795620437956206,
+          0.1478102189781022
+        ],
+        "only_first_right": 129,
+        "only_second_right": 77
+      },
+      "output_tokens_per_item": 894.2463503649635
+    },
+    "hops": {
+      "n": 500,
+      "accuracy": 0.57,
+      "ci95": [
+        0.526,
+        0.614
+      ],
+      "errors": {
+        "generation_cap": 20,
+        "malformed_answer": 4
+      },
+      "u1_accuracy": 0.346,
+      "u1_minus_b2": {
+        "difference": -0.224,
+        "ci95": [
+          -0.274,
+          -0.176
+        ],
+        "only_first_right": 33,
+        "only_second_right": 145
+      },
+      "output_tokens_per_item": 941.318
+    }
+  },
+  "musique": {
+    "all_500": {
+      "tokens_2048": {
+        "n": 500,
+        "accuracy": 0.57,
+        "ci95": [
+          0.526,
+          0.614
+        ]
+      },
+      "tokens_512": {
+        "n": 500,
+        "accuracy": 0.46,
+        "ci95": [
+          0.414,
+          0.502
+        ]
+      },
+      "2048_minus_512": {
+        "difference": 0.11,
+        "ci95": [
+          0.082,
+          0.138
+        ],
+        "only_first_right": 55,
+        "only_second_right": 0
+      },
+      "u1_selected_pair": 0.346,
+      "cut_off_2048": 20,
+      "cut_off_512": 0
+    },
+    "fit": {
+      "tokens_2048": {
+        "n": 250,
+        "accuracy": 0.544,
+        "ci95": [
+          0.48,
+          0.604
+        ]
+      },
+      "tokens_512": {
+        "n": 250,
+        "accuracy": 0.432,
+        "ci95": [
+          0.368,
+          0.496
+        ]
+      },
+      "2048_minus_512": {
+        "difference": 0.112,
+        "ci95": [
+          0.072,
+          0.156
+        ],
+        "only_first_right": 28,
+        "only_second_right": 0
+      },
+      "u1_selected_pair": 0.3,
+      "cut_off_2048": 8,
+      "cut_off_512": 0
+    },
+    "assessment": {
+      "tokens_2048": {
+        "n": 250,
+        "accuracy": 0.596,
+        "ci95": [
+          0.536,
+          0.656
+        ]
+      },
+      "tokens_512": {
+        "n": 250,
+        "accuracy": 0.488,
+        "ci95": [
+          0.428,
+          0.552
+        ]
+      },
+      "2048_minus_512": {
+        "difference": 0.108,
+        "ci95": [
+          0.072,
+          0.148
+        ],
+        "only_first_right": 27,
+        "only_second_right": 0
+      },
+      "u1_selected_pair": 0.392,
+      "cut_off_2048": 12,
+      "cut_off_512": 0
+    }
+  }
+}

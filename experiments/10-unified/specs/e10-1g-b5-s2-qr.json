@@ -1,0 +1,42 @@
+{
+ "run_id": "e10-1g-b5-s2-qr",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 2.0,
+ "purpose": "E10 held-out inference (docs/E10_PREREGISTRATION.md; freeze receipt experiments/10-unified/e10/freeze.json). archived B5 (formal-only, whole-translation rejection), amendment 2",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/panel/inputs.json.gz",
+  "code/experiments/10-unified/analysis/e3_uncertainty_pilot.py": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/e4_formal.py": "experiments/10-unified/analysis/e4_formal.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py",
+  "out/weights/s2.pt": "runs/a6000/e2-polarity-s2-1/out/selected.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_formal.py",
+   "--task",
+   "quantity",
+   "--panels",
+   "{out}/panels",
+   "--adapter",
+   "{out}/weights/s2.pt",
+   "--output",
+   "{out}/b5-s2/quantity"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_formal.py",
+   "--task",
+   "rules",
+   "--panels",
+   "{out}/panels",
+   "--adapter",
+   "{out}/weights/s2.pt",
+   "--output",
+   "{out}/b5-s2/rules"
+  ]
+ ]
+}

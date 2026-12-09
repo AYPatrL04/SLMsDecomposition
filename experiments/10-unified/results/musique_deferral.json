@@ -1,0 +1,1254 @@
+{
+  "n": {
+    "fit": 250,
+    "assessment": 250
+  },
+  "operating_points": {
+    "4b512 final": {
+      "match 4B": {
+        "tau": 0.7040290656147996,
+        "accuracy": 0.44,
+        "sent_to_4b": 0.048,
+        "seconds_per_question": 1.9322905541849733,
+        "seconds_4b_alone": 6.679688237560007,
+        "minus_4b_alone": -0.048,
+        "ci95": [
+          -0.116,
+          0.02
+        ],
+        "random_routing_same_share": 0.41945599999999994,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.488
+      },
+      "best": {
+        "tau": 0.9994686193517328,
+        "accuracy": 0.536,
+        "sent_to_4b": 0.76,
+        "seconds_per_question": 6.77727078798198,
+        "seconds_4b_alone": 6.679688237560007,
+        "minus_4b_alone": 0.048,
+        "ci95": [
+          0.012,
+          0.084
+        ],
+        "random_routing_same_share": 0.47071999999999997,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.488
+      }
+    },
+    "4b512 cross": {
+      "match 4B": {
+        "tau": 0.8154196415982815,
+        "accuracy": 0.552,
+        "sent_to_4b": 0.652,
+        "seconds_per_question": 6.980087773963956,
+        "seconds_4b_alone": 6.679688237560007,
+        "minus_4b_alone": 0.064,
+        "ci95": [
+          0.024,
+          0.104
+        ],
+        "random_routing_same_share": 0.462944,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.488
+      },
+      "best": {
+        "tau": 0.9337618074696535,
+        "accuracy": 0.528,
+        "sent_to_4b": 0.88,
+        "seconds_per_question": 8.470343941965458,
+        "seconds_4b_alone": 6.679688237560007,
+        "minus_4b_alone": 0.04,
+        "ci95": [
+          0.016,
+          0.068
+        ],
+        "random_routing_same_share": 0.47936,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.488
+      }
+    },
+    "4b2048 final": {
+      "match 4B": {
+        "tau": 0.9797846004140928,
+        "accuracy": 0.54,
+        "sent_to_4b": 0.448,
+        "seconds_per_question": 12.106233365248979,
+        "seconds_4b_alone": 21.722925156458984,
+        "minus_4b_alone": -0.012,
+        "ci95": [
+          -0.068,
+          0.04
+        ],
+        "random_routing_same_share": 0.476928,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.552
+      },
+      "best": {
+        "tau": 0.9997474414354093,
+        "accuracy": 0.592,
+        "sent_to_4b": 0.832,
+        "seconds_per_question": 19.99327107712896,
+        "seconds_4b_alone": 21.722925156458984,
+        "minus_4b_alone": 0.04,
+        "ci95": [
+          0.016,
+          0.068
+        ],
+        "random_routing_same_share": 0.5291520000000001,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.552
+      }
+    },
+    "4b2048 cross": {
+      "match 4B": {
+        "tau": 0.8203199482379577,
+        "accuracy": 0.592,
+        "sent_to_4b": 0.664,
+        "seconds_per_question": 17.73001900309692,
+        "seconds_4b_alone": 21.722925156458984,
+        "minus_4b_alone": 0.04,
+        "ci95": [
+          0.003900000000000034,
+          0.076
+        ],
+        "random_routing_same_share": 0.5063040000000001,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.552
+      },
+      "best": {
+        "tau": 0.9337618074696535,
+        "accuracy": 0.584,
+        "sent_to_4b": 0.88,
+        "seconds_per_question": 21.832081146095923,
+        "seconds_4b_alone": 21.722925156458984,
+        "minus_4b_alone": 0.032,
+        "ci95": [
+          0.008,
+          0.056
+        ],
+        "random_routing_same_share": 0.53568,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.552
+      }
+    },
+    "4b8192 final": {
+      "match 4B": {
+        "tau": 0.992573365448041,
+        "accuracy": 0.596,
+        "sent_to_4b": 0.548,
+        "seconds_per_question": 28.475967615966052,
+        "seconds_4b_alone": 42.64979396978655,
+        "minus_4b_alone": 0.0,
+        "ci95": [
+          -0.048,
+          0.048
+        ],
+        "random_routing_same_share": 0.51464,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.596
+      },
+      "best": {
+        "tau": 0.9997474414354093,
+        "accuracy": 0.632,
+        "sent_to_4b": 0.832,
+        "seconds_per_question": 40.0540283683645,
+        "seconds_4b_alone": 42.64979396978655,
+        "minus_4b_alone": 0.036,
+        "ci95": [
+          0.012,
+          0.064
+        ],
+        "random_routing_same_share": 0.56576,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.596
+      }
+    },
+    "4b8192 cross": {
+      "match 4B": {
+        "tau": 0.8803765074284466,
+        "accuracy": 0.632,
+        "sent_to_4b": 0.752,
+        "seconds_per_question": 36.26101723212312,
+        "seconds_4b_alone": 42.64979396978655,
+        "minus_4b_alone": 0.036,
+        "ci95": [
+          0.004,
+          0.068
+        ],
+        "random_routing_same_share": 0.55136,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.596
+      },
+      "best": {
+        "tau": 0.9337618074696535,
+        "accuracy": 0.624,
+        "sent_to_4b": 0.88,
+        "seconds_per_question": 40.43510553073895,
+        "seconds_4b_alone": 42.64979396978655,
+        "minus_4b_alone": 0.028,
+        "ci95": [
+          0.004,
+          0.052
+        ],
+        "random_routing_same_share": 0.5743999999999999,
+        "pipeline_alone": 0.416,
+        "4b_alone": 0.596
+      }
+    }
+  },
+  "curves": {
+    "4b512 final": [
+      {
+        "share_sent": 0.0,
+        "accuracy": 0.416,
+        "seconds": 1.6279608694759735
+      },
+      {
+        "share_sent": 0.1,
+        "accuracy": 0.452,
+        "seconds": 2.2821775914964744
+      },
+      {
+        "share_sent": 0.2,
+        "accuracy": 0.452,
+        "seconds": 2.9700251119939747
+      },
+      {
+        "share_sent": 0.30000000000000004,
+        "accuracy": 0.464,
+        "seconds": 3.6310611368894747
+      },
+      {
+        "share_sent": 0.4,
+        "accuracy": 0.492,
+        "seconds": 4.342868088595474
+      },
+      {
+        "share_sent": 0.5,
+        "accuracy": 0.528,
+        "seconds": 5.002468617264976
+      },
+      {
+        "share_sent": 0.6000000000000001,
+        "accuracy": 0.54,
+        "seconds": 5.688066067256978
+      },
+      {
+        "share_sent": 0.7000000000000001,
+        "accuracy": 0.536,
+        "seconds": 6.379427535704979
+      },
+      {
+        "share_sent": 0.8,
+        "accuracy": 0.54,
+        "seconds": 7.039245767640979
+      },
+      {
+        "share_sent": 0.9,
+        "accuracy": 0.516,
+        "seconds": 7.67500105907998
+      },
+      {
+        "share_sent": 1.0,
+        "accuracy": 0.488,
+        "seconds": 8.307649107035981
+      }
+    ],
+    "4b512 cross": [
+      {
+        "share_sent": 0.0,
+        "accuracy": 0.416,
+        "seconds": 2.5510266971839517
+      },
+      {
+        "share_sent": 0.1,
+        "accuracy": 0.456,
+        "seconds": 3.1936778258444525
+      },
+      {
+        "share_sent": 0.2,
+        "accuracy": 0.496,
+        "seconds": 3.8505452848414525
+      },
+      {
+        "share_sent": 0.30000000000000004,
+        "accuracy": 0.516,
+        "seconds": 4.553351682951954
+      },
+      {
+        "share_sent": 0.4,
+        "accuracy": 0.54,
+        "seconds": 5.213451214989955
+      },
+      {
+        "share_sent": 0.5,
+        "accuracy": 0.54,
+        "seconds": 5.933757074775954
+      },
+      {
+        "share_sent": 0.6000000000000001,
+        "accuracy": 0.54,
+        "seconds": 6.644308834289957
+      },
+      {
+        "share_sent": 0.7000000000000001,
+        "accuracy": 0.548,
+        "seconds": 7.309927704835457
+      },
+      {
+        "share_sent": 0.8,
+        "accuracy": 0.544,
+        "seconds": 7.970109819027957
+      },
+      {
+        "share_sent": 0.9,
+        "accuracy": 0.52,
+        "seconds": 8.59980480827246
+      },
+      {
+        "share_sent": 1.0,
+        "accuracy": 0.488,
+        "seconds": 9.23071493474396
+      }
+    ],
+    "4b2048 final": [
+      {
+        "share_sent": 0.0,
+        "accuracy": 0.416,
+        "seconds": 1.6279608694759735
+      },
+      {
+        "share_sent": 0.1,
+        "accuracy": 0.452,
+        "seconds": 4.05456710905597
+      },
+      {
+        "share_sent": 0.2,
+        "accuracy": 0.464,
+        "seconds": 6.631141985141976
+      },
+      {
+        "share_sent": 0.30000000000000004,
+        "accuracy": 0.488,
+        "seconds": 8.949253171435979
+      },
+      {
+        "share_sent": 0.4,
+        "accuracy": 0.524,
+        "seconds": 11.087240944175978
+      },
+      {
+        "share_sent": 0.5,
+        "accuracy": 0.56,
+        "seconds": 13.042880002620983
+      },
+      {
+        "share_sent": 0.6000000000000001,
+        "accuracy": 0.576,
+        "seconds": 15.01353238801797
+      },
+      {
+        "share_sent": 0.7000000000000001,
+        "accuracy": 0.58,
+        "seconds": 17.747346450724965
+      },
+      {
+        "share_sent": 0.8,
+        "accuracy": 0.592,
+        "seconds": 19.44672397164595
+      },
+      {
+        "share_sent": 0.9,
+        "accuracy": 0.576,
+        "seconds": 21.41117385611296
+      },
+      {
+        "share_sent": 1.0,
+        "accuracy": 0.552,
+        "seconds": 23.35088602593496
+      }
+    ],
+    "4b2048 cross": [
+      {
+        "share_sent": 0.0,
+        "accuracy": 0.416,
+        "seconds": 2.5510266971839517
+      },
+      {
+        "share_sent": 0.1,
+        "accuracy": 0.468,
+        "seconds": 4.757147772214945
+      },
+      {
+        "share_sent": 0.2,
+        "accuracy": 0.52,
+        "seconds": 7.182808473066952
+      },
+      {
+        "share_sent": 0.30000000000000004,
+        "accuracy": 0.54,
+        "seconds": 9.513960752878946
+      },
+      {
+        "share_sent": 0.4,
+        "accuracy": 0.568,
+        "seconds": 11.85958069853894
+      },
+      {
+        "share_sent": 0.5,
+        "accuracy": 0.576,
+        "seconds": 13.906077491129938
+      },
+      {
+        "share_sent": 0.6000000000000001,
+        "accuracy": 0.584,
+        "seconds": 16.29588868688693
+      },
+      {
+        "share_sent": 0.7000000000000001,
+        "accuracy": 0.596,
+        "seconds": 18.365463447276923
+      },
+      {
+        "share_sent": 0.8,
+        "accuracy": 0.592,
+        "seconds": 20.366886847104922
+      },
+      {
+        "share_sent": 0.9,
+        "accuracy": 0.584,
+        "seconds": 22.08040795428493
+      },
+      {
+        "share_sent": 1.0,
+        "accuracy": 0.552,
+        "seconds": 24.27395185364293
+      }
+    ],
+    "4b8192 final": [
+      {
+        "share_sent": 0.0,
+        "accuracy": 0.416,
+        "seconds": 1.6279608694759735
+      },
+      {
+        "share_sent": 0.1,
+        "accuracy": 0.46,
+        "seconds": 9.639552226619486
+      },
+      {
+        "share_sent": 0.2,
+        "accuracy": 0.48,
+        "seconds": 15.93267903094449
+      },
+      {
+        "share_sent": 0.30000000000000004,
+        "accuracy": 0.504,
+        "seconds": 19.414240753819314
+      },
+      {
+        "share_sent": 0.4,
+        "accuracy": 0.548,
+        "seconds": 23.498842514086213
+      },
+      {
+        "share_sent": 0.5,
+        "accuracy": 0.584,
+        "seconds": 27.664998143161064
+      },
+      {
+        "share_sent": 0.6000000000000001,
+        "accuracy": 0.604,
+        "seconds": 32.65822582407594
+      },
+      {
+        "share_sent": 0.7000000000000001,
+        "accuracy": 0.616,
+        "seconds": 36.657660819127145
+      },
+      {
+        "share_sent": 0.8,
+        "accuracy": 0.632,
+        "seconds": 39.50748126288149
+      },
+      {
+        "share_sent": 0.9,
+        "accuracy": 0.62,
+        "seconds": 41.75375123912953
+      },
+      {
+        "share_sent": 1.0,
+        "accuracy": 0.596,
+        "seconds": 44.277754839262535
+      }
+    ],
+    "4b8192 cross": [
+      {
+        "share_sent": 0.0,
+        "accuracy": 0.416,
+        "seconds": 2.5510266971839517
+      },
+      {
+        "share_sent": 0.1,
+        "accuracy": 0.472,
+        "seconds": 7.761118352046837
+      },
+      {
+        "share_sent": 0.2,
+        "accuracy": 0.528,
+        "seconds": 14.433423983906287
+      },
+      {
+        "share_sent": 0.30000000000000004,
+        "accuracy": 0.56,
+        "seconds": 19.16262079596228
+      },
+      {
+        "share_sent": 0.4,
+        "accuracy": 0.604,
+        "seconds": 25.85542224446629
+      },
+      {
+        "share_sent": 0.5,
+        "accuracy": 0.616,
+        "seconds": 28.039478635387304
+      },
+      {
+        "share_sent": 0.6000000000000001,
+        "accuracy": 0.624,
+        "seconds": 31.396388623789136
+      },
+      {
+        "share_sent": 0.7000000000000001,
+        "accuracy": 0.636,
+        "seconds": 34.43699590874912
+      },
+      {
+        "share_sent": 0.8,
+        "accuracy": 0.632,
+        "seconds": 37.19132797176712
+      },
+      {
+        "share_sent": 0.9,
+        "accuracy": 0.624,
+        "seconds": 40.68343233892796
+      },
+      {
+        "share_sent": 1.0,
+        "accuracy": 0.596,
+        "seconds": 45.20082066697051
+      }
+    ]
+  },
+  "E1-d-CoT": {
+    "operating_points": {
+      "4b512 sequence": {
+        "match 4B": {
+          "tau": -1.0,
+          "accuracy": 0.484,
+          "sent_to_4b": 0.0,
+          "seconds_per_question": 0.6543016992559424,
+          "seconds_4b_alone": 6.679688237560007,
+          "minus_4b_alone": -0.004,
+          "ci95": [
+            -0.072,
+            0.068
+          ],
+          "random_routing_same_share": 0.484,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.488
+        },
+        "best": {
+          "tau": 0.9135121289628183,
+          "accuracy": 0.52,
+          "sent_to_4b": 0.188,
+          "seconds_per_question": 2.0132024281404437,
+          "seconds_4b_alone": 6.679688237560007,
+          "minus_4b_alone": 0.032,
+          "ci95": [
+            -0.028,
+            0.092
+          ],
+          "random_routing_same_share": 0.484752,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.488
+        }
+      },
+      "4b512 final": {
+        "match 4B": {
+          "tau": -1.0,
+          "accuracy": 0.484,
+          "sent_to_4b": 0.0,
+          "seconds_per_question": 0.6543016992559424,
+          "seconds_4b_alone": 6.679688237560007,
+          "minus_4b_alone": -0.004,
+          "ci95": [
+            -0.072,
+            0.068
+          ],
+          "random_routing_same_share": 0.484,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.488
+        },
+        "best": {
+          "tau": 0.9981145076960088,
+          "accuracy": 0.5,
+          "sent_to_4b": 0.06,
+          "seconds_per_question": 1.0568881417989424,
+          "seconds_4b_alone": 6.679688237560007,
+          "minus_4b_alone": 0.012,
+          "ci95": [
+            -0.056,
+            0.08
+          ],
+          "random_routing_same_share": 0.48423999999999995,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.488
+        }
+      },
+      "4b2048 sequence": {
+        "match 4B": {
+          "tau": 0.9336272538475886,
+          "accuracy": 0.544,
+          "sent_to_4b": 0.256,
+          "seconds_per_question": 6.731265475422942,
+          "seconds_4b_alone": 21.722925156458984,
+          "minus_4b_alone": -0.008,
+          "ci95": [
+            -0.068,
+            0.052
+          ],
+          "random_routing_same_share": 0.501408,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.552
+        },
+        "best": {
+          "tau": 0.9954679976679838,
+          "accuracy": 0.568,
+          "sent_to_4b": 0.896,
+          "seconds_per_question": 20.36448401154093,
+          "seconds_4b_alone": 21.722925156458984,
+          "minus_4b_alone": 0.016,
+          "ci95": [
+            -0.004,
+            0.036
+          ],
+          "random_routing_same_share": 0.5449280000000001,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.552
+        }
+      },
+      "4b2048 final": {
+        "match 4B": {
+          "tau": 0.9999776788983216,
+          "accuracy": 0.544,
+          "sent_to_4b": 0.56,
+          "seconds_per_question": 13.247053608262926,
+          "seconds_4b_alone": 21.722925156458984,
+          "minus_4b_alone": -0.008,
+          "ci95": [
+            -0.056,
+            0.04
+          ],
+          "random_routing_same_share": 0.52208,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.552
+        },
+        "best": {
+          "tau": 0.999999301776094,
+          "accuracy": 0.556,
+          "sent_to_4b": 0.88,
+          "seconds_per_question": 19.274534732303923,
+          "seconds_4b_alone": 21.722925156458984,
+          "minus_4b_alone": 0.004,
+          "ci95": [
+            -0.02,
+            0.032
+          ],
+          "random_routing_same_share": 0.54384,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.552
+        }
+      },
+      "4b8192 sequence": {
+        "match 4B": {
+          "tau": 0.9731068198408986,
+          "accuracy": 0.596,
+          "sent_to_4b": 0.648,
+          "seconds_per_question": 31.535462882929167,
+          "seconds_4b_alone": 42.64979396978655,
+          "minus_4b_alone": 0.0,
+          "ci95": [
+            -0.036,
+            0.036
+          ],
+          "random_routing_same_share": 0.556576,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.596
+        },
+        "best": {
+          "tau": 0.9954679976679838,
+          "accuracy": 0.608,
+          "sent_to_4b": 0.896,
+          "seconds_per_question": 38.74694215542839,
+          "seconds_4b_alone": 42.64979396978655,
+          "minus_4b_alone": 0.012,
+          "ci95": [
+            -0.004,
+            0.032
+          ],
+          "random_routing_same_share": 0.584352,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.596
+        }
+      },
+      "4b8192 final": {
+        "match 4B": {
+          "tau": 0.9999934287038078,
+          "accuracy": 0.584,
+          "sent_to_4b": 0.776,
+          "seconds_per_question": 33.191790988137704,
+          "seconds_4b_alone": 42.64979396978655,
+          "minus_4b_alone": -0.012,
+          "ci95": [
+            -0.044,
+            0.02
+          ],
+          "random_routing_same_share": 0.570912,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.596
+        },
+        "best": {
+          "tau": 0.999999301776094,
+          "accuracy": 0.588,
+          "sent_to_4b": 0.88,
+          "seconds_per_question": 35.47343992871468,
+          "seconds_4b_alone": 42.64979396978655,
+          "minus_4b_alone": -0.008,
+          "ci95": [
+            -0.032,
+            0.016
+          ],
+          "random_routing_same_share": 0.58256,
+          "pipeline_alone": 0.484,
+          "4b_alone": 0.596
+        }
+      }
+    },
+    "curves": {
+      "4b512 sequence": [
+        {
+          "share_sent": 0.0,
+          "accuracy": 0.484,
+          "seconds": 0.6543016992559424
+        },
+        {
+          "share_sent": 0.1,
+          "accuracy": 0.496,
+          "seconds": 1.4224004583494432
+        },
+        {
+          "share_sent": 0.2,
+          "accuracy": 0.524,
+          "seconds": 2.101492091470943
+        },
+        {
+          "share_sent": 0.30000000000000004,
+          "accuracy": 0.536,
+          "seconds": 2.804156400103944
+        },
+        {
+          "share_sent": 0.4,
+          "accuracy": 0.528,
+          "seconds": 3.486736914165445
+        },
+        {
+          "share_sent": 0.5,
+          "accuracy": 0.524,
+          "seconds": 4.189577449665945
+        },
+        {
+          "share_sent": 0.6000000000000001,
+          "accuracy": 0.528,
+          "seconds": 4.8133667999699465
+        },
+        {
+          "share_sent": 0.7000000000000001,
+          "accuracy": 0.528,
+          "seconds": 5.460661641651947
+        },
+        {
+          "share_sent": 0.8,
+          "accuracy": 0.54,
+          "seconds": 6.116927912532948
+        },
+        {
+          "share_sent": 0.9,
+          "accuracy": 0.508,
+          "seconds": 6.714727686610949
+        },
+        {
+          "share_sent": 1.0,
+          "accuracy": 0.488,
+          "seconds": 7.333989936815949
+        }
+      ],
+      "4b512 final": [
+        {
+          "share_sent": 0.0,
+          "accuracy": 0.484,
+          "seconds": 0.6543016992559424
+        },
+        {
+          "share_sent": 0.1,
+          "accuracy": 0.508,
+          "seconds": 1.3418912482869425
+        },
+        {
+          "share_sent": 0.2,
+          "accuracy": 0.508,
+          "seconds": 2.011064212444443
+        },
+        {
+          "share_sent": 0.30000000000000004,
+          "accuracy": 0.512,
+          "seconds": 2.688785766055443
+        },
+        {
+          "share_sent": 0.4,
+          "accuracy": 0.52,
+          "seconds": 3.345823276903943
+        },
+        {
+          "share_sent": 0.5,
+          "accuracy": 0.524,
+          "seconds": 3.9982564909869445
+        },
+        {
+          "share_sent": 0.6000000000000001,
+          "accuracy": 0.524,
+          "seconds": 4.624046808567446
+        },
+        {
+          "share_sent": 0.7000000000000001,
+          "accuracy": 0.52,
+          "seconds": 5.3283736335959455
+        },
+        {
+          "share_sent": 0.8,
+          "accuracy": 0.508,
+          "seconds": 5.960295553166945
+        },
+        {
+          "share_sent": 0.9,
+          "accuracy": 0.504,
+          "seconds": 6.630161208284448
+        },
+        {
+          "share_sent": 1.0,
+          "accuracy": 0.488,
+          "seconds": 7.333989936815949
+        }
+      ],
+      "4b2048 sequence": [
+        {
+          "share_sent": 0.0,
+          "accuracy": 0.484,
+          "seconds": 0.6543016992559424
+        },
+        {
+          "share_sent": 0.1,
+          "accuracy": 0.5,
+          "seconds": 2.789749378334944
+        },
+        {
+          "share_sent": 0.2,
+          "accuracy": 0.532,
+          "seconds": 5.322767132236944
+        },
+        {
+          "share_sent": 0.30000000000000004,
+          "accuracy": 0.552,
+          "seconds": 7.737089783666936
+        },
+        {
+          "share_sent": 0.4,
+          "accuracy": 0.556,
+          "seconds": 10.07925029885893
+        },
+        {
+          "share_sent": 0.5,
+          "accuracy": 0.556,
+          "seconds": 11.983884635169929
+        },
+        {
+          "share_sent": 0.6000000000000001,
+          "accuracy": 0.564,
+          "seconds": 14.070262030743914
+        },
+        {
+          "share_sent": 0.7000000000000001,
+          "accuracy": 0.568,
+          "seconds": 16.374709305465917
+        },
+        {
+          "share_sent": 0.8,
+          "accuracy": 0.58,
+          "seconds": 18.64624854647092
+        },
+        {
+          "share_sent": 0.9,
+          "accuracy": 0.568,
+          "seconds": 20.49029236612893
+        },
+        {
+          "share_sent": 1.0,
+          "accuracy": 0.552,
+          "seconds": 22.377226855714927
+        }
+      ],
+      "4b2048 final": [
+        {
+          "share_sent": 0.0,
+          "accuracy": 0.484,
+          "seconds": 0.6543016992559424
+        },
+        {
+          "share_sent": 0.1,
+          "accuracy": 0.516,
+          "seconds": 2.9093325192029313
+        },
+        {
+          "share_sent": 0.2,
+          "accuracy": 0.52,
+          "seconds": 5.222961717770937
+        },
+        {
+          "share_sent": 0.30000000000000004,
+          "accuracy": 0.528,
+          "seconds": 7.448622310896928
+        },
+        {
+          "share_sent": 0.4,
+          "accuracy": 0.54,
+          "seconds": 9.610952598427923
+        },
+        {
+          "share_sent": 0.5,
+          "accuracy": 0.548,
+          "seconds": 11.548687534805921
+        },
+        {
+          "share_sent": 0.6000000000000001,
+          "accuracy": 0.552,
+          "seconds": 14.009192143234928
+        },
+        {
+          "share_sent": 0.7000000000000001,
+          "accuracy": 0.556,
+          "seconds": 15.97056773178593
+        },
+        {
+          "share_sent": 0.8,
+          "accuracy": 0.552,
+          "seconds": 17.92914360952793
+        },
+        {
+          "share_sent": 0.9,
+          "accuracy": 0.556,
+          "seconds": 19.884046788030922
+        },
+        {
+          "share_sent": 1.0,
+          "accuracy": 0.552,
+          "seconds": 22.377226855714927
+        }
+      ],
+      "4b8192 sequence": [
+        {
+          "share_sent": 0.0,
+          "accuracy": 0.484,
+          "seconds": 0.6543016992559424
+        },
+        {
+          "share_sent": 0.1,
+          "accuracy": 0.5,
+          "seconds": 7.4930354858957395
+        },
+        {
+          "share_sent": 0.2,
+          "accuracy": 0.54,
+          "seconds": 14.23529937281746
+        },
+        {
+          "share_sent": 0.30000000000000004,
+          "accuracy": 0.576,
+          "seconds": 19.811341087668175
+        },
+        {
+          "share_sent": 0.4,
+          "accuracy": 0.588,
+          "seconds": 23.417227435244186
+        },
+        {
+          "share_sent": 0.5,
+          "accuracy": 0.588,
+          "seconds": 26.59603917923818
+        },
+        {
+          "share_sent": 0.6000000000000001,
+          "accuracy": 0.596,
+          "seconds": 29.96166453093717
+        },
+        {
+          "share_sent": 0.7000000000000001,
+          "accuracy": 0.604,
+          "seconds": 33.435850501196526
+        },
+        {
+          "share_sent": 0.8,
+          "accuracy": 0.62,
+          "seconds": 35.824281424404546
+        },
+        {
+          "share_sent": 0.9,
+          "accuracy": 0.608,
+          "seconds": 38.87275051001638
+        },
+        {
+          "share_sent": 1.0,
+          "accuracy": 0.596,
+          "seconds": 43.304095669042496
+        }
+      ],
+      "4b8192 final": [
+        {
+          "share_sent": 0.0,
+          "accuracy": 0.484,
+          "seconds": 0.6543016992559424
+        },
+        {
+          "share_sent": 0.1,
+          "accuracy": 0.516,
+          "seconds": 5.871554126738687
+        },
+        {
+          "share_sent": 0.2,
+          "accuracy": 0.528,
+          "seconds": 11.782786413493726
+        },
+        {
+          "share_sent": 0.30000000000000004,
+          "accuracy": 0.548,
+          "seconds": 14.988937339525727
+        },
+        {
+          "share_sent": 0.4,
+          "accuracy": 0.564,
+          "seconds": 17.723260826214712
+        },
+        {
+          "share_sent": 0.5,
+          "accuracy": 0.576,
+          "seconds": 21.359849923629678
+        },
+        {
+          "share_sent": 0.6000000000000001,
+          "accuracy": 0.58,
+          "seconds": 25.60323427416369
+        },
+        {
+          "share_sent": 0.7000000000000001,
+          "accuracy": 0.584,
+          "seconds": 28.619973877322604
+        },
+        {
+          "share_sent": 0.8,
+          "accuracy": 0.584,
+          "seconds": 33.5492645905237
+        },
+        {
+          "share_sent": 0.9,
+          "accuracy": 0.592,
+          "seconds": 36.32776450703369
+        },
+        {
+          "share_sent": 1.0,
+          "accuracy": 0.596,
+          "seconds": 43.304095669042496
+        }
+      ]
+    },
+    "minus pipeline (final)": {
+      "4b512 sequence": {
+        "match 4B": {
+          "difference": 0.044,
+          "ci95": [
+            -0.02,
+            0.108
+          ],
+          "only_first": 38,
+          "only_second": 27,
+          "seconds": [
+            0.6543016992559424,
+            1.9322905541849733
+          ]
+        },
+        "best": {
+          "difference": -0.016,
+          "ci95": [
+            -0.076,
+            0.04
+          ],
+          "only_first": 26,
+          "only_second": 30,
+          "seconds": [
+            2.0132024281404437,
+            6.77727078798198
+          ]
+        }
+      },
+      "4b512 final": {
+        "match 4B": {
+          "difference": 0.044,
+          "ci95": [
+            -0.02,
+            0.108
+          ],
+          "only_first": 38,
+          "only_second": 27,
+          "seconds": [
+            0.6543016992559424,
+            1.9322905541849733
+          ]
+        },
+        "best": {
+          "difference": -0.036,
+          "ci95": [
+            -0.1,
+            0.028
+          ],
+          "only_first": 28,
+          "only_second": 37,
+          "seconds": [
+            1.0568881417989424,
+            6.77727078798198
+          ]
+        }
+      },
+      "4b2048 sequence": {
+        "match 4B": {
+          "difference": 0.004,
+          "ci95": [
+            -0.06,
+            0.068
+          ],
+          "only_first": 33,
+          "only_second": 32,
+          "seconds": [
+            6.731265475422942,
+            12.106233365248979
+          ]
+        },
+        "best": {
+          "difference": -0.024,
+          "ci95": [
+            -0.052,
+            0.004
+          ],
+          "only_first": 3,
+          "only_second": 9,
+          "seconds": [
+            20.36448401154093,
+            19.99327107712896
+          ]
+        }
+      },
+      "4b2048 final": {
+        "match 4B": {
+          "difference": 0.004,
+          "ci95": [
+            -0.064,
+            0.068
+          ],
+          "only_first": 34,
+          "only_second": 33,
+          "seconds": [
+            13.247053608262926,
+            12.106233365248979
+          ]
+        },
+        "best": {
+          "difference": -0.036,
+          "ci95": [
+            -0.072,
+            0.0
+          ],
+          "only_first": 6,
+          "only_second": 15,
+          "seconds": [
+            19.274534732303923,
+            19.99327107712896
+          ]
+        }
+      },
+      "4b8192 sequence": {
+        "match 4B": {
+          "difference": 0.0,
+          "ci95": [
+            -0.044,
+            0.048
+          ],
+          "only_first": 18,
+          "only_second": 18,
+          "seconds": [
+            31.535462882929167,
+            28.475967615966052
+          ]
+        },
+        "best": {
+          "difference": -0.024,
+          "ci95": [
+            -0.052,
+            0.004
+          ],
+          "only_first": 3,
+          "only_second": 9,
+          "seconds": [
+            38.74694215542839,
+            40.0540283683645
+          ]
+        }
+      },
+      "4b8192 final": {
+        "match 4B": {
+          "difference": -0.012,
+          "ci95": [
+            -0.064,
+            0.044
+          ],
+          "only_first": 22,
+          "only_second": 25,
+          "seconds": [
+            33.191790988137704,
+            28.475967615966052
+          ]
+        },
+        "best": {
+          "difference": -0.044,
+          "ci95": [
+            -0.08,
+            -0.008
+          ],
+          "only_first": 5,
+          "only_second": 16,
+          "seconds": [
+            35.47343992871468,
+            40.0540283683645
+          ]
+        }
+      }
+    }
+  }
+}

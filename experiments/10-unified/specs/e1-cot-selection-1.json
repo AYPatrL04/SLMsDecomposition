@@ -1,0 +1,21 @@
+{
+ "run_id": "e1-cot-selection-1",
+ "stage": "E1",
+ "image": "kernels",
+ "expected_output_gb": 0.2,
+ "purpose": "E1-d-CoT evaluation (FUTURE_EXPERIMENTS E1): the 0.8B whole-question model trained on gold hop traces before the answer. As for E1-d: midpoint (8,320 updates) or final (16,640) chosen on the 250 fit questions, then one readout on the 250 assessment questions, on the same V100 panels as E1's pipeline, E1-d and the frozen 4B. Reasoning-first prompt (the trained one), cap 512, reject caps; each output line's mean log-probability is kept for hop-line pointing.",
+ "inputs": {
+  "code/experiments/10-unified/analysis/evaluate_e1.py": "experiments/10-unified/analysis/evaluate_e1.py",
+  "out/weights/checkpoint-8320.pt": "runs/a6000/e1-cot-train-a6000-1/out/seg-09/checkpoint-8320.pt",
+  "out/weights/adapter.pt": "runs/a6000/e1-cot-train-a6000-1/out/seg-17/adapter.pt"
+ },
+ "steps": [
+  ["python", "experiments/10-unified/analysis/evaluate_e1.py", "split", "--source",
+   "{runs}/future-e1-inputs-20261202", "--output", "{out}/panels"],
+  ["python", "experiments/10-unified/analysis/evaluate_e1.py", "select", "--panels", "{out}/panels",
+   "--output", "{out}/evaluation", "--role", "whole", "--cot",
+   "--midpoint", "{out}/weights/checkpoint-8320.pt", "--final", "{out}/weights/adapter.pt",
+   "--u1-translator", "{runs}/u1-sweep-tr-b-1/out/weights/translator/adapter.pt",
+   "--u1-solver", "{runs}/u1-sweep-tr-b-1/out/weights/solver/adapter.pt"]
+ ]
+}

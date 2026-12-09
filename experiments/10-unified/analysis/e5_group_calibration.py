@@ -155,17 +155,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True, help="The U2 out directory with panels/ and full/")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--run", default="full", help="the evaluation folder under --source (default full)")
+    parser.add_argument("--all-theory", action="store_true",
+                        help="score ProofWriter's code-produced Unknown answers by the all-theory rule (E10 protocol)")
+    parser.add_argument("--signal", default="combined", choices=("combined", "cross", "own", "final"),
+                        help="the score whose threshold is certified (default combined; added December 7)")
     args = parser.parse_args()
+    global METHOD
+    METHOD = args.signal
     inputs, references, outputs = (args.source / p for p in ("panels/inputs.json.gz", "panels/references.json.gz",
-                                                               "full/outputs.json"))
-    _, rows = metrics.load_run(args.source / "full", inputs, references)
+                                                               f"{args.run}/outputs.json"))
+    _, rows = metrics.load_run(args.source / args.run, inputs, references, all_theory=args.all_theory)
     groups = independent_groups(rows, {r["id"]: r for r in read_json(inputs)}, read_json(references))
     tasks, n_tests = study(groups)
     report = {"scope": "U2 development, exploratory", "alpha_family": ALPHA, "tests_in_family": n_tests,
               "signal": METHOD, "multiplicity": "Holm across all task, threshold and target tests",
               "risk_target": "uniform group, uniform question in group, conditional on acceptance",
               "source_sha256": {p.name: sha256(p) for p in (inputs, references, outputs)},
-              "code_sha256": sha256(Path(__file__)), "tasks": tasks}
+              "code_sha256": sha256(Path(__file__)), "run": args.run, "all_theory": args.all_theory, "tasks": tasks}
     write_json(args.output, report)
     for task, result in tasks.items():
         points = result["operating_points"]["0.2"]

@@ -1,0 +1,186 @@
+{
+  "check": {
+    "mean_logprob_abs_gap_max": 0.006587444901070431,
+    "mean_logprob_abs_gap_mean": 0.0003733696487869703,
+    "last_line_abs_gap_max": 0.0076176950462789605,
+    "last_line_abs_gap_mean": 7.195089632891213e-05
+  },
+  "labelled": {
+    "assessment": {
+      "items": 202,
+      "with_labelled_line": 193,
+      "wrong": 47,
+      "wrong_with_labelled_wrong_line": 35
+    },
+    "all_500": {
+      "items": 500,
+      "with_labelled_line": 460,
+      "wrong": 104,
+      "wrong_with_labelled_wrong_line": 75
+    }
+  },
+  "pointing": {
+    "assessment": {
+      "weakest reading line": {
+        "wrong_with_labelled_error": 35,
+        "eligible": 33,
+        "hit": 0.8484848484848485,
+        "chance": 0.5757575757575758,
+        "difference": 0.2727272727272727,
+        "ci95": [
+          0.14393939393939395,
+          0.38636363636363635
+        ]
+      },
+      "weakest reasoning line": {
+        "wrong_with_labelled_error": 35,
+        "eligible": 33,
+        "hit": 0.8484848484848485,
+        "chance": 0.5757575757575758,
+        "difference": 0.2727272727272727,
+        "ci95": [
+          0.14393939393939395,
+          0.38636363636363635
+        ]
+      }
+    },
+    "all_500": {
+      "weakest reading line": {
+        "wrong_with_labelled_error": 75,
+        "eligible": 64,
+        "hit": 0.765625,
+        "chance": 0.55078125,
+        "difference": 0.21484375,
+        "ci95": [
+          0.109375,
+          0.3125
+        ]
+      },
+      "weakest reasoning line": {
+        "wrong_with_labelled_error": 75,
+        "eligible": 64,
+        "hit": 0.765625,
+        "chance": 0.55078125,
+        "difference": 0.21484375,
+        "ci95": [
+          0.109375,
+          0.3125
+        ]
+      }
+    }
+  },
+  "pipeline_hops_only": {
+    "pipeline": {
+      "assessment": {
+        "own_step": {
+          "wrong_with_labelled_error": 33,
+          "eligible": 30,
+          "hit": 0.8333333333333334,
+          "chance": 0.6083333333333333,
+          "difference": 0.225,
+          "ci95": [
+            0.08333333333333333,
+            0.35833333333333334
+          ]
+        },
+        "cross_step": {
+          "wrong_with_labelled_error": 33,
+          "eligible": 30,
+          "hit": 0.9,
+          "chance": 0.6083333333333333,
+          "difference": 0.2916666666666667,
+          "ci95": [
+            0.16666666666666666,
+            0.4083333333333333
+          ]
+        }
+      },
+      "all_500": {
+        "own_step": {
+          "wrong_with_labelled_error": 76,
+          "eligible": 68,
+          "hit": 0.8529411764705882,
+          "chance": 0.6066176470588235,
+          "difference": 0.24632352941176472,
+          "ci95": [
+            0.15441176470588236,
+            0.33088235294117646
+          ]
+        },
+        "cross_step": {
+          "wrong_with_labelled_error": 76,
+          "eligible": 67,
+          "hit": 0.8805970149253731,
+          "chance": 0.6007462686567164,
+          "difference": 0.2798507462686567,
+          "ci95": [
+            0.19029850746268656,
+            0.3619402985074627
+          ]
+        }
+      }
+    },
+    "pipeline seed 2": {
+      "assessment": {
+        "own_step": {
+          "wrong_with_labelled_error": 37,
+          "eligible": 33,
+          "hit": 0.9696969696969697,
+          "chance": 0.6439393939393939,
+          "difference": 0.32575757575757575,
+          "ci95": [
+            0.22727272727272727,
+            0.4166666666666667
+          ]
+        },
+        "cross_step": {
+          "wrong_with_labelled_error": 37,
+          "eligible": 32,
+          "hit": 0.90625,
+          "chance": 0.6328125,
+          "difference": 0.2734375,
+          "ci95": [
+            0.1484375,
+            0.3828125
+          ]
+        }
+      },
+      "all_500": {
+        "own_step": {
+          "wrong_with_labelled_error": 76,
+          "eligible": 68,
+          "hit": 0.8970588235294118,
+          "chance": 0.6213235294117647,
+          "difference": 0.2757352941176471,
+          "ci95": [
+            0.19117647058823528,
+            0.35294117647058826
+          ]
+        },
+        "cross_step": {
+          "wrong_with_labelled_error": 76,
+          "eligible": 67,
+          "hit": 0.8656716417910447,
+          "chance": 0.6156716417910447,
+          "difference": 0.25,
+          "ci95": [
+            0.16417910447761194,
+            0.332089552238806
+          ]
+        }
+      }
+    }
+  },
+  "ranking": {
+    "assessment": {
+      "weakest line": {
+        "aurc": 0.10881678539519235,
+        "auroc": 0.7696636925188745
+      },
+      "whole output": {
+        "aurc": 0.07404675868959809,
+        "auroc": 0.8385724090597118
+      }
+    }
+  }
+}

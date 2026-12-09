@@ -1,0 +1,40 @@
+{
+ "run_id": "e10-1g-4b-musique-0",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 2.0,
+ "purpose": "E10 held-out inference (docs/E10_PREREGISTRATION.md; freeze receipt experiments/10-unified/e10/freeze.json). MuSiQue: the frozen 4B reasoning first, 8,192 output tokens (endpoint 1), amendment 2",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/panel/inputs.json.gz",
+  "code/experiments/10-unified/analysis/e3_uncertainty_pilot.py": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/e4_formal.py": "experiments/10-unified/analysis/e4_formal.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_frozen_dev.py",
+   "run",
+   "--panels",
+   "{out}/panels",
+   "--model",
+   "4b",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "8192",
+   "--tasks",
+   "hops",
+   "--output",
+   "{out}/cot-4b/part-0",
+   "--shard",
+   "0",
+   "--shards",
+   "3",
+   "--chunk",
+   "8"
+  ]
+ ]
+}

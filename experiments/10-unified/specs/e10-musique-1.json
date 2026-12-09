@@ -1,0 +1,65 @@
+{
+ "run_id": "e10-musique-1",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 2.0,
+ "purpose": "E10 held-out inference (docs/E10_PREREGISTRATION.md; freeze receipt experiments/10-unified/e10/freeze.json). MuSiQue: E1's chosen pipeline (greedy; peers as in e1-cross-dev-2) and E1-d-CoT (its selected checkpoint)",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/panel/inputs.json.gz",
+  "code/experiments/10-unified/analysis/e3_uncertainty_pilot.py": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/e4_formal.py": "experiments/10-unified/analysis/e4_formal.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py",
+  "out/weights/e1-decomposer.pt": "runs/v100/u1-sweep-tr-b-1/out/weights/translator/adapter.pt",
+  "out/weights/e1-reader.pt": "runs/v100/e1-reader-s17-selection/out/evaluation/selected.pt",
+  "out/weights/e1-peer-decomposer.pt": "runs/v100/e1-decomposer-s2-selection/out/evaluation/selected.pt",
+  "out/weights/e1-peer-reader.pt": "runs/v100/e1-reader-s2-selection/out/evaluation/selected.pt",
+  "out/weights/e1d-cot.pt": "runs/v100/e1-cot-selection-1/out/evaluation/selected.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.unified_eval",
+   "--reject-caps",
+   "--mixed-adapter-layouts",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--arm",
+   "hybrid",
+   "--tasks",
+   "hops",
+   "--output",
+   "{out}/e1-pipeline",
+   "--translator",
+   "{out}/weights/e1-decomposer.pt",
+   "--solver",
+   "{out}/weights/e1-reader.pt",
+   "--peer-translator",
+   "{out}/weights/e1-peer-decomposer.pt",
+   "--peer-solver",
+   "{out}/weights/e1-peer-reader.pt"
+  ],
+  [
+   "python",
+   "-m",
+   "slm_decomposition.unified_eval",
+   "--reject-caps",
+   "--mixed-adapter-layouts",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--arm",
+   "cot",
+   "--tasks",
+   "hops",
+   "--whole-adapter",
+   "{out}/weights/e1d-cot.pt",
+   "--output",
+   "{out}/e1d-cot"
+  ]
+ ],
+ "after": {
+  "2": []
+ }
+}

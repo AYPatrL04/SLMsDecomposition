@@ -257,10 +257,24 @@ def save_baseline(args, cases, receipt, factory, program, methods, score=True):
     write_json(args.output / "outputs.json", rows)
     write_json(args.output / "runtime.json", {"wall_seconds_this_invocation": time.perf_counter() - start,
                                              "cuda_peak_bytes": torch.cuda.max_memory_allocated()})
-    if not score:  # a shard: scored after `merge`
+    if not score or not (args.panels / "references.json.gz").exists():  # a shard, or a blind (held-out) panel
         return
     _, items = metrics.load_run(args.output, args.panels / "inputs.json.gz", args.panels / "references.json.gz")
     write_json(args.output / "summary.json", metrics.study(items, methods, calibrate=True))
+
+
+# MedCalc notes for whole-question prompts: development rows, and the official test rows for E10 (December 7).
+MEDCALC_SOURCES = ("data/medcalc/dev.inputs.json.gz", "data/medcalc/test.inputs.json.gz")
+
+
+def medcalc_sha256():
+    return {path: sha256(ROOT / path) for path in MEDCALC_SOURCES}
+
+
+def references_sha256(panels):
+    """None for a blind panel: E10's held-out references stay off the GPU servers (E10 freeze receipt)."""
+    path = panels / "references.json.gz"
+    return sha256(path) if path.exists() else None
 
 
 def read_cases(args):
@@ -269,14 +283,14 @@ def read_cases(args):
         cases = cases[:args.limit]
     if not cases:
         raise ValueError("No matching cases")
-    medcalc = {r["id"]: r for r in read_json(ROOT / "data/medcalc/dev.inputs.json.gz")} if args.task == "calculator" else {}
+    medcalc = {r["id"]: r for path in MEDCALC_SOURCES for r in read_json(ROOT / path)} if args.task == "calculator" else {}
     return cases, medcalc
 
 
 def protocol(args, cases, cfg, config, arm, options):
     return {"arm": arm, "model": args.model, "task": args.task, "ids": [c["id"] for c in cases],
-            "inputs": sha256(args.panels / "inputs.json.gz"), "references": sha256(args.panels / "references.json.gz"),
-            "medcalc_source": sha256(ROOT / "data/medcalc/dev.inputs.json.gz") if args.task == "calculator" else None,
+            "inputs": sha256(args.panels / "inputs.json.gz"), "references": references_sha256(args.panels),
+            "medcalc_source": medcalc_sha256() if args.task == "calculator" else None,
             "config": sha256(cfg), "model_revision": config["model"]["revision"], "options": options,
             "batch_size": 4, "accelerator": torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu",
             "code": {**infer.code_hashes(), "e4_frozen": sha256(Path(frozen.__file__)), "e4_sft": sha256(Path(__file__))}}
@@ -314,6 +328,8 @@ def merge(args):
     write_json(args.output / "manifest.json", {**same(parts[0][0]), "ids": order,
                "parts": [{"shard": m["shard"], "outputs": sha256(p / "outputs.json")} for (m, _), p in zip(parts, args.parts)]})
     write_json(args.output / "outputs.json", [rows[i] for i in order])
+    if not (args.panels / "references.json.gz").exists():  # blind (held-out) panel: scored on the Mac
+        return
     _, items = metrics.load_run(args.output, args.panels / "inputs.json.gz", args.panels / "references.json.gz")
     write_json(args.output / "summary.json", metrics.study(items, ("final",), calibrate=True))
 

@@ -1,0 +1,212 @@
+{
+  "quantity": {
+    "source": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s2/quantity",
+    "n": 960,
+    "groups": 320,
+    "b5_accuracy": 0.8895833333333333,
+    "b5_ci95": [
+      0.871875,
+      0.9072916666666667
+    ],
+    "u1_accuracy": 0.8875,
+    "b5_minus_u1": 0.0020833333333333333,
+    "b5_minus_u1_ci95": [
+      0.0,
+      0.005208333333333333
+    ],
+    "only_b5_right": 2,
+    "only_u1_right": 0,
+    "b5_unanswered": 8,
+    "b5_errors": {
+      "no_chain": 8
+    },
+    "only_u1_right_by_b5_error": {},
+    "only_u1_right_by_u1_route": {},
+    "retry": {
+      "items_retried": 0,
+      "repaired": 0,
+      "damaged": 0,
+      "accuracy_without_retry": 0.8895833333333333
+    },
+    "cost_per_item": {
+      "generation_calls": {
+        "b5": 36.04479166666667,
+        "u1": 36.04479166666667
+      },
+      "input_tokens": {
+        "b5": 5867.094791666666,
+        "u1": 5867.094791666666
+      },
+      "output_tokens": {
+        "b5": 418.60520833333334,
+        "u1": 418.60625
+      },
+      "batch_seconds_share": {
+        "b5": 4.3459194194671,
+        "u1": 2.561709431725952
+      }
+    }
+  },
+  "kinship": {
+    "source": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s2/kinship",
+    "n": 900,
+    "groups": 900,
+    "b5_accuracy": 0.8455555555555555,
+    "b5_ci95": [
+      0.8211111111111111,
+      0.8688888888888889
+    ],
+    "u1_accuracy": 0.86,
+    "b5_minus_u1": -0.014444444444444444,
+    "b5_minus_u1_ci95": [
+      -0.025555555555555557,
+      -0.004416666666666819
+    ],
+    "only_b5_right": 6,
+    "only_u1_right": 19,
+    "b5_unanswered": 105,
+    "b5_errors": {
+      "unsolved": 99,
+      "syntax_failure": 6
+    },
+    "only_u1_right_by_b5_error": {
+      "unsolved": 11,
+      "syntax_failure": 4,
+      "answered wrong": 4
+    },
+    "only_u1_right_by_u1_route": {
+      "U1's answer path all code": 16,
+      "learned step on U1's answer path": 3
+    },
+    "retry": {
+      "items_retried": 8,
+      "repaired": 2,
+      "damaged": 0,
+      "accuracy_without_retry": 0.8433333333333334
+    },
+    "cost_per_item": {
+      "generation_calls": {
+        "b5": 8.524444444444445,
+        "u1": 8.515555555555556
+      },
+      "input_tokens": {
+        "b5": 1726.4944444444445,
+        "u1": 1724.5744444444445
+      },
+      "output_tokens": {
+        "b5": 154.12555555555556,
+        "u1": 154.00333333333333
+      },
+      "batch_seconds_share": {
+        "b5": 1.887741393757363,
+        "u1": 1.0917768962526073
+      }
+    }
+  },
+  "rules": {
+    "source": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s2/rules",
+    "n": 4004,
+    "groups": 240,
+    "b5_accuracy": 0.9792707292707292,
+    "b5_ci95": [
+      0.960433170728052,
+      0.99275
+    ],
+    "u1_accuracy": 0.9902597402597403,
+    "b5_minus_u1": -0.01098901098901099,
+    "b5_minus_u1_ci95": [
+      -0.027027704056762174,
+      0.0
+    ],
+    "only_b5_right": 0,
+    "only_u1_right": 44,
+    "b5_unanswered": 40,
+    "b5_errors": {
+      "syntax_failure": 40
+    },
+    "only_u1_right_by_b5_error": {
+      "syntax_failure": 40,
+      "answered wrong": 4
+    },
+    "only_u1_right_by_u1_route": {
+      "U1's answer path all code": 44
+    },
+    "retry": {
+      "items_retried": 88,
+      "repaired": 42,
+      "damaged": 0,
+      "accuracy_without_retry": 0.9687812187812188
+    },
+    "cost_per_item": {
+      "generation_calls": {
+        "b5": 9.846153846153847,
+        "u1": 9.824175824175825
+      },
+      "input_tokens": {
+        "b5": 1402.052947052947,
+        "u1": 1397.963036963037
+      },
+      "output_tokens": {
+        "b5": 135.48951048951048,
+        "u1": 135.13686313686313
+      },
+      "batch_seconds_share": {
+        "b5": 1.6888506118725468,
+        "u1": 0.9611814698740769
+      }
+    }
+  },
+  "calculator": {
+    "source": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s2/calculator",
+    "n": 548,
+    "groups": 548,
+    "b5_accuracy": 0.7773722627737226,
+    "b5_ci95": [
+      0.7426551094890511,
+      0.8120437956204379
+    ],
+    "u1_accuracy": 0.7864963503649635,
+    "b5_minus_u1": -0.009124087591240875,
+    "b5_minus_u1_ci95": [
+      -0.01824817518248175,
+      -0.0018248175182481751
+    ],
+    "only_b5_right": 0,
+    "only_u1_right": 5,
+    "b5_unanswered": 16,
+    "b5_errors": {
+      "syntax_failure": 10,
+      "calculator_error": 6
+    },
+    "only_u1_right_by_b5_error": {
+      "syntax_failure": 5
+    },
+    "only_u1_right_by_u1_route": {
+      "learned step on U1's answer path": 5
+    },
+    "retry": {
+      "items_retried": 10,
+      "repaired": 0,
+      "damaged": 0,
+      "accuracy_without_retry": 0.7773722627737226
+    },
+    "cost_per_item": {
+      "generation_calls": {
+        "b5": 6.094890510948905,
+        "u1": 6.076642335766423
+      },
+      "input_tokens": {
+        "b5": 6559.859489051095,
+        "u1": 6546.655109489051
+      },
+      "output_tokens": {
+        "b5": 82.06569343065694,
+        "u1": 81.95620437956204
+      },
+      "batch_seconds_share": {
+        "b5": 1.1410436036173988,
+        "u1": 0.7744854631983288
+      }
+    }
+  }
+}

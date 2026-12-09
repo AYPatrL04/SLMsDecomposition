@@ -54,26 +54,43 @@ def matching(task, predicted, fixed):
 def run(args):
     root = args.u2 / "panels"
     inputs, refs = root / "inputs.json.gz", root / "references.json.gz"
-    manifest, fixed = metrics.load_run(args.u2 / "full", inputs, refs)
+    blind = not refs.exists()  # E10 held-out panel: references stay on the Mac; write samples only (December 7)
+    if blind:
+        manifest = read_json(args.u2 / args.run / "manifest.json")
+        if manifest["inputs"] != sha256(inputs):
+            raise ValueError("inputs do not match the inference receipt")
+        fixed = [{"id": r["id"], "task": r["task"], "scores": {}, "cost": r["cost"]}
+                 for r in read_json(args.u2 / args.run / "outputs.json")]
+    else:
+        manifest, fixed = metrics.load_run(args.u2 / args.run, inputs, refs, all_theory=args.all_theory)
     weights = {"translator": args.translator, "solver": args.solver}
     if {key: sha256(path) for key, path in weights.items()} != {
         role: manifest["adapters"][role] for role in weights
     }:
         raise ValueError("E3 sampling weights differ from the U2 prediction generator")
     fixed = {row["id"]: row for row in fixed if row["task"] == args.task}
-    cases = [row for row in read_json(inputs) if row["task"] == args.task]
-    answers = {row["id"]: row["answer"] for row in read_json(args.u2 / "full/outputs.json") if row["task"] == args.task}
+    answered_ids = {row["id"] for row in read_json(args.u2 / args.run / "outputs.json")}
+    cases = [row for row in read_json(inputs) if row["task"] == args.task and row["id"] in answered_ids]
+    cases = cases[args.shard::args.shards]
+    if args.shards > 1:  # a shard (E10, December 7): blind panels only; samples are joined on the Mac
+        if not blind:
+            raise ValueError("--shards needs a blind panel")
+        keep = {case["id"] for case in cases}
+        fixed = {id_: row for id_, row in fixed.items() if id_ in keep}
+    answers = {row["id"]: row["answer"] for row in read_json(args.u2 / args.run / "outputs.json") if row["task"] == args.task}
     config = Path("configs/unified-translator.yaml")
     model = select_model(load_config(config), "0.8b")
     args.output.mkdir(parents=True, exist_ok=True)
     receipt = args.output / "protocol.json"
-    protocol = {"inputs": sha256(inputs), "references": sha256(refs), "u2": sha256(args.u2 / "full/manifest.json"),
-                "task": args.task, "k": K, "config": sha256(config),
+    protocol = {"inputs": sha256(inputs), "references": None if blind else sha256(refs),
+                "u2": sha256(args.u2 / args.run / "manifest.json"),
+                "all_theory": args.all_theory,
+                "task": args.task, "k": K, "config": sha256(config), "shard": [args.shard, args.shards],
                 "code": {**inference.code_hashes(), "pilot": sha256(Path(__file__))}}
     if receipt.exists() and read_json(receipt) != protocol:
         raise ValueError("E3 pilot protocol changed")
     write_json(receipt, protocol)
-    runner = inference.AdapterRunner(model, weights, 8)
+    runner = (inference.MixedAdapterRunner if args.mixed_adapter_layouts else inference.AdapterRunner)(model, weights, 8)
     ledger = Ledger(args.output / "generations.jsonl")
     start = time.perf_counter()
     reviews = stepsolve.drive({case["id"]: p_true(case, answers[case["id"]]) for case in cases}, runner, ledger)
@@ -90,10 +107,16 @@ def run(args):
         review_cost.update(reviews[id_]["cost"])
         raw.append({"id": id_, "fixed_answer": answers[id_], "sample_answers": [x["answer"] for x in sampling],
                     "agreement": agreement, "p_true": reviews[id_]["score"]})
+    write_json(args.output / "samples.json", raw)
+    incremental = {method: {key: value / len(cases) for key, value in costs.items()}
+                   for method, costs in (("self_consistency", sample_cost), ("p_true", review_cost))}
+    if blind:
+        write_json(args.output / "costs.json", {"incremental_cost_per_item": incremental,
+                                                "evaluation_seconds": time.perf_counter() - start})
+        return
     methods = ("final", "own", "cross", "combined", "self_consistency", "p_true")
     rows = list(fixed.values())
     _, assessment = metrics.dev_split(rows)
-    write_json(args.output / "samples.json", raw)
     write_json(args.output / "comparison.json", {
         "scores": metrics.study(rows, methods, calibrate=True),
         "answer_auroc": {method: metrics.auroc([
@@ -116,4 +139,11 @@ if __name__ == "__main__":
     for option in ("u2", "translator", "solver", "output"):
         parser.add_argument(f"--{option}", type=Path, required=True)
     parser.add_argument("--task", choices=sorted(inference.u.TASKS), required=True)
+    parser.add_argument("--run", default="full", help="the evaluation folder under --u2 that made the fixed answers")
+    parser.add_argument("--mixed-adapter-layouts", action="store_true",
+                        help="translator and solver have different LoRA layouts (E2-d's rank-32 translator)")
+    parser.add_argument("--all-theory", action="store_true",
+                        help="score ProofWriter's code-produced Unknown answers by the all-theory rule (E10 protocol)")
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--shards", type=int, default=1)
     run(parser.parse_args())

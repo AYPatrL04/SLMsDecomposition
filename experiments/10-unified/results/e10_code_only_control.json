@@ -1,0 +1,466 @@
+{
+  "runs/a6000/e2-polarity-s17-1/out/final": {
+    "quantity": {
+      "n": 960,
+      "hybrid_accuracy": 0.9458333333333333,
+      "code_only_accuracy": 0.9458333333333333,
+      "code_only_refused": 31,
+      "hybrid_right_on_refused": 0,
+      "hybrid_unanswered": 31,
+      "structural_refusal_alone": {
+        "coverage": 0.9677083333333333,
+        "risk": 0.022604951560818085
+      },
+      "assessment_half": {
+        "n": 384,
+        "own": {
+          "hybrid_aurc": 0.004082044314114043,
+          "code_only_aurc": 0.004082044314114043,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "kinship": {
+      "n": 900,
+      "hybrid_accuracy": 0.8455555555555555,
+      "code_only_accuracy": 0.8366666666666667,
+      "code_only_refused": 130,
+      "hybrid_right_on_refused": 8,
+      "hybrid_unanswered": 120,
+      "structural_refusal_alone": {
+        "coverage": 0.8555555555555555,
+        "risk": 0.02207792207792208
+      },
+      "assessment_half": {
+        "n": 360,
+        "own": {
+          "hybrid_aurc": 0.027750461577258308,
+          "code_only_aurc": 0.028412455521061197,
+          "code_only_minus_hybrid": 0.0006619939438028896,
+          "ci95": [
+            -3.444199149726284e-05,
+            0.0018606163542450257
+          ]
+        }
+      }
+    },
+    "rules": {
+      "n": 4004,
+      "hybrid_accuracy": 0.975024975024975,
+      "code_only_accuracy": 0.975024975024975,
+      "code_only_refused": 0,
+      "hybrid_right_on_refused": 0,
+      "hybrid_unanswered": 0,
+      "structural_refusal_alone": {
+        "coverage": 1.0,
+        "risk": 0.024975024975024976
+      },
+      "assessment_half": {
+        "n": 1612,
+        "own": {
+          "hybrid_aurc": 0.004529396070318573,
+          "code_only_aurc": 0.004529396070318573,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "calculator": {
+      "n": 548,
+      "hybrid_accuracy": 0.7992700729927007,
+      "code_only_accuracy": 0.7901459854014599,
+      "code_only_refused": 13,
+      "hybrid_right_on_refused": 5,
+      "hybrid_unanswered": 3,
+      "structural_refusal_alone": {
+        "coverage": 0.9762773722627737,
+        "risk": 0.19065420560747665
+      },
+      "assessment_half": {
+        "n": 219,
+        "own": {
+          "hybrid_aurc": 0.04746053022690204,
+          "code_only_aurc": 0.04760734735708153,
+          "code_only_minus_hybrid": 0.00014681713017949266,
+          "ci95": [
+            0.0,
+            0.0006332714524771924
+          ]
+        }
+      }
+    }
+  },
+  "runs/a6000/e2-polarity-s2-1/out/final": {
+    "quantity": {
+      "n": 960,
+      "hybrid_accuracy": 0.8875,
+      "code_only_accuracy": 0.8875,
+      "code_only_refused": 42,
+      "hybrid_right_on_refused": 0,
+      "hybrid_unanswered": 42,
+      "structural_refusal_alone": {
+        "coverage": 0.95625,
+        "risk": 0.0718954248366013
+      },
+      "assessment_half": {
+        "n": 384,
+        "own": {
+          "hybrid_aurc": 0.009559624763464647,
+          "code_only_aurc": 0.009559624763464647,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "kinship": {
+      "n": 900,
+      "hybrid_accuracy": 0.86,
+      "code_only_accuracy": 0.8555555555555555,
+      "code_only_refused": 115,
+      "hybrid_right_on_refused": 4,
+      "hybrid_unanswered": 111,
+      "structural_refusal_alone": {
+        "coverage": 0.8722222222222222,
+        "risk": 0.01910828025477707
+      },
+      "assessment_half": {
+        "n": 360,
+        "own": {
+          "hybrid_aurc": 0.0290808205711422,
+          "code_only_aurc": 0.02939886037821284,
+          "code_only_minus_hybrid": 0.0003180398070706386,
+          "ci95": [
+            0.0,
+            0.001118277325623845
+          ]
+        }
+      }
+    },
+    "rules": {
+      "n": 4004,
+      "hybrid_accuracy": 0.9902597402597403,
+      "code_only_accuracy": 0.9902597402597403,
+      "code_only_refused": 0,
+      "hybrid_right_on_refused": 0,
+      "hybrid_unanswered": 0,
+      "structural_refusal_alone": {
+        "coverage": 1.0,
+        "risk": 0.00974025974025974
+      },
+      "assessment_half": {
+        "n": 1612,
+        "own": {
+          "hybrid_aurc": 0.0012801178571448853,
+          "code_only_aurc": 0.0012801178571448853,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "calculator": {
+      "n": 548,
+      "hybrid_accuracy": 0.7864963503649635,
+      "code_only_accuracy": 0.7773722627737226,
+      "code_only_refused": 16,
+      "hybrid_right_on_refused": 5,
+      "hybrid_unanswered": 6,
+      "structural_refusal_alone": {
+        "coverage": 0.9708029197080292,
+        "risk": 0.19924812030075187
+      },
+      "assessment_half": {
+        "n": 219,
+        "own": {
+          "hybrid_aurc": 0.05409243399413995,
+          "code_only_aurc": 0.054324204788279686,
+          "code_only_minus_hybrid": 0.00023177079413973234,
+          "ci95": [
+            0.0,
+            0.0008481626331007521
+          ]
+        }
+      }
+    }
+  },
+  "runs/v100/e2d-v100-eval-1/out/full": {
+    "quantity": {
+      "n": 960,
+      "hybrid_accuracy": 0.9458333333333333,
+      "code_only_accuracy": 0.9458333333333333,
+      "code_only_refused": 31,
+      "hybrid_right_on_refused": 0,
+      "hybrid_unanswered": 31,
+      "structural_refusal_alone": {
+        "coverage": 0.9677083333333333,
+        "risk": 0.022604951560818085
+      },
+      "assessment_half": {
+        "n": 384,
+        "own": {
+          "hybrid_aurc": 0.004280922366971082,
+          "code_only_aurc": 0.004280922366971082,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross": {
+          "hybrid_aurc": 0.002603122511159956,
+          "code_only_aurc": 0.002603122511159956,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "kinship": {
+      "n": 900,
+      "hybrid_accuracy": 0.8477777777777777,
+      "code_only_accuracy": 0.84,
+      "code_only_refused": 127,
+      "hybrid_right_on_refused": 7,
+      "hybrid_unanswered": 118,
+      "structural_refusal_alone": {
+        "coverage": 0.8588888888888889,
+        "risk": 0.02199223803363519
+      },
+      "assessment_half": {
+        "n": 360,
+        "own": {
+          "hybrid_aurc": 0.02660912877460169,
+          "code_only_aurc": 0.02692705956119017,
+          "code_only_minus_hybrid": 0.00031793078658847937,
+          "ci95": [
+            -5.269081486736901e-05,
+            0.0011561513745325122
+          ]
+        },
+        "cross": {
+          "hybrid_aurc": 0.026010313414650068,
+          "code_only_aurc": 0.02632824420123855,
+          "code_only_minus_hybrid": 0.00031793078658848284,
+          "ci95": [
+            -5.269081486736892e-05,
+            0.0011561513745325105
+          ]
+        }
+      }
+    },
+    "rules": {
+      "n": 4004,
+      "hybrid_accuracy": 0.974025974025974,
+      "code_only_accuracy": 0.974025974025974,
+      "code_only_refused": 0,
+      "hybrid_right_on_refused": 0,
+      "hybrid_unanswered": 0,
+      "structural_refusal_alone": {
+        "coverage": 1.0,
+        "risk": 0.025974025974025976
+      },
+      "assessment_half": {
+        "n": 1612,
+        "own": {
+          "hybrid_aurc": 0.004526230856025701,
+          "code_only_aurc": 0.004526230856025701,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross": {
+          "hybrid_aurc": 0.004985361140940155,
+          "code_only_aurc": 0.004985361140940155,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "calculator": {
+      "n": 548,
+      "hybrid_accuracy": 0.7974452554744526,
+      "code_only_accuracy": 0.7883211678832117,
+      "code_only_refused": 13,
+      "hybrid_right_on_refused": 5,
+      "hybrid_unanswered": 3,
+      "structural_refusal_alone": {
+        "coverage": 0.9762773722627737,
+        "risk": 0.1925233644859813
+      },
+      "assessment_half": {
+        "n": 219,
+        "own": {
+          "hybrid_aurc": 0.04921536422134159,
+          "code_only_aurc": 0.049362181351521095,
+          "code_only_minus_hybrid": 0.00014681713017950654,
+          "ci95": [
+            0.0,
+            0.0006332714524771924
+          ]
+        },
+        "cross": {
+          "hybrid_aurc": 0.05119217057404059,
+          "code_only_aurc": 0.0513389877042201,
+          "code_only_minus_hybrid": 0.00014681713017951348,
+          "ci95": [
+            0.0,
+            0.0006332714524771924
+          ]
+        }
+      }
+    }
+  },
+  "runs/v100/e2d-v100-eval-1/out/full-s2": {
+    "quantity": {
+      "n": 960,
+      "hybrid_accuracy": 0.8875,
+      "code_only_accuracy": 0.8875,
+      "code_only_refused": 42,
+      "hybrid_right_on_refused": 0,
+      "hybrid_unanswered": 42,
+      "structural_refusal_alone": {
+        "coverage": 0.95625,
+        "risk": 0.0718954248366013
+      },
+      "assessment_half": {
+        "n": 384,
+        "own": {
+          "hybrid_aurc": 0.009524323833064117,
+          "code_only_aurc": 0.009524323833064117,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross": {
+          "hybrid_aurc": 0.0064101476981939165,
+          "code_only_aurc": 0.0064101476981939165,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "kinship": {
+      "n": 900,
+      "hybrid_accuracy": 0.8611111111111112,
+      "code_only_accuracy": 0.8566666666666667,
+      "code_only_refused": 114,
+      "hybrid_right_on_refused": 4,
+      "hybrid_unanswered": 110,
+      "structural_refusal_alone": {
+        "coverage": 0.8733333333333333,
+        "risk": 0.019083969465648856
+      },
+      "assessment_half": {
+        "n": 360,
+        "own": {
+          "hybrid_aurc": 0.028006708629867438,
+          "code_only_aurc": 0.02831612179787666,
+          "code_only_minus_hybrid": 0.00030941316800922256,
+          "ci95": [
+            0.0,
+            0.0010854255155318049
+          ]
+        },
+        "cross": {
+          "hybrid_aurc": 0.021510624657147544,
+          "code_only_aurc": 0.021820037825156777,
+          "code_only_minus_hybrid": 0.00030941316800923296,
+          "ci95": [
+            0.0,
+            0.0010854255155318014
+          ]
+        }
+      }
+    },
+    "rules": {
+      "n": 4004,
+      "hybrid_accuracy": 0.9887612387612388,
+      "code_only_accuracy": 0.9887612387612388,
+      "code_only_refused": 0,
+      "hybrid_right_on_refused": 0,
+      "hybrid_unanswered": 0,
+      "structural_refusal_alone": {
+        "coverage": 1.0,
+        "risk": 0.011238761238761238
+      },
+      "assessment_half": {
+        "n": 1612,
+        "own": {
+          "hybrid_aurc": 0.0018031078589693802,
+          "code_only_aurc": 0.0018031078589693802,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "cross": {
+          "hybrid_aurc": 0.002556210822013206,
+          "code_only_aurc": 0.002556210822013206,
+          "code_only_minus_hybrid": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "calculator": {
+      "n": 548,
+      "hybrid_accuracy": 0.7864963503649635,
+      "code_only_accuracy": 0.7791970802919708,
+      "code_only_refused": 16,
+      "hybrid_right_on_refused": 4,
+      "hybrid_unanswered": 6,
+      "structural_refusal_alone": {
+        "coverage": 0.9708029197080292,
+        "risk": 0.19736842105263158
+      },
+      "assessment_half": {
+        "n": 219,
+        "own": {
+          "hybrid_aurc": 0.0543247533783022,
+          "code_only_aurc": 0.05455652417244193,
+          "code_only_minus_hybrid": 0.00023177079413973234,
+          "ci95": [
+            0.0,
+            0.0008481626331007591
+          ]
+        },
+        "cross": {
+          "hybrid_aurc": 0.05385022142487771,
+          "code_only_aurc": 0.054081992219017445,
+          "code_only_minus_hybrid": 0.00023177079413973234,
+          "ci95": [
+            0.0,
+            0.0008481626331007521
+          ]
+        }
+      }
+    }
+  }
+}

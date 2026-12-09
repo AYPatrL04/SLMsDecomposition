@@ -554,6 +554,22 @@ def last_line_mean(tokenizer, tokens, logprobs):
     return sum(chosen) / len(chosen) if chosen else None
 
 
+def line_means(tokenizer, tokens, logprobs):
+    """[text, mean log-probability] for each non-empty output line; a token belongs to the line it starts in."""
+    lines, text, values = [], "", []
+    for token, value in zip(tokens, logprobs, strict=True):
+        piece = tokenizer.decode([token])
+        head, *rest = piece.split("\n")
+        text, values = text + head, values + [value]
+        for part in rest:
+            if text.strip():
+                lines.append([text.strip(), sum(values) / len(values)])
+            text, values = part, []
+    if text.strip() and values:
+        lines.append([text.strip(), sum(values) / len(values)])
+    return lines
+
+
 def load_weights(wrapper, path):
     """A LoRA adapter (train.py) or a full set of trained weights (train.py --full)."""
     import torch
@@ -656,6 +672,8 @@ class Runner:
                 logprobs = [float(best[t][b]) for t in range(len(body))]
                 row["line_logprob"] = last_line_mean(tok, body, logprobs)
                 row["mean_logprob"] = sum(logprobs) / len(logprobs) if logprobs else None
+                if entry["req"].get("lines"):  # whole-question outputs: lets a reasoning line be pointed at
+                    row["line_logprobs"] = line_means(tok, body, logprobs)
             rows.append(row)
         return rows
 

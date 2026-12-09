@@ -1,0 +1,41 @@
+{
+ "run_id": "e10-1g-sc-s2-q1",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 2.0,
+ "purpose": "E10 held-out inference (docs/E10_PREREGISTRATION.md; freeze receipt experiments/10-unified/e10/freeze.json). 8-sample self-consistency and P(True) on seed 2's fixed answers (blind), amendment 2",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/panel/inputs.json.gz",
+  "code/experiments/10-unified/analysis/e3_uncertainty_pilot.py": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/e4_formal.py": "experiments/10-unified/analysis/e4_formal.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py",
+  "out/weights/translator.pt": "runs/a6000/e2-polarity-s2-1/out/selected.pt",
+  "out/weights/solver.pt": "runs/v100/u2-v100-eval-1/out/weights/seed2-solver.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+   "--task",
+   "quantity",
+   "--u2",
+   "{runs}/e10-1g-hybrid-s2-qh/out",
+   "--run",
+   "hybrid/quantity",
+   "--translator",
+   "{out}/weights/translator.pt",
+   "--solver",
+   "{out}/weights/solver.pt",
+   "--mixed-adapter-layouts",
+   "--all-theory",
+   "--shard",
+   "1",
+   "--shards",
+   "3",
+   "--output",
+   "{out}/sc/quantity/part-1"
+  ]
+ ]
+}

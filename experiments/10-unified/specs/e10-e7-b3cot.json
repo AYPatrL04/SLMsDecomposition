@@ -1,0 +1,58 @@
+{
+ "run_id": "e10-e7-b3cot",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 0.3,
+ "purpose": "E10 E7 addendum (docs/E10_PREREGISTRATION.md; freeze receipt experiments/10-unified/e10/freeze.json, amendment 4): held-out 2WikiMultiHopQA, 1,000 questions, blind. The matched whole-question 0.8B with gold hops written first (E7-B3-CoT recipe, seed 17, 2,000 updates), trained on the V100, then 512-token answers; scored on its whole output.",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/e7/inputs.json.gz",
+  "code/experiments/10-unified/analysis/e3_uncertainty_pilot.py": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/e4_formal.py": "experiments/10-unified/analysis/e4_formal.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py",
+  "out/train/manifest.json": "runs/local/future-e7/train-whole/manifest.json",
+  "out/train/cot.json.gz": "runs/local/future-e7/train-whole/cot.json.gz",
+  "out/train/cot.yaml": "runs/local/future-e7/train-whole/cot.yaml"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.train",
+   "--config",
+   "{out}/train/cot.yaml",
+   "--model",
+   "0.8b",
+   "--data",
+   "{out}/train/cot.json.gz",
+   "--output",
+   "{out}/cot/adapter",
+   "--seed",
+   "17"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_whole_sft.py",
+   "eval",
+   "--task",
+   "hops",
+   "--panels",
+   "{out}/panels",
+   "--config",
+   "{out}/train/cot.yaml",
+   "--adapter",
+   "{out}/cot/adapter/adapter.pt",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "512",
+   "--shard",
+   "0",
+   "--shards",
+   "1",
+   "--output",
+   "{out}/cot/eval"
+  ]
+ ]
+}

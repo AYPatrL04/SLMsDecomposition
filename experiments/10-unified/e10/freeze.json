@@ -1,0 +1,1065 @@
+{
+  "frozen_at": "2026-12-07T09:57:53-08:00",
+  "base_model": "Qwen3.5-0.8B at the revision pinned in configs/unified-translator.yaml; frozen 4B at its pinned revision",
+  "runtime": "V100 cluster, project image (kernels), float32, batch 8",
+  "git": {
+    "head": "9b94604a807becc595b483dd3744c58447a30a27",
+    "uncommitted_paths": 103,
+    "note": "file hashes below are authoritative"
+  },
+  "decisions": {
+    "systems": {
+      "pipeline": "final version, seeds 17 and 2 (rank-32 translator with 400 reworded MathGAP sentences); each seed answers with its own solver and is cross-scored by the other seed (hybrid arm, --reject-caps --mixed-adapter-layouts), V100, exactly as e2d-v100-eval-1",
+      "primary_statistic": "every endpoint is computed per seed; the primary statistic is the two-seed mean of the per-seed statistic (accuracy, AURC difference, pointing), with one shared group resample for both seeds",
+      "musique_pipeline": "E1's chosen pipeline (first version decomposer, seed-17 E1 reader, greedy; peers: E1-b seed-2 decomposer and seed-2 reader), as e1-cross-dev-2 `arms` greedy; the final version's own MuSiQue answers are reported beside it"
+    },
+    "scores": {
+      "formal_ranking_and_gate": "own: the answering seed's own weakest-element probability on the scored path (user decision, December 7, after E3 and E5 on both seeds); cross (the other seed's) is secondary, two-sided, no directional claim",
+      "multi_hop_ranking_and_gate": "the final hop's own probability (draft, December 5)",
+      "pointing": "cross, weakest path element, any labelled element (draft; on development data cross points better than own on every task)",
+      "proofwriter": "all-theory rule for code-produced Unknown answers",
+      "refusals": "ranked last as abstentions; tied scores share their average error (unified_metrics.aurc)"
+    },
+    "endpoints": {
+      "1": "MuSiQue: E1 pipeline minus frozen 4B reasoning first (8,192 tokens), paired exact-match difference with group CI; secondary, not in the Holm family",
+      "2": "formal noninferiority, per task: final version (two-seed mean) minus the task-specific translator with the same code; holds if the lower 95% group-bootstrap bound exceeds -2.0 points (4 tests)",
+      "3": "ranking the same answers, per task: AURC(primary score) minus AURC(8-sample self-consistency), two-seed mean; noninferior if the upper 95% bound is below delta = 0.01 on the formal tasks and 0.02 on MuSiQue (AURCs there are 10-40 times larger) (5 tests). Secondary, two-sided: cross minus own, P(True); last-line probability is a labelled reference only on the formal tasks",
+      "3b": "system comparisons, descriptive (paired CIs, no tests): B3 direct (seeds 17 and 2), B3-CoT (seed 17, whole-output score), archived B5 (whole-translation rejection), the path-matched code-only control (rule in E10_PREREGISTRATION 3b, computed from the pipeline's outputs), on MuSiQue E1-d-CoT and E1-d (its checkpoint chosen by e1-whole-s17-selection's fit-half rule, fixed before its outputs exist); AUROC two ways, risk at coverage 20/50/80%, full-coverage accuracy, per-item time",
+      "4": "pointing, per task: hit rate of the weakest cross-scored path element minus the case-specific chance comparator, two-seed mean; formal: lower 95% bound above +25 points (4 tests); MuSiQue: above 0 (1 test)",
+      "5": "selective risk at the declared threshold, formal tasks: the own score's Learn-then-Test cutoff certified on V100 development data for that seed (targets: MathGAP 20%, CLUTRR 10%, ProofWriter 20%, MedCalc 20%); holds if the upper 95% group-bootstrap bound of risk among accepted answers is at or below the target, for both seeds (4 tests). MuSiQue: descriptive (no certified cutoff on development data)",
+      "6": "early stop: not run (E6 did not support the comparison)"
+    },
+    "multiplicity": "Holm at family-wise alpha 0.05 over the 18 tests of endpoints 2-5 listed above, plus the two E7 tests (ranking noninferiority, pointing above chance) added in the E7 addendum before E7 inference",
+    "statistics": "group bootstrap, 2,000 resamples, unified_metrics.clustered_interval (seed 46) for accuracy and pointing; paired AURC differences with numpy default_rng(17) as e3_final_version.py; groups: MathGAP canonical case, CLUTRR story, ProofWriter theory, MedCalc source note, MuSiQue connected component",
+    "self_consistency": "8 samples, temperature 0.7, top-p 0.95, e3_uncertainty_pilot.py on the fixed answers; P(True) from the same script",
+    "blindness": "held-out references stay on the Mac: every E10 reference file was moved from data/e10 to runs/local/e10-keys (git-ignored, never uploaded; the launcher copies data/ into every run). GPU jobs receive inputs only and write outputs (blind modes in e3_uncertainty_pilot, e4_whole_sft, e4_frozen_dev); scoring happens after the outputs are fetched, against this receipt. ProofWriter's and MedCalc's public test references sit in data/ as before; no E10 job reads them",
+    "amendments": "any change before references are read is recorded here with a timestamp; none after",
+    "e7_addendum": {
+      "panel": "1,000 held-out 2WikiMultiHopQA dev-split questions drawn December 4 from metadata only (make_e7_heldout.py, primary SHA-256 e6be1171...): 295 compositional, 295 inference, 294 comparison, 116 bridge-comparison; converted with make_e7's converter (make_e10_e7.py); 889 carry gold hops (111 oracle rejections stay in the panel, scored on their answer, not eligible for pointing); grouped bootstrap over the draft's 944 components of shared supporting articles",
+      "systems": "the E7 pipeline (V100-trained decomposer and reader, rank 16, 1,000 updates each), seed 17 and seed 2 answering, each cross-scored by the other seed's adapters as on development data; greedy; --reject-caps as in every E10 run; primary statistic the two-seed mean of each per-seed statistic",
+      "tests": "two, joining the Holm family of 20 already frozen: (E7-3) ranking: AURC of the final hop's own probability minus AURC of 8-sample self-consistency on the same answers, upper 95% bound below 0.02 (MuSiQue's margin); (E7-4) pointing: cross, weakest path element, any labelled element, minus chance; the lower 95% bound above 0 (user, December 5)",
+      "statistics": "as the frozen 'statistics' decision: group bootstrap, 2,000 resamples, clustered_interval seed 46 for accuracy and pointing, paired AURC differences with default_rng(17); refusals ranked last; full denominator",
+      "descriptive": "accuracy by question type for both seeds; the matched whole-question 0.8B with gold hops written first (E7-B3-CoT recipe, seed 17, 2,000 updates) trained on the V100 and scored on its whole output (endpoint 3b rules), paired with the pipeline; no selective-risk test (no certified cutoff)",
+      "blindness": "references only in runs/local/e10-keys/e7 (git-ignored, never uploaded); jobs receive inputs only",
+      "recorded_at": "2026-12-08T18:47:07-08:00"
+    },
+    "scoring": {
+      "script": "experiments/10-unified/analysis/e10_score.py (--check, --dev, --unblind); scores once, refuses if results exist",
+      "p_values": "one-sided bootstrap p = share of the 2,000 group-bootstrap draws on the null side of the margin (at or below a lower margin, at or above an upper one), as the ladder pre-registration (LADDER_ANALYSIS_SPEC H1/H4); endpoint 5: the larger of the two seeds' p (both must hold)",
+      "decision": "Holm over the 20 tests (18 of endpoints 2-5 plus E7's 2); a test holds if its Holm-adjusted p < 0.05; each test also reports its point estimate, unadjusted two-sided 95% interval and whether the frozen bound rule holds unadjusted",
+      "resampling": "accuracy, pointing and risk: exactly unified_metrics.clustered_interval (default_rng(46), blocks of 100), verified equal; paired AURC: exactly e3_final_version.py (default_rng(17), groups in first-seen order), verified to reproduce its four formal-task results and its MuSiQue own-final result to six decimals on development data",
+      "pointing_funnel": "per seed: questions, wrong or refused, with a labelled error on the path, pointer on a labelled element, correct pointers, hits per total failure",
+      "musique_system": "final",
+      "recorded_at": "2026-12-08T18:53:38-08:00",
+      "musique_system_note": "decided by the user, December 8, before any formal outcome was read: endpoints 3 and 4 on MuSiQue use the final version, seeds 17 and 2 (the answers self-consistency was drawn on; two-seed mean as every endpoint). E1's pipeline stays the primary MuSiQue system for endpoint 1 (against the frozen 4B) and the pre-specified routing comparison."
+    },
+    "amendment_7a_e2a": {
+      "status": "descriptive comparison under endpoint 3b; no test; design recorded before any formal held-out outcome was read",
+      "system": "whole-passage 0.8B translator: the complete passage in, the same gold typed lines out in source order, each prefixed [n] (n = sentence number; [n] None; MathGAP question [Q]); split back into per-sentence units and run through the frozen unified_eval.pipeline (same parser, graph check, executor and the final version's step solver), --reject-caps",
+      "training": "MathGAP: all 1,024 phase-2 training passages with the final version's 400 polarity rewordings; CLUTRR: its 2,000 training stories; the final version's recipe (rank 32 attention+MLP, lr 6e-5, accumulation 8, 4,096 tokens) on a balanced two-task mixture for 4,000 updates; seeds 17 and 2; checkpoints 500/1,000/2,000/3,000 and final, chosen by unified_metrics select-checkpoint on the development panels; updates and supervised target tokens reported",
+      "output_cap": "1,664 tokens (1.25 x the longest development target); truncation, malformed output and execution reported by depth",
+      "scores": "each system its own: a sentence's score is exp(mean of its lines' mean token log-probabilities) from the generation; ranking and pointing as endpoint 3b with these scores; pointing also on failures both systems share",
+      "order": "MathGAP and CLUTRR on development panels (A6000, paired with the final version's A6000 runs on the same panels), then on E10 descriptively; ProofWriter and MedCalc only if the paper makes a four-task claim",
+      "known_limit": "training targets are at most 189 tokens; development targets reach 1,309 (MathGAP depth 32)",
+      "recorded_at": "2026-12-08T19:56:16-08:00"
+    },
+    "amendment_7c_repair": {
+      "status": "descriptive analysis on E10 (no test), run only after the primary scoring (e2h_repair.py --e10 refuses before e10_primary.json exists); designed and run on development data first",
+      "population": "the final version, seeds 17 and 2, formal tasks; every wrong or refused answer; eligible if a labelled error lies on the scored path (all-theory rule) and the path has a labelled translated line",
+      "intervention": "replace exactly one translated line with its gold translation (MedCalc: the tagged parameter line) and rerun the hybrid pipeline's parser, graph-shape check and code execution; the unchanged rerun must reproduce each saved answer",
+      "pointers": "primary: the frozen pointer (cross, weakest path element) mapped to a line: itself if a translated line, else the weakest-scored translated line among a step's source lines; a pointer at the graph-shape check has nothing to replace. Also reported: strict (only when the pointer itself is a line); weakest translated line on the path ignoring structural flags (chosen after development data showed most CLUTRR failures are graph-shape refusals; reported as such); each with cross and with own",
+      "comparator": "exact uniform-random line: every labelled translated line on the path replaced in turn, averaged within the question; ceiling: any single line",
+      "readout": "per task and seed: failures, eligible failures, pointer kinds (line/step/graph), repairs per eligible failure and per total failure; paired difference (pointer minus random) per eligible failure, two-seed mean, group bootstrap resampled as clustered_interval (default_rng(46), 2,000 draws)",
+      "development_result": "V100 development, cross: weakest translated line repairs 81-83% (MathGAP), 42% (CLUTRR), 49-65% (ProofWriter), 39% (MedCalc) of failures against 3%, 13-14%, 22-29%, 17-19% for a random line; the frozen pointer mapped to a line is below random on CLUTRR (8-10%) because it names the graph-shape check on most CLUTRR failures",
+      "caveat": "the experiment supplies the correct edit: it measures the value of knowing where to look, not autonomous repair",
+      "recorded_at": "2026-12-08T20:27:32-08:00"
+    },
+    "amendment_7b_scores": {
+      "status": "descriptive analysis on E10 (no test), run only after the primary scoring (e2b_scores.py --e10 refuses before e10_primary.json exists); designed and run on development data first",
+      "held_fixed": "the final version's answers (seeds 17 and 2), refusals, ties (shared average error) and groups; refusals rank last; on E10 all items (no split)",
+      "scores": "rules min, mean, product (= summed negative log-probability), geometric mean, token-weighted whole-translation likelihood (line token counts from the saved text with the pinned tokenizer); signals own and cross; event sets path (unified_eval.scored_path, all-theory rule) and all scored events; the frozen zero rule for any failed code element in every variant; MuSiQue also by the final hop",
+      "readout": "per task and seed: AURC, AUROC among answered items, error count, risk at 20/50/80% coverage; paired AURC difference of each variant minus E10's primary (own, path, min), two-seed mean, e3_final_version.py's group bootstrap (default_rng(17), 2,000 draws); pointing separately for the weakest element of each set (own and cross)",
+      "development_result": "reproduces E3's published own AURC exactly on all ten task-seed pairs; on the formal tasks every rule is within about 0.006 AURC of the minimum, most intervals include zero; path restriction helps on ProofWriter (all-event min +0.0022), path and all are identical on MedCalc; on MuSiQue mean and geometric mean beat the minimum (-0.016) and token likelihood is much worse",
+      "use": "gate G3a: the weakest element is claimed for localization (2h, endpoint 4), not as a better ranking rule",
+      "recorded_at": "2026-12-08T21:20:08-08:00"
+    }
+  },
+  "thresholds": {
+    "seed17": {
+      "quantity": {
+        "risk_target": "0.2",
+        "cutoff": 0.9431558608077669,
+        "development_coverage": 0.9661458333333334
+      },
+      "kinship": {
+        "risk_target": "0.1",
+        "cutoff": 0.8845168409266082,
+        "development_coverage": 0.875
+      },
+      "rules": {
+        "risk_target": "0.2",
+        "cutoff": 0.8429555372536425,
+        "development_coverage": 0.9702233250620348
+      },
+      "calculator": {
+        "risk_target": "0.2",
+        "cutoff": 0.9943219898736764,
+        "development_coverage": 0.6051502145922747
+      }
+    },
+    "seed2": {
+      "quantity": {
+        "risk_target": "0.2",
+        "cutoff": 0.9151370471196654,
+        "development_coverage": 0.9479166666666666
+      },
+      "kinship": {
+        "risk_target": "0.1",
+        "cutoff": 0.9327226721134879,
+        "development_coverage": 0.8916666666666667
+      },
+      "rules": {
+        "risk_target": "0.2",
+        "cutoff": 0.9171930563666743,
+        "development_coverage": 0.9900744416873449
+      },
+      "calculator": {
+        "risk_target": "0.2",
+        "cutoff": 0.9802283257835447,
+        "development_coverage": 0.6781115879828327
+      }
+    }
+  },
+  "files": {
+    "panel": {
+      "data/e10/panel/inputs.json.gz": {
+        "path": "data/e10/panel/inputs.json.gz",
+        "sha256": "fa5dde5941288206db0c332c98fab61b94a787e6fa47492106281978a46b8312"
+      },
+      "runs/local/e10-keys/panel/references.json.gz": {
+        "path": "runs/local/e10-keys/panel/references.json.gz",
+        "sha256": "04e318a27cbf1990e965799bebdc9bae24dec4e58bfac338798f212f912d44cc"
+      },
+      "data/e10/panel/manifest.json": {
+        "path": "data/e10/panel/manifest.json",
+        "sha256": "785c07785665f66f2e6add60c941dac7f5431edbc03b683b1962df99a5754125"
+      },
+      "data/e10/manifest.json": {
+        "path": "data/e10/manifest.json",
+        "sha256": "04134011063ae71d4ec1c0014ffaa6bca3b72e8f4640a1943393d8412ad30323"
+      },
+      "data/e10/musique/manifest.json": {
+        "path": "data/e10/musique/manifest.json",
+        "sha256": "e72e2a3731fc6a2abdbce3459a92d6bb2ee0d61bb3301d0fe4849101bebaaf82"
+      },
+      "data/e10/musique/groups.json.gz": {
+        "path": "data/e10/musique/groups.json.gz",
+        "sha256": "94893cadd3c22ae63fa0812dc4d7e859260a8aa6b6c788cfd6f9dabc7e1caeff"
+      }
+    },
+    "adapters": {
+      "final_s17_translator": {
+        "path": "runs/a6000/e2-polarity-s17-1/out/selected.pt",
+        "sha256": "3e85e7e485bd4c39633e1951bc118a1a9e24948ff64b07d7f8d63752ae99959f"
+      },
+      "final_s2_translator": {
+        "path": "runs/a6000/e2-polarity-s2-1/out/selected.pt",
+        "sha256": "348b08c60985078168c231b7fa9649f247e49b4a4e337bcdbbc880894c93cc3f"
+      },
+      "solver_s17": {
+        "path": "runs/a6000/e2-capacity-eval-1/out/weights/u1-solver.pt",
+        "sha256": "123f5d36c1c9fbdc113a36828f8696604d3d55ac692ac78e2919b52c8d06c616"
+      },
+      "solver_s2": {
+        "path": "runs/v100/u2-v100-eval-1/out/weights/seed2-solver.pt",
+        "sha256": "0844b60d9d72ce3cc90b2428eb46e38a30dc5cff54ee1e5a264e263951c94b4c"
+      },
+      "task_specific_quantity": {
+        "path": "runs/a6000/e2-capacity-eval-1/out/weights/quantity.pt",
+        "sha256": "57ea6b17bfbcd2ee36b63ddbae37aa9f2be9a75d0656424865fe49d866651fbe"
+      },
+      "task_specific_kinship": {
+        "path": "runs/a6000/e2-capacity-eval-1/out/weights/kinship.pt",
+        "sha256": "ac2d46a6000044b51bad74347c10a6c7f957eab67d5b8c283912d9bf6b64ec1c"
+      },
+      "task_specific_rules": {
+        "path": "runs/a6000/e2-capacity-eval-1/out/weights/rules.pt",
+        "sha256": "7c511ef92a21ec478fdc77e108c1e71994f69b69d319d45d025a917e7380c5a1"
+      },
+      "task_specific_calculator": {
+        "path": "runs/a6000/e2-capacity-eval-1/out/weights/calculator.pt",
+        "sha256": "3330bddc3ac6d601cf717b768ff8e7dd6696b07311b8814afa7dc92060333c98"
+      },
+      "b3_s17_quantity": {
+        "path": "runs/v100/e4-b3-quantity-s17-1/out/adapter/adapter.pt",
+        "sha256": "c830bc2a99b2473ad52bee0429ee71f5f1d216be69f4169fe14a80871cf03055"
+      },
+      "b3_s17_kinship": {
+        "path": "runs/v100/e4-b3-kinship-s17-1/out/adapter/adapter.pt",
+        "sha256": "f520bc2192bc64a278eb836f753556ebb8ff05f8f19d64aeb34f8d0fdff98aa8"
+      },
+      "b3_s17_rules": {
+        "path": "runs/v100/e4-b3-rules-s17-1/out/adapter/adapter.pt",
+        "sha256": "6d83696a5cb8cf4011a37ff9668aface7b2c368b94a03a4b73266001f6e8a79c"
+      },
+      "b3_s17_calculator": {
+        "path": "runs/v100/e4-b3-calculator-s17-1/out/adapter/adapter.pt",
+        "sha256": "d56253b22098da728e1aa73ce7bd0f3f0ee574f1903b1fa25e0de91ddb893d4b"
+      },
+      "b3_s2_quantity": {
+        "path": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b3-s2/quantity/adapter.pt",
+        "sha256": "b5ec003940768907e316d0dcf13cc8b3c054b422196ca1d7668dece65228e6af"
+      },
+      "b3_s2_kinship": {
+        "path": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b3-s2/kinship/adapter.pt",
+        "sha256": "df2ef23e9594f249e39dee942d9e9f7fd73a03ed9eded18fbcea82ccc8c9f5a5"
+      },
+      "b3_s2_rules": {
+        "path": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b3-s2/rules/adapter.pt",
+        "sha256": "7db6582b8e750b1aa8bc5ade7b6e2b7648589186c36e009cef9bad5a94d39184"
+      },
+      "b3_s2_calculator": {
+        "path": "runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b3-s2/calculator/adapter.pt",
+        "sha256": "737224a3f8bd3b164dd5d0f6aee79875205f069a20540b6608bb9c712db75103"
+      },
+      "b3_config_quantity": {
+        "path": "runs/v100/e4-b3-quantity-s17-1/out/train/quantity.yaml",
+        "sha256": "75e0a789f75c9297f3801e094e915dfba4b3ea5209b472dddac05801edb6c14c"
+      },
+      "b3_config_kinship": {
+        "path": "runs/v100/e4-b3-kinship-s17-1/out/train/kinship.yaml",
+        "sha256": "f21780a8a0cb739d6a7446688ba0c11524cec18317fb74ee7e56a75925a63646"
+      },
+      "b3_config_rules": {
+        "path": "runs/v100/e4-b3-rules-s17-1/out/train/rules.yaml",
+        "sha256": "84ea356bb4b71fbee45c077978d5989ff49e33a0ed6594c0c62591f75bd23c3f"
+      },
+      "b3_config_calculator": {
+        "path": "runs/v100/e4-b3-calculator-s17-1/out/train/calculator.yaml",
+        "sha256": "7ee31ce0e9dcfd121d1ac05114a80a007a74b32cd84198764f056dbe590dd238"
+      },
+      "b3cot_kinship": {
+        "path": "runs/v100/e4-b3cot-kinship-s17-1/out/adapter/adapter.pt",
+        "sha256": "930a1919df2179e4c30d2b000e67eb6ce3b285f20e7c7055716510ad97c4b2bc"
+      },
+      "b3cot_rules": {
+        "path": "runs/v100/e4-b3cot-rules-s17-1/out/adapter/adapter.pt",
+        "sha256": "69019a42c79ec3a049edc566f87812ad40bcd94fff0a59636e2d3241cf552cbd"
+      },
+      "b3cot_calculator": {
+        "path": "runs/v100/e4-b3cot-calculator-s17-1/out/adapter/adapter.pt",
+        "sha256": "7d59544b8830c8af72d4f1f02f6cdbdfdf639885ec8e4ded0ff1c3a250b41502"
+      },
+      "b3cot_quantity": {
+        "path": "runs/v100/e4-b3cot-quantity-s17-seg2/out/adapter/adapter.pt",
+        "sha256": "dca7a77d381bfc4cbc005dbaf457f117e0630d453324255539ee87fe72afdd88"
+      },
+      "musique_e1_decomposer": {
+        "path": "runs/v100/u1-sweep-tr-b-1/out/weights/translator/adapter.pt",
+        "sha256": "2e56ee4169698a70f7250c4c33469ab83733bf471c9961b4bbf6a223ccc2a8c0"
+      },
+      "musique_e1_reader_s17": {
+        "path": "runs/v100/e1-reader-s17-selection/out/evaluation/selected.pt",
+        "sha256": "94b7a4563cbc10f58c21b0293b31af32043fad6332d758c8c96a4d43e5430e97"
+      },
+      "musique_e1_peer_decomposer": {
+        "path": "runs/v100/e1-decomposer-s2-selection/out/evaluation/selected.pt",
+        "sha256": "f89046e7648f0bd8a9182ca321954f558be2e5e923db4c3b7eb42528b1ed2d17"
+      },
+      "musique_e1_peer_reader_s2": {
+        "path": "runs/v100/e1-reader-s2-selection/out/evaluation/selected.pt",
+        "sha256": "49dce24da799790acb7693208a4fe6f80478c34d3dcbde94531155fea83b6df9"
+      },
+      "musique_e1d_cot": {
+        "path": "runs/v100/e1-cot-selection-1/out/evaluation/selected.pt",
+        "sha256": "e9b1973d15a3acd8f7a66561ffac443dc7b36784372053f64b4f20aa59b6730c"
+      }
+    },
+    "configs": {
+      "configs/unified-translator.yaml": {
+        "path": "configs/unified-translator.yaml",
+        "sha256": "9bd82f7eddca237055889877994e8312d49ce9816fff8a71356eccd03ce0d6b9"
+      }
+    },
+    "code": {
+      "src/slm_decomposition/._action_fields.py": {
+        "path": "src/slm_decomposition/._action_fields.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._candidates.py": {
+        "path": "src/slm_decomposition/._candidates.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._clutrr.py": {
+        "path": "src/slm_decomposition/._clutrr.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._clutrr_release.py": {
+        "path": "src/slm_decomposition/._clutrr_release.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._common.py": {
+        "path": "src/slm_decomposition/._common.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._derivation.py": {
+        "path": "src/slm_decomposition/._derivation.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._direct.py": {
+        "path": "src/slm_decomposition/._direct.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._fuzzy.py": {
+        "path": "src/slm_decomposition/._fuzzy.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._graph_review.py": {
+        "path": "src/slm_decomposition/._graph_review.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._ladder.py": {
+        "path": "src/slm_decomposition/._ladder.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._medcalc.py": {
+        "path": "src/slm_decomposition/._medcalc.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._model.py": {
+        "path": "src/slm_decomposition/._model.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._musique.py": {
+        "path": "src/slm_decomposition/._musique.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._polarity.py": {
+        "path": "src/slm_decomposition/._polarity.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._probe.py": {
+        "path": "src/slm_decomposition/._probe.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._proofwriter.py": {
+        "path": "src/slm_decomposition/._proofwriter.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._retranslate.py": {
+        "path": "src/slm_decomposition/._retranslate.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._rulebased.py": {
+        "path": "src/slm_decomposition/._rulebased.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._sb_panels.py": {
+        "path": "src/slm_decomposition/._sb_panels.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._stepsolve.py": {
+        "path": "src/slm_decomposition/._stepsolve.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._train.py": {
+        "path": "src/slm_decomposition/._train.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._translate.py": {
+        "path": "src/slm_decomposition/._translate.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._unified.py": {
+        "path": "src/slm_decomposition/._unified.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._unified_eval.py": {
+        "path": "src/slm_decomposition/._unified_eval.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._unified_metrics.py": {
+        "path": "src/slm_decomposition/._unified_metrics.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._verify.py": {
+        "path": "src/slm_decomposition/._verify.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/._xtasks.py": {
+        "path": "src/slm_decomposition/._xtasks.py",
+        "sha256": "653bce5c8c31e5c894e03aacfb8185b6c3204bed7e76085ec4a4cb27fabad80f"
+      },
+      "src/slm_decomposition/__init__.py": {
+        "path": "src/slm_decomposition/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "src/slm_decomposition/action_fields.py": {
+        "path": "src/slm_decomposition/action_fields.py",
+        "sha256": "529898c92e8c588b26ab9653619baffefe6c278eb00f2aaf1bfee7988c7c420d"
+      },
+      "src/slm_decomposition/candidates.py": {
+        "path": "src/slm_decomposition/candidates.py",
+        "sha256": "b943572509704ca66c9556e822eaf10e2cea4689be75c9054dbbd7119e88fd31"
+      },
+      "src/slm_decomposition/clutrr.py": {
+        "path": "src/slm_decomposition/clutrr.py",
+        "sha256": "c360cc7b3c5b390dff98d8ddd0033791f349382fe21d86812e054acd685fcd91"
+      },
+      "src/slm_decomposition/clutrr_release.py": {
+        "path": "src/slm_decomposition/clutrr_release.py",
+        "sha256": "433f120ea0e59fb8b6a8e4fe099c55e22ae976e78f1d7eaaca5893dfb4fd3b52"
+      },
+      "src/slm_decomposition/common.py": {
+        "path": "src/slm_decomposition/common.py",
+        "sha256": "5ad4de83d6ef421a828960a1c568b582cd4d3e592f14c168b0df6f3c4e7f1fba"
+      },
+      "src/slm_decomposition/derivation.py": {
+        "path": "src/slm_decomposition/derivation.py",
+        "sha256": "702c05e76a884cae10a9fb531f1c8d1bac5a78fb9404b63001fc2cff43b63e8e"
+      },
+      "src/slm_decomposition/direct.py": {
+        "path": "src/slm_decomposition/direct.py",
+        "sha256": "0de9b2cfa0dbe252b0c6f22c9877c55d607082b8f61001d1f24ff91d7ab91585"
+      },
+      "src/slm_decomposition/fuzzy.py": {
+        "path": "src/slm_decomposition/fuzzy.py",
+        "sha256": "1ad2916555a3eb4830ea239c4eeb9f59e11e7b634d25b30174f69e7d3f8c1279"
+      },
+      "src/slm_decomposition/graph_review.py": {
+        "path": "src/slm_decomposition/graph_review.py",
+        "sha256": "d27269480f672cef54a639c624a611231ab97a16f9e305018b5d32f200eb61f8"
+      },
+      "src/slm_decomposition/infer.py": {
+        "path": "src/slm_decomposition/infer.py",
+        "sha256": "f76e05d98dd74b2cf0f9e6181852436872f8c8aa0b6f6bd9ff64d4c118e36e9b"
+      },
+      "src/slm_decomposition/ladder.py": {
+        "path": "src/slm_decomposition/ladder.py",
+        "sha256": "1f09c19907818646ffbc458fe7c16519048ddf88a3ffbfa1ee122b0edf70177e"
+      },
+      "src/slm_decomposition/ladder_data.py": {
+        "path": "src/slm_decomposition/ladder_data.py",
+        "sha256": "26017630aa509dbef717972ebc4b0286b5918f92fcc35df681cd2f36cb92ecaf"
+      },
+      "src/slm_decomposition/ladder_roles.py": {
+        "path": "src/slm_decomposition/ladder_roles.py",
+        "sha256": "a5067a49efed19e7a4c1e4b165c3eebfdd50145819fe513bdcade3473e90e7a8"
+      },
+      "src/slm_decomposition/ladder_score.py": {
+        "path": "src/slm_decomposition/ladder_score.py",
+        "sha256": "59183eb0585f0c55ff39654789ccc968e0912951c3d4945ed2469afaf316a30c"
+      },
+      "src/slm_decomposition/latency.py": {
+        "path": "src/slm_decomposition/latency.py",
+        "sha256": "96e745c835714663c3430234e54549e90fa08b6eb92a2a4c1e82c8f50e967c9b"
+      },
+      "src/slm_decomposition/lora.py": {
+        "path": "src/slm_decomposition/lora.py",
+        "sha256": "58fc72dc47bb8777daa95c6ceb57e210a0385d9993ef7caeb557daa620961611"
+      },
+      "src/slm_decomposition/medcalc.py": {
+        "path": "src/slm_decomposition/medcalc.py",
+        "sha256": "f7aff5ee115487100bd1fce03fa7519676513c4bc011dbbfc3fea0953a0f192b"
+      },
+      "src/slm_decomposition/model.py": {
+        "path": "src/slm_decomposition/model.py",
+        "sha256": "da4d637808bc5a298d5fcfbd97b075681413379470db5f7adcacef7c357b52d6"
+      },
+      "src/slm_decomposition/musique.py": {
+        "path": "src/slm_decomposition/musique.py",
+        "sha256": "159258b2942403b26765214bdcc1c2cdaf5833dc7b9e5dd4040ea13b294300e9"
+      },
+      "src/slm_decomposition/panels.py": {
+        "path": "src/slm_decomposition/panels.py",
+        "sha256": "55d3da656d15b2dacd281768c2a8525d97c090dc6cf604ddd887ec74c3be03e3"
+      },
+      "src/slm_decomposition/polarity.py": {
+        "path": "src/slm_decomposition/polarity.py",
+        "sha256": "a19b23645867f1f5d40f3fd6757bc25da1fd0d030f18a19c911d478f3b60d53c"
+      },
+      "src/slm_decomposition/probe.py": {
+        "path": "src/slm_decomposition/probe.py",
+        "sha256": "166329e374a0c16e56c83e19c10495c086168f533eaca267d007acb985780338"
+      },
+      "src/slm_decomposition/programs.py": {
+        "path": "src/slm_decomposition/programs.py",
+        "sha256": "d8eea8b024b34ca7ba31768e82dcf6a9c90f9ed97c3b23b7716098e7718749db"
+      },
+      "src/slm_decomposition/prompts.py": {
+        "path": "src/slm_decomposition/prompts.py",
+        "sha256": "7f720b88676b7b9cbb7c4116ed9e68d045cb5bea489c13b7a7e563702c3a5359"
+      },
+      "src/slm_decomposition/proofwriter.py": {
+        "path": "src/slm_decomposition/proofwriter.py",
+        "sha256": "1b0ff750115784ff8502f5354e4f3a3b253cd0099884eb6d669a54e7a6cdbcd6"
+      },
+      "src/slm_decomposition/retranslate.py": {
+        "path": "src/slm_decomposition/retranslate.py",
+        "sha256": "ff6f1f19d352c39908ac18596ce0b93df2bd0474195d9efac5d003a2a74e3b7b"
+      },
+      "src/slm_decomposition/routing.py": {
+        "path": "src/slm_decomposition/routing.py",
+        "sha256": "f643028edc4b735b03899482f8d5d424f4464a1e439b04a88950099f73588e46"
+      },
+      "src/slm_decomposition/rulebased.py": {
+        "path": "src/slm_decomposition/rulebased.py",
+        "sha256": "400f830443e9a48b9fc928a34b204b7a58ec93405c862f5edac480be2c1ef2bf"
+      },
+      "src/slm_decomposition/sb_panels.py": {
+        "path": "src/slm_decomposition/sb_panels.py",
+        "sha256": "8498f0ac9e071b8607488daca2837fedb75093c68ca2486218a29bf9c4b5158f"
+      },
+      "src/slm_decomposition/score.py": {
+        "path": "src/slm_decomposition/score.py",
+        "sha256": "cd1a900e3474fedbba2a03f016aa364658747b1b04f324359f2b41796a3670d2"
+      },
+      "src/slm_decomposition/source_check.py": {
+        "path": "src/slm_decomposition/source_check.py",
+        "sha256": "dc5c854a6ba84c0f4801cd41ce8a0110bc2b101cc47a09e3f8b956e80659a004"
+      },
+      "src/slm_decomposition/stepsolve.py": {
+        "path": "src/slm_decomposition/stepsolve.py",
+        "sha256": "cd4142112aeca0deba88ae65548a6985349344b15840cdc98a5616e32f8e13d8"
+      },
+      "src/slm_decomposition/train.py": {
+        "path": "src/slm_decomposition/train.py",
+        "sha256": "d470fe55512aef949e2b58cc012407cad58d4228ec374cee922dc257cbb29329"
+      },
+      "src/slm_decomposition/training_data.py": {
+        "path": "src/slm_decomposition/training_data.py",
+        "sha256": "e120fcf99cb008bba5444eb4e25500b7df97ebf648f614af65411f7bfd90f7ee"
+      },
+      "src/slm_decomposition/translate.py": {
+        "path": "src/slm_decomposition/translate.py",
+        "sha256": "5df1a48663a3f87293c44ddb7aa5d2ce0f79817c2d8ec365a82dcf1b6d754223"
+      },
+      "src/slm_decomposition/unified.py": {
+        "path": "src/slm_decomposition/unified.py",
+        "sha256": "e71800cfd4a38073b10ef476af97fc864f719316e6711aede34942147e54d606"
+      },
+      "src/slm_decomposition/unified_eval.py": {
+        "path": "src/slm_decomposition/unified_eval.py",
+        "sha256": "afa4c3cb3b206cd628fa378bc63a136add8a39e80ad063336d9c3e9ac0e685b7"
+      },
+      "src/slm_decomposition/unified_metrics.py": {
+        "path": "src/slm_decomposition/unified_metrics.py",
+        "sha256": "7ce268f82330208d72a716aeef29f14529a31fe8be8957ab37d6b11641b3d21c"
+      },
+      "src/slm_decomposition/verify.py": {
+        "path": "src/slm_decomposition/verify.py",
+        "sha256": "70dec3ab2dfdd9ff0371f9afa1402c8001f72c5dbc2f48b1747a6d1bb170b5da"
+      },
+      "src/slm_decomposition/xtasks.py": {
+        "path": "src/slm_decomposition/xtasks.py",
+        "sha256": "97a53c68aee2390be75b640c6d46309e692b9eb0e1630df2feadcd6f203680ae"
+      },
+      "experiments/10-unified/analysis/make_e10_panels.py": {
+        "path": "experiments/10-unified/analysis/make_e10_panels.py",
+        "sha256": "b7926db4ccea064bf0edb66274ac8532e2bd27bd090a16b430ee1fd24cd144a9"
+      },
+      "experiments/10-unified/analysis/make_e10_musique.py": {
+        "path": "experiments/10-unified/analysis/make_e10_musique.py",
+        "sha256": "bb9e609d3751625f895778a1cb92485a752d3047b6e202fd60b6ed147ecd9ec3"
+      },
+      "experiments/10-unified/analysis/make_e10_eval.py": {
+        "path": "experiments/10-unified/analysis/make_e10_eval.py",
+        "sha256": "8120584c9cdfb376627e969268ea4e5160c31df04b5fd3392ce83804a9635499"
+      },
+      "experiments/10-unified/analysis/e10_code_only_control.py": {
+        "path": "experiments/10-unified/analysis/e10_code_only_control.py",
+        "sha256": "88f78932a02bdc14bc19073fd966229ac609274cdf720c77a2567f6b5347c16a"
+      },
+      "experiments/10-unified/analysis/e10_freeze.py": {
+        "path": "experiments/10-unified/analysis/e10_freeze.py",
+        "sha256": "a20820bc02517d8579e6a87b784fa91a701e4da7285fcd54231f11e2725db95c"
+      },
+      "experiments/10-unified/analysis/e3_uncertainty_pilot.py": {
+        "path": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+        "sha256": "2dd421cf50b2c5cb18c0a24b1fffe8403b8e57b38f1fa4ca331f1ab226cc25b7"
+      },
+      "experiments/10-unified/analysis/e4_whole_sft.py": {
+        "path": "experiments/10-unified/analysis/e4_whole_sft.py",
+        "sha256": "da32035ceefd87748be659827023f01af1505f50a4594c6f893705892e87c30c"
+      },
+      "experiments/10-unified/analysis/e4_frozen_dev.py": {
+        "path": "experiments/10-unified/analysis/e4_frozen_dev.py",
+        "sha256": "e8e60235fcce239d26511056572a00a9776d6db05980a5c3eccad7a33d4b083b"
+      },
+      "experiments/10-unified/analysis/e4_formal.py": {
+        "path": "experiments/10-unified/analysis/e4_formal.py",
+        "sha256": "2ec659bc1871ddc4c014215782026bb70c9afa92c92260c6ad89193077ae7140"
+      },
+      "experiments/10-unified/analysis/make_u_eval.py": {
+        "path": "experiments/10-unified/analysis/make_u_eval.py",
+        "sha256": "3f260d6fa1f1ae1b3eb053f97ed9720ea9696851d3645593e217ef4111567b9b"
+      },
+      "experiments/10-unified/analysis/make_u1.py": {
+        "path": "experiments/10-unified/analysis/make_u1.py",
+        "sha256": "1ab9a194554a25cdd1a56a2b959c1d49e5052c9e7b40e478786a7d947aca1822"
+      },
+      "experiments/10-unified/analysis/e5_group_calibration.py": {
+        "path": "experiments/10-unified/analysis/e5_group_calibration.py",
+        "sha256": "2fca9c962f6c9bf27a73df48d882caab1e2ede75229d746c095aa3f27680c9cf"
+      },
+      "experiments/10-unified/analysis/e3_final_version.py": {
+        "path": "experiments/10-unified/analysis/e3_final_version.py",
+        "sha256": "fd25a44368fb0113555a6a28f1e9d24a16d3b6af81c9c49ec1079eedc6c34fec"
+      },
+      "experiments/10-unified/specs/make_e10_specs.py": {
+        "path": "experiments/10-unified/specs/make_e10_specs.py",
+        "sha256": "a2b8b283337ee359ec2ffb6bb049834ba0449481ed6345758a42b2c8d62f7e88"
+      },
+      "experiments/10-unified/specs/e10-4b-musique-1.json": {
+        "path": "experiments/10-unified/specs/e10-4b-musique-1.json",
+        "sha256": "2bbbfdb93f46cf7f902037739b33736a0f0a5b0b791a502a547552cb1052f7d4"
+      },
+      "experiments/10-unified/specs/e10-b3-1.json": {
+        "path": "experiments/10-unified/specs/e10-b3-1.json",
+        "sha256": "f40a996ad36eea30eb795a950be2cbf164b3b0cf501bd33af6bca102624ab7ff"
+      },
+      "experiments/10-unified/specs/e10-b3cot-1.json": {
+        "path": "experiments/10-unified/specs/e10-b3cot-1.json",
+        "sha256": "65582fb2ef11d5004a1dffe123717dcab9e5faa71510144640e772cbe66380ec"
+      },
+      "experiments/10-unified/specs/e10-b5-1.json": {
+        "path": "experiments/10-unified/specs/e10-b5-1.json",
+        "sha256": "ff0fb432fb224d2ced5bdf68fdc462ec92a6d8b911979630c9b4c55865e514a0"
+      },
+      "experiments/10-unified/specs/e10-hybrid-s17-1.json": {
+        "path": "experiments/10-unified/specs/e10-hybrid-s17-1.json",
+        "sha256": "0fdff544dca1dfcecfef569e48cd20f93075c13cb6259b7a211f24c911cff770"
+      },
+      "experiments/10-unified/specs/e10-hybrid-s2-1.json": {
+        "path": "experiments/10-unified/specs/e10-hybrid-s2-1.json",
+        "sha256": "019314dfbb50e98438f5bf90c83bda678fb443610766dcfe749ab03ef69c67be"
+      },
+      "experiments/10-unified/specs/e10-musique-1.json": {
+        "path": "experiments/10-unified/specs/e10-musique-1.json",
+        "sha256": "22d62c3994b6f56a69b0cc64deedd9b01fa8e06dad98e87922dea5664ec2ffa9"
+      },
+      "experiments/10-unified/specs/e10-sc-s17-1.json": {
+        "path": "experiments/10-unified/specs/e10-sc-s17-1.json",
+        "sha256": "73c350e140df67500f6c87cfd7c333c57636d7e21bd045e60afcd2e3eaeadd2a"
+      },
+      "experiments/10-unified/specs/e10-sc-s2-1.json": {
+        "path": "experiments/10-unified/specs/e10-sc-s2-1.json",
+        "sha256": "77af7dc25bfc487057a1a2944a0c6793f8b648ccc457c72924cbbb975639269d"
+      },
+      "experiments/10-unified/specs/e10-task-specific-1.json": {
+        "path": "experiments/10-unified/specs/e10-task-specific-1.json",
+        "sha256": "ff086e530745c4ec69894867fc56ea66747026ae18c8c4a91b09cdc3cba66353"
+      }
+    },
+    "development_evidence": {
+      "experiments/10-unified/results/e5_final_version_v100_full_own.json": {
+        "path": "experiments/10-unified/results/e5_final_version_v100_full_own.json",
+        "sha256": "57d7d4f5ddf59e53d1416a949f6ceac54c6ef7762103277129a0a4a0b2a3c8c8"
+      },
+      "experiments/10-unified/results/e5_final_version_v100_full-s2_own.json": {
+        "path": "experiments/10-unified/results/e5_final_version_v100_full-s2_own.json",
+        "sha256": "8661ccdf1b5bad24771306a36254595aa934747fd59949af0166c330384e23a7"
+      },
+      "experiments/10-unified/results/e3_final_version.json": {
+        "path": "experiments/10-unified/results/e3_final_version.json",
+        "sha256": "00c152cc4988a9833aee292743adefeb684ca2ac491faa8d3e854214797a6c89"
+      },
+      "experiments/10-unified/results/e2d_v100_readout.json": {
+        "path": "experiments/10-unified/results/e2d_v100_readout.json",
+        "sha256": "777afe2a5271d7c4c8ddb6895e8afd96ebc830a1f45c61eb9802a680d93dca4e"
+      },
+      "experiments/10-unified/results/e10_code_only_control.json": {
+        "path": "experiments/10-unified/results/e10_code_only_control.json",
+        "sha256": "8d9c7351f2ba1d02e26ace5b8cb61152158727b9f64915270cd3e02ee76e4b8c"
+      }
+    },
+    "amendment_1": {
+      "musique_e1d": {
+        "path": "runs/v100/e1-whole-s17-selection/out/evaluation/selected.pt",
+        "sha256": "4937f28ed9b4abaf4a23ced0d5f3fa4c967ec55d65a86f650d0155a60347851b"
+      },
+      "musique_e1d_selection": {
+        "path": "runs/v100/e1-whole-s17-selection/out/evaluation/selection.json",
+        "sha256": "18ba24f6e2bcb2fc02324f8127f639e7e1d24a7a04b52954aebebded211f13e9"
+      },
+      "spec_e10_musique_e1d": {
+        "path": "experiments/10-unified/specs/e10-musique-e1d-1.json",
+        "sha256": "99b2c499b0aa049853e3f970ef1258e288c2cdf6e78f7070899b458bcf946dfb"
+      }
+    },
+    "amendment_2": {
+      "spec_e10-1g-4b-musique-0": {
+        "path": "experiments/10-unified/specs/e10-1g-4b-musique-0.json",
+        "sha256": "b993ae40167d9c393d3e19ab61cc34c7cd8f4c2c6fcfeaa7142ba2e21f79a85b"
+      },
+      "spec_e10-1g-4b-musique-1": {
+        "path": "experiments/10-unified/specs/e10-1g-4b-musique-1.json",
+        "sha256": "cbd5296133f8aa7ca991d0fcbc31a52f66ecd5295969dbed2634487633179e5d"
+      },
+      "spec_e10-1g-4b-musique-2": {
+        "path": "experiments/10-unified/specs/e10-1g-4b-musique-2.json",
+        "sha256": "c459227eaa332cb3a057d5b44d31a413c73a4d865538cf708bf4b30189e9274f"
+      },
+      "spec_e10-1g-b3cot-c01": {
+        "path": "experiments/10-unified/specs/e10-1g-b3cot-c01.json",
+        "sha256": "a094c25031b444a8771f2d85ca48b24308f0a5277cf9583faf0c7ae5c86221cc"
+      },
+      "spec_e10-1g-b3cot-c2": {
+        "path": "experiments/10-unified/specs/e10-1g-b3cot-c2.json",
+        "sha256": "9cc3679a99e817641b7788fa10927a70f4b0e60da0ca620e58f5ab2634fcd255"
+      },
+      "spec_e10-1g-b3cot-kr": {
+        "path": "experiments/10-unified/specs/e10-1g-b3cot-kr.json",
+        "sha256": "4ddf0064bc25618f436f29001474399ec11d54b7fe2fa4e7e5798f66baf2255e"
+      },
+      "spec_e10-1g-b3cot-q0": {
+        "path": "experiments/10-unified/specs/e10-1g-b3cot-q0.json",
+        "sha256": "b59eed83ffbb501c999be1387f1141f52e5b82f4e573f7e36c9a35573ab67650"
+      },
+      "spec_e10-1g-b3cot-q1": {
+        "path": "experiments/10-unified/specs/e10-1g-b3cot-q1.json",
+        "sha256": "dd9175909706bbc7d207623556a076ba77cdb1aa77d3baf27469d259108226cd"
+      },
+      "spec_e10-1g-b3cot-q2": {
+        "path": "experiments/10-unified/specs/e10-1g-b3cot-q2.json",
+        "sha256": "481a82727956e9b974d4a0a74ab29bffb24204170c8db7318195a15f9d96e26c"
+      },
+      "spec_e10-1g-b5-s17-kc": {
+        "path": "experiments/10-unified/specs/e10-1g-b5-s17-kc.json",
+        "sha256": "2224a2b60d2a19a047a77d7c4d68ea88574d27672536a2e4e974e4f3afc27e94"
+      },
+      "spec_e10-1g-b5-s17-qr": {
+        "path": "experiments/10-unified/specs/e10-1g-b5-s17-qr.json",
+        "sha256": "411ffd34d8d382838ab1dbc70f6833f686bb0c8523b867c8573129e66b288d30"
+      },
+      "spec_e10-1g-b5-s2-kc": {
+        "path": "experiments/10-unified/specs/e10-1g-b5-s2-kc.json",
+        "sha256": "103293c5a46a214a392259631fb59f8155289674ee0e94c50f7bbcfd67ce883a"
+      },
+      "spec_e10-1g-b5-s2-qr": {
+        "path": "experiments/10-unified/specs/e10-1g-b5-s2-qr.json",
+        "sha256": "10d68af7b7b27c65a2386a35d31c55e3e2a125cb5cfc4789cebaf7c364b15eeb"
+      },
+      "spec_e10-1g-hybrid-s17-kc": {
+        "path": "experiments/10-unified/specs/e10-1g-hybrid-s17-kc.json",
+        "sha256": "2f48ddc7d2c62588d8ba90531fc027ede4d3f9eec267c67886d32d11b9c14329"
+      },
+      "spec_e10-1g-hybrid-s17-qh": {
+        "path": "experiments/10-unified/specs/e10-1g-hybrid-s17-qh.json",
+        "sha256": "00eb193bc87b7f6a47fcb3f074990f6f8a114d2bf7bd0cb8f025591e5a7c93a4"
+      },
+      "spec_e10-1g-hybrid-s17-rules": {
+        "path": "experiments/10-unified/specs/e10-1g-hybrid-s17-rules.json",
+        "sha256": "37e833c4abf13e641767fdf7029f7811530ecb6e6394d237647cfc445ad3903b"
+      },
+      "spec_e10-1g-hybrid-s2-kc": {
+        "path": "experiments/10-unified/specs/e10-1g-hybrid-s2-kc.json",
+        "sha256": "6d766b93ba6b9c0e668a0baa6f94498cd822acd1d13668f02b99d5a95286eeea"
+      },
+      "spec_e10-1g-hybrid-s2-qh": {
+        "path": "experiments/10-unified/specs/e10-1g-hybrid-s2-qh.json",
+        "sha256": "e5ee2ba1fff3bfc010040a074a8c321dac2febf5b22b02fa5ef4890fb5bf20cf"
+      },
+      "spec_e10-1g-hybrid-s2-rules": {
+        "path": "experiments/10-unified/specs/e10-1g-hybrid-s2-rules.json",
+        "sha256": "9b3375e54f5b4816611af11a3b88da2d7d2908d0915f6a2b67e076c72bd58fcf"
+      },
+      "spec_e10-1g-sc-s17-c": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s17-c.json",
+        "sha256": "e5377fda7071f125fb8287d6c0b077fa34b5f6c725cf548ede7e002895da8972"
+      },
+      "spec_e10-1g-sc-s17-k0": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s17-k0.json",
+        "sha256": "b18050da1fd420cd68a754251e25cbc536d96d490c27afa67a3454a3417811d9"
+      },
+      "spec_e10-1g-sc-s17-k1": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s17-k1.json",
+        "sha256": "5abf7a637dce351a37fc21861a04b0a164f4ba9cef1e2139aadb7a20714d69c5"
+      },
+      "spec_e10-1g-sc-s17-q0": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s17-q0.json",
+        "sha256": "5108e624dc7ec2184c6de453799aa8b10483d408897ab65cc371144c4b831c18"
+      },
+      "spec_e10-1g-sc-s17-q1": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s17-q1.json",
+        "sha256": "dcf17e3bd5b8a5c1ee6f0229db147732e9040b9fc88c6ad15c541bfac5d7a05c"
+      },
+      "spec_e10-1g-sc-s17-q2": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s17-q2.json",
+        "sha256": "33b0963e0acdff33e75b4da6a6f1ca9397516e8954fde2c9be26ad1c66826fe9"
+      },
+      "spec_e10-1g-sc-s17-rh": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s17-rh.json",
+        "sha256": "baa751fbc7332a4d876cb45b6fb6368029e00e58ada1688f8c2d0079056d528a"
+      },
+      "spec_e10-1g-sc-s2-c": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s2-c.json",
+        "sha256": "7b9049507b1930cce5e6cecc80bd831cf1b77db37cabbd2fc997162200ba45a9"
+      },
+      "spec_e10-1g-sc-s2-k0": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s2-k0.json",
+        "sha256": "d1765b93d7fa8b19c9b856eb2a385ddf044174f2e569d65679f1355d958c43a6"
+      },
+      "spec_e10-1g-sc-s2-k1": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s2-k1.json",
+        "sha256": "68ccde771194b96ba7f9539da957f74248712454c5f9aa90aa3745d311dbd6ab"
+      },
+      "spec_e10-1g-sc-s2-q0": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s2-q0.json",
+        "sha256": "6e87afcb9981f7e843bafda7a39a428a360c813baf35fb592774bcc8a28c7512"
+      },
+      "spec_e10-1g-sc-s2-q1": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s2-q1.json",
+        "sha256": "330360b45b5e5f0778028eddd6a76d8f715b77a6aa1159791e13efacd34e3010"
+      },
+      "spec_e10-1g-sc-s2-q2": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s2-q2.json",
+        "sha256": "6fcf0195e36196591c158cb746dc976ef4e6f8b7eeeea2c0338503f1dbc214b9"
+      },
+      "spec_e10-1g-sc-s2-rh": {
+        "path": "experiments/10-unified/specs/e10-1g-sc-s2-rh.json",
+        "sha256": "cbf53936bcf2e1816c00fcd00eb32dbc8db833a546d8f3e8f21c93719518e82e"
+      },
+      "spec_e10-1g-ts-qkc": {
+        "path": "experiments/10-unified/specs/e10-1g-ts-qkc.json",
+        "sha256": "71527e81ee961b9fa3aa7f194dfbd6ca4550133ebe914f94ef68275288f867f7"
+      },
+      "spec_e10-1g-ts-rules": {
+        "path": "experiments/10-unified/specs/e10-1g-ts-rules.json",
+        "sha256": "f75bd501d2cce6ada8bdf059aefe4b927e12cb744c9db55faf94e0f6103d5f93"
+      },
+      "one_gpu_plan": {
+        "path": "experiments/10-unified/specs/e10-one-gpu-plan.json",
+        "sha256": "39da924452146d5609c78ba4c4c0425ae170110ad747da0b6333243a84a6c6f6"
+      },
+      "make_e10_specs": {
+        "path": "experiments/10-unified/specs/make_e10_specs.py",
+        "sha256": "a2b8b283337ee359ec2ffb6bb049834ba0449481ed6345758a42b2c8d62f7e88"
+      }
+    },
+    "e7_addendum": {
+      "panel_inputs": {
+        "path": "data/e10/e7/inputs.json.gz",
+        "sha256": "9971f420a1c9938337b96ee2457c0e879f0bbdf3736f16c27060ed98f93390e9"
+      },
+      "panel_groups": {
+        "path": "data/e10/e7/groups.json.gz",
+        "sha256": "e3e4fbd336e6bc87a18f16df7c427d0b7e22fb231a34cc2d2c768d7c5c3f89b7"
+      },
+      "panel_manifest": {
+        "path": "data/e10/e7/manifest.json",
+        "sha256": "f4dd5cf8a2b1f847dc3c4d946eb2687031819cf5860c7242daaa1225c8dbe3d1"
+      },
+      "panel_references": {
+        "path": "runs/local/e10-keys/e7/references.json.gz",
+        "sha256": "27242d178b07340b35c502fa0779717724d37fccb3459249d002dae9c203f336"
+      },
+      "draft_primary": {
+        "path": "runs/local/future-e7/heldout-draft/primary.json",
+        "sha256": "e6be1171200d54a65b7bf426d33423c9e744617e5ae0b9e9530c3edb55b05f97"
+      },
+      "draft_manifest": {
+        "path": "runs/local/future-e7/heldout-draft/manifest.json",
+        "sha256": "1986515efecb318ff4462215df35a3ba7dbc25b84f9fb103746e5eb477e5f00b"
+      },
+      "dec_s17": {
+        "path": "runs/v100/e7-dec-s17-1/out/adapter/adapter.pt",
+        "sha256": "4830de920b5bf8cd30b6b5a1d13db67ffd0142510ef419c2ab7027462e21b42e"
+      },
+      "dec_s17_receipt": {
+        "path": "runs/v100/e7-dec-s17-1/out/adapter/adapter-receipt.json",
+        "sha256": "ea2769862c4bb02ccfb53043424a219981ee1f5d0e9e61635804b3ac11f2111e"
+      },
+      "dec_s2": {
+        "path": "runs/v100/e7-dec-s2-1/out/adapter/adapter.pt",
+        "sha256": "026b36a1eab5a0ff88d38a3295276b017dc8102944d8fdfba483c01f1b08dd40"
+      },
+      "dec_s2_receipt": {
+        "path": "runs/v100/e7-dec-s2-1/out/adapter/adapter-receipt.json",
+        "sha256": "2bf630e7bb5ddc624802d3e38a4a60dd0f65f02c474719b01952f2dfeb84f8f7"
+      },
+      "read_s17": {
+        "path": "runs/v100/e7-read-s17-1/out/adapter/adapter.pt",
+        "sha256": "2bfde0e799de10c8fe5e81e480b092e2df79ec94bcc675b188d13dd32636002f"
+      },
+      "read_s17_receipt": {
+        "path": "runs/v100/e7-read-s17-1/out/adapter/adapter-receipt.json",
+        "sha256": "3215fc30100303ee7be7b96d53282e3aa574a0b6339162ac398b09ff2598ee79"
+      },
+      "read_s2": {
+        "path": "runs/v100/e7-read-s2-1/out/adapter/adapter.pt",
+        "sha256": "808d5fbeeadda3e8fb8470ff17250afab857b7090c34d98df9d415a8aa76e194"
+      },
+      "read_s2_receipt": {
+        "path": "runs/v100/e7-read-s2-1/out/adapter/adapter-receipt.json",
+        "sha256": "836dd12112760384883d1e0885b579e627a4207948bd0c13ca984c50ac87a82b"
+      },
+      "b3cot_train_data": {
+        "path": "runs/local/future-e7/train-whole/cot.json.gz",
+        "sha256": "cc7eb1ffcbb37b2ad89ae17cf815308c8bbacc910a20bf504b4618d71c829f42"
+      },
+      "b3cot_train_config": {
+        "path": "runs/local/future-e7/train-whole/cot.yaml",
+        "sha256": "340525e0532944bf9cad02dcf07ff9a12b6822d456ca0fe7285ed9de69777a78"
+      },
+      "b3cot_train_manifest": {
+        "path": "runs/local/future-e7/train-whole/manifest.json",
+        "sha256": "244bf6c53a835027f528cffdbb3382293b8e6b3442b7296c1b25024d3e090952"
+      },
+      "spec_e10-e7-s17": {
+        "path": "experiments/10-unified/specs/e10-e7-s17.json",
+        "sha256": "47c6785b29a4ad4ad1294f96bb07bbf702069deba51efcb3ced09b28f72646bd"
+      },
+      "spec_e10-e7-s2": {
+        "path": "experiments/10-unified/specs/e10-e7-s2.json",
+        "sha256": "a4704d29836564a93a90f6f0b5b1dc3eaae530f64ddaa4d1d85ab92d5683446c"
+      },
+      "spec_e10-e7-b3cot": {
+        "path": "experiments/10-unified/specs/e10-e7-b3cot.json",
+        "sha256": "e349cc0913d33fc19a0fdb2794fa6d419530bb3b4363f6f0b7c1cfe91bdfa7a0"
+      },
+      "code_make_e10_e7": {
+        "path": "experiments/10-unified/analysis/make_e10_e7.py",
+        "sha256": "78fbd3e3dd26ef03b308d7b7e521e678b6bb30c770f136213e5384b8281e22e1"
+      },
+      "code_make_e7": {
+        "path": "experiments/10-unified/analysis/make_e7.py",
+        "sha256": "80dc969414d5379b2e5823a39b700da100a29abd7c53778c38c380f708d1f505"
+      },
+      "code_make_e7_heldout": {
+        "path": "experiments/10-unified/analysis/make_e7_heldout.py",
+        "sha256": "4202c839117a459286b10ec5744599d9dd032bef274fa262b20e29ed8ff329ac"
+      },
+      "code_make_e7_whole": {
+        "path": "experiments/10-unified/analysis/make_e7_whole.py",
+        "sha256": "4dfebfed39f216c5b91a8ccf9ef0e5085e94934f6979e91e129471bfae581a88"
+      },
+      "code_e10_e7_addendum": {
+        "path": "experiments/10-unified/analysis/e10_e7_addendum.py",
+        "sha256": "3c9f22202dafff8a66c5cc5cafd3a80b49270d4309229b11ce274117b3a675f6"
+      },
+      "code_make_e10_e7_specs": {
+        "path": "experiments/10-unified/specs/make_e10_e7_specs.py",
+        "sha256": "598b44672ebd060d78f8ea824a391ebb0d3ef2c9c148a7ea03e5ab0157b42980"
+      }
+    },
+    "e10_scorer": {
+      "scorer": {
+        "path": "experiments/10-unified/analysis/e10_score.py",
+        "sha256": "70601aece4951f84058509c031d7ad398bea8dec3d8e93d133501bcd247e3455"
+      },
+      "devtest_assessment": {
+        "path": "experiments/10-unified/results/e10_score_devtest_assessment.json",
+        "sha256": "f21546d13f9a2da2036144cdff0d60de1d1a92539226caa6a934bb95c7559d5d"
+      }
+    },
+    "amendment_7a_e2a": {
+      "whole_passage": {
+        "path": "experiments/10-unified/e2a/whole_passage.py",
+        "sha256": "bec2b8bc17b749bd5ea9ef73432af06ab70956828a3c35bc1c133d576b62f977"
+      },
+      "builder": {
+        "path": "experiments/10-unified/analysis/make_e2a_whole.py",
+        "sha256": "806931822d5d3ae6dd764d94506ede18a7829c2b01c7ba36703ddcc7309cea85"
+      },
+      "spec_maker": {
+        "path": "experiments/10-unified/specs/make_e2a_specs.py",
+        "sha256": "639da7925c1cb7dda277cc76a56d40cd6d5a2a966bf02e575bad970723bdafe3"
+      },
+      "spec_s17": {
+        "path": "experiments/10-unified/specs/e2a-whole-s17-a6000-1.json",
+        "sha256": "02641d771e2517eb6de0420328a727f61056b2cd20770d3a90f5addb9865907d"
+      },
+      "spec_s2": {
+        "path": "experiments/10-unified/specs/e2a-whole-s2-a6000-1.json",
+        "sha256": "a08ae6b6113d8ea68d7df7371f3dd1bbc18741a4edb7035c1cfb70bb0b3ee6e8"
+      },
+      "data": {
+        "path": "runs/local/future-e2a/whole.json.gz",
+        "sha256": "f52a62c93e3e6954444afa4c1314e193f7335fd653938836086b2662c1e0a31a"
+      },
+      "config": {
+        "path": "runs/local/future-e2a/whole.yaml",
+        "sha256": "3d86b9c0b567f8ada7cb0dcdecbd7c9b2e7a0ec83edb4fe3e7ac234b2d8f69b9"
+      },
+      "data_manifest": {
+        "path": "runs/local/future-e2a/manifest.json",
+        "sha256": "611090e2733187c880744c47ac49a676b7678cbdb22b0c674a43a33b7f11997c"
+      }
+    },
+    "amendment_7c_repair": {
+      "script": {
+        "path": "experiments/10-unified/analysis/e2h_repair.py",
+        "sha256": "0ae0a3e4ae6985a70a6402d12822fa255b2c73cd910fa82f1362658bb40ad9c2"
+      },
+      "dev_result_cross": {
+        "path": "experiments/10-unified/results/e2h_repair_dev_cross.json",
+        "sha256": "12603dc3eba2073d610c3bd935f076872820c3328e07cb7fee430a630bb03731"
+      },
+      "dev_result_own": {
+        "path": "experiments/10-unified/results/e2h_repair_dev_own.json",
+        "sha256": "f03eda9c18d43457f361f97c873723be5bc5de12ea72094a9784fe024c0b5d9d"
+      }
+    },
+    "amendment_7b_scores": {
+      "script": {
+        "path": "experiments/10-unified/analysis/e2b_scores.py",
+        "sha256": "379c69876c8405f2da6fb2fb74007b2911d7cc39ced8717b6efd3d6c85291ee1"
+      },
+      "dev_result": {
+        "path": "experiments/10-unified/results/e2b_scores_dev.json",
+        "sha256": "03c99328068832e61d3683284a4f353dce9ad0356d7857fcaba4dc5741149276"
+      }
+    }
+  },
+  "amendment_log": [
+    {
+      "at": "2026-12-07T12:51:11-08:00",
+      "number": 1,
+      "what": "E1-d's held-out MuSiQue arm (endpoint 3b, descriptive), declared at the freeze; its checkpoint is the one e1-whole-s17-selection chose by the fit-half rule ('final', fit accuracy 45.2% against 41.6% for the midpoint). Command as that run's direct arm, on the blind panel. No held-out outcome has been read."
+    },
+    {
+      "at": "2026-12-07T13:36:38-08:00",
+      "number": 2,
+      "what": "Job layout only (user approved, December 7, 1:30 pm): the pending multi-GPU jobs (hybrid per seed, self-consistency per seed, task-specific, B3-CoT, B5, 4B MuSiQue) were cancelled before starting and resubmitted as 35 one-GPU jobs running the same commands on the same inputs (make_e10_specs.py --one-gpu). e10-b3-1, e10-musique-1 and e10-musique-e1d-1 had already finished and are unchanged. The user also confirmed the frozen analysis choices unchanged; no held-out outcome had been read."
+    },
+    {
+      "at": "2026-12-07T23:08:37-08:00",
+      "number": 3,
+      "what": "Verification procedure only (teammate review, December 7 evening): 27 macOS AppleDouble sidecars ('src/slm_decomposition/._*.py', Finder metadata, not code) were globbed into the code list at the freeze. --verify now reports changes to them separately and does not fail on them; every real file is still checked. No recorded hash or decision changed. The verifier itself (e10_freeze.py) changed for this; its recorded hash moved from da48517a7b1f to a20820bc0251."
+    },
+    {
+      "at": "2026-12-08T18:47:07-08:00",
+      "number": 4,
+      "what": "E7 addendum (user, December 8, 6:47 pm): the held-out 2WikiMultiHopQA arm the frozen multiplicity already counts (two tests: ranking non-inferiority to self-consistency, pointing above chance). Panel, systems, tests, statistics and the descriptive V100 E7-B3-CoT recorded with hashes before any E7 held-out inference. No held-out outcome of any task has been read."
+    },
+    {
+      "at": "2026-12-08T18:53:38-08:00",
+      "number": 5,
+      "what": "E10 scorer recorded (user, December 8): the 20 Holm-corrected tests implemented in e10_score.py, with the p-value rule the frozen documents left implicit (one-sided bootstrap share beyond the margin, as the ladder pre-registration) and endpoint 5 as an intersection-union test over seeds. Tested on development data only; its resamplers reproduce clustered_interval and e3_final_version.py exactly. One open choice is recorded: which MuSiQue system endpoints 3 and 4 use. No held-out outcome of any task has been read."
+    },
+    {
+      "at": "2026-12-08T19:20:28-08:00",
+      "number": 6,
+      "what": "Open item of amendment 5 decided (user, December 8): MuSiQue endpoints 3 and 4 are scored on the final version's two seeds; E1's pipeline remains primary for endpoint 1 and routing. The scorer now refuses any other choice; its recorded hash was updated for that check only. No held-out outcome of any task has been read."
+    },
+    {
+      "at": "2026-12-08T19:56:16-08:00",
+      "number": 7,
+      "part": "a",
+      "what": "Amendment 7, part (a) (user, December 8): the 2a whole-passage baseline design, code, data, config and run specs, hashed before any formal held-out outcome was read. Parts (b) score combinations, (c) one-line repair and (d) results-table format follow under amendment 7 before formal scoring. No held-out outcome of any task has been read."
+    },
+    {
+      "at": "2026-12-08T20:27:32-08:00",
+      "number": 7,
+      "part": "c",
+      "what": "Amendment 7, part (c) (user, December 8): the 2h one-line repair analysis (script and development results hashed), including the weakest-translated-line pointer chosen after development data, recorded before any formal held-out outcome was read; descriptive on E10 after the primary scoring. No held-out outcome of any task has been read."
+    },
+    {
+      "at": "2026-12-08T21:20:08-08:00",
+      "number": 7,
+      "part": "b",
+      "what": "Amendment 7, part (b) (user, December 8): the 2b score-combination analysis (script and development result hashed), recorded before any formal held-out outcome was read; descriptive on E10 after the primary scoring. No held-out outcome of any task has been read."
+    }
+  ]
+}

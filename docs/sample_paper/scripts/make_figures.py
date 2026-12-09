@@ -174,11 +174,12 @@ def fig_accuracy():
     a.bar(x - 0.5 * bw, tuned, bw, color=COLORS['tuned'], label='0.8B fine-tuned on whole questions')
     a.bar(x + 0.5 * bw, u1, bw, color=COLORS['ours'], label='unified 0.8B pipeline (one translator)')
     a.bar(x + 1.5 * bw, taskspec, bw, color=COLORS['context'], label='task-specific 0.8B translators')
-    # REPORT 11.31 (E4 B2): frozen 4B reasoning first, 2,048 output tokens, same V100 panels; MathGAP and CLUTRR are
-    # lower bounds (cut off on 67% and 42% of items). MuSiQue was 46.0 at 512 tokens.
-    frozen4b = [25.9, 30.8, 70.9, 60.6, 53.2]
+    # REPORT 11.41 (E4 B2): frozen 4B CoT, same V100 panels, 2,048 output tokens with the 1,337 cut-off answers rerun
+    # at 8,192 (e4-frozen-4b-cot8k-spliced; still cut off on 21% of MathGAP and 11% of CLUTRR items). MuSiQue was 46.0
+    # at 512 tokens.
+    frozen4b = [54.9, 46.9, 72.8, 61.9, 57.0]
     a.scatter(x - 1.5 * bw, frozen4b, marker='D', s=12, color='black', zorder=5,
-              label='frozen 4B, reasoning first (2,048 tokens)')
+              label='frozen 4B, CoT (8,192 tokens)')
     for xi, v in zip(x - 1.5 * bw, frozen):
         a.text(xi, v + 1.5, f'{v:.0f}' if v >= 1 else '0', ha='center', va='bottom', fontsize=5, color=COLORS['frozen'])
     for xi, v in zip(x - 0.5 * bw, tuned):
@@ -204,8 +205,8 @@ def fig_accuracy():
     for bar, ht in zip(bars, hatches):
         bar.set_hatch(ht)
         bar.set_edgecolor('white')
-    b.axhline(53.2, color='black', lw=0.7, ls=(0, (3, 2)))
-    b.text(-0.4, 54.4, 'frozen 4B, 2,048 tokens (53.2)', fontsize=5.5, ha='left')
+    b.axhline(57.0, color='black', lw=0.7, ls=(0, (3, 2)))
+    b.text(-0.4, 58.2, 'frozen 4B, 8,192 tokens (57.0)', fontsize=5.5, ha='left')
     b.axhline(46.0, color='#777777', lw=0.6, ls=(0, (1, 2)))
     b.text(-0.4, 47.2, '512 tokens (46.0)', fontsize=5.3, ha='left', color='#555555')
     for i, v in enumerate(vals):
@@ -311,17 +312,17 @@ def fig_checks():
 
 
 # --------------------------------------------------------------------------------------------
-# Figure 5: risk-coverage curves (dev, E3 pilot on U2's answers)
+# Figure 5: risk-coverage curves (dev, E3 on the final version, seed 17; export_curves.py --final-version)
 # --------------------------------------------------------------------------------------------
 def fig_risk_coverage():
-    rc = json.load(open(DATA / 'risk_coverage.json'))
+    rc = json.load(open(DATA / 'risk_coverage_final.json'))
     w, h = figstyle.setup(VENUE, width='double', height_mm=46, palette=list(COLORS.values()))
     fig, axes = plt.subplots(1, 4, figsize=(w, h), layout='constrained')
     panels = [('quantity', 'MathGAP (n = 384)', 'cross'), ('kinship', 'CLUTRR (n = 360)', 'cross'),
-              ('calculator', 'MedCalc (n = 219)', 'cross'), ('hops', 'MuSiQue (n = 200)', 'combined')]
+              ('calculator', 'MedCalc (n = 219)', 'cross'), ('hops', 'MuSiQue (n = 200)', 'cross')]
     style = {'final': (COLORS['frozen'], (0, (3, 1.5)), 'last-line / final-step prob.'),
              'own': (COLORS['ours_light'], '-', 'own probability'),
-             'cross': (COLORS['ours'], '-', 'cross-scoring (MuSiQue: combined)'),
+             'cross': (COLORS['ours'], '-', 'cross-scoring'),
              'self_consistency': (COLORS['sampling'], '-', 'self-consistency (8 samples)'),
              'p_true': (COLORS['review'], (0, (1, 1)), 'P(True)')}
     for ax, (task, title, ours) in zip(axes, panels):
@@ -353,8 +354,8 @@ def fig_wording():
     # "X would need N more to match Y" construction, on three new frames held out of E2-d's training
     # (pooled, 1,219 clauses; runs/a6000/e2-polarity-s17-1/out/wording_audit.json, polarity-* runs),
     # and passage accuracy on wording F1. E2-a was not scored on the new frames.
-    names = ['task-specific', 'unified (U1)', 'unified, rank 32,\n2 epochs (E2-b)', 'action fields,\nsign by code (E2-a)',
-             'E2-b + polarity\ncounterexamples (E2-d)', 'E2-d, second seed']
+    names = ['task-specific', 'first version\n(shared, rank 16)', 'shared, rank 32,\n2 epochs', 'action fields,\nsign by code',
+             'final: rank 32 +\nreworded sentences', 'final, second seed']
     match = [89, 32, 7, 0, 99.8, 99.8]
     frames = [73.1, 38.4, 3.0, None, 98.4, 97.4]
     f1 = [83.8, 37.5, 23.1, 9.4, 99.1, 93.4]

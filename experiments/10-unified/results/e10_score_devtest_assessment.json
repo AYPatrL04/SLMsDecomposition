@@ -1,0 +1,668 @@
+{
+  "mode": "development code test (not E10)",
+  "assessment_only": true,
+  "tests": {
+    "2:quantity": {
+      "point": 0.09895833333333337,
+      "ci95": [
+        0.0625,
+        0.13802083333333326
+      ],
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": -0.02,
+      "side": "lower",
+      "accuracy": {
+        "seed17": 0.9479166666666666,
+        "seed2": 0.8958333333333334,
+        "task_specific": 0.8229166666666666,
+        "n": 384
+      },
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "3:quantity": {
+      "point": -0.015703576420707188,
+      "ci95": [
+        -0.02545630367727327,
+        -0.007283964030429894
+      ],
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.01,
+      "side": "upper",
+      "aurc": {
+        "seed17": {
+          "cross": 0.002617899974002573,
+          "own": 0.004089238144684946,
+          "p_true": 0.007567824358098065,
+          "self_consistency": 0.014525796811517217
+        },
+        "seed2": {
+          "cross": 0.0063937509495045905,
+          "own": 0.009622892913008737,
+          "p_true": 0.03808174355303336,
+          "self_consistency": 0.030593487087590836
+        }
+      },
+      "errors": {
+        "seed17": 20,
+        "seed2": 40
+      },
+      "secondary_two_sided": {
+        "cross-own": {
+          "point": -0.0023502400670932597,
+          "ci95": [
+            -0.0044746857456259195,
+            -0.0009897346508357856
+          ]
+        },
+        "p_true-own": {
+          "point": 0.015968718426718872,
+          "ci95": [
+            0.006591788299502748,
+            0.026495124739692743
+          ]
+        }
+      },
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "4:quantity": {
+      "point": 0.9703457814643537,
+      "ci95": [
+        0.9603918333700736,
+        0.9787374188740833
+      ],
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.25,
+      "side": "lower",
+      "funnel": {
+        "seed17": {
+          "questions": 384,
+          "wrong_or_refused": 20,
+          "with_labelled_error_on_path": 20,
+          "pointer_on_labelled_element": 7,
+          "correct_pointers": 7,
+          "hit": 1.0,
+          "chance": 0.0287721787626577,
+          "hits_per_total_failure": 0.35
+        },
+        "seed2": {
+          "questions": 384,
+          "wrong_or_refused": 40,
+          "with_labelled_error_on_path": 40,
+          "pointer_on_labelled_element": 20,
+          "correct_pointers": 20,
+          "hit": 1.0,
+          "chance": 0.030536258308635007,
+          "hits_per_total_failure": 0.5
+        }
+      },
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "5:quantity": {
+      "point": 0.054945054945054944,
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.2,
+      "side": "upper",
+      "per_seed": {
+        "seed17": {
+          "point": 0.018867924528301886,
+          "ci95": [
+            0.005376344086021506,
+            0.035326086956521736
+          ],
+          "p": 0.0,
+          "bound_holds": true,
+          "margin": 0.2,
+          "side": "upper",
+          "cutoff": 0.9431558608077669,
+          "accepted": 371,
+          "total": 384,
+          "errors_accepted": 7,
+          "coverage": 0.9661458333333334
+        },
+        "seed2": {
+          "point": 0.054945054945054944,
+          "ci95": [
+            0.033426183844011144,
+            0.07713498622589532
+          ],
+          "p": 0.0,
+          "bound_holds": true,
+          "margin": 0.2,
+          "side": "upper",
+          "cutoff": 0.9151370471196654,
+          "accepted": 364,
+          "total": 384,
+          "errors_accepted": 20,
+          "coverage": 0.9479166666666666
+        }
+      },
+      "note": "point = the larger seed risk; p = the larger seed p",
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "2:kinship": {
+      "point": 0.19305555555555554,
+      "ci95": [
+        0.15000000000000002,
+        0.23888888888888893
+      ],
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": -0.02,
+      "side": "lower",
+      "accuracy": {
+        "seed17": 0.8583333333333333,
+        "seed2": 0.8722222222222222,
+        "task_specific": 0.6722222222222223,
+        "n": 360
+      },
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "3:kinship": {
+      "point": 0.008018071385238941,
+      "ci95": [
+        0.0006611270874237705,
+        0.01661529134179538
+      ],
+      "p": 0.3085,
+      "bound_holds": false,
+      "margin": 0.01,
+      "side": "upper",
+      "aurc": {
+        "seed17": {
+          "cross": 0.0293530929315657,
+          "own": 0.026705206843748455,
+          "p_true": 0.04570485062096239,
+          "self_consistency": 0.020824403864443616
+        },
+        "seed2": {
+          "cross": 0.021744894965695045,
+          "own": 0.028762864338279535,
+          "p_true": 0.03979510215763303,
+          "self_consistency": 0.018607524547106492
+        }
+      },
+      "errors": {
+        "seed17": 51,
+        "seed2": 46
+      },
+      "secondary_two_sided": {
+        "cross-own": {
+          "point": -0.0021850416423836224,
+          "ci95": [
+            -0.009740917217506289,
+            0.005996247961006165
+          ]
+        },
+        "p_true-own": {
+          "point": 0.015015940798283715,
+          "ci95": [
+            -0.005176754487933561,
+            0.041392090269813706
+          ]
+        }
+      },
+      "holm_p": 0.3085,
+      "holds": false
+    },
+    "4:kinship": {
+      "point": 0.5333951482989945,
+      "ci95": [
+        0.3589443883249687,
+        0.7039518753305518
+      ],
+      "p": 0.0015,
+      "bound_holds": true,
+      "margin": 0.25,
+      "side": "lower",
+      "funnel": {
+        "seed17": {
+          "questions": 360,
+          "wrong_or_refused": 51,
+          "with_labelled_error_on_path": 51,
+          "pointer_on_labelled_element": 13,
+          "correct_pointers": 10,
+          "hit": 0.7692307692307693,
+          "chance": 0.20241041010271782,
+          "hits_per_total_failure": 0.19607843137254902
+        },
+        "seed2": {
+          "questions": 360,
+          "wrong_or_refused": 46,
+          "with_labelled_error_on_path": 46,
+          "pointer_on_labelled_element": 9,
+          "correct_pointers": 7,
+          "hit": 0.7777777777777778,
+          "chance": 0.2778078403078403,
+          "hits_per_total_failure": 0.15217391304347827
+        }
+      },
+      "holm_p": 0.009000000000000001,
+      "holds": true
+    },
+    "5:kinship": {
+      "point": 0.031746031746031744,
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.1,
+      "side": "upper",
+      "per_seed": {
+        "seed17": {
+          "point": 0.031746031746031744,
+          "ci95": [
+            0.013071895424836602,
+            0.0514510942848252
+          ],
+          "p": 0.0,
+          "bound_holds": true,
+          "margin": 0.1,
+          "side": "upper",
+          "cutoff": 0.8845168409266082,
+          "accepted": 315,
+          "total": 360,
+          "errors_accepted": 10,
+          "coverage": 0.875
+        },
+        "seed2": {
+          "point": 0.028125,
+          "ci95": [
+            0.012269938650306749,
+            0.04762283894449497
+          ],
+          "p": 0.0,
+          "bound_holds": true,
+          "margin": 0.1,
+          "side": "upper",
+          "cutoff": 0.9327226721134879,
+          "accepted": 320,
+          "total": 360,
+          "errors_accepted": 9,
+          "coverage": 0.8888888888888888
+        }
+      },
+      "note": "point = the larger seed risk; p = the larger seed p",
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "2:rules": {
+      "point": -0.003722084367245637,
+      "ci95": [
+        -0.0205748519326683,
+        0.01368330223880598
+      ],
+      "p": 0.0275,
+      "bound_holds": false,
+      "margin": -0.02,
+      "side": "lower",
+      "accuracy": {
+        "seed17": 0.9739454094292804,
+        "seed2": 0.9900744416873449,
+        "task_specific": 0.9857320099255583,
+        "n": 1612
+      },
+      "holm_p": 0.13,
+      "holds": false
+    },
+    "3:rules": {
+      "point": -0.01212188521988999,
+      "ci95": [
+        -0.01986347926655894,
+        -0.005309038877973446
+      ],
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.01,
+      "side": "upper",
+      "aurc": {
+        "seed17": {
+          "cross": 0.004425562674780524,
+          "own": 0.004513893377614372,
+          "p_true": 0.010412813035325251,
+          "self_consistency": 0.026135505510700457
+        },
+        "seed2": {
+          "cross": 0.0006676289968246845,
+          "own": 0.0012801178571448853,
+          "p_true": 0.00393201429670556,
+          "self_consistency": 0.003902276163838779
+        }
+      },
+      "errors": {
+        "seed17": 42,
+        "seed2": 16
+      },
+      "secondary_two_sided": {
+        "cross-own": {
+          "point": -0.0003504097815770243,
+          "ci95": [
+            -0.0021798423048864013,
+            0.00110494737232847
+          ]
+        },
+        "p_true-own": {
+          "point": 0.004275408048635777,
+          "ci95": [
+            0.001173537890147088,
+            0.007808074546737967
+          ]
+        }
+      },
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "4:rules": {
+      "point": 0.5507416855631142,
+      "ci95": [
+        0.23784722222222224,
+        0.8504960317460319
+      ],
+      "p": 0.034166241713411524,
+      "bound_holds": false,
+      "margin": 0.25,
+      "side": "lower",
+      "funnel": {
+        "seed17": {
+          "questions": 1612,
+          "wrong_or_refused": 42,
+          "with_labelled_error_on_path": 42,
+          "pointer_on_labelled_element": 42,
+          "correct_pointers": 36,
+          "hit": 0.8571428571428571,
+          "chance": 0.13403250188964472,
+          "hits_per_total_failure": 0.8571428571428571
+        },
+        "seed2": {
+          "questions": 1612,
+          "wrong_or_refused": 16,
+          "with_labelled_error_on_path": 16,
+          "pointer_on_labelled_element": 16,
+          "correct_pointers": 8,
+          "hit": 0.5,
+          "chance": 0.12162698412698413,
+          "hits_per_total_failure": 0.5
+        }
+      },
+      "holm_p": 0.13,
+      "holds": false
+    },
+    "5:rules": {
+      "point": 0.022020725388601035,
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.2,
+      "side": "upper",
+      "per_seed": {
+        "seed17": {
+          "point": 0.022020725388601035,
+          "ci95": [
+            0.006882886785746023,
+            0.03954174182865758
+          ],
+          "p": 0.0,
+          "bound_holds": true,
+          "margin": 0.2,
+          "side": "upper",
+          "cutoff": 0.8429555372536425,
+          "accepted": 1544,
+          "total": 1612,
+          "errors_accepted": 34,
+          "coverage": 0.9578163771712159
+        },
+        "seed2": {
+          "point": 0.006297229219143577,
+          "ci95": [
+            0.0,
+            0.014892068881882103
+          ],
+          "p": 0.0,
+          "bound_holds": true,
+          "margin": 0.2,
+          "side": "upper",
+          "cutoff": 0.9171930563666743,
+          "accepted": 1588,
+          "total": 1612,
+          "errors_accepted": 10,
+          "coverage": 0.9851116625310173
+        }
+      },
+      "note": "point = the larger seed risk; p = the larger seed p",
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "2:calculator": {
+      "point": 0.006849315068493178,
+      "ci95": [
+        -0.041095890410958846,
+        0.05251141552511418
+      ],
+      "p": 0.1365,
+      "bound_holds": false,
+      "margin": -0.02,
+      "side": "lower",
+      "accuracy": {
+        "seed17": 0.7853881278538812,
+        "seed2": 0.7625570776255708,
+        "task_specific": 0.7671232876712328,
+        "n": 219
+      },
+      "holm_p": 0.273,
+      "holds": false
+    },
+    "3:calculator": {
+      "point": -0.08598771978871192,
+      "ci95": [
+        -0.11487628227575596,
+        -0.05841810520805785
+      ],
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.01,
+      "side": "upper",
+      "aurc": {
+        "seed17": {
+          "cross": 0.05014748407411914,
+          "own": 0.04777991142078541,
+          "p_true": 0.24252832637878283,
+          "self_consistency": 0.1372931755285669
+        },
+        "seed2": {
+          "cross": 0.05378904017317496,
+          "own": 0.05415685043091606,
+          "p_true": 0.18499761854510685,
+          "self_consistency": 0.1366190259005584
+        }
+      },
+      "errors": {
+        "seed17": 47,
+        "seed2": 52
+      },
+      "secondary_two_sided": {
+        "cross-own": {
+          "point": 0.0009998811977963151,
+          "ci95": [
+            -0.003125858578403461,
+            0.005170971610700443
+          ]
+        },
+        "p_true-own": {
+          "point": 0.1627945915360941,
+          "ci95": [
+            0.11712506843003576,
+            0.21524915271970294
+          ]
+        }
+      },
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "4:calculator": {
+      "point": 0.4198151134197841,
+      "ci95": [
+        0.3169796043872461,
+        0.53163992536089
+      ],
+      "p": 0.001,
+      "bound_holds": true,
+      "margin": 0.25,
+      "side": "lower",
+      "funnel": {
+        "seed17": {
+          "questions": 219,
+          "wrong_or_refused": 47,
+          "with_labelled_error_on_path": 47,
+          "pointer_on_labelled_element": 45,
+          "correct_pointers": 31,
+          "hit": 0.6888888888888889,
+          "chance": 0.2708927860271946,
+          "hits_per_total_failure": 0.6595744680851063
+        },
+        "seed2": {
+          "questions": 219,
+          "wrong_or_refused": 52,
+          "with_labelled_error_on_path": 52,
+          "pointer_on_labelled_element": 48,
+          "correct_pointers": 34,
+          "hit": 0.7083333333333334,
+          "chance": 0.2866992093554594,
+          "hits_per_total_failure": 0.6538461538461539
+        }
+      },
+      "holm_p": 0.007,
+      "holds": true
+    },
+    "5:calculator": {
+      "point": 0.046052631578947366,
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.2,
+      "side": "upper",
+      "per_seed": {
+        "seed17": {
+          "point": 0.015748031496062992,
+          "ci95": [
+            0.0,
+            0.04201680672268908
+          ],
+          "p": 0.0,
+          "bound_holds": true,
+          "margin": 0.2,
+          "side": "upper",
+          "cutoff": 0.9943219898736764,
+          "accepted": 127,
+          "total": 219,
+          "errors_accepted": 2,
+          "coverage": 0.5799086757990868
+        },
+        "seed2": {
+          "point": 0.046052631578947366,
+          "ci95": [
+            0.014285714285714285,
+            0.07947730873928409
+          ],
+          "p": 0.0,
+          "bound_holds": true,
+          "margin": 0.2,
+          "side": "upper",
+          "cutoff": 0.9802283257835447,
+          "accepted": 152,
+          "total": 219,
+          "errors_accepted": 7,
+          "coverage": 0.6940639269406392
+        }
+      },
+      "note": "point = the larger seed risk; p = the larger seed p",
+      "holm_p": 0.0,
+      "holds": true
+    },
+    "3:musique": {
+      "point": -0.022407017005467572,
+      "ci95": [
+        -0.06207571767186119,
+        0.020095531812652338
+      ],
+      "p": 0.026,
+      "bound_holds": false,
+      "margin": 0.02,
+      "side": "upper",
+      "aurc": {
+        "seed17": {
+          "cross": 0.4329433854819987,
+          "final": 0.40945480505063775,
+          "own": 0.44334423646804005,
+          "self_consistency": 0.4224290891827935
+        },
+        "seed2": {
+          "cross": 0.4126614766008393,
+          "final": 0.3780918085763485,
+          "own": 0.4121531249174978,
+          "self_consistency": 0.4099315584551279
+        }
+      },
+      "errors": {
+        "seed17": 121,
+        "seed2": 121
+      },
+      "secondary_two_sided": {
+        "cross-final": {
+          "point": 0.029029124227925862,
+          "ci95": [
+            -0.022833688951427157,
+            0.08142709802880552
+          ]
+        },
+        "own-final": {
+          "point": 0.033975373879275794,
+          "ci95": [
+            -0.012845399665670392,
+            0.07754961125986799
+          ]
+        }
+      },
+      "holm_p": 0.13,
+      "holds": false
+    },
+    "4:musique": {
+      "point": 0.2193304007820137,
+      "ci95": [
+        0.10074635241301912,
+        0.3420563377594626
+      ],
+      "p": 0.0,
+      "bound_holds": true,
+      "margin": 0.0,
+      "side": "lower",
+      "funnel": {
+        "seed17": {
+          "questions": 200,
+          "wrong_or_refused": 121,
+          "with_labelled_error_on_path": 47,
+          "pointer_on_labelled_element": 31,
+          "correct_pointers": 25,
+          "hit": 0.8064516129032258,
+          "chance": 0.6102150537634409,
+          "hits_per_total_failure": 0.2066115702479339
+        },
+        "seed2": {
+          "questions": 200,
+          "wrong_or_refused": 121,
+          "with_labelled_error_on_path": 42,
+          "pointer_on_labelled_element": 22,
+          "correct_pointers": 19,
+          "hit": 0.8636363636363636,
+          "chance": 0.6212121212121212,
+          "hits_per_total_failure": 0.15702479338842976
+        }
+      },
+      "holm_p": 0.0,
+      "holds": true
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "source": "V100 development, e2d-v100-eval-1 full (seed 17) and full-s2 (seed 2), all items; own score; unified_metrics.threshold (the lowest cutoff whose empirical development error among accepted answers is at most the target; empirical, not certified)",
+  "cutoffs": {
+    "seed17/quantity/0.01": {
+      "cutoff": 0.9974850420054795,
+      "development_coverage": 0.9114583333333334,
+      "development_risk": 0.009142857142857144
+    },
+    "seed17/quantity/0.02": {
+      "cutoff": 0.9571466652423775,
+      "development_coverage": 0.9645833333333333,
+      "development_risk": 0.019438444924406047
+    },
+    "seed17/kinship/0.01": {
+      "cutoff": 0.9875867567191017,
+      "development_coverage": 0.1711111111111111,
+      "development_risk": 0.006493506493506494
+    },
+    "seed17/kinship/0.02": {
+      "cutoff": 0.9580494061565408,
+      "development_coverage": 0.7555555555555555,
+      "development_risk": 0.01911764705882353
+    },
+    "seed17/rules/0.01": {
+      "cutoff": 0.9226831230518331,
+      "development_coverage": 0.9018481518481518,
+      "development_risk": 0.008861811132650235
+    },
+    "seed17/rules/0.02": {
+      "cutoff": 0.8370203898206898,
+      "development_coverage": 0.9660339660339661,
+      "development_risk": 0.01938986556359876
+    },
+    "seed17/calculator/0.01": {
+      "cutoff": 0.9997036072289747,
+      "development_coverage": 0.4543795620437956,
+      "development_risk": 0.008032128514056224
+    },
+    "seed17/calculator/0.02": {
+      "cutoff": 0.9948493349483297,
+      "development_coverage": 0.5784671532846716,
+      "development_risk": 0.01892744479495268
+    },
+    "seed2/quantity/0.01": {
+      "cutoff": 0.9987430881235978,
+      "development_coverage": 0.7614583333333333,
+      "development_risk": 0.009575923392612859
+    },
+    "seed2/quantity/0.02": {
+      "cutoff": 0.997342662019438,
+      "development_coverage": 0.8072916666666666,
+      "development_risk": 0.01935483870967742
+    },
+    "seed2/kinship/0.01": {
+      "cutoff": 0.98656819151449,
+      "development_coverage": 0.22444444444444445,
+      "development_risk": 0.009900990099009901
+    },
+    "seed2/kinship/0.02": {
+      "cutoff": 0.9327226721134879,
+      "development_coverage": 0.8722222222222222,
+      "development_risk": 0.01910828025477707
+    },
+    "seed2/rules/0.01": {
+      "cutoff": 0.9024261444221187,
+      "development_coverage": 0.9820179820179821,
+      "development_risk": 0.009918616480162767
+    },
+    "seed2/rules/0.02": {
+      "cutoff": 0.9024261444221187,
+      "development_coverage": 0.9820179820179821,
+      "development_risk": 0.009918616480162767
+    },
+    "seed2/calculator/0.01": {
+      "cutoff": 0.9993437754103328,
+      "development_coverage": 0.4927007299270073,
+      "development_risk": 0.007407407407407408
+    },
+    "seed2/calculator/0.02": {
+      "cutoff": 0.9982166741589432,
+      "development_coverage": 0.5401459854014599,
+      "development_risk": 0.016891891891891893
+    }
+  }
+}

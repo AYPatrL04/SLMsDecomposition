@@ -1,0 +1,147 @@
+{
+  "quantity": {
+    "n": 960,
+    "assessment_n": 384,
+    "accuracy_4b": 0.5489583333333333,
+    "claims_per_answer": 9.0,
+    "4b_answer_probability": {
+      "aurc": 0.3201372799215846,
+      "auroc": 0.5067135549872123,
+      "scored": 296
+    },
+    "b4_claim_gate": {
+      "aurc": 0.3285023468793929,
+      "auroc": 0.49168797953964194,
+      "scored": 296
+    },
+    "u2_same_items": {
+      "accuracy": 0.5260416666666666,
+      "own": {
+        "aurc": 0.19809218491317523,
+        "auroc": 0.8573511460735115,
+        "scored": 348
+      },
+      "cross": {
+        "aurc": 0.21859607174669735,
+        "auroc": 0.8219856232198562,
+        "scored": 348
+      }
+    }
+  },
+  "kinship": {
+    "n": 900,
+    "assessment_n": 360,
+    "accuracy_4b": 0.4688888888888889,
+    "claims_per_answer": 8.458703939008895,
+    "4b_answer_probability": {
+      "aurc": 0.42846277471107336,
+      "auroc": 0.562979094076655,
+      "scored": 304
+    },
+    "b4_claim_gate": {
+      "aurc": 0.5032717341579279,
+      "auroc": 0.4810540069686411,
+      "scored": 304
+    },
+    "u2_same_items": {
+      "accuracy": 0.6666666666666666,
+      "own": {
+        "aurc": 0.09130802903808347,
+        "auroc": 0.6294642857142857,
+        "scored": 254
+      },
+      "cross": {
+        "aurc": 0.08903724667941706,
+        "auroc": 0.6202380952380953,
+        "scored": 254
+      }
+    }
+  },
+  "rules": {
+    "n": 4004,
+    "assessment_n": 1612,
+    "accuracy_4b": 0.7277722277722277,
+    "claims_per_answer": 8.931841046277667,
+    "4b_answer_probability": {
+      "aurc": 0.18943536989122522,
+      "auroc": 0.6199055040057201,
+      "scored": 1605
+    },
+    "b4_claim_gate": {
+      "aurc": 0.21700398653805636,
+      "auroc": 0.5674228512927182,
+      "scored": 1605
+    },
+    "u2_same_items": {
+      "accuracy": 0.9720843672456576,
+      "own": {
+        "aurc": 0.01275450585879583,
+        "auroc": 0.9070425724637681,
+        "scored": 844
+      },
+      "cross": {
+        "aurc": 0.01251730449075236,
+        "auroc": 0.9237243357487923,
+        "scored": 844
+      }
+    }
+  },
+  "calculator": {
+    "n": 548,
+    "assessment_n": 219,
+    "accuracy_4b": 0.6186131386861314,
+    "claims_per_answer": 8.907235621521336,
+    "4b_answer_probability": {
+      "aurc": 0.2555795715265185,
+      "auroc": 0.6008403361344538,
+      "scored": 215
+    },
+    "b4_claim_gate": {
+      "aurc": 0.2563909820109671,
+      "auroc": 0.5840336134453782,
+      "scored": 215
+    },
+    "u2_same_items": {
+      "accuracy": 0.7214611872146118,
+      "own": {
+        "aurc": 0.07804810970787315,
+        "auroc": 0.8599976558837318,
+        "scored": 212
+      },
+      "cross": {
+        "aurc": 0.07705063981227989,
+        "auroc": 0.8642170651664323,
+        "scored": 212
+      }
+    }
+  },
+  "hops": {
+    "n": 500,
+    "assessment_n": 200,
+    "accuracy_4b": 0.57,
+    "claims_per_answer": 7.34453781512605,
+    "4b_answer_probability": {
+      "aurc": 0.2951771673588338,
+      "auroc": 0.6613879832324173,
+      "scored": 189
+    },
+    "b4_claim_gate": {
+      "aurc": 0.380120328652205,
+      "auroc": 0.5628784350256172,
+      "scored": 189
+    },
+    "u2_same_items": {
+      "accuracy": 0.365,
+      "own": {
+        "aurc": 0.4985379428104706,
+        "auroc": 0.7561212382698738,
+        "scored": 200
+      },
+      "cross": {
+        "aurc": 0.4559366341123946,
+        "auroc": 0.7714378168482364,
+        "scored": 200
+      }
+    }
+  }
+}

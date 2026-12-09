@@ -1,0 +1,38 @@
+{
+ "run_id": "e10-1g-ts-rules",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 2.0,
+ "purpose": "E10 held-out inference (docs/E10_PREREGISTRATION.md; freeze receipt experiments/10-unified/e10/freeze.json). the task-specific translators with the same code (endpoint 2), amendment 2",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/panel/inputs.json.gz",
+  "code/experiments/10-unified/analysis/e3_uncertainty_pilot.py": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/e4_formal.py": "experiments/10-unified/analysis/e4_formal.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py",
+  "out/weights/quantity.pt": "runs/a6000/e2-capacity-eval-1/out/weights/quantity.pt",
+  "out/weights/kinship.pt": "runs/a6000/e2-capacity-eval-1/out/weights/kinship.pt",
+  "out/weights/rules.pt": "runs/a6000/e2-capacity-eval-1/out/weights/rules.pt",
+  "out/weights/calculator.pt": "runs/a6000/e2-capacity-eval-1/out/weights/calculator.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.unified_eval",
+   "--reject-caps",
+   "--mixed-adapter-layouts",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--arm",
+   "task_specific",
+   "--tasks",
+   "rules",
+   "--translator",
+   "{out}/weights/rules.pt",
+   "--output",
+   "{out}/task-specific/rules"
+  ]
+ ]
+}

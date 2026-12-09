@@ -1,5 +1,7 @@
 # Paper outline (ICML, trustworthy ML)
 
+**Names (December 6):** *first version* (formerly U1: shared 0.8B translator, rank 16 on attention), *rank-32 version* (formerly E2-b: rank 32 on attention and MLP), *final version* (formerly E2-d: the rank-32 version trained with 400 reworded MathGAP sentences; the E10 recipe) and *action-field version* (formerly E2-a, a diagnostic). Run folders keep the old codes; see [REPORT.md](REPORT.md#how-this-report-is-organised).
+
 **Date:** December 2, 2026. **Companions:** [FUTURE_EXPERIMENTS.md](FUTURE_EXPERIMENTS.md) (what is still to run), [REPORT.md](REPORT.md) (every result so far), [NEXT_STEP_FEEDBACK_DRAFT.md](NEXT_STEP_FEEDBACK_DRAFT.md) (the merged plan this outline focuses).
 
 Numbers below are from REPORT.md. Each is marked **dev** (development data, used to choose settings) or **pre-reg** (pre-registered test on unseen data).
@@ -8,34 +10,19 @@ Numbers below are from REPORT.md. Each is marked **dev** (development data, used
 
 ## 1. What each version of the paper must show
 
-**Centre (revised December 3).** The paper is centred on **error localization and selective answering with small models**. The strongest evidence is pre-registered:
-- CLUTRR fresh set 6: pointing at 60% against 14% by chance;
-- MathGAP B1: pointing at 40.5% against 3.4%, and AURC 0.141 against 0.251.
+**Central question.** When can a reasoning system built from 0.8B models identify the input line or step that caused an error, and when does that signal improve selective answering?
 
-Three broader claims stay secondary until decisive tests run: one adapter across tasks (E2), parity with the frozen 4B (E1, E10), and compute saved by early stopping (E6).
+| Evidence | What it supports |
+|---|---|
+| U0, with gold typed lines and gold MuSiQue hop answers | One intermediate representation and executor reproduce all 6,912 development answers across five joint training tasks. This is a check of format and execution coverage. |
+| Final version, two seeds on A6000 development panels | One 0.8B translator trained jointly on the five task families improves on the task-specific translators for MathGAP, CLUTRR, and MedCalc. ProofWriter scores 97.5% and 99.0% versus 98.7%, with a seed-dependent result. The 400 counterexample rewordings generalize across three controlled frames excluded from training. |
+| E4 with matched 0.8B controls | First version improves accuracy on all four tasks against B3-CoT. Against the better of direct and CoT SFT on each task, it has paired evidence for MathGAP, ProofWriter, and MedCalc. CLUTRR gains 4.0 points over direct SFT, with a confidence interval reaching zero. |
+| E7, scored whole-question traces | Training a 0.8B to write the gold hops yields comparable accuracy and risk–coverage to the pipeline with fewer input tokens. Both methods localize labelled errors above chance on their respective eligible misses. |
+| Fresh CLUTRR R1 and MathGAP B1 | Prior pre-registered evidence for localization and selective answering in mixed-size systems. R1 pools 0.8B and 4B translators. B1 uses a 0.8B solver and 2B/4B sentence scorers for HB3 and HB4. |
 
-The earlier acceptance percentages are replaced by explicit criteria. A version is submitted only when every criterion in its row holds on pre-registered, unseen data. Development numbers choose settings; they do not satisfy a criterion.
+**What determines the submission claim.** E10 must test localization and selective answering with 0.8B in every learned role. On fresh MathGAP and CLUTRR, report pointing against chance with the full error denominator and paired risk at matched coverage against the strongest 0.8B controls. Test whether score-based selection adds to structural refusal using matching eligibility and retry rules. E10's non-formal endpoints determine whether the scope can extend to reading tasks. Both 4B comparisons and mixed-size routing are secondary. A formal-task paper remains an option if the held-out formal evidence supports the claim.
 
-| Version | Every one of these must hold | Status (December 3) |
-|---|---|---|
-| **Main:** small models that know where they are wrong | 1. The weakest element points at the error well above chance on MathGAP and CLUTRR, and on at least one non-formal task (MuSiQue on E10, or E7). 2. On E10, the pipeline's signal has lower AURC than the answer's own probability (final step where one exists, last translated line otherwise) on every task, measured over all items (ProofWriter's code-produced "Unknown" answers included). 3. On E10, it is non-inferior to 8-sample self-consistency at a margin fixed in the freeze receipt, at lower measured end-to-end compute. 4. The frozen and whole-question baselines of E4 are run with matched supervision and their token cost reported. | 1: MathGAP and CLUTRR met; non-formal task met in development on E7 (2WikiMultiHopQA, A6000 replica, December 5, both answering seeds): 63.3% and 62.5% against 45% by chance (lower bounds +1.1 and +1.0, so above chance but not by much); not on MuSiQue dev (E1: 68% against 63%); the matched V100 E7 runs and E10 confirm. 2–3: E3 pilot only (dev; four of five self-consistency comparisons inconclusive). Warning for 2: on both non-formal dev sets no weakest-element score beats the final hop's own probability (E7: combined 0.139 against final 0.080, interval excluding zero; MuSiQue E1: within the interval), so criterion 2 is unlikely on the non-formal task at E10 unless the score is restricted to reading hops or the rule is restated before the freeze. 4: B3 (matched whole-question fine-tune) done for the four formal tasks on December 4 (REPORT 11.27): the pipeline leads on MathGAP, ProofWriter and MedCalc, only +4.0 on CLUTRR (CI 0.0 to 8.1); B4, B5 and the 2,048-token frozen reruns queued. E5 (Dec 4, dev): a finite-sample guarantee holds only on CLUTRR and MedCalc |
-| **Main plus accuracy** | Everything in Main, plus: 5. MuSiQue above the frozen 4B on E10's primary split (questions sharing no single-hop question with any development question, resampled by connected group). 6. One unified adapter within a fixed margin of the task-specific translators on every task, including MathGAP's held-out frames (E2-d or E2-c). | 5: dev gap 4.8 points (best 0.8B 44.0% against 48.8%). 6: E2-d (Dec 4, dev, one seed; REPORT 11.28) is above the task-specific translators on MathGAP (+11.0, held-out frames 97.5–99.5%), CLUTRR (+17.7) and MedCalc (+6.9), and 1.2 points below on ProofWriter (−2.3 to −0.1). Its MuSiQue is 2.2 points below E2-b. Seed 2 running |
-| **Fallback A:** MuSiQue stays below the 4B | Everything in Main. MuSiQue is reported as an accuracy gap, with localization and selective answering shown on it anyway | E1 failed on December 5 (41.6% against 48.8%), so this is the current target; criterion 1 on a non-formal task is now shown in development on E7 (2WikiMultiHopQA), where the trained pipeline is also 11.6 points above the frozen 4B; MuSiQue stays an accuracy gap and does not show it |
-| **Fallback B:** no non-formal task meets criterion 1 | Formal tasks only (MathGAP, CLUTRR, ProofWriter, MedCalc). Aimed at a workshop or TMLR, not the ICML main track | Available now, with the E3 and E4 fixes |
-
-**Analysis.**
-- **Strengths already in hand:**
-  - **Rigour:** pre-registered tests on fresh data, frozen analysis scripts, Holm correction, whole-problem resampling, and honest denominators.
-  - **Trustworthiness results that held on unseen data:**
-    - CLUTRR fresh set 6: the least confident sentence is the wrong one in 60% of wrong answers against 14% by chance, and correcting it fixes 55%;
-    - MathGAP B1: the trained 0.8B solver beats the frozen 2B (69.8% against 61.8%) and matches a trained 4B (69.7%); ranking by weakest step × weakest sentence beats the final step (AURC 0.141 against 0.251); pointing 40.5% against 3.4%.
-  - **A useful set of negative results:** at 0.8B, self-review, Yes/No judges and draft-editing repair all fail.
-- **What decides acceptance:**
-  1. **A win on a task code cannot solve.** MuSiQue today: best 0.8B 44.0% against 48.8% for a frozen 4B on the 250-question assessment half (dev; U1 38.8–42.0% across GPU types). This is experiment E1 and the largest single factor.
-  2. **One focused claim instead of four.** The merged plan's four contributions would read as diffuse; Section 3 narrows them to three that support one thesis.
-  3. **The baselines reviewers expect:** self-consistency, semantic entropy, P(True), and a post-hoc claim-graph gate (E3, E4). The E3 pilot (dev) shows a win over 8-sample self-consistency on MathGAP and inconclusive comparisons on the other four tasks, at 5–15 times less added batch time. "Parity" needs a pre-specified non-inferiority test (E10). It does not support "better ranking".
-  4. **Careful wording:** no "risk control" without a guarantee (E5), no oracle numbers presented as system results, and the exact AUROC ranges (Section 8).
-- **Main risk.** Choosing between two seeds of the same 0.8B has limited upside, because its errors are confident and shared (TR1: its samples rarely differed from its greedy answer). Plan the partial-success framing (Section 7) before E1 finishes.
+**Follow-up.** Freeze E10 after the final version uncertainty and calibration readout. Use the specified noninferiority margin to interpret 8-sample self-consistency comparisons and measure end-to-end cost. The historical E3 speedups measure added batch time. E8 tests transfer to a second model family independently.
 
 ---
 
@@ -50,12 +37,7 @@ The earlier acceptance percentages are replaced by explicit criteria. A version 
 
 They also cannot check themselves: a 0.8B reviewing its own step is near random. Yet small models are what runs on local hardware, privately, and cheaply. A trustworthy small system must therefore be accurate, and also say when it is likely wrong and where.
 
-**Thesis.** If a sub-1B model only translates text into a typed graph before anything is solved, if code executes every formal step, and if a second small model scores the first, then:
-- the system is far more accurate than the same model answering directly;
-- it can rank its answers and stop early with calibrated error;
-- it can point at the sentence or step that caused a failure.
-
-Small-model self-critique and learned judges cannot do any of this.
+**Thesis.** A 0.8B translator can expose the inputs to a computation as typed lines. Deterministic execution can then use those lines for formal tasks. Token probabilities can flag a likely wrong element in an explicit derivation. The experiments test where that flag provides useful localization or lowers the error among accepted answers.
 
 ---
 
@@ -65,7 +47,7 @@ Small-model self-critique and learned judges cannot do any of this.
    - A trained 0.8B translator writes typed lines in one format for five task families. Code builds the dependency graph before any step is solved and executes the formal steps. A trained 0.8B step solver handles only the steps code cannot express (reading hops).
    - We show where code is required: learned kinship composition costs 30.7 points against code (dev). We also show where a 0.8B solver is enough: it adds at most 0.8% errors of its own on translated MathGAP graphs over three training seeds (dev), and it beats the frozen 2B by 7.9 points (pre-reg).
 2. **A small model's check is its token probabilities on typed lines, not a judge.** The producing adapter's own probability, alone or with a second-seed adapter's (cross-scoring), is the check a sub-1B system can rely on:
-   - both have higher AUROC at every boundary than two trained 0.8B verifiers and self-review (MuSiQue reads: cross 0.845, own 0.810, verifiers 0.699 and 0.703; dev);
+   - two-seed cross-scoring has higher AUROC than both tested Yes/No verifiers at each evaluated boundary with matched positive and negative labels (MuSiQue reads: cross 0.845, own 0.810, verifiers 0.699 and 0.703, development). Both verifiers have better answer-level AURC on MathGAP, so report boundary discrimination and answer ranking independently;
    - ranking answers by the weakest element beats 8-sample self-consistency on MathGAP (own 0.198, cross 0.219, against 0.275) and is inconclusive on the other four tasks (non-inferiority to be tested in E10), at 5–15 times less added batch time;
    - P(True) is the worst signal on every task.
    - **The second seed is a tested variant, not the contribution** (E3 pilot intervals, `experiments/10-unified/results/e3_pilot_intervals.json`). Cross minus own AURC: MathGAP +0.021 (+0.012 to +0.031, cross worse); CLUTRR, ProofWriter and MedCalc within 0.002 (intervals include zero); MuSiQue −0.043 (−0.083 to −0.002), combined −0.061. At the line level own is higher on MathGAP and ProofWriter, cross on the other three, by at most 0.05. The case for cross-scoring (catching lines the producer is confidently wrong about) is re-tested on the final translator (E3 rerun, after the E2 decision). An earlier pre-registered CLUTRR test found that a second translator's probability improves candidate selection (HX2, +5.6 points), but that second translator was a 4B, not a second 0.8B seed.
@@ -77,7 +59,7 @@ Small-model self-critique and learned judges cannot do any of this.
    - re-translation gaining at most 1.1 points.
 3. **Selective answering with localization.**
    - The gate ranks answers by the weakest translated sentence and the weakest executed step, abstains below a dev-calibrated threshold, and returns the graph with the weakest element highlighted.
-   - Pre-registered: pointing 60% against 14% by chance (CLUTRR) and 40.5% against 3.4% (MathGAP); ranking error 0.141 against 0.251 for the final step (MathGAP).
+   - Historical pre-registered, mixed-size arms: pointing 60% against 14% by chance (CLUTRR) and 40.5% against 3.4% (MathGAP). MathGAP AURC is 0.141 against 0.251 for the final step. All-0.8B confirmation is an E10 endpoint.
    - To add before submission: a coverage guarantee (E5) and faithfulness by intervention. Early stopping is not part of the method: `unified_eval.py` translates and scores every line before executing the graph. Claim compute saved only if E6 implements stopping at a failing prefix and measures it; otherwise leave it out.
 
 The representation × scope factorial (equation against literal action fields, target-only against windowed context) supports the design of Contribution 1. It goes in the analysis section or appendix, not as a fourth contribution, because its panel has 32 items and the 4B is at ceiling (E9 powers it up). **E9 result (Dec 4, dev; REPORT 11.28):** with 128 worlds, frozen 4B action fields beat signed equations by 33.2 points (+24.8 to +41.8), and the window costs 11.3. The interaction is not clear (+6.3, −5.9 to +18.4). Report two main effects, not an interaction, and say it is a frozen producer with prompts.
@@ -95,9 +77,9 @@ The representation × scope factorial (equation against literal action fields, t
 | Output when unsure | Refined answer | Repair | Feedback | Abstain or local repair | Abstain; the graph with the weakest element |
 
 **What is new, in one sentence each:**
-- **Constructive, not post hoc.** At 0.8B, generation collapses before a claim graph could be extracted, so the graph must come first.
+- **Graph built before answering.** B4 measures how the same 0.8B adapters score claims extracted from existing answers. The completed B4 arm used frozen 4B traces and the small adapters as scorers. Published CGRiC uses claim-risk calibration and risk composition.
 - **Hybrid execution in one typed format** across formal and reading steps.
-- **A measured answer to "who checks a small model?"** A second small model's probabilities, not a judge and not itself.
+- **Per-line confidence under a sub-1B budget.** Compare the producing adapter, a separately trained peer, and the tested 0.8B verifiers on the same labelled events.
 - **Explanations measured, not just displayed:** localization, one-step repair and faithfulness by intervention.
 
 Related work beyond the table (to cite): PAL, LINC, SatLM, Faithful CoT, least-to-most and decomposed prompting, self-consistency, process reward models, "LLMs cannot self-correct reasoning yet", "When small models are right for wrong reasons", "All roads lead to Rome" (graph-based confidence), ARCHER, recursive models, and the teammate's 116-paper map in REVISED_PROPOSAL_METHODOLOGY_RESULTS.md.
@@ -155,13 +137,11 @@ Appendices: pre-registration receipts, every arm's cost, the negative-results le
 
 ---
 
-## 7. Fallback framings
+## 7. Scope after held-out evaluation
 
-*E1's bars are relative to the frozen 4B on the same 250-question assessment half (48.8%), not the 500-question 46.0%; see FUTURE_EXPERIMENTS.md, E1.*
-- **If MuSiQue stays up to 4 points below the frozen 4B on the assessment half:** "A 0.8B pipeline approaches a frozen 4B on multi-hop reading at a fraction of the compute, and unlike the 4B it can abstain and point at its weak hop." Report cost per correct answer.
-- **If MuSiQue stays more than 4 points below it:** move it to analysis. The paper becomes a reliability paper on formal and semi-formal tasks plus the negative results, and the venue may shift to a workshop or TMLR.
-- **If only per-task adapters fix MathGAP:** the architecture is "one shared base, per-task adapters, one typed format and graph". The single-adapter loss becomes a reported capacity–interference finding.
-- **If the conformal guarantee is too conservative:** say "selective prediction with dev-calibrated thresholds" and report observed error against δ on held-out data.
+- **Formal tasks.** If the fresh formal localization and selective-risk comparisons support the method, lead with formal reasoning, the controlled MathGAP wording intervention, and the clinical benchmark. State separately which risk targets the calibration supports.
+- **Reading tasks.** Treat 2Wiki as a test of scored lines under short, templated hop supervision. Use the MuSiQue E1-d control and fresh results to determine how far the finding extends to harder reading. **E1-d-CoT done (December 6, REPORT 11.44):** the 0.8B trained on E1-d's questions and budget to write the gold hops scores 48.4% on E1's assessment half, 6.8 points above E1's pipeline (+0.8 to +12.8); its least probable hop line is at chance as a pointer, while the pipeline's weakest read is above chance on questions with the gold hop count (85–88% against 71%, post hoc). The paper therefore makes no MuSiQue accuracy claim for the structure against a same-size control (Table 1's CoT cell, MuSiQue paragraph, limitations and conclusion updated; abstract unchanged). E1-d (direct) still separates traces from data. **Fourth review (December 6, 11:05 pm, REPORT 11.45):** the abstract now frames the boundary: the accuracy advantage is limited to formal execution (2WikiMultiHopQA level, MuSiQue 6.8 points below the hop-trained 0.8B); token probability, even the producing adapter's own, is credited for local-error detection, with the second seed a variant. Routing from E1-d-CoT under the same rule does not beat the 4B alone, but cannot be separated from the pipeline's cascade, so routing is described as a property of the final-hop score, not of the structure.
+- **Size benchmarks.** Report frozen 2B and 4B comparisons with their token limits and cap counts. Report the exploratory MuSiQue router separately as a mixed-size system.
 
 ---
 
@@ -173,7 +153,7 @@ Appendices: pre-registration receipts, every arm's cost, the negative-results le
   - 0.95–0.99 comes from G1, where translators of other sizes scored MathGAP direction flips;
   - keep the two apart.
 - **Oracle numbers are not system results.** "With gold bridge answers, 56.2%" measures headroom from errors carried between hops. Never place it next to the 4B as if the system scored it.
-- **"CGRiC fails at 0.8B" is a hypothesis until B4 has run (E4).**
+- **B4 is the post-hoc claim gate tested here.** Report the 0.48–0.58 AUROC for extracted frozen-4B claims scored by the 0.8B adapters, alongside the frozen model’s whole-output score (unchanged with 8,192-token reasoning: gate 0.48–0.58 against 0.60–0.68). Published CGRiC uses its own verifier and calibrated composition.
 - **The teammate's judge result is supporting evidence, not a replication.** It covers 207 valid claims, 7 of them wrong, on a 32-question panel where the 4B is at ceiling.
 - **Ranking scores are not probabilities.** The product of per-step scores ranks answers. Do not call it a probability of correctness, because step errors are correlated.
 - **Cross-scoring against self-consistency:** say "better on MathGAP; inconclusive on the other four tasks (dev), at 5–15 times less added batch time, plus pointing". Reserve "parity" for a pre-specified non-inferiority test (E10). The ratio counts both teacher-forced scoring passes of cross-scoring (the producing model and its peer) against self-consistency's eight generations; it is added time for the check, not end-to-end time.
@@ -182,17 +162,25 @@ Appendices: pre-registration receipts, every arm's cost, the negative-results le
 - **P(True):** its answer-level AUROC is below 0.5 on three tasks (MathGAP, CLUTRR, MedCalc), not four or five.
 - **The teammate's judge:** it accepted all 207 valid claims, including all 7 wrong ones. That is a false acceptance of 7 of 7, not 207 of 207.
 - **MathGAP and multi-task training:** "more data and more capacity in one shared adapter do not recover the held-out wording" is a finding. "Adaptation overwrites the base model's out-of-distribution reading" is no longer the working explanation: the untuned 0.8B reads "to match" correctly only 31% of the time.
-- **E2-b against the task-specific translators:** it wins on two tasks (CLUTRR +16.3, MedCalc +7.3), ties on ProofWriter, and loses on MathGAP (−37.3). MuSiQue has no task-specific translator to compare with.
+- **Rank-32 version against the task-specific translators:** it wins on two tasks (CLUTRR +16.3, MedCalc +7.3), ties on ProofWriter, and loses on MathGAP (−37.3). MuSiQue has no task-specific translator to compare with.
   - Do not say "beats them on four of five tasks".
   - Do not say "unification no longer costs accuracy" while MathGAP is 37 points down.
   - It is one seed, selected on the same dev panels, until seed 2 runs.
-- **MedCalc numbers from different sets are not compared.** E2-b's 80.3% is the 548-item dev panel, greedy. The 79.8% of the MA pool (Lb) is the 1,100-item test set, with 18 candidates from a 0.8B and a 4B.
-- **The "to match" shortcut:** "no training clause with 'more' maps to 'fewer'" and "E2-b reads 'to match' right 7% of the time" are findings. "Harder fitting strengthens a word-level shortcut" is a hypothesis until E2-d's leave-frame-out test. **After E2-d (Dec 4, one seed, dev):** "400 counterexample sentences fix the wording on three frames never trained on (97.5–99.5%)" is a development finding. Claim it only after seed 2 and the fresh "to match" panels. Report the MuSiQue drop (−2.2 against E2-b, past the pre-set 2-point limit) next to it, never omit it.
-- **E2-a is a diagnostic, never the MathGAP fix.** Its code table hand-codes a held-out wording.
+- **MedCalc numbers from different sets are not compared.** The rank-32 version's 80.3% is the 548-item dev panel, greedy. The 79.8% of the MA pool (Lb) is the 1,100-item test set, with 18 candidates from a 0.8B and a 4B.
+- **The “to match” shortcut:** The final version translates it at 99.8% in both seeds (rank-32 version: 7.2% and 37.5%) and gets 95.0–99.5% across three controlled frames withheld from training. Report it as development evidence. Against the rank-32 version, the two-seed mean is +40.4 points on MathGAP, −0.9 on MuSiQue, and −1.9 on MedCalc. The two-seed decision rule was chosen after observing both development seeds.
+- **Action-field version is a diagnostic, never the MathGAP fix.** Its code table hand-codes a held-out wording.
 - **"Final-step probability" on the hybrid tasks:** on MathGAP, CLUTRR, MedCalc and ProofWriter, U2's "final" signal is the last translated line's probability, because code makes the answer. Call it "last-line probability" there, and keep "final-step probability" for MuSiQue and the frozen and whole-question arms. Never say the pipeline's signals beat final-step probability on every task.
 - **The matched whole-question model (B3) is cheaper; say what the cost buys (Table A).** Put B3's accuracy, its per-item end-to-end time and its error-detection AUROC in the same table as the pipeline's.
   - **B3's numbers:** 0.05–0.18 seconds of batch time per item against 1.04–2.90 for the pipeline. It writes "Answer: …" in about 4–8 output tokens, not a single token.
   - **Where B3 is cheap and fails:** MathGAP (26.0%, mostly the majority answer "0") and MedCalc (15.7%).
-  - **Where B3 is close in accuracy:** CLUTRR (63.3% against 67.3%) and ProofWriter (89.2% against 96.6%). There the extra cost buys error detection (CLUTRR answer AUROC 0.96 against 0.70) and sentence-level pointing, which B3 cannot give.
-  - **E2-b against B3, same GPU (A6000, December 4):** CLUTRR +20.2 points (16.3 to 24.0), against +4.6 for U1. Quote it only as one seed selected on these panels until E2's second seed confirms it, and never compare across GPU types.
-- **Always label dev and pre-reg results.** Only pre-registered results on unseen data are claims; development results are reported as such.
+  - **Where B3 is close in accuracy:** CLUTRR (63.3% against 67.3%) and ProofWriter (89.2% against 96.6%). There the extra cost buys lower selective risk (CLUTRR AURC 0.089 against 0.254), mostly by refusing stories whose graph fails code checks (106 of 360), and sentence-level pointing, which B3 cannot give. Among answered CLUTRR items the cross-score's AUROC is 0.62 against B3's 0.70; the 0.96 counted refusals as score 0 (corrected December 5). Report AUROC both ways.
+  - **2WikiMultiHopQA (E7-B3, A6000, December 5):** B3-CoT matches the pipeline in accuracy (79.2% against 78.2%), in ranking when scored on its whole output (AURC 0.073 against 0.080; REPORT 11.37), and in hop-level pointing when its own hop lines are scored (84.8% against 57.6% by chance, level with the pipeline's 83.3–90.0% against 60.8%; REPORT 11.38). Report similar observed results with uncertainty and the eligible misses for each arm. Score reasoning-first baselines on their whole output (E10 endpoint 3b).
+  - **Rank-32 version against B3, same GPU (A6000, December 4):** CLUTRR +20.2 points (16.3 to 24.0), against +4.6 for the first version. Quote it only as one seed selected on these panels until E2's second seed confirms it, and never compare across GPU types.
+- **Label development and pre-registered results.** For MedCalc, distinguish calculation accuracy on real clinical text from selective reliability. The earlier MA reliability tests failed and the final version change costs 1.9 points on average against the rank-32 version.
+
+## Decisions after the December 5 reviews
+
+- Lead with the all-0.8B formal pipeline, the two-seed MathGAP wording intervention, and the boundary observed on 2Wiki. Retain U0’s gold coverage and the final version transfer results as development evidence.
+- In E10 retain cross-scoring as the primary pointing signal and report own alongside it. Use final-hop probability for answer ranking on learned reading tasks. Report AUROC both among answered items and with structural refusals scored lowest, and report risk at matched coverage.
+- E3/E5 on the final version and the ProofWriter all-theory rule feed the E10 freeze. Fresh formal localization, a code-only control with the same parse policy, and an operating-point comparison carry the central reliability claim.
+- Prioritize the matched 0.8B MuSiQue control over additional large-model benchmark sweeps. Treat the 0.8B-to-4B router as a separate deployment result. E8 can proceed after the E10 setup.

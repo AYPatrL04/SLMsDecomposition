@@ -1,0 +1,604 @@
+{
+  "tasks": {
+    "quantity": {
+      "n": 960,
+      "accuracy": {
+        "V100 seed17": 0.9458333333333333,
+        "V100 seed2": 0.8875,
+        "A6000 seed17": 0.9458333333333333,
+        "A6000 seed2": 0.8875,
+        "first version V100": 0.5479166666666667,
+        "4B CoT 8,192": 0.5489583333333333
+      },
+      "seconds_per_question": {
+        "V100 seed17": 4.790814061026845,
+        "V100 seed2": 4.787451340847277,
+        "first version V100": 2.8954284555419387,
+        "4B CoT 8,192": 85.12957572726027
+      },
+      "seed17: V100 minus A6000": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "only_first_right": 0,
+        "only_second_right": 0,
+        "same_answer": 1.0
+      },
+      "seed17: V100 minus 4B": {
+        "difference": 0.396875,
+        "ci95": [
+          0.359375,
+          0.4375
+        ],
+        "only_first_right": 391,
+        "only_second_right": 10
+      },
+      "seed17: V100 minus first version": {
+        "difference": 0.39791666666666664,
+        "ci95": [
+          0.36875,
+          0.42604166666666665
+        ],
+        "only_first_right": 394,
+        "only_second_right": 12
+      },
+      "seed2: V100 minus A6000": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "only_first_right": 0,
+        "only_second_right": 0,
+        "same_answer": 1.0
+      },
+      "seed2: V100 minus 4B": {
+        "difference": 0.3385416666666667,
+        "ci95": [
+          0.30104166666666665,
+          0.3770833333333333
+        ],
+        "only_first_right": 354,
+        "only_second_right": 29
+      },
+      "seed2: V100 minus first version": {
+        "difference": 0.33958333333333335,
+        "ci95": [
+          0.3104166666666667,
+          0.36770833333333336
+        ],
+        "only_first_right": 347,
+        "only_second_right": 21
+      },
+      "two-seed mean minus 4B": {
+        "difference": 0.36770833333333336,
+        "ci95": [
+          0.3317578125,
+          0.40625
+        ]
+      },
+      "gate": {
+        "V100 seed17": {
+          "final": {
+            "auroc": 0.6676368785399622,
+            "aurc": 0.015012128264513792
+          },
+          "own": {
+            "auroc": 0.9059156702328508,
+            "aurc": 0.0038312536754786645
+          },
+          "cross": {
+            "auroc": 0.9204426263897629,
+            "aurc": 0.0034003242662926443
+          }
+        },
+        "V100 seed2": {
+          "final": {
+            "auroc": 0.5919227486128894,
+            "aurc": 0.05892390853618565
+          },
+          "own": {
+            "auroc": 0.9232198748043818,
+            "aurc": 0.012346088820187848
+          },
+          "cross": {
+            "auroc": 0.9847595675060464,
+            "aurc": 0.007752146093754354
+          }
+        },
+        "first version V100": {
+          "final": {
+            "auroc": 0.5548037273068066,
+            "aurc": 0.368640193493282
+          },
+          "own": {
+            "auroc": 0.8570984844427784,
+            "aurc": 0.18341966828205433
+          }
+        }
+      }
+    },
+    "kinship": {
+      "n": 900,
+      "accuracy": {
+        "V100 seed17": 0.8477777777777777,
+        "V100 seed2": 0.8611111111111112,
+        "A6000 seed17": 0.8455555555555555,
+        "A6000 seed2": 0.86,
+        "first version V100": 0.6733333333333333,
+        "4B CoT 8,192": 0.4688888888888889
+      },
+      "seconds_per_question": {
+        "V100 seed17": 1.7064451936638985,
+        "V100 seed2": 1.695720655669603,
+        "first version V100": 1.0814728207161857,
+        "4B CoT 8,192": 57.608516532897156
+      },
+      "seed17: V100 minus A6000": {
+        "difference": 0.0022222222222222222,
+        "ci95": [
+          -0.0033333333333333335,
+          0.0077777777777777776
+        ],
+        "only_first_right": 4,
+        "only_second_right": 2,
+        "same_answer": 0.9933333333333333
+      },
+      "seed17: V100 minus 4B": {
+        "difference": 0.3788888888888889,
+        "ci95": [
+          0.34,
+          0.4177777777777778
+        ],
+        "only_first_right": 398,
+        "only_second_right": 57
+      },
+      "seed17: V100 minus first version": {
+        "difference": 0.17444444444444446,
+        "ci95": [
+          0.14444444444444443,
+          0.20555555555555555
+        ],
+        "only_first_right": 188,
+        "only_second_right": 31
+      },
+      "seed2: V100 minus A6000": {
+        "difference": 0.0011111111111111111,
+        "ci95": [
+          -0.0022222222222222222,
+          0.005555555555555556
+        ],
+        "only_first_right": 2,
+        "only_second_right": 1,
+        "same_answer": 0.9966666666666667
+      },
+      "seed2: V100 minus 4B": {
+        "difference": 0.39222222222222225,
+        "ci95": [
+          0.35555555555555557,
+          0.4300277777777776
+        ],
+        "only_first_right": 403,
+        "only_second_right": 50
+      },
+      "seed2: V100 minus first version": {
+        "difference": 0.18777777777777777,
+        "ci95": [
+          0.15888888888888889,
+          0.21555555555555556
+        ],
+        "only_first_right": 185,
+        "only_second_right": 16
+      },
+      "two-seed mean minus 4B": {
+        "difference": 0.38555555555555554,
+        "ci95": [
+          0.34944444444444445,
+          0.42333333333333334
+        ]
+      },
+      "gate": {
+        "V100 seed17": {
+          "final": {
+            "auroc": 0.6019176381320274,
+            "aurc": 0.027819842631493726
+          },
+          "own": {
+            "auroc": 0.61771400979513,
+            "aurc": 0.025671348364886326
+          },
+          "cross": {
+            "auroc": 0.7070428364489205,
+            "aurc": 0.021017007971889264
+          }
+        },
+        "V100 seed2": {
+          "final": {
+            "auroc": 0.6850752688172043,
+            "aurc": 0.01754495250410547
+          },
+          "own": {
+            "auroc": 0.5363440860215054,
+            "aurc": 0.022538647529243533
+          },
+          "cross": {
+            "auroc": 0.6791397849462366,
+            "aurc": 0.018362353392357072
+          }
+        },
+        "first version V100": {
+          "final": {
+            "auroc": 0.648772689768977,
+            "aurc": 0.08033078417830099
+          },
+          "own": {
+            "auroc": 0.668368399339934,
+            "aurc": 0.08159911024033487
+          }
+        }
+      }
+    },
+    "rules": {
+      "n": 4004,
+      "accuracy": {
+        "V100 seed17": 0.974025974025974,
+        "V100 seed2": 0.9887612387612388,
+        "A6000 seed17": 0.975024975024975,
+        "A6000 seed2": 0.9902597402597403,
+        "first version V100": 0.9657842157842158,
+        "4B CoT 8,192": 0.7277722277722277
+      },
+      "seconds_per_question": {
+        "V100 seed17": 1.537840175283515,
+        "V100 seed2": 1.5462605126321596,
+        "first version V100": 1.0395084863910535,
+        "4B CoT 8,192": 16.862583881092966
+      },
+      "seed17: V100 minus A6000": {
+        "difference": -0.000999000999000999,
+        "ci95": [
+          -0.004518072289156626,
+          0.0014925744782065765
+        ],
+        "only_first_right": 2,
+        "only_second_right": 6,
+        "same_answer": 0.998001998001998
+      },
+      "seed17: V100 minus 4B": {
+        "difference": 0.24625374625374624,
+        "ci95": [
+          0.22745240801691496,
+          0.2655008136094675
+        ],
+        "only_first_right": 1019,
+        "only_second_right": 33
+      },
+      "seed17: V100 minus first version": {
+        "difference": 0.008241758241758242,
+        "ci95": [
+          -0.005245017745017745,
+          0.02166334661354582
+        ],
+        "only_first_right": 99,
+        "only_second_right": 66
+      },
+      "seed2: V100 minus A6000": {
+        "difference": -0.0014985014985014985,
+        "ci95": [
+          -0.004522613065326633,
+          0.0
+        ],
+        "only_first_right": 0,
+        "only_second_right": 6,
+        "same_answer": 0.9985014985014985
+      },
+      "seed2: V100 minus 4B": {
+        "difference": 0.260989010989011,
+        "ci95": [
+          0.2424265616958247,
+          0.27836033157565465
+        ],
+        "only_first_right": 1057,
+        "only_second_right": 12
+      },
+      "seed2: V100 minus first version": {
+        "difference": 0.022977022977022976,
+        "ci95": [
+          0.01076022326022326,
+          0.03560933391938319
+        ],
+        "only_first_right": 111,
+        "only_second_right": 19
+      },
+      "two-seed mean minus 4B": {
+        "difference": 0.2536213786213786,
+        "ci95": [
+          0.23535943592846578,
+          0.271630494601271
+        ]
+      },
+      "gate": {
+        "V100 seed17": {
+          "final": {
+            "auroc": 0.7385355029585798,
+            "aurc": 0.01032052199416463
+          },
+          "own": {
+            "auroc": 0.8521523668639053,
+            "aurc": 0.0054376600393712836
+          },
+          "cross": {
+            "auroc": 0.8816432445759369,
+            "aurc": 0.004178128171849225
+          }
+        },
+        "V100 seed2": {
+          "final": {
+            "auroc": 0.5339451601133844,
+            "aurc": 0.010311517509343338
+          },
+          "own": {
+            "auroc": 0.7770452695686341,
+            "aurc": 0.0034861832595215205
+          },
+          "cross": {
+            "auroc": 0.8176503606410148,
+            "aurc": 0.0025465461448050774
+          }
+        },
+        "first version V100": {
+          "final": {
+            "auroc": 0.5621712072392451,
+            "aurc": 0.026676612988027086
+          },
+          "own": {
+            "auroc": 0.6990726321730382,
+            "aurc": 0.014534467381250247
+          }
+        }
+      }
+    },
+    "calculator": {
+      "n": 548,
+      "accuracy": {
+        "V100 seed17": 0.7974452554744526,
+        "V100 seed2": 0.7864963503649635,
+        "A6000 seed17": 0.7992700729927007,
+        "A6000 seed2": 0.7864963503649635,
+        "first version V100": 0.7135036496350365,
+        "4B CoT 8,192": 0.6186131386861314
+      },
+      "seconds_per_question": {
+        "V100 seed17": 2.9905760425162353,
+        "V100 seed2": 2.991254469816798,
+        "first version V100": 1.2916177328468648,
+        "4B CoT 8,192": 22.18477199564367
+      },
+      "seed17: V100 minus A6000": {
+        "difference": -0.0018248175182481751,
+        "ci95": [
+          -0.009124087591240875,
+          0.0036496350364963502
+        ],
+        "only_first_right": 1,
+        "only_second_right": 2,
+        "same_answer": 0.9927007299270073
+      },
+      "seed17: V100 minus 4B": {
+        "difference": 0.17883211678832117,
+        "ci95": [
+          0.12956204379562045,
+          0.2281021897810219
+        ],
+        "only_first_right": 147,
+        "only_second_right": 49
+      },
+      "seed17: V100 minus first version": {
+        "difference": 0.08394160583941605,
+        "ci95": [
+          0.04927007299270073,
+          0.11861313868613138
+        ],
+        "only_first_right": 72,
+        "only_second_right": 26
+      },
+      "seed2: V100 minus A6000": {
+        "difference": 0.0,
+        "ci95": [
+          -0.0072992700729927005,
+          0.0072992700729927005
+        ],
+        "only_first_right": 2,
+        "only_second_right": 2,
+        "same_answer": 0.9908759124087592
+      },
+      "seed2: V100 minus 4B": {
+        "difference": 0.1678832116788321,
+        "ci95": [
+          0.12043795620437957,
+          0.21715328467153286
+        ],
+        "only_first_right": 146,
+        "only_second_right": 54
+      },
+      "seed2: V100 minus first version": {
+        "difference": 0.072992700729927,
+        "ci95": [
+          0.03832116788321168,
+          0.10766423357664233
+        ],
+        "only_first_right": 72,
+        "only_second_right": 32
+      },
+      "two-seed mean minus 4B": {
+        "difference": 0.17335766423357665,
+        "ci95": [
+          0.12682481751824817,
+          0.2208029197080292
+        ]
+      },
+      "gate": {
+        "V100 seed17": {
+          "final": {
+            "auroc": 0.7804263073141792,
+            "aurc": 0.08104263935794058
+          },
+          "own": {
+            "auroc": 0.865062717179422,
+            "aurc": 0.05085451214453615
+          },
+          "cross": {
+            "auroc": 0.8720548351555216,
+            "aurc": 0.04953439803465911
+          }
+        },
+        "V100 seed2": {
+          "final": {
+            "auroc": 0.8123366986476035,
+            "aurc": 0.07291054327353008
+          },
+          "own": {
+            "auroc": 0.8770928701323133,
+            "aurc": 0.05145035740372246
+          },
+          "cross": {
+            "auroc": 0.8828828828828829,
+            "aurc": 0.05043071307427419
+          }
+        },
+        "first version V100": {
+          "final": {
+            "auroc": 0.7184308818929511,
+            "aurc": 0.1555681250490307
+          },
+          "own": {
+            "auroc": 0.8447993523339896,
+            "aurc": 0.08759944321513144
+          }
+        }
+      }
+    },
+    "hops": {
+      "n": 500,
+      "accuracy": {
+        "V100 seed17": 0.368,
+        "V100 seed2": 0.366,
+        "A6000 seed17": 0.37,
+        "A6000 seed2": 0.364,
+        "first version V100": 0.346,
+        "4B CoT 8,192": 0.57
+      },
+      "seconds_per_question": {
+        "V100 seed17": 1.6122661347641187,
+        "V100 seed2": 1.59457177432967,
+        "first version V100": 0.7367257269809488,
+        "4B CoT 8,192": 40.1200391671456
+      },
+      "seed17: V100 minus A6000": {
+        "difference": -0.002,
+        "ci95": [
+          -0.014,
+          0.01
+        ],
+        "only_first_right": 4,
+        "only_second_right": 5,
+        "same_answer": 0.924
+      },
+      "seed17: V100 minus 4B": {
+        "difference": -0.202,
+        "ci95": [
+          -0.252,
+          -0.154
+        ],
+        "only_first_right": 39,
+        "only_second_right": 140
+      },
+      "seed17: V100 minus first version": {
+        "difference": 0.022,
+        "ci95": [
+          -0.01,
+          0.056
+        ],
+        "only_first_right": 41,
+        "only_second_right": 30
+      },
+      "seed2: V100 minus A6000": {
+        "difference": 0.002,
+        "ci95": [
+          -0.032,
+          0.034
+        ],
+        "only_first_right": 36,
+        "only_second_right": 35,
+        "same_answer": 0.516
+      },
+      "seed2: V100 minus 4B": {
+        "difference": -0.204,
+        "ci95": [
+          -0.25605,
+          -0.152
+        ],
+        "only_first_right": 45,
+        "only_second_right": 147
+      },
+      "seed2: V100 minus first version": {
+        "difference": 0.02,
+        "ci95": [
+          -0.018,
+          0.058
+        ],
+        "only_first_right": 53,
+        "only_second_right": 43
+      },
+      "two-seed mean minus 4B": {
+        "difference": -0.203,
+        "ci95": [
+          -0.250025,
+          -0.157
+        ]
+      },
+      "gate": {
+        "V100 seed17": {
+          "final": {
+            "auroc": 0.7915286404416839,
+            "aurc": 0.4300866167726126
+          },
+          "own": {
+            "auroc": 0.7676673567977916,
+            "aurc": 0.4409023828887295
+          },
+          "cross": {
+            "auroc": 0.7515527950310559,
+            "aurc": 0.43232378905615854
+          }
+        },
+        "V100 seed2": {
+          "final": {
+            "auroc": 0.7796569136058656,
+            "aurc": 0.43405840067521334
+          },
+          "own": {
+            "auroc": 0.7472850522238362,
+            "aurc": 0.43460198661999067
+          },
+          "cross": {
+            "auroc": 0.7561388946531092,
+            "aurc": 0.4267463637245006
+          }
+        },
+        "first version V100": {
+          "final": {
+            "auroc": 0.7577590040017785,
+            "aurc": 0.4838559173976406
+          },
+          "own": {
+            "auroc": 0.7598932859048466,
+            "aurc": 0.4881479486798741
+          }
+        }
+      }
+    }
+  }
+}

@@ -7,6 +7,13 @@ paired with U1's hybrid run on the same V100 outputs.
              runs/local/results-review-20261204/v100/e4-b5-rules-1/out/eval \
              runs/local/results-review-20261204/v100/e4-b5-calculator-1/out/eval \
         --output experiments/10-unified/results/e4_b5_readout.json
+
+Path-matched B5 on the final version's translator (December 7; A6000, both seeds):
+
+    PYTHONPATH=src .venv/bin/python experiments/10-unified/analysis/e4_b5_readout.py \
+        --u1 runs/a6000/e2-polarity-s17-1/out --arm final \
+        --b5 runs/a6000/e4-b5-e2d-b3s2-a6000-1/out/b5-s17/{quantity,kinship,rules,calculator} \
+        --output experiments/10-unified/results/e4_b5_e2d_s17.json    # and s2 with e2-polarity-s2-1, b5-s2
 """
 import argparse
 from collections import Counter
@@ -27,13 +34,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--u1", type=Path, required=True, help="U1 V100 evaluation folder (hybrid/ and panels/)")
     parser.add_argument("--b5", type=Path, nargs="+", required=True, help="B5 eval folders, one per task")
+    parser.add_argument("--arm", default="hybrid",
+                        help="the pipeline's evaluation folder under --u1 (default hybrid; `final` for E2-d's A6000 runs)")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     inputs, refs_path = args.u1 / "panels" / "inputs.json.gz", args.u1 / "panels" / "references.json.gz"
     refs = read_json(refs_path)
-    _, u1 = metrics.load_run(args.u1 / "hybrid", inputs, refs_path)
+    _, u1 = metrics.load_run(args.u1 / args.arm, inputs, refs_path)
     u1_by = {r["id"]: r for r in u1}
-    u1_raw = {r["id"]: r for r in read_json(args.u1 / "hybrid" / "outputs.json")}
+    u1_raw = {r["id"]: r for r in read_json(args.u1 / args.arm / "outputs.json")}
     report = {}
     for folder in args.b5:
         _, b5 = metrics.load_run(folder, inputs, refs_path)

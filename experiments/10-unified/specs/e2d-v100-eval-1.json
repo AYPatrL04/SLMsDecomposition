@@ -1,0 +1,19 @@
+{
+ "run_id": "e2d-v100-eval-1",
+ "stage": "E2",
+ "image": "kernels",
+ "expected_output_gb": 1.0,
+ "purpose": "E2-d (final version) on the V100 before the E10 freeze (teammate review, December 6, 10:50 pm): both selected translators (seeds 17 and 2), each with its own solver and the other seed as cross-scoring peer, on the five development panels the frozen 4B (8,192 tokens) and B3/B3-CoT/B5 used, with the same commands as the A6000 E3 run. Gives a same-GPU MathGAP comparison with the 4B and V100 scores for fitting E10's thresholds.",
+ "inputs": {
+  "out/panels/inputs.json.gz": "runs/v100/u1-v100-eval-1/out/panels/inputs.json.gz",
+  "out/panels/references.json.gz": "runs/v100/u1-v100-eval-1/out/panels/references.json.gz",
+  "out/weights/e2d-s17.pt": "runs/a6000/e2-polarity-s17-1/out/selected.pt",
+  "out/weights/e2d-s2.pt": "runs/a6000/e2-polarity-s2-1/out/selected.pt",
+  "out/weights/u1-solver.pt": "runs/a6000/e2-capacity-eval-1/out/weights/u1-solver.pt",
+  "out/weights/seed2-solver.pt": "runs/v100/u2-v100-eval-1/out/weights/seed2-solver.pt"
+ },
+ "steps": [
+  ["python", "-m", "slm_decomposition.unified_eval", "--reject-caps", "--mixed-adapter-layouts", "--inputs", "{out}/panels/inputs.json.gz", "--arm", "hybrid", "--output", "{out}/full", "--translator", "{out}/weights/e2d-s17.pt", "--solver", "{out}/weights/u1-solver.pt", "--peer-translator", "{out}/weights/e2d-s2.pt", "--peer-solver", "{out}/weights/seed2-solver.pt"],
+  ["python", "-m", "slm_decomposition.unified_eval", "--reject-caps", "--mixed-adapter-layouts", "--inputs", "{out}/panels/inputs.json.gz", "--arm", "hybrid", "--output", "{out}/full-s2", "--translator", "{out}/weights/e2d-s2.pt", "--solver", "{out}/weights/seed2-solver.pt", "--peer-translator", "{out}/weights/e2d-s17.pt", "--peer-solver", "{out}/weights/u1-solver.pt"]
+ ]
+}

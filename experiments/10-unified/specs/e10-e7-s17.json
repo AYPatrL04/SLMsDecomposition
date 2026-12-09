@@ -1,0 +1,59 @@
+{
+ "run_id": "e10-e7-s17",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 1.0,
+ "purpose": "E10 E7 addendum (docs/E10_PREREGISTRATION.md; freeze receipt experiments/10-unified/e10/freeze.json, amendment 4): held-out 2WikiMultiHopQA, 1,000 questions, blind. The E7 pipeline answering with seed 17's decomposer and reader, cross-scored by seed 2's, then 8-sample self-consistency on its fixed answers.",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/e7/inputs.json.gz",
+  "code/experiments/10-unified/analysis/e3_uncertainty_pilot.py": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/e4_formal.py": "experiments/10-unified/analysis/e4_formal.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py",
+  "out/weights/decomposer.pt": "runs/v100/e7-dec-s17-1/out/adapter/adapter.pt",
+  "out/weights/reader.pt": "runs/v100/e7-read-s17-1/out/adapter/adapter.pt",
+  "out/weights/peer-decomposer.pt": "runs/v100/e7-dec-s2-1/out/adapter/adapter.pt",
+  "out/weights/peer-reader.pt": "runs/v100/e7-read-s2-1/out/adapter/adapter.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "-m",
+   "slm_decomposition.unified_eval",
+   "--reject-caps",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--arm",
+   "hybrid",
+   "--tasks",
+   "hops",
+   "--output",
+   "{out}/hybrid/hops",
+   "--translator",
+   "{out}/weights/decomposer.pt",
+   "--solver",
+   "{out}/weights/reader.pt",
+   "--peer-translator",
+   "{out}/weights/peer-decomposer.pt",
+   "--peer-solver",
+   "{out}/weights/peer-reader.pt"
+  ],
+  [
+   "python",
+   "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+   "--task",
+   "hops",
+   "--u2",
+   "{out}",
+   "--run",
+   "hybrid/hops",
+   "--translator",
+   "{out}/weights/decomposer.pt",
+   "--solver",
+   "{out}/weights/reader.pt",
+   "--output",
+   "{out}/sc/hops"
+  ]
+ ]
+}

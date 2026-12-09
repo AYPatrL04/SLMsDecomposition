@@ -1,0 +1,29 @@
+# E8 (December 8): configs/e2-capacity.yaml with the base model swapped for Gemma 3 1B (instruction-tuned, pinned).
+model:
+  checkpoint: google/gemma-3-1b-it
+  revision: dcc83ea841ab6100d6b47a070329e1ba4cf78752
+  device: auto
+  dtype: auto
+  attn_implementation: sdpa
+  local_files_only: false
+
+data:
+  train: translator.json.gz
+
+training:
+  roles: [examples]
+  seed: 17
+  epochs: 2
+  parents: 34503
+  balance_tasks: true
+  rank: 32
+  alpha: 64
+  targets: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  learning_rate: 0.00006
+  final_lr_fraction: 0.25
+  warmup_updates: 12
+  weight_decay: 0.01
+  accumulation: 8
+  max_grad_norm: 1.0
+  max_sequence_tokens: 4096
+  gradient_checkpointing: true

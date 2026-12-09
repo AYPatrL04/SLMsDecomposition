@@ -74,7 +74,7 @@ class AdapterRunner:
     def generate(self, requests):
         by_role = defaultdict(list)
         for request in requests:
-            by_role[request["role"]].append(dict(request, role="node"))
+            by_role[request["role"]].append(dict(request, role="node", lines=request["role"] == "whole"))
         records = []
         for role, items in by_role.items():
             if role in self.states:
@@ -335,6 +335,18 @@ def child_value(step, text, metadata):
     return None
 
 
+def scored_path(task, events, all_theory=True):
+    """Events that score an answer: those on the answer's path, plus any that failed code.
+
+    ProofWriter all-theory rule (E10 endpoint 3; REPORT 11.25): a code-produced "Unknown" has no proof premises, so
+    no translated line is on its path; it is then scored by every translated line of the theory (the exact
+    dependency set of a negative fixpoint) instead of being left unscored."""
+    path = [e for e in events if e.get("on_path", True) or e["code"] is False]
+    if all_theory and task == "rules" and not any(e["boundary"] == "translation" for e in path):
+        path = [e for e in events if e["boundary"] == "translation" and e not in path] + path
+    return path
+
+
 def ranked_score(entries, method):
     if not entries:
         return None, None
@@ -371,7 +383,10 @@ def pipeline(case, arm, options, keep, gate=None, hop_selector=None):
         (row,) = yield [req("whole", p, 512 if arm == "cot" else 32)]
         capped = "reject_caps" in options and row.get("stop") == "cap"
         answer = None if capped else read_answer(row["text"]) or None
-        events = [dict(id="final", boundary="step", code=None, signals={"own": probability(row, "line_logprob")})]
+        # "own" scores the last line ("Answer: X"); "sequence" the whole output (REPORT 11.37: a reasoning-first
+        # output's last line copies its answer, so E10 ranks reasoning-first baselines by "sequence").
+        events = [dict(id="final", boundary="step", code=None, signals={"own": probability(row, "line_logprob"),
+                                                                         "sequence": probability(row, "mean_logprob")})]
         return dict(id=case["id"], task=task, answer=answer, error="generation_cap" if capped else None,
                     events=events, cost=resources([row]))
 
@@ -404,7 +419,7 @@ def pipeline(case, arm, options, keep, gate=None, hop_selector=None):
     def check_gate(complete=False):
         if not gate:
             return None
-        score, eid = ranked_score([e for e in events if e.get("on_path", True) or e["code"] is False], method)
+        score, eid = ranked_score(scored_path(task, events), method)
         violates = (score is not None and (score <= 0 or (threshold is not None and score < threshold)))
         if threshold is None or violates or (complete and score is None):
             return eid or events[-1]["id"]

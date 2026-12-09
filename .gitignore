@@ -29,3 +29,8 @@ runs/
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# Gemma 3 weights or Gemma-derived adapters (Gemma Terms of Use): never commit; distribution needs the NOTICE file and terms
+models/**/*gemma*/
+models/**/*gemma*.pt
+*gemma*.safetensors
