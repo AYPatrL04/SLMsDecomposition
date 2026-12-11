@@ -1,0 +1,48 @@
+{
+ "run_id": "e10-1g-b3cot-s2-q2",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 2.0,
+ "purpose": "E10 descriptive held-out run (specified December 9 after the primary scoring; experiments/10-unified/specs/e10-descriptive-2026-12-09.json). B3-CoT, seed 2, development output caps, the same commands and job layout as seed 17's e10-1g-b3cot jobs.",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/panel/inputs.json.gz",
+  "code/experiments/10-unified/analysis/e3_uncertainty_pilot.py": "experiments/10-unified/analysis/e3_uncertainty_pilot.py",
+  "code/experiments/10-unified/analysis/e4_whole_sft.py": "experiments/10-unified/analysis/e4_whole_sft.py",
+  "code/experiments/10-unified/analysis/e4_frozen_dev.py": "experiments/10-unified/analysis/e4_frozen_dev.py",
+  "code/experiments/10-unified/analysis/e4_formal.py": "experiments/10-unified/analysis/e4_formal.py",
+  "code/experiments/10-unified/analysis/make_u1.py": "experiments/10-unified/analysis/make_u1.py",
+  "out/b3cot/quantity.pt": "runs/v100/e4-b3cot-quantity-s2-seg2/out/adapter/adapter.pt",
+  "out/b3cot/quantity.yaml": "runs/v100/e4-b3cot-quantity-s2-seg2/out/train/quantity.yaml",
+  "out/b3cot/kinship.pt": "runs/v100/e4-b3cot-kinship-s2-1/out/adapter/adapter.pt",
+  "out/b3cot/kinship.yaml": "runs/v100/e4-b3cot-kinship-s2-1/out/train/kinship.yaml",
+  "out/b3cot/rules.pt": "runs/v100/e4-b3cot-rules-s2-1/out/adapter/adapter.pt",
+  "out/b3cot/rules.yaml": "runs/v100/e4-b3cot-rules-s2-1/out/train/rules.yaml",
+  "out/b3cot/calculator.pt": "runs/v100/e4-b3cot-calculator-s2-1/out/adapter/adapter.pt",
+  "out/b3cot/calculator.yaml": "runs/v100/e4-b3cot-calculator-s2-1/out/train/calculator.yaml"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/e4_whole_sft.py",
+   "eval",
+   "--task",
+   "quantity",
+   "--panels",
+   "{out}/panels",
+   "--config",
+   "{out}/b3cot/quantity.yaml",
+   "--adapter",
+   "{out}/b3cot/quantity.pt",
+   "--arm",
+   "cot",
+   "--max-tokens",
+   "4096",
+   "--shard",
+   "2",
+   "--shards",
+   "3",
+   "--output",
+   "{out}/b3cot/quantity/part-2"
+  ]
+ ]
+}

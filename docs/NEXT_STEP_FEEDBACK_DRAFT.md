@@ -1,6 +1,7 @@
 # Next-Step Feedback: ICML 2027 Review of the Draft and the Plan to Submission
 
 **Date:** December 8, 2026 (PST). **Revised the same evening** (about 6:30 pm) after a second reviewer's feedback. [Section 2b](#2b-second-review-december-8-evening-checked-against-the-protocol-and-the-saved-results) checks each of its points against the frozen protocol, the saved development results and the code. The changes it led to are in Sections 0, 4, 7 and 9.
+**Updated December 10, 2026, 3:30 pm**, after a third review that read the December 9–10 results. [Section 2c](#2c-third-review-december-10-checked-against-the-results) checks each of its points against the results files and the paper. The status of every gate and planned item is in [Section 0a](#0a-where-things-stand-december-10) and at the head of [Section 7](#7-plan-with-gates-december-8-to-january-22). Sections 1–2b are the December 8 text, kept as written.
 **Replaces** the December 2 merged plan this file held before. That plan is in git history (commit `1e82ec4`), and [Section 10](#10-what-became-of-the-december-2-plan) records what became of each of its items.
 
 **What was reviewed:** [`sample_paper/main.tex`](sample_paper/main.tex) (the December 7–8 draft: 8-page main text, 15 pages in all), [`REPORT.md`](REPORT.md) through Section 11.53, [`E10_PREREGISTRATION.md`](E10_PREREGISTRATION.md) and its freeze summary, [`PAPER_OUTLINE.md`](PAPER_OUTLINE.md) and [`FUTURE_EXPERIMENTS.md`](FUTURE_EXPERIMENTS.md).
@@ -17,6 +18,37 @@
 - **Cross:** the same, combined with a second-seed adapter's probability.
 
 ---
+
+## 0a. Where things stand (December 10)
+
+1. **E10 has been scored (December 8, 9:26 pm), and all 20 Holm-corrected tests hold** (REPORT 11.55). The four formal tasks pass on:
+   - accuracy against the task-specific translators;
+   - ranking against self-consistency;
+   - pointing;
+   - selective risk.
+
+   MuSiQue and 2WikiMultiHopQA pass on ranking and pointing. Two qualifications, both now in the paper:
+   - **Structural refusal alone meets the risk targets on MathGAP, CLUTRR and ProofWriter.** Only MedCalc needs the score, which brings risk down from 19–20% to 3–5% at 58–67% coverage.
+   - **On CLUTRR the pre-registered pointer mostly names the failed graph check.** It reaches only 12–13% of failures, and acting on it repairs fewer answers than a random line.
+2. **G1 outcome: GO, as a localization paper with selective answering on MedCalc** (the second row of G1). 2h supplies the usefulness result: replacing the least probable translated line with its gold line repairs 38–73% of wrong answers, against 3–15% for a random line. That rule is descriptive, fixed in amendment 7 before the formal outcomes.
+3. **The two structural threats in Section 0 are answered.** Both answers are in the paper as of December 10:
+   - **2a, the whole-passage baseline.** Over two seeds it trails the per-sentence pipeline by 10.6 points on MathGAP and 19.8 on CLUTRR. It is level on the plainest wording and 25–38 points behind on the deepest and longest passages, with no truncation. Held-out seed 17 shows the same.
+   - **E8, a second model family.** Gemma 3 1B with the same recipe beats Gemma fine-tuned on whole questions by 53–91 points on MathGAP and MedCalc (development, one seed). It trails Qwen by 6–13 points on CLUTRR, MedCalc and MuSiQue.
+4. **New limits found on December 9–10, also in the paper:**
+   - the final version's third seed reads two unseen wordings at only 75–82%;
+   - on held-out reading tasks a same-size whole-question fine-tune is more accurate (MuSiQue +8.0, 2WikiMultiHopQA +3.0);
+   - held-out MuSiQue routing no longer beats the 4B;
+   - amendments 4–7 overstated that nothing held-out had been read; a correction note has been filed.
+5. **Outlook.** Borderline to weak accept, about 3.5–4.5 out of 6. The third review says 4.0–4.5; I am slightly less optimistic, for the reasons in Section 2c:
+   - one real-text formal task;
+   - a standard confidence score;
+   - a pre-registered pointer that is weak on CLUTRR;
+   - seed fragility on unseen wordings;
+   - the reading-task losses.
+6. **What remains is mostly writing and compliance** (Section 7 status). Three GPU items are open; each needs a decision (Section 9, questions 8–10):
+   - 2a seed 2 on held-out data, running now;
+   - the third seed's held-out run;
+   - Gemma self-consistency.
 
 ## 0. Bottom line
 
@@ -246,14 +278,49 @@ Scales: soundness, presentation, significance and originality 1–4; overall 1�
 
 ---
 
+## 2c. Third review (December 10): checked against the results
+
+**The reviewer's position.** The December 10 results answer the two biggest structural threats: the missing whole-passage ablation (2a) and the single model family (E8). That puts the paper at weak accept (4–4.5 of 6) for the ICML 2027 General track, Deep Learning and Trustworthy ML. The third seed and Gemma expose limits that need text changes. The reviewer asks to stop speculative GPU runs once 2a seed 2 lands and to finish the writing and compliance.
+
+**Each point, checked** (sources: `experiments/10-unified/results/`, REPORT 11.59–11.62, `main.tex` as of December 10, 3:30 pm):
+
+| Point | Checked against | Finding | Adopted as |
+|---|---|---|---|
+| 2a: two-seed development means 81.1 against 91.7% (MathGAP) and 65.4 against 85.3% (CLUTRR); −2.6 at depth 8 to −25.0 at depth 32; −38.0 on long CLUTRR stories | `e2a_dev_readout.json` | **Correct** | In the paper (Analysis paragraph, appendix Table 8) |
+| 2a held-out seed 17: −13.7 and −17.9; AURC 0.055 against 0.014 and 0.089 against 0.034; no MathGAP output cut off | `e10_e2a_readout.json` | **Correct.** The 1,077 tokens at depth 32 is the held-out figure; development is 1,043 | In the paper |
+| 2a "causal depth and length scaling"; it fails because generation must extrapolate beyond its 189-token training targets | `e2a_dev_readout.json` by stratum | **Overstated.** Depth, output length and wording vary together, and the strata are descriptive, not an intervention. Two facts do not fit pure length extrapolation: wording F0 is level at the same length as F1 (517 tokens) while F1 loses 10.6; depth 8 is already 1.5 times the training length and loses only 2.6. The supported statement is that the loss grows with depth and with looser wording, without truncation. Telling length apart from wording would need a length-matched control (for example 2a trained on longer targets) | The paper says "its lines go wrong on outputs 5–7 times longer than any it trained on" and gives the wording strata. It makes no causal claim |
+| 2a's pointer is as good per eligible failure (77.7% and 66.3% against 73.6% and 53.7%); its deficit is more failures and worse AURC | `e10_e2a_readout.json` | **Correct, and worth stating** | Added to appendix J: "what it loses is accuracy and ranking, not pointing" |
+| 2a covers only MathGAP and CLUTRR | 2a specs | Correct | The paper names the two tasks. ProofWriter and MedCalc runs would be needed only for a four-task claim, which the paper does not make |
+| E8: Gemma pipeline +77.9 / +91.0 over Gemma B3 / B3-CoT on MathGAP and +52.6 / +53.5 on MedCalc; pointing above chance on all five tasks; −6.3 CLUTRR, −11.2 MedCalc, −13.1 MuSiQue against Qwen; AURC about 2 times Qwen's on CLUTRR and MedCalc; weak ProofWriter pointing | `e8_gemma_readout.json` | **Correct.** Gemma's pointing uses its own score on development panels, not E10's frozen cross pointer: there is no second Gemma seed for cross-scoring | In the paper (fair-bar sentence, Scope, appendix K) |
+| Gemma's GPUs were mixed: translator on the A40, solver, controls and evaluation on the A6000 | `runs/a40/e8-gemma-train-a40-1`, `runs/a6000/e8-gemma-*` | **Correct, and the paper was wrong.** The new appendix said "everything runs on one A6000". No comparison is split: every Gemma and Qwen number compared was evaluated on the A6000 | Fixed in appendix K |
+| Gemma lacks a second seed, self-consistency, Learn-then-Test, and CLUTRR/ProofWriter controls | E8 plan | Correct. The plan asked for MathGAP and MedCalc controls at least, and a second seed only if a headline is close | Appendix K says so; Scope names the one seed. Question 10 in Section 9 |
+| Seed 3: "collect before" 74.9%, "only with extra" 81.9%, short questions 44.6%; reworded F1 passages 75.0% against 92.5% | `e2d_three_seed_readout.json` | **Correct.** Reworded F2 is 54.1% against 69.7%; seeds 17 and 2 lose at most 4 points to rewording | In the paper. The heading now says "transfer to unseen frames varies by seed"; held-out confirmation is stated for seeds 17 and 2 only; appendix figures added |
+| CLUTRR pointing under the path-only chance comparator: +0.332 [0.238, 0.428], Holm p 0.0445 | `e10_pointing_path_chance.json` | Correct | **Already in the paper** (Results, since December 9). The request to update it is out of date |
+| Endpoint 3b: held-out margins +58.6 to +63.6 over B3 and −0.2 to +1.1 against B5 | `e10_formal_systems.json` | **Correct** (B3's range is 6.0–63.6 including ProofWriter and CLUTRR) | In the paper (fair-bar paragraph, appendix Table 10) |
+| Script nit: single-seed keys under `final_mean_minus` subtract the two-seed mean of the final version from one seed of B5 | `e10_formal_systems.py` | **Correct.** Those keys mixed seeds (MathGAP −3.6 and +3.3), although no report or paper number used them | Fixed: the script now reports two-seed means and same-seed pairs (final s17 − B5 s17 −0.2, s2 − s2 −0.2 on MathGAP; every conclusion unchanged) |
+| `main.tex` still lacks REPORT 11.62's four updates | `main.tex` | **Out of date.** They went in at 3:25 pm on December 10, and the body still ends on page 8 | — |
+| A dedicated depth figure for 2a | Page budget | The main text has no room; the appendix has the table | Optional: an appendix figure of accuracy by depth, both systems |
+| Score of 4.0–4.5; Originality 2.5 of 4 | Sections 2 and 2b | Originality agreed: the score is a standard baseline. 4.0–4.5 is the upper end. A reviewer who weighs the one real-text formal task, the reading-task losses and seed fragility will land at 3–4 | Outlook in Section 0a |
+| Stop speculative GPU runs once 2a seed 2 lands | Plan | **Agreed in principle.** Two open items are reviewer-facing, not speculative: the third seed's held-out run (it decides whether held-out frame transfer fails as on development) and Gemma's Learn-then-Test (CPU on saved outputs). Self-consistency for Gemma needs GPU sampling | Section 9, questions 8–10 |
+| Compliance: icml2027 style, OpenReview profiles by December 31, reciprocal reviewer, anonymized supplement with `freeze.json` and the correction note, no personal GitHub links | Section 3 | Agreed. The AI Disclosure Statement is now in the paper | Section 3 updated |
+
+**What the review changes.**
+- One correction to the paper: Gemma's GPU provenance.
+- Two additions to the paper: seed 3's reworded-passage accuracy, and 2a's per-eligible pointing.
+- One script fix: same-seed pairs in `e10_formal_systems.py`.
+- One framing guard: no causal or length-only explanation of the 2a gap.
+- No change to any pre-registered result or to the claims.
+
+---
+
 ## 3. Submission compliance (ICML 2027)
 
 Any one of the first four rows can get the paper rejected without review.
 
 | Item | ICML 2027 rule | Now | Action |
 |---|---|---|---|
-| Style | Official icml2027 files, LaTeX, US Letter, 8-page body | `icml2026.sty` | Swap in the 2027 kit when it is posted; recheck that the body fits 8 pages |
-| AI Disclosure Statement | Mandatory for all submissions; unnumbered, before the references; covers experiment design, code, analysis, figures and drafting | Missing | Write it. AI use substantially shaped design, code, analysis and drafting here. Disclosure is not scored for or against the paper, but leaving it out can mean desk rejection |
+| Style | Official icml2027 files, LaTeX, US Letter, 8-page body | `icml2026.sty` (body ends on page 8 as of December 10) | Swap in the 2027 kit when it is posted; recheck that the body fits 8 pages |
+| AI Disclosure Statement | Mandatory for all submissions; unnumbered, before the references; covers experiment design, code, analysis, figures and drafting | **Present** (December 9); recheck its wording after the final edits | Write it. AI use substantially shaped design, code, analysis and drafting here. Disclosure is not scored for or against the paper, but leaving it out can mean desk rejection |
 | Anonymity | No public code links; cite your own work in the third person | The GitHub repository is public under a personal account | Submit an anonymized zip, or an anonymous repository branch frozen at the deadline. Strip server paths, usernames and licences. Never call the arXiv version "under review at ICML" |
 | Contribution Type | One required; reviewers must judge the paper by it | Not chosen | **General.** Subject area Trustworthy ML (reliability); Evaluation as a second area |
 | Abstract | One paragraph, ideally 4–6 sentences | 10 sentences, 245 words | Rewrite (Section 4) |
@@ -340,6 +407,30 @@ Also use the teammate's 116-paper map ([`REVISED_PROPOSAL_METHODOLOGY_RESULTS.md
 ## 7. Plan with gates (December 8 to January 22)
 
 Stage labels: **explore** (cheap information), **understand** (evidence that would convince a skeptic), **distill** (short, defensible claims).
+
+**Status, December 10, 3:30 pm** (the plan below is the December 8 text):
+
+| Item | Status | Outcome |
+|---|---|---|
+| G0, amendment 7 | Done December 8 (7(a)–(d) hashed before formal scoring) | Correction note December 9: MuSiQue 3b had been read before amendments 4–7 |
+| Phase 1, E10 scoring and G1 | Done December 8, 9:26 pm | 20 of 20 hold. **GO (localization)**; selective answering claimed where the score adds beyond structural refusal (MedCalc) |
+| 2h, one-line repair | Done (development and held-out) | **G2h passed for the weakest translated line** (38–73% against 3–15%). It failed for the pre-registered pointer on CLUTRR |
+| 2b, combination rules | Done | **G3a:** simpler rules rank as well; "weakest element" kept for localization only |
+| 2a, whole passage | Development two seeds done; held-out seed 17 done, seed 2 running (December 10) | **G2: first branch.** Ties on short and plain passages; per-sentence keeps accuracy at depth. This is the Deep Learning result |
+| 2d, seeds | B3-CoT seed 2 done (development and held-out); final version seed 3 done on development | Seed 3's unseen-frame transfer is weaker. Its held-out run is not built (question 8) |
+| 2e, E8 Gemma | Development done (one seed) | **G4: the direction replicates.** Paragraph added; deficits on CLUTRR, MedCalc and MuSiQue stated |
+| Held-out endpoint 3b (formal) | Done December 10 | Margins over B3 and B3-CoT hold for both seeds |
+| 2c probe, 2f 4B with tools, 2g real-text task | Not started | 2g's December 20 condition is now reachable but leaves under two weeks. Recommend not starting it before January 22 (question 9) |
+| Phase 3 writing | Main text updated through December 10 | Remaining: the cold read (G5), icml2027 style, supplement |
+
+**Remaining calendar:**
+- December 10–11: 2a seed 2 held-out; final 2a numbers in the paper.
+- December 15: recheck the ICML process update.
+- December 31: OpenReview profiles.
+- January 8: the site opens.
+- January 12: writing freeze and G5 (cold read).
+- January 14: abstract deadline.
+- January 22: paper and supplement deadline.
 
 ### Phase 0: protocol and compliance (December 8–12; distill)
 1. **Agree with your co-author, before any formal E10 outcome is scored:**
@@ -511,6 +602,13 @@ A second candidate, for after submission: the translator's robustness to wording
 5. GPU priority: 2a first (MathGAP and CLUTRR), then the final version's seed 3 and E8. E11 option 3 stops after tonight's queued evaluation, and there is no further MuSiQue work.
 6. Who writes what: the abstract and introduction rewrite, or the related work (from the 116-paper map plus Section 5)?
 7. Which of us is an eligible reciprocal reviewer? Are both OpenReview profiles ready?
+
+
+**Added December 10:**
+
+8. **Run the final version's third seed on the held-out panels?** It costs about 6 V100 jobs, a few hours. It would show whether the weaker unseen-frame transfer seen on development data also appears on fresh passages. If not run, the paper keeps the held-out frame claim to seeds 17 and 2, as it does now.
+9. **Drop 2g (a real-text formal task) for this submission?** The reviewers' main remaining objection is that MedCalc is the only real-text formal task. That cannot be fixed responsibly before January 22.
+10. **Gemma: add Learn-then-Test (CPU, saved outputs) and self-consistency (GPU sampling, a few A6000 hours)?** Or keep Gemma as an accuracy and pointing replication with these stated as not run? A second Gemma seed is not needed by the E8 rule: no headline comparison is close.
 
 ---
 

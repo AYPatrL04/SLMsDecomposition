@@ -223,51 +223,65 @@ def fig_accuracy():
 
 
 # --------------------------------------------------------------------------------------------
-# Figure 3: localization and ranking on pre-registered fresh data (with dev context)
+# Figure 3: localization on fresh data: pointing (earlier studies and E10) and E10's one-line repair
 # --------------------------------------------------------------------------------------------
 def fig_localization():
-    w, h = figstyle.setup(VENUE, width='double', height_mm=50, palette=list(COLORS.values()))
-    fig, (a, b) = plt.subplots(1, 2, figsize=(w, h), layout='constrained', width_ratios=[1.45, 1])
-    # (a) pointing: the weakest element on a wrong answer's path is the wrong one.
-    # Pre-registered: REPORT 11.16 (HR1, CLUTRR fresh set 6) and 11.21 (HB4, MathGAP B1).
-    # Dev: E3 pilot comparison.json (cross-scoring, assessment half), all-theory rule for ProofWriter (11.25).
-    rows = [('CLUTRR, fresh set 6', 60.0, 14.0, 141, True),
-            ('MathGAP, B1 fresh', 40.5, 3.4, 200, True),
-            ('MathGAP (dev)', 42.9, 5.9, 147, False),
-            ('ProofWriter (dev)', 84.4, 13.4, 45, False),
-            ('MedCalc (dev)', 70.4, 33.7, 54, False)]
+    results = HERE.parents[2] / 'experiments/10-unified/results'
+    primary = json.load(open(results / 'e10_primary.json'))['tests']
+    repair = json.load(open(results / 'e2h_repair_e10_cross.json'))['tasks']
+    w, h = figstyle.setup(VENUE, width='double', height_mm=54, palette=list(COLORS.values()))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(w, h), layout='constrained', width_ratios=[1.35, 1])
+    # (a) pointing: the weakest element on a wrong answer's path is a wrong one.
+    # Earlier pre-registered, mixed-size: REPORT 11.16 (HR1, CLUTRR fresh set 6) and 11.21 (HB4, MathGAP B1).
+    # E10 (all 0.8B, cross-scored, two-seed mean over eligible failures): e10_primary.json, endpoint 4 funnels.
+    rows = [('CLUTRR, fresh set 6', 60.0, 14.0, 141, 'earlier'), ('MathGAP, B1', 40.5, 3.4, 200, 'earlier')]
+    for key, name in (('quantity', 'MathGAP'), ('kinship', 'CLUTRR'), ('rules', 'ProofWriter'),
+                      ('calculator', 'MedCalc'), ('musique', 'MuSiQue'), ('e7', '2WikiMultiHopQA')):
+        f = primary[f'4:{key}']['funnel']
+        seeds = [f['seed17'], f['seed2']]
+        rows.append((name, 100 * np.mean([x['hit'] for x in seeds]), 100 * np.mean([x['chance'] for x in seeds]),
+                     sum(x['pointer_on_labelled_element'] for x in seeds), 'e10'))
     y = np.arange(len(rows))[::-1]
-    for yi, (lab, hit, ch, n, pre) in zip(y, rows):
+    for yi, (lab, hit, ch, n, kind) in zip(y, rows):
         a.plot([ch, hit], [yi, yi], color='#9A9A9A', lw=0.8, zorder=1)
         a.scatter(ch, yi, s=16, color=COLORS['context'], edgecolor='#7A7A7A', linewidth=0.4, zorder=2)
-        a.scatter(hit, yi, s=22, color=COLORS['ours'], marker='o' if pre else 's',
-                  edgecolor='black' if pre else 'none', linewidth=0.5, zorder=3)
-        a.text(hit + 2.5, yi, f'{hit:.1f}%  (n = {n})', va='center', fontsize=5.6)
+        a.scatter(hit, yi, s=24 if kind == 'e10' else 20, color=COLORS['ours'] if kind == 'e10' else 'white',
+                  marker='D' if kind == 'e10' else 'o', edgecolor=COLORS['ours'] if kind == 'e10' else 'black',
+                  linewidth=0.6, zorder=3)
+        a.text(hit + 2.5, yi, f'{hit:.1f}%  (n = {n:,})', va='center', fontsize=5.6)
     a.set_yticks(y, [r[0] for r in rows])
-    a.set_xlim(0, 112)
-    a.set_xlabel('wrong answers whose weakest element is the wrong one (%)')
-    a.axhline(2.5, color='#DDDDDD', lw=0.6)
-    a.text(111, 4.45, 'pre-registered', fontsize=5.6, ha='right', weight='bold')
-    a.text(111, 2.15, 'development', fontsize=5.6, ha='right', color='#555555')
+    a.set_xlim(0, 156)
+    a.set_xticks([0, 20, 40, 60, 80, 100])
+    a.spines['bottom'].set_bounds(0, 100)
+    a.set_xlabel('eligible wrong answers whose weakest element is a wrong one (%)')
+    sep = len(rows) - 2.5
+    a.axhline(sep, color='#DDDDDD', lw=0.6)
     a.scatter([], [], s=16, color=COLORS['context'], edgecolor='#7A7A7A', linewidth=0.4, label='chance')
-    a.scatter([], [], s=22, color=COLORS['ours'], edgecolor='black', linewidth=0.5, label='weakest element')
-    a.legend(loc='center right', bbox_to_anchor=(1.0, 0.75), fontsize=5.6, handletextpad=0.2)
+    a.scatter([], [], s=20, color='white', marker='o', edgecolor='black', linewidth=0.6, label='weakest, earlier (mixed size)')
+    a.scatter([], [], s=24, color=COLORS['ours'], marker='D', edgecolor=COLORS['ours'], linewidth=0.6,
+              label='weakest, held-out (all 0.8B)')
+    a.legend(loc='upper right', fontsize=5.4, handletextpad=0.2, borderaxespad=0.2)
+    a.set_title('(a) Pointing at the error', loc='left', fontsize=6.5)
 
-    # (b) B1 ranking error: verify_b1.json, coverage block.
-    names = ['random order', 'final step\n(trained 0.8B)', 'weakest step x line\n(frozen 2B solver)',
-             'weakest step x line\n(trained 4B solver)', 'weakest step x line\n(trained 0.8B solver)']
-    b1 = json.load(open(HERE.parents[2] / 'experiments/8-b1-translated/results/verify_b1.json'))['coverage']
-    vals = [b1['P x P_other']['random'], b1['final step']['aurc'], b1['2b-F P x P_other']['aurc'],
-            b1['4b-T P x P_other']['aurc'], b1['P x P_other']['aurc']]
-    cols = [COLORS['context'], COLORS['frozen'], COLORS['frozen'], COLORS['ours_light'], COLORS['ours']]
-    yy = np.arange(len(vals))[::-1]
-    b.barh(yy, vals, 0.6, color=cols)
-    for yi, v in zip(yy, vals):
-        b.text(v + 0.006, yi, f'{v:.3f}', va='center', fontsize=5.6)
-    b.set_yticks(yy, names, fontsize=5.6)
-    b.set_xlim(0, 0.37)
-    b.set_xlabel('AURC (lower is better)')
-    figstyle.panel_labels(fig, [a, b], venue=VENUE)
+    # (b) E10 one-line repair (e2h_repair_e10_cross.json): wrong answers fixed by replacing one translated line
+    # with its gold translation; two-seed means of rates per wrong or refused answer.
+    tasks = [('quantity', 'MathGAP'), ('kinship', 'CLUTRR'), ('rules', 'ProofWriter'), ('calculator', 'MedCalc')]
+    arms = [('weakest_line_rate', 'least probable line', COLORS['ours']),
+            ('flagged_rate', 'pre-registered pointer', COLORS['ours_light']),
+            ('random_rate', 'random line', COLORS['context'])]
+    yy = np.arange(len(tasks))[::-1]
+    hgt = 0.26
+    for k, (field, lab, col) in enumerate(arms):
+        vals = [100 * np.mean([repair[t][f'seed{s}'][field] for s in (17, 2)]) for t, _ in tasks]
+        pos = yy + (1 - k) * hgt
+        b.barh(pos, vals, hgt * 0.92, color=col, label=lab)
+        for yi, v in zip(pos, vals):
+            b.text(v + 1.0, yi, f'{v:.0f}', va='center', fontsize=5.4)
+    b.set_yticks(yy, [n for _, n in tasks])
+    b.set_xlim(0, 85)
+    b.set_xlabel('wrong answers repaired (%)')
+    b.legend(loc='lower right', fontsize=5.4, handlelength=1.0, handletextpad=0.3)
+    b.set_title('(b) One-line repair, held-out test', loc='left', fontsize=6.5)
     save(fig, 'fig3_localization')
 
 
@@ -312,34 +326,41 @@ def fig_checks():
 
 
 # --------------------------------------------------------------------------------------------
-# Figure 5: risk-coverage curves (dev, E3 on the final version, seed 17; export_curves.py --final-version)
+# Figure 5: risk-coverage curves on the held-out test (E10, seed 17; export_curves.py --e10)
 # --------------------------------------------------------------------------------------------
 def fig_risk_coverage():
-    rc = json.load(open(DATA / 'risk_coverage_final.json'))
-    w, h = figstyle.setup(VENUE, width='double', height_mm=46, palette=list(COLORS.values()))
+    rc = json.load(open(DATA / 'risk_coverage_e10.json'))
+    w, h = figstyle.setup(VENUE, width='double', height_mm=48, palette=list(COLORS.values()))
     fig, axes = plt.subplots(1, 4, figsize=(w, h), layout='constrained')
-    panels = [('quantity', 'MathGAP (n = 384)', 'cross'), ('kinship', 'CLUTRR (n = 360)', 'cross'),
-              ('calculator', 'MedCalc (n = 219)', 'cross'), ('hops', 'MuSiQue (n = 200)', 'cross')]
-    style = {'final': (COLORS['frozen'], (0, (3, 1.5)), 'last-line / final-step prob.'),
-             'own': (COLORS['ours_light'], '-', 'own probability'),
-             'cross': (COLORS['ours'], '-', 'cross-scoring'),
+    panels = [('quantity', 'MathGAP', 'own'), ('kinship', 'CLUTRR', 'own'),
+              ('calculator', 'MedCalc', 'own'), ('hops', 'MuSiQue', 'final')]
+    style = {'final': (COLORS['frozen'], (0, (3, 1.5)), 'last line / final hop'),
+             'own': (COLORS['ours'], '-', 'own probability'),
+             'cross': (COLORS['ours_light'], '-', 'cross-scoring'),
              'self_consistency': (COLORS['sampling'], '-', 'self-consistency (8 samples)'),
              'p_true': (COLORS['review'], (0, (1, 1)), 'P(True)')}
-    for ax, (task, title, ours) in zip(axes, panels):
-        cur = rc[task]['curves']
-        for m in ['p_true', 'final', 'self_consistency', 'own', ours]:
-            c, ls, lab = style['cross' if m == ours else m]
+    for i, (ax, (task, title, primary)) in enumerate(zip(axes, panels)):
+        d = rc[f'{task}/seed17']
+        cur = d['curves']
+        for m in ['p_true', 'self_consistency', 'cross', 'final', 'own']:
+            c, ls, lab = style[m]
             ax.plot(np.array(cur[m]['coverage']) * 100, np.array(cur[m]['risk']) * 100, color=c, ls=ls,
-                    lw=1.1 if m == ours else 0.8, label=lab, zorder=4 if m == ours else 3)
-        ax.set_title(f'({"abcd"[panels.index((task, title, ours))]}) {title}', fontsize=6.5)
+                    lw=1.2 if m == primary else 0.8, label=lab, zorder=4 if m == primary else 3)
+        for key, mk, col, lab in (('structural_refusal', 'X', 'black', 'refuse invalid graphs only'),
+                                  ('frozen_cutoff', '*', COLORS['ours'], 'pre-registered cutoff')):
+            if key in d and d[key]['risk'] is not None:
+                ax.scatter(d[key]['coverage'] * 100, d[key]['risk'] * 100, marker=mk, s=34 if mk == '*' else 22,
+                           color=col, edgecolor='white', linewidth=0.3, zorder=6, label=lab)
+        ax.set_title(f'({"abcd"[i]}) {title} (n = {d["n"]:,})', fontsize=6.5)
         ax.set_xlim(0, 100)
         ax.set_ylim(0, None)
         ax.set_xlabel('coverage (%)')
     axes[0].set_ylabel('error on answered (%)')
     handles, labels = axes[0].get_legend_handles_labels()
-    order = [4, 3, 2, 1, 0]
-    fig.legend([handles[i] for i in order], [labels[i] for i in order], loc='outside upper center', ncol=5,
-               fontsize=5.6, handlelength=1.8)
+    order = [labels.index(x) for x in ('own probability', 'cross-scoring', 'self-consistency (8 samples)', 'P(True)',
+                                       'last line / final hop', 'pre-registered cutoff', 'refuse invalid graphs only')]
+    fig.legend([handles[i] for i in order], [labels[i] for i in order], loc='outside upper center', ncol=7,
+               fontsize=5.4, handlelength=1.6, columnspacing=0.8)
     save(fig, 'fig5_risk_coverage')
 
 

@@ -1,0 +1,93 @@
+{
+  "note": "post hoc (after the held-out outcomes were read); descriptive. The own score is 0 exactly on the answers structural refusal removes, so at structural refusal's coverage both keep the same answers; the score can add value only below that coverage",
+  "tasks": {
+    "quantity": {
+      "seed17": {
+        "coverage": 0.959375,
+        "structural_risk": 0.0741042345276873,
+        "own_risk_at_same_coverage": 0.0741042345276873,
+        "difference": 0.0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "seed2": {
+        "coverage": 0.9328125,
+        "structural_risk": 0.12227805695142378,
+        "own_risk_at_same_coverage": 0.12227805695142378,
+        "difference": 0.0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "kinship": {
+      "seed17": {
+        "coverage": 0.87,
+        "structural_risk": 0.031928480204342274,
+        "own_risk_at_same_coverage": 0.031928480204342274,
+        "difference": 0.0,
+        "difference_ci95": [
+          -6.93555255494715e-05,
+          7.51723250989851e-05
+        ]
+      },
+      "seed2": {
+        "coverage": 0.8533333333333334,
+        "structural_risk": 0.027994791666666668,
+        "own_risk_at_same_coverage": 0.027994791666666668,
+        "difference": 0.0,
+        "difference_ci95": [
+          -2.6859576202076674e-05,
+          4.111265506355969e-05
+        ]
+      }
+    },
+    "rules": {
+      "seed17": {
+        "coverage": 1.0,
+        "structural_risk": 0.037212787212787216,
+        "own_risk_at_same_coverage": 0.037212787212787216,
+        "difference": 0.0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "seed2": {
+        "coverage": 1.0,
+        "structural_risk": 0.04308191808191808,
+        "own_risk_at_same_coverage": 0.04308191808191808,
+        "difference": 0.0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "calculator": {
+      "seed17": {
+        "coverage": 0.9545454545454546,
+        "structural_risk": 0.18666666666666668,
+        "own_risk_at_same_coverage": 0.18666666666666668,
+        "difference": 0.0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "seed2": {
+        "coverage": 0.9572727272727273,
+        "structural_risk": 0.2022792022792023,
+        "own_risk_at_same_coverage": 0.2022792022792023,
+        "difference": 0.0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

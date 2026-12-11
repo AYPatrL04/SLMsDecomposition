@@ -1,0 +1,46 @@
+# E8 (December 8): the Qwen B3 quantity recipe (runs/v100/e4-b3-quantity-s17-1/out/train/quantity.yaml) with a gemma1b entry;
+# trained and evaluated with --model gemma1b. Everything else is unchanged.
+model:
+  checkpoint: Qwen/Qwen3.5-4B
+  revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  device: auto
+  dtype: auto
+  attn_implementation: sdpa
+  local_files_only: false
+models:
+  0.8b:
+    checkpoint: Qwen/Qwen3.5-0.8B
+    revision: 2fc06364715b967f1860aea9cf38778875588b17
+  2b:
+    checkpoint: Qwen/Qwen3.5-2B
+    revision: 15852e8c16360a2fea060d615a32b45270f8a8fc
+  4b:
+    checkpoint: Qwen/Qwen3.5-4B
+    revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+  gemma1b:
+    checkpoint: google/gemma-3-1b-it
+    revision: dcc83ea841ab6100d6b47a070329e1ba4cf78752
+data:
+  train: quantity.json.gz
+training:
+  roles:
+  - examples
+  seed: 17
+  epochs: 11
+  parents: 1536
+  rank: 16
+  alpha: 32
+  targets:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  learning_rate: 6.0e-05
+  final_lr_fraction: 0.25
+  warmup_updates: 12
+  weight_decay: 0.01
+  accumulation: 8
+  max_grad_norm: 1.0
+  max_sequence_tokens: 4096
+  gradient_checkpointing: true
+  planned_updates: 1966

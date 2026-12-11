@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-09T13:30-08:00",
+ "decided_by": "user (December 9, after an external review)",
+ "corrects": "experiments/10-unified/e10/freeze.json amendment_log entries 4, 5, 6 and 7(a-d)",
+ "receipt_sha256": "7e19c4f2c33b16e71abcdab50ebf23488186cc3f7daf8ae2904b616248ed78e5",
+ "why_separate": "freeze.json is left unchanged because e10_primary.json records its hash; this note is the correction.",
+ "statement_in_log": "Each of amendments 4-7 (December 8, 6:47-9:22 pm) ends: 'No held-out outcome of any task has been read' (7(a-d): 'before any formal held-out outcome was read').",
+ "correction": "One descriptive held-out result had been read before amendments 4-7: E10 endpoint 3b on MuSiQue (REPORT 11.51, December 7, 1:40 pm): accuracy and AURC of E1's pipeline against E1-d and E1-d-CoT on the 641 held-out questions (pipeline 46.3%, E1-d-CoT 54.3%, E1-d 50.4%; AURC 0.320, 0.290, 0.300). No outcome of the 20 registered tests (endpoints 2-5) had been read; the statements are accurate for those only.",
+ "consequence": "Amendment 6 (December 8, 7:20 pm) chose the final version rather than E1's pipeline for MuSiQue endpoints 3 (ranking) and 4 (pointing) with E1's held-out MuSiQue accuracy and AURC known. No ranking-versus-self-consistency or pointing outcome of either system had been read. The paper states this in its setup paragraph.",
+ "also_recorded_here": {
+  "pointing_chance_comparator": "e10_score.py (as on development data) computes each case's chance over all labelled events of the question, on or off the scored path; the paper had described it as a random path element. Path-only sensitivity: experiments/10-unified/results/e10_pointing_path_chance.json (experiments/10-unified/analysis/e10_pointing_sensitivity.py): all 20 tests still hold; CLUTRR pointing +0.332 [0.238, 0.428], Holm p 0.0445, lower bound below the 0.25 margin."
+ }
+}

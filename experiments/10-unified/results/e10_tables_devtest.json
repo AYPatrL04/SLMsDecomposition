@@ -1,0 +1,690 @@
+{
+  "mode": "development code test (V100 dev; not E10)",
+  "A": {
+    "quantity": {
+      "seed17": {
+        "questions": 960,
+        "wrong_or_refused": 52,
+        "with_labelled_error_on_path": 52,
+        "pointer_on_labelled_element": 22,
+        "correct_pointers": 19,
+        "hit": 0.8636363636363636,
+        "chance": 0.030842241892274944,
+        "pointer_names_on_failures": {
+          "translated_line": 22,
+          "graph_check": 30
+        },
+        "hits_per_eligible": 0.8636363636363636,
+        "hits_per_total_failure": 0.36538461538461536
+      },
+      "seed2": {
+        "questions": 960,
+        "wrong_or_refused": 108,
+        "with_labelled_error_on_path": 108,
+        "pointer_on_labelled_element": 66,
+        "correct_pointers": 64,
+        "hit": 0.9696969696969697,
+        "chance": 0.032636374459591805,
+        "pointer_names_on_failures": {
+          "translated_line": 66,
+          "graph_check": 42
+        },
+        "hits_per_eligible": 0.9696969696969697,
+        "hits_per_total_failure": 0.5925925925925926
+      }
+    },
+    "kinship": {
+      "seed17": {
+        "questions": 900,
+        "wrong_or_refused": 137,
+        "with_labelled_error_on_path": 137,
+        "pointer_on_labelled_element": 21,
+        "correct_pointers": 15,
+        "hit": 0.7142857142857143,
+        "chance": 0.1710630639202068,
+        "pointer_names_on_failures": {
+          "translated_line": 21,
+          "graph_check": 116
+        },
+        "hits_per_eligible": 0.7142857142857143,
+        "hits_per_total_failure": 0.10948905109489052
+      },
+      "seed2": {
+        "questions": 900,
+        "wrong_or_refused": 125,
+        "with_labelled_error_on_path": 125,
+        "pointer_on_labelled_element": 17,
+        "correct_pointers": 12,
+        "hit": 0.7058823529411765,
+        "chance": 0.25929911591676297,
+        "pointer_names_on_failures": {
+          "graph_check": 108,
+          "translated_line": 17
+        },
+        "hits_per_eligible": 0.7058823529411765,
+        "hits_per_total_failure": 0.096
+      }
+    },
+    "rules": {
+      "seed17": {
+        "questions": 4004,
+        "wrong_or_refused": 104,
+        "with_labelled_error_on_path": 104,
+        "pointer_on_labelled_element": 104,
+        "correct_pointers": 75,
+        "hit": 0.7211538461538461,
+        "chance": 0.11696844821844823,
+        "pointer_names_on_failures": {
+          "translated_line": 104
+        },
+        "hits_per_eligible": 0.7211538461538461,
+        "hits_per_total_failure": 0.7211538461538461
+      },
+      "seed2": {
+        "questions": 4004,
+        "wrong_or_refused": 45,
+        "with_labelled_error_on_path": 45,
+        "pointer_on_labelled_element": 45,
+        "correct_pointers": 29,
+        "hit": 0.6444444444444445,
+        "chance": 0.12816097482764147,
+        "pointer_names_on_failures": {
+          "translated_line": 45
+        },
+        "hits_per_eligible": 0.6444444444444445,
+        "hits_per_total_failure": 0.6444444444444445
+      }
+    },
+    "calculator": {
+      "seed17": {
+        "questions": 548,
+        "wrong_or_refused": 111,
+        "with_labelled_error_on_path": 111,
+        "pointer_on_labelled_element": 108,
+        "correct_pointers": 74,
+        "hit": 0.6851851851851852,
+        "chance": 0.3157475721543822,
+        "pointer_names_on_failures": {
+          "translated_line": 108,
+          "step": 3
+        },
+        "hits_per_eligible": 0.6851851851851852,
+        "hits_per_total_failure": 0.6666666666666666
+      },
+      "seed2": {
+        "questions": 548,
+        "wrong_or_refused": 117,
+        "with_labelled_error_on_path": 117,
+        "pointer_on_labelled_element": 111,
+        "correct_pointers": 79,
+        "hit": 0.7117117117117117,
+        "chance": 0.32229630132855935,
+        "pointer_names_on_failures": {
+          "translated_line": 111,
+          "step": 6
+        },
+        "hits_per_eligible": 0.7117117117117117,
+        "hits_per_total_failure": 0.6752136752136753
+      }
+    },
+    "musique": {
+      "seed17": {
+        "questions": 500,
+        "wrong_or_refused": 316,
+        "with_labelled_error_on_path": 125,
+        "pointer_on_labelled_element": 85,
+        "correct_pointers": 76,
+        "hit": 0.8941176470588236,
+        "chance": 0.5823529411764706,
+        "pointer_names_on_failures": {
+          "step": 249,
+          "translated_line": 66,
+          "graph_check": 1
+        },
+        "hits_per_eligible": 0.8941176470588236,
+        "hits_per_total_failure": 0.24050632911392406
+      },
+      "seed2": {
+        "questions": 500,
+        "wrong_or_refused": 317,
+        "with_labelled_error_on_path": 116,
+        "pointer_on_labelled_element": 74,
+        "correct_pointers": 66,
+        "hit": 0.8918918918918919,
+        "chance": 0.6216216216216216,
+        "pointer_names_on_failures": {
+          "translated_line": 84,
+          "step": 232,
+          "graph_check": 1
+        },
+        "hits_per_eligible": 0.8918918918918919,
+        "hits_per_total_failure": 0.2082018927444795
+      }
+    }
+  },
+  "B": {
+    "quantity": {
+      "seed17": {
+        "target": 0.2,
+        "frozen_cutoff": 0.9431558608077669,
+        "scored": {
+          "accepted": 929,
+          "total": 960,
+          "coverage": 0.9677083333333333,
+          "errors_accepted": 21,
+          "risk": 0.022604951560818085,
+          "risk_upper95": 0.03329842463301109
+        },
+        "structural_refusal_alone": {
+          "accepted": 929,
+          "total": 960,
+          "coverage": 0.9677083333333333,
+          "errors_accepted": 21,
+          "risk": 0.022604951560818085,
+          "risk_upper95": 0.03329842463301109
+        },
+        "strict_targets": {
+          "0.01": {
+            "accepted": 875,
+            "total": 960,
+            "coverage": 0.9114583333333334,
+            "errors_accepted": 8,
+            "risk": 0.009142857142857144,
+            "risk_upper95": 0.017143838978890522,
+            "cutoff": 0.9974850420054795
+          },
+          "0.02": {
+            "accepted": 926,
+            "total": 960,
+            "coverage": 0.9645833333333333,
+            "errors_accepted": 18,
+            "risk": 0.019438444924406047,
+            "risk_upper95": 0.029979390008514815,
+            "cutoff": 0.9571466652423775
+          }
+        },
+        "own_coverage_at_structural_risk": {
+          "risk": 0.022604951560818085,
+          "coverage": 0.9677083333333333,
+          "structural_coverage": 0.9677083333333333,
+          "note": "oracle on held-out data (descriptive)"
+        }
+      },
+      "seed2": {
+        "target": 0.2,
+        "frozen_cutoff": 0.9151370471196654,
+        "scored": {
+          "accepted": 918,
+          "total": 960,
+          "coverage": 0.95625,
+          "errors_accepted": 66,
+          "risk": 0.0718954248366013,
+          "risk_upper95": 0.08737996710700832
+        },
+        "structural_refusal_alone": {
+          "accepted": 918,
+          "total": 960,
+          "coverage": 0.95625,
+          "errors_accepted": 66,
+          "risk": 0.0718954248366013,
+          "risk_upper95": 0.08737996710700832
+        },
+        "strict_targets": {
+          "0.01": {
+            "accepted": 731,
+            "total": 960,
+            "coverage": 0.7614583333333333,
+            "errors_accepted": 7,
+            "risk": 0.009575923392612859,
+            "risk_upper95": 0.01662049861495845,
+            "cutoff": 0.9987430881235978
+          },
+          "0.02": {
+            "accepted": 775,
+            "total": 960,
+            "coverage": 0.8072916666666666,
+            "errors_accepted": 15,
+            "risk": 0.01935483870967742,
+            "risk_upper95": 0.028796755024599777,
+            "cutoff": 0.997342662019438
+          }
+        },
+        "own_coverage_at_structural_risk": {
+          "risk": 0.0718954248366013,
+          "coverage": 0.95625,
+          "structural_coverage": 0.95625,
+          "note": "oracle on held-out data (descriptive)"
+        }
+      }
+    },
+    "kinship": {
+      "seed17": {
+        "target": 0.1,
+        "frozen_cutoff": 0.8845168409266082,
+        "scored": {
+          "accepted": 769,
+          "total": 900,
+          "coverage": 0.8544444444444445,
+          "errors_accepted": 17,
+          "risk": 0.022106631989596878,
+          "risk_upper95": 0.03308099002959961
+        },
+        "structural_refusal_alone": {
+          "accepted": 773,
+          "total": 900,
+          "coverage": 0.8588888888888889,
+          "errors_accepted": 17,
+          "risk": 0.02199223803363519,
+          "risk_upper95": 0.0329131458535119
+        },
+        "strict_targets": {
+          "0.01": {
+            "accepted": 154,
+            "total": 900,
+            "coverage": 0.1711111111111111,
+            "errors_accepted": 1,
+            "risk": 0.006493506493506494,
+            "risk_upper95": 0.021739130434782608,
+            "cutoff": 0.9875867567191017
+          },
+          "0.02": {
+            "accepted": 680,
+            "total": 900,
+            "coverage": 0.7555555555555555,
+            "errors_accepted": 13,
+            "risk": 0.01911764705882353,
+            "risk_upper95": 0.03048340448973968,
+            "cutoff": 0.9580494061565408
+          }
+        },
+        "own_coverage_at_structural_risk": {
+          "risk": 0.02199223803363519,
+          "coverage": 0.8588888888888889,
+          "structural_coverage": 0.8588888888888889,
+          "note": "oracle on held-out data (descriptive)"
+        }
+      },
+      "seed2": {
+        "target": 0.1,
+        "frozen_cutoff": 0.9327226721134879,
+        "scored": {
+          "accepted": 785,
+          "total": 900,
+          "coverage": 0.8722222222222222,
+          "errors_accepted": 15,
+          "risk": 0.01910828025477707,
+          "risk_upper95": 0.029525032092426188
+        },
+        "structural_refusal_alone": {
+          "accepted": 786,
+          "total": 900,
+          "coverage": 0.8733333333333333,
+          "errors_accepted": 15,
+          "risk": 0.019083969465648856,
+          "risk_upper95": 0.02941365007541477
+        },
+        "strict_targets": {
+          "0.01": {
+            "accepted": 202,
+            "total": 900,
+            "coverage": 0.22444444444444445,
+            "errors_accepted": 2,
+            "risk": 0.009900990099009901,
+            "risk_upper95": 0.025255729887709567,
+            "cutoff": 0.98656819151449
+          },
+          "0.02": {
+            "accepted": 785,
+            "total": 900,
+            "coverage": 0.8722222222222222,
+            "errors_accepted": 15,
+            "risk": 0.01910828025477707,
+            "risk_upper95": 0.029525032092426188,
+            "cutoff": 0.9327226721134879
+          }
+        },
+        "own_coverage_at_structural_risk": {
+          "risk": 0.019083969465648856,
+          "coverage": 0.8733333333333333,
+          "structural_coverage": 0.8733333333333333,
+          "note": "oracle on held-out data (descriptive)"
+        }
+      }
+    },
+    "rules": {
+      "seed17": {
+        "target": 0.2,
+        "frozen_cutoff": 0.8429555372536425,
+        "scored": {
+          "accepted": 3854,
+          "total": 4004,
+          "coverage": 0.9625374625374625,
+          "errors_accepted": 69,
+          "risk": 0.017903476907109497,
+          "risk_upper95": 0.028028833515254762
+        },
+        "structural_refusal_alone": {
+          "accepted": 4004,
+          "total": 4004,
+          "coverage": 1.0,
+          "errors_accepted": 104,
+          "risk": 0.025974025974025976,
+          "risk_upper95": 0.03728887004534414
+        },
+        "strict_targets": {
+          "0.01": {
+            "accepted": 3611,
+            "total": 4004,
+            "coverage": 0.9018481518481518,
+            "errors_accepted": 32,
+            "risk": 0.008861811132650235,
+            "risk_upper95": 0.016249133180521985,
+            "cutoff": 0.9226831230518331
+          },
+          "0.02": {
+            "accepted": 3868,
+            "total": 4004,
+            "coverage": 0.9660339660339661,
+            "errors_accepted": 75,
+            "risk": 0.01938986556359876,
+            "risk_upper95": 0.029613922899647864,
+            "cutoff": 0.8370203898206898
+          }
+        },
+        "own_coverage_at_structural_risk": {
+          "risk": 0.025974025974025976,
+          "coverage": 1.0,
+          "structural_coverage": 1.0,
+          "note": "oracle on held-out data (descriptive)"
+        }
+      },
+      "seed2": {
+        "target": 0.2,
+        "frozen_cutoff": 0.9171930563666743,
+        "scored": {
+          "accepted": 3886,
+          "total": 4004,
+          "coverage": 0.9705294705294706,
+          "errors_accepted": 37,
+          "risk": 0.009521358723623263,
+          "risk_upper95": 0.017410904323583644
+        },
+        "structural_refusal_alone": {
+          "accepted": 4004,
+          "total": 4004,
+          "coverage": 1.0,
+          "errors_accepted": 45,
+          "risk": 0.011238761238761238,
+          "risk_upper95": 0.019889224572004028
+        },
+        "strict_targets": {
+          "0.01": {
+            "accepted": 3932,
+            "total": 4004,
+            "coverage": 0.9820179820179821,
+            "errors_accepted": 39,
+            "risk": 0.009918616480162767,
+            "risk_upper95": 0.01773049645390071,
+            "cutoff": 0.9024261444221187
+          },
+          "0.02": {
+            "accepted": 3932,
+            "total": 4004,
+            "coverage": 0.9820179820179821,
+            "errors_accepted": 39,
+            "risk": 0.009918616480162767,
+            "risk_upper95": 0.01773049645390071,
+            "cutoff": 0.9024261444221187
+          }
+        },
+        "own_coverage_at_structural_risk": {
+          "risk": 0.011238761238761238,
+          "coverage": 1.0,
+          "structural_coverage": 1.0,
+          "note": "oracle on held-out data (descriptive)"
+        }
+      }
+    },
+    "calculator": {
+      "seed17": {
+        "target": 0.2,
+        "frozen_cutoff": 0.9943219898736764,
+        "scored": {
+          "accepted": 324,
+          "total": 548,
+          "coverage": 0.5912408759124088,
+          "errors_accepted": 7,
+          "risk": 0.021604938271604937,
+          "risk_upper95": 0.038922155688622756
+        },
+        "structural_refusal_alone": {
+          "accepted": 535,
+          "total": 548,
+          "coverage": 0.9762773722627737,
+          "errors_accepted": 103,
+          "risk": 0.1925233644859813,
+          "risk_upper95": 0.22659176029962547
+        },
+        "strict_targets": {
+          "0.01": {
+            "accepted": 249,
+            "total": 548,
+            "coverage": 0.4543795620437956,
+            "errors_accepted": 2,
+            "risk": 0.008032128514056224,
+            "risk_upper95": 0.02092050209205021,
+            "cutoff": 0.9997036072289747
+          },
+          "0.02": {
+            "accepted": 317,
+            "total": 548,
+            "coverage": 0.5784671532846716,
+            "errors_accepted": 6,
+            "risk": 0.01892744479495268,
+            "risk_upper95": 0.03559870550161812,
+            "cutoff": 0.9948493349483297
+          }
+        },
+        "own_coverage_at_structural_risk": {
+          "risk": 0.1925233644859813,
+          "coverage": 0.9762773722627737,
+          "structural_coverage": 0.9762773722627737,
+          "note": "oracle on held-out data (descriptive)"
+        }
+      },
+      "seed2": {
+        "target": 0.2,
+        "frozen_cutoff": 0.9802283257835447,
+        "scored": {
+          "accepted": 374,
+          "total": 548,
+          "coverage": 0.6824817518248175,
+          "errors_accepted": 20,
+          "risk": 0.053475935828877004,
+          "risk_upper95": 0.07769488488059527
+        },
+        "structural_refusal_alone": {
+          "accepted": 532,
+          "total": 548,
+          "coverage": 0.9708029197080292,
+          "errors_accepted": 105,
+          "risk": 0.19736842105263158,
+          "risk_upper95": 0.23207882835135324
+        },
+        "strict_targets": {
+          "0.01": {
+            "accepted": 270,
+            "total": 548,
+            "coverage": 0.4927007299270073,
+            "errors_accepted": 2,
+            "risk": 0.007407407407407408,
+            "risk_upper95": 0.019230769230769232,
+            "cutoff": 0.9993437754103328
+          },
+          "0.02": {
+            "accepted": 296,
+            "total": 548,
+            "coverage": 0.5401459854014599,
+            "errors_accepted": 5,
+            "risk": 0.016891891891891893,
+            "risk_upper95": 0.03333643122676578,
+            "cutoff": 0.9982166741589432
+          }
+        },
+        "own_coverage_at_structural_risk": {
+          "risk": 0.19736842105263158,
+          "coverage": 0.9708029197080292,
+          "structural_coverage": 0.9708029197080292,
+          "note": "oracle on held-out data (descriptive)"
+        }
+      }
+    }
+  },
+  "C": {
+    "quantity": {
+      "seed17": {
+        "generation_seconds": 2.9073335056839444,
+        "second_adapter_seconds": 1.8834805553429002,
+        "self_consistency_added_seconds": null
+      },
+      "seed2": {
+        "generation_seconds": 2.902117473587077,
+        "second_adapter_seconds": 1.8853338672601998,
+        "self_consistency_added_seconds": null
+      },
+      "pointing_minus_chance": {
+        "own": {
+          "per_seed": [
+            0.7418850308349978,
+            0.7855454437222265
+          ],
+          "two_seed_mean": 0.7637152372786121
+        },
+        "cross": {
+          "per_seed": [
+            0.8327941217440887,
+            0.937060595237378
+          ],
+          "two_seed_mean": 0.8849273584907333
+        },
+        "cross_gain": 0.12121212121212122
+      }
+    },
+    "kinship": {
+      "seed17": {
+        "generation_seconds": 1.1516186805578077,
+        "second_adapter_seconds": 0.5548265131060908,
+        "self_consistency_added_seconds": null
+      },
+      "seed2": {
+        "generation_seconds": 1.1408273914869156,
+        "second_adapter_seconds": 0.5548932641826873,
+        "self_consistency_added_seconds": null
+      },
+      "pointing_minus_chance": {
+        "own": {
+          "per_seed": [
+            0.3527464598893171,
+            0.2701126487891194
+          ],
+          "two_seed_mean": 0.31142955433921826
+        },
+        "cross": {
+          "per_seed": [
+            0.5432226503655075,
+            0.44658323702441355
+          ],
+          "two_seed_mean": 0.4949029436949606
+        },
+        "cross_gain": 0.1834733893557423
+      }
+    },
+    "rules": {
+      "seed17": {
+        "generation_seconds": 1.063813280524352,
+        "second_adapter_seconds": 0.4740268947591628,
+        "self_consistency_added_seconds": null
+      },
+      "seed2": {
+        "generation_seconds": 1.0722736943541415,
+        "second_adapter_seconds": 0.4739868182780181,
+        "self_consistency_added_seconds": null
+      },
+      "pointing_minus_chance": {
+        "own": {
+          "per_seed": [
+            0.5753392440892441,
+            0.33850569183902524
+          ],
+          "two_seed_mean": 0.45692246796413466
+        },
+        "cross": {
+          "per_seed": [
+            0.6041853979353979,
+            0.516283469616803
+          ],
+          "two_seed_mean": 0.5602344337761005
+        },
+        "cross_gain": 0.10331196581196583
+      }
+    },
+    "calculator": {
+      "seed17": {
+        "generation_seconds": 1.2589537793962475,
+        "second_adapter_seconds": 1.731622263119988,
+        "self_consistency_added_seconds": null
+      },
+      "seed2": {
+        "generation_seconds": 1.2589602977156713,
+        "second_adapter_seconds": 1.732294172101127,
+        "self_consistency_added_seconds": null
+      },
+      "pointing_minus_chance": {
+        "own": {
+          "per_seed": [
+            0.3509190945122844,
+            0.3083343293020713
+          ],
+          "two_seed_mean": 0.32962671190717785
+        },
+        "cross": {
+          "per_seed": [
+            0.369437613030803,
+            0.3894154103831523
+          ],
+          "two_seed_mean": 0.37942651170697766
+        },
+        "cross_gain": 0.049799799799799815
+      }
+    },
+    "musique": {
+      "seed17": {
+        "generation_seconds": 0.7078409145597397,
+        "second_adapter_seconds": 0.904425220204379,
+        "self_consistency_added_seconds": null
+      },
+      "seed2": {
+        "generation_seconds": 0.691848846976718,
+        "second_adapter_seconds": 0.9027229273529521,
+        "self_consistency_added_seconds": null
+      },
+      "pointing_minus_chance": {
+        "own": {
+          "per_seed": [
+            0.2692307692307693,
+            0.23972602739726023
+          ],
+          "two_seed_mean": 0.25447839831401475
+        },
+        "cross": {
+          "per_seed": [
+            0.31176470588235294,
+            0.2702702702702703
+          ],
+          "two_seed_mean": 0.2910174880763116
+        },
+        "cross_gain": 0.03653908976229686
+      }
+    }
+  }
+}

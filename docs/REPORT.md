@@ -1,6 +1,6 @@
 # Small Language Models for Long Reasoning Chains: Results Report
 
-*Status: December 8, 2026, 5:35 pm PST. New since the last update (Section 11.54, run status, no new scored results): E10 is 24 of 35 jobs done, 5 running and 6 queued, complete most likely during December 9; E11 option 3 finishes training about 6:30 pm; the final version's third seed then resumes its scoring on the A6000 (about 10–11 pm); E8's Gemma translator is trained and its solver is resubmitted on its own at 5:42 pm (about 9:30–10:30 pm). 12:05 pm (Section 11.53, progress, no new scored results): E10 inference is 13 of 35 jobs done (all final-version answers in; still blind); the final version's third seed is fully trained (its scoring resumes this evening); E8 is training the final version's recipe on Google Gemma 3 1B on A40 GPUs (segment 5 of 10), with Gemma B3 and B3-CoT planned; a small A40 allocation is set up as a new GPU resource. 11:10 pm December 7 (Section 11.52): E11 option 1 fails. A 0.8B trained only on whole MuSiQue questions solves 46.7% of gold child hops against the reader's 65.3%, is worse than the reader on every hop in the pipeline (fit 33.6% against 40.8%, tripping E11's stop rule), and as a fallback adds +1.6 (−0.8 to +4.4), none of it on merged-hop questions; calibrating its confidence does not help. Sixth teammate review adopted (E10 scored once at the end; held-out routing from E1-d/E1-d-CoT pre-specified; freeze verification ignores macOS sidecars). E10's final-version runs are all fetched. 1:40 pm (Section 11.51): first held-out E10 results (MuSiQue, 641 questions): the whole-question 0.8B trained on the gold hops scores 54.3%, **8.0 points above E1's pipeline (46.3%; +2.7 to +13.2)**; answering directly it scores 50.4% (+4.1, inconclusive), so the development lead of the direct model does not hold. The abstract now quotes the held-out numbers. The pending E10 jobs were resubmitted as 35 one-GPU jobs (amendment 2); the frozen analysis choices are confirmed. 12:55 pm (Section 11.50): **E1-d, the 0.8B fine-tuned on whole MuSiQue questions answering directly, scores 51.6% on E1's assessment half, 10.0 points above the pipeline (+3.2 to +17.2)** and 3.2 above E1-d-CoT (inconclusive), level with the 4B at 512 tokens, at a quarter of the pipeline's time, and it ranks its answers better (AURC 0.306 against 0.349). The gold hops add nothing; the abstract now says so. E1-d's held-out arm is launched (E10 amendment 1). 10:10 am (Section 11.49): **E10 is frozen and launched** (receipt `experiments/10-unified/e10/freeze.json`, 9:57 am). Held-out panels: 1,280 fresh MathGAP passages, 1,800 fresh CLUTRR stories, 8,008 ProofWriter test questions, MedCalc's 1,100 test items and MuSiQue's 641-question split; references kept off the cluster. Ten V100 jobs submitted (the final version per seed, self-consistency, task-specific translators, B3, B3-CoT, B5, E1's MuSiQue pipeline, E1-d-CoT, the 4B at 8,192); E1-d and E7 follow. 9:15 am (Section 11.48, fifth teammate review): E5 with the producing adapter's own score alone certifies the same four formal tasks as the two-seed score (one exception: V100 seed 2 ProofWriter only at 20%); the path-matched code-only control E10 asks for (the hybrid's own lines, path-based eligibility, no retry) equals the final version on MathGAP and ProofWriter and trails it by 0.4–0.9 points on CLUTRR and MedCalc, so the learned fallback adds little and B5's ProofWriter losses came from whole-theory rejection; B5's two MathGAP wins per seed come from a missing graph-shape check and separate translation passes, not a bug; Table 1 now shows the final version on the V100. 6:25 am (Section 11.47): E3 and E5 on the final version with both seeds. The translator's own probability ranks answers better than 8-sample self-consistency on MathGAP, ProofWriter and MedCalc and worse on CLUTRR, where wrong answers vary across samples (6 of 21 unanimous); the second adapter adds at most 0.005 AURC. Learn-then-Test now certifies thresholds on all four formal tasks with both seeds (first version: two). The path-matched code-only control trails the final version by 0.0–2.4 points, again mostly through malformed lines; B3's second seed leaves the final version 9.6–63.4 points ahead. The abstract's self-consistency sentence changed. 4:45 am (Section 11.46): the final version on the V100 gives the same answers as on the A6000 (99.1–100% identical on the formal tasks), and on one GPU type it leads the frozen 4B at 8,192 tokens on MathGAP by 36.8 points over two seeds (CI +33.2 to +40.6), above even the 4B's ceiling if every cut-off answer were right; MuSiQue stays 20.3 points below. December 6, 11:05 pm (Section 11.45, fourth teammate review): routing MuSiQue questions from E1-d-CoT to the frozen 4B under the same fit-half rule never beats the 4B alone (all intervals include zero), while the pipeline's cascade does at every budget; head to head the two cascades cannot be separated (11 of 12 intervals include zero), so the pipeline's routing edge is its sharper ranking, not complementarity. ProofWriter under the all-theory rule: the first version's scores beat B5's abstention over the whole curve (AURC 0.005 cross, 0.014 own, against 0.031), replacing the stale "up to 44% coverage". Abstract changed: token probability, even the producing adapter's alone, is credited for local-error detection (a second seed adds little), and the accuracy advantage is stated as limited to formal execution, with the MuSiQue result (a hop-trained whole-question 0.8B is 6.8 points more accurate). Table 1's MuSiQue row, Section 11.41's AUROC gap (7.0–14.3, not 8.7–11.1) and FUTURE's arm names fixed. E2-d now runs on the V100 (job 56299325, started 11:04 pm, about 3–5 am December 7). 7:35 pm (Section 11.44): E1-d-CoT, the matched 0.8B trained on E1-d's MuSiQue questions to write the gold hops before answering, scores 48.4% on E1's assessment half, **6.8 points above E1's pipeline** (41.6%; +0.8 to +12.8) at 40% of its time, level with the frozen 4B at 512 tokens (48.8%) and 11.2 below it at 8,192. It writes the gold hop count on 82% of questions (the decomposer 72%). Ranking: the pipeline separates its answers more sharply (AUROC 0.81 against 0.73 on E1-d-CoT's whole output) but has the same AURC (0.349 against 0.344). Pointing: E1-d-CoT's least probable hop line is at chance (66.7% against 64.9%); the pipeline's weakest read is above chance on questions with the gold hop count (84.9–88.4% against 71.0%; post hoc); neither names the first wrong hop. E1-d (direct) still pending, so whether the traces or the data help is open. Paper, FUTURE and web report updated; abstract unchanged. 4:55 pm (Section 11.43, diagnostic): on MuSiQue the 0.8B hop reader is not the limit. A frozen 4B as hop reader in the same pipeline scores 34.8% against 34.6% with the 0.8B reader (the 4B answering whole questions: 57.0%); E1's reader fits 98.1% of its training reads but 68.2% of new ones; surface form costs every system 10–14 points, the 4B as much. The losses are in decomposition (wrong hop count on 28% of questions) and hop-to-hop handoff. 2:05 pm: B4 over the 4B's finished 8,192-token reasoning still ranks near chance (AUROC 0.48–0.58) and below the 4B's whole-output score on every task (0.60–0.68), so Section 11.34's conclusion holds (Section 11.41); self-consistency checked per item, it misses the current translator's systematic errors (Section 11.42). 1:20 pm (Section 11.42, preliminary, one seed): on the current recipe, cross-scoring ranks answers better than 8-sample self-consistency on MathGAP, ProofWriter and MedCalc (CLUTRR and MuSiQue inconclusive) at 3–10% of its added time; the second seed adds nothing over the translator's own probability; waiting for seed 2 before any paper change. 8:55 am (Section 11.41): the frozen 4B with its cut-off answers rerun at 8,192 output tokens scores 54.9% on MathGAP (25.9% at 2,048), level with the first version (54.8%; −4.0 to +3.9), so the first version can no longer be shown ahead of the 4B there; the first version still leads on CLUTRR (+20.4, now closed in its favour), ProofWriter (+23.8) and MedCalc (+9.5). On MuSiQue the 4B reaches 57.0% (59.6% on E1's assessment half, 18.0 above E1's pipeline), and routing the pipeline's least confident questions to it still beats it alone (63.2% against 59.6%, +1.2 to +6.4, at 40.1 against 42.7 seconds per question). Paper updated; abstract unchanged. E1-d-CoT moved to GPU 0 at 8:43 am. 11:55 pm December 5 (Section 11.40): the user's revisions of E10 and FUTURE_EXPERIMENTS are consistent with the evidence (two points to settle before the freeze: the GPU type of the thresholds, and the code-only control); E1-d-CoT, the matched reasoning-trained 0.8B for MuSiQue (E1-d's questions, prompts and 16,640 updates, gold hop traces as targets), is training on A6000 GPU 1 and moves to GPU 0 after the E3 rerun. 9:10 pm (Section 11.39): after a third teammate review, (1) the CLUTRR answer AUROC of 0.96 counted refused stories as score 0; among answered items it is 0.62, below B3's 0.70, so the paper now claims lower selective risk (AURC lower on every formal task), not better ranking; (2) whole-question arms now save the whole-output score and ProofWriter's all-theory rule is in the code; (3) on MuSiQue, answering with the pipeline and sending its least confident questions to the frozen 4B beats the 4B alone at about its compute (53.6% against 48.8% at 512 tokens, +1.2 to +8.4; 59.2% against 55.2% at 2,048, +1.6 to +6.8), added to the paper and abstract; (4) the E3 and E5 rerun on the final version is running on the A6000 (started 9:05 pm, about 11 am December 6). 8:50 pm (Section 11.38): B3-CoT's own hop lines, scored with its adapter, also point at the wrong hop on 2WikiMultiHopQA: its least probable hop line is a wrong one in 84.8% of wrong answers against 57.6% by chance (+14.4 to +38.6; all 500: 76.6% against 55.1%), level with the pipeline's reading hops (83.3–90.0% against 60.8%). So on that task the structure adds nothing measurable over a 0.8B trained to write the same hop lines (accuracy, ranking and hop-level pointing are level); the paper and abstract say so. 8:35 pm (Section 11.37): a teammate review found that reasoning-first baselines were scored by the probability of their last line ("Answer: X"), which B3-CoT copies from the line before. Rescored on the whole output from the same saved generations, B3-CoT on 2WikiMultiHopQA ranks its answers as well as the pipeline (AURC 0.073 against 0.080; difference −0.017 to +0.031), so the earlier claim that the pipeline ranks far better there (0.080 against 0.246) is withdrawn, in the paper and abstract too; on that task the pipeline adds localization only. The formal-task results, the comparison with B3 (direct answers) and B4 are unaffected; the frozen 4B on E7 still ranks below the pipeline (−0.035, −0.072 to −0.002). E10 now scores reasoning-first baselines on their whole output. 8:30 pm (Section 11.36): the matched V100 run of E7 repeats the A6000 replica: the trained pipeline scores 78.6% (78.8% with the comparison fix), +34.0 over the frozen 0.8B (+29.4 to +39.0; goal met) and +11.8 over the frozen 4B (+7.6 to +16.0); its weakest cross-scored element points at a wrong one in 64.3% of wrong answers against 43.6% by chance (+2.4 to +39.5), so criterion 1 holds on the matched platform; ranking again fails (combined 0.140 against final 0.081). 6:35 pm: E7-B3, the matched whole-question control on 2WikiMultiHopQA (A6000, finished 5:52 pm): the 0.8B fine-tuned on the same 8,000 questions whole, with the pipeline's 2,000 updates, scores 79.2% when trained to write the gold hops first, level with the pipeline (+1.0, −1.8 to +3.7), and 67.6% answering directly (−10.6). So the pipeline's 11.6-point lead over the frozen 4B there comes from task supervision, not from the structure. ~~What the structure adds is ranking and pointing: the pipeline's final-hop probability ranks answers far better (AURC 0.080 against 0.246; difference −0.166, −0.241 to −0.104; most confident half 5.0% wrong against 27.7%), while the whole-question model's answer probability ranks below chance (AUROC 0.42); the pipeline reads 7.5 times more input tokens.~~ (ranking part withdrawn at 8:35 pm: it scored only B3-CoT's last line; Section 11.37) 4:00 pm: after a teammate review, and with the non-formal pointing margin set to "above chance" by the user, criterion 2 is restated before the E10 freeze (on multi-hop tasks the final hop's probability is the ranking score; no claim that the weakest element beats it), and E7-B3, the matched whole-question control on 2WikiMultiHopQA, is running on the A6000 (started 3:45 pm). 3:35 pm: E7 on 2WikiMultiHopQA, replicated on the A6000 (development), now with two answering seeds: both score 78.2% (two-seed mean +11.6 over the frozen 4B, +7.7 to +15.6), pointing is above chance for both (63.3% and 62.5% against 45%), and ranking fails for both. The pipeline trained on 2WikiMultiHopQA with the first version's budget scores 78.2% on 500 dev questions, 33.0 points above the frozen 0.8B (+28.1 to +37.7; goal met) and 11.6 above the frozen 4B (+7.6 to +15.8), mostly on compositional and inference chains; comparisons run in code. Its weakest element (cross) points at a wrong one in 63.3% of wrong answers against 45.1% by chance (+1.1 to +35.6; 70.1% against 44.1% on all 500), so criterion 1 holds on a non-formal task in development for the first time. Ranking fails: the final hop's own probability (AURC 0.080) beats "combined" (0.139). Zero-shot (first version, trained on MuSiQue) scores 23.2%. The matched V100 runs are queued. Section 11.35 (11:40 am): pointing at the earliest low-confidence element (first below a fit-half threshold, or where the running product of scores drops below it) finds errors no better than pointing at the weakest element, on any of the five tasks; on MuSiQue neither is above chance, also when only root errors (not inherited hop errors) count. Section 11.34 (10:20 am): E1's revised evaluation fails its pre-set rule. The best choices on the fit half (first version's decomposer, the larger seed-17 reader, greedy selection) score 41.6% on the assessment half, level with the first version (42.0%) and 7.2 points below the frozen 4B at 512 tokens (−14.4 to −0.8; 13.6 below it at 2,048 tokens). The paper follows Fallback A: MuSiQue is an accuracy gap to the 4B. B4, the post-hoc claim gate over the frozen 4B's reasoning scored by the same 0.8B adapters, ranks answers near chance (AUROC 0.48–0.58), below the 4B's own answer probability on every task. Section 11.33 (9:50 am): rank-32 version's second seed scores 36.0% on MuSiQue (seed 17: 39.2%), so seed for seed the final version is not below it on MuSiQue (+0.4), and over two seeds each the gap is −0.9 (−2.7 to +0.8); MedCalc now shows a small cost instead (−3.5 seed for seed, −1.9 over both seeds, −3.6 to −0.3); the user chose the two-seed reading, so the final version passes and is the recipe for E10. B3-CoT, the matched V100 result: the 0.8B fine-tuned on gold step-by-step reasoning with B3's budget scores 4.3% (MathGAP), 56.3% (CLUTRR), 86.7% (ProofWriter) and 21.9% (MedCalc), 9.8–50.5 points below the first version on every formal task and below direct-answer tuning on three of them. Section 11.32 (December 4, 11:15 pm): final version's second seed repeats the wording fix ("to match" 99.8%, held-out frames 95.0–98.7%) and also the MuSiQue drop: 2.8 points below the rank-32 version, 2.5 points averaged over both seeds (−5.0 to −0.3), past the pre-set 2-point limit, so by the rule set beforehand the final version's recipe needs a MuSiQue-preserving change or falls back to E2-c (the user chose to decide after the rank-32 version's seed 2, which is running). Seed 2's MathGAP is 88.8% (seed 17 94.6%); the difference is other wordings and graph shape, not polarity. E1's readers are selected and add nothing on their own (41.6% and 40.8% against the first version's 42.0%). Section 11.31 (8:00 pm): the frozen 4B reasoning first with 2,048 output tokens scores 53.2% on MuSiQue (46.0% at 512 tokens; 55.2% on E1's assessment half, against 48.8%) and 25.9%, 30.8%, 70.9% and 60.6% on MathGAP, CLUTRR, ProofWriter and MedCalc, 10.8–36.6 points below the first version (still cut off on 67% of MathGAP and 42% of CLUTRR items). B5 reread: a learned step lies on the first version's answer path for only 5 of the 144 items the first version alone gets right; the rest, including all 121 on ProofWriter, come from B5 rejecting a whole translation over a malformed line the first version does not need, so B5 does not isolate the fallback (Section 11.29 corrected). At matched coverage, U2's scores beat B5's own abstention clearly only on CLUTRR (because U2 answers fewer questions) and on ProofWriter up to the 44% coverage they reach; on MathGAP the cross-score is worse than the own score. Section 11.30 (12:30 pm): with 2,048 output tokens the frozen 0.8B still scores about 0% on MathGAP (cut off on 77–83% of passages) and 49–54% on ProofWriter, 43–48 points below the first version. E7's frozen controls repeated on the V100 agree with the local GPU within 1.8 points, so E7's goal there is at least 54.6%. B4's post-hoc gate over B3's direct answers has only the answer to score and ranks worse than B3's own probability on every task. Section 11.29 (11:45 am): B5, the formal-only pipeline (first version's translator and code solvers with no learned fallback), is never right where the first version is wrong; the first version leads by 0.0 (MathGAP, identical answers), 2.1 (CLUTRR), 3.0 (ProofWriter) and 0.7 points (MedCalc). Section 11.28 (8:50 am): final version's polarity counterexamples fix MathGAP's held-out wording. The three held-out frames are read correctly 97.5–99.5% of the time (rank-32 version: 1–6%), "to match" 99.8% (rank-32 version: 7.2%), and MathGAP rises to 94.6%, 11 points above the task-specific translator. CLUTRR and MedCalc keep the rank-32 version's gains, but MuSiQue falls 2.2 points (interval includes zero), one question past the pre-set 2-point limit; both second seeds now run on the A6000 (final version's first). The full E9 factorial finds that literal action fields beat signed equations by 33 points for the frozen 4B, with no clear interaction with scope. Section 11.27 (December 4, 2:05 am) covers B3, the matched whole-question fine-tunes and the fair accuracy bar, plus E5 and E7. Still running: B3-CoT, the 0.8B fine-tuned on gold step-by-step reasoning with B3's budget (launched about 11:40 pm: an early replica on A6000 GPU 1 until 7 am, and the matched V100 runs, 5 training and 12 evaluation jobs; first interim result, A6000 CLUTRR: 56.2%, below B3's 63.0% and the first version's 67.6%); the frozen 4B rerun at 8,192 tokens, resplit into 14 one-GPU jobs; and on the V100 cluster (watchers paused from about 3:40 am until the cluster login is renewed) the revised E1 evaluation, B4 over the frozen 4B, E1's whole-question control (the 4B rerun covers the 1,337 questions cut off at 2,048 tokens; only 3 are repetition loops, so the MathGAP and CLUTRR comparisons with the first version stay open until it finishes). Section 11.12 lists every study. Development results are labelled as such; pre-registered tests used unseen data.*
+*Status: December 10, 2026, 4:30 pm PST. New since the last update (Section 11.63, run status, no new scored results): scheduled at the user's request are the final version's third seed on the held-out panels (three V100 jobs, queued; ~6–9 pm) and Gemma 3 1B's self-consistency and P(True) on development (A6000 GPU 0, started 4:10 pm; ~3:30–5 am December 11). 2a seed 2's held-out jobs were cut off at their time limits and resubmitted with longer limits (CLUTRR ~6–8 pm, MathGAP ~7–9 pm). 3:30 pm (Section 11.62): **the final version's third seed keeps the trained wording ("to match" 99.5%) but reads two of the three held-out frames at only 75–82%** (seeds 17 and 2: 95–99%). Its other tasks are within 2.5 points of the first two seeds. **Gemma 3 1B repeats the formal result** (development): its pipeline beats Gemma's direct and reasoning-first fine-tunes by 53–91 points on MathGAP and MedCalc (Gemma B3-CoT MathGAP 2.2%). It is level with Qwen on MathGAP and 6–13 points lower on CLUTRR, MedCalc and MuSiQue. **2a, the whole-passage translator, two seeds:** 10.6 (MathGAP) and 19.8 (CLUTRR) points below the per-sentence final version. It is level on the plainest wording and falls 25–38 points behind on the deepest and longest passages, without truncation. Held-out seed 17 shows the same (−13.7, −17.9). **Held-out endpoint 3b on the formal tasks** (now computed): the final version leads B3 by 6.0–63.6 points and B3-CoT (two seeds) by 8.2–82.2 points on every task, and the archived formal-only B5 by 0.5–1.1 (level on MathGAP). 2a seed 2's held-out jobs run on the V100 until about 4 pm. 9:20 pm December 9 (Section 11.61, run status, no scored comparison yet): the Gemma pipeline evaluation finished. The selected checkpoint (7,500 updates) scores 93.2% MathGAP, 79.0% CLUTRR, 96.7% ProofWriter, 68.1% MedCalc and 23.6% MuSiQue on development. Paired comparisons with Gemma's whole-question controls and the Qwen final version have not been run yet. All eight descriptive held-out V100 jobs (B3-CoT seed 2; 2a seed 17) are done and fetched, and scoring on the Mac is pending. 2a seed 2 is evaluating checkpoints (~11:30 pm – 12:15 am December 10), then Gemma B3-CoT MathGAP (~12:30–4:30 am) and the final version's seed 3 (~4–8:30 am). 2:15 pm (Section 11.60, run status): 2a seed 17 finished (checkpoint 1,000 selected: MathGAP 82.7%, CLUTRR 66.1%; the comparison with the final version waits for seed 2). The Gemma pipeline evaluation is running (~7–11 pm), then 2a seed 2 (~12:30–4:30 am December 10), Gemma B3-CoT MathGAP (~4–9 am) and the final version's seed 3 (~7:30 am – 12:30 pm). 1:30 pm (Section 11.59, held-out, descriptive): **two held-out reading results reverse development claims:** on 1,000 held-out 2WikiMultiHopQA questions B3-CoT beats the pipeline by 3.0 points (0.8 to 5.1), and on held-out MuSiQue routing the pipeline's least confident questions to the 4B no longer beats the 4B (+2.2, −1.2 to +5.6), while routing from E1-d-CoT does (+4.5, 1.1 to 7.9). Pointing's chance comparator counts every labelled element of the question (the paper had said path elements); with path elements only, all 20 tests still hold but CLUTRR's lower bound is +0.24, below the margin. Amendments 4–7 overstated that nothing held-out had been read (MuSiQue 3b had been); a correction note was added and the paper updated. 10:30 am (Section 11.58, development): **B3-CoT seed 2 replicates seed 17** (first version − B3-CoT +50.4, +9.4, +11.2, +50.5 points; every interval above zero). **Gemma whole-question controls:** direct answers 15.3% MathGAP and 15.5% MedCalc, reasoning first 14.6% MedCalc. **E11 option 3:** the 0.8B co-trained on child reads and parent questions is nearly as good a child solver as the reader (62.5% against 65.3%; E1-d 46.7%), and as the reader’s fallback adds +3.6 (0.0 to +7.2) on the assessment half; it barely touches merged-hop questions. 2a was cut to three checkpoints and restarted at 9:45 am after another user’s job left GPU 0; the Gemma pipeline evaluation is queued next (~7–10 pm), then 2a seed 2 (~4–10 am December 10). 12:40 am (Section 11.57, development): **E13, re-reading MedCalc's least confident value with the other seed's translator, adds about 2 points** (assessment +1.8, −1.4 to +5.0, and +2.7, 0.0 to +5.5; repairs 9/5 and 8/2), about a third of the +7-point ceiling of knowing that value. The MedCalc-only translator and sampling add nothing. B3-CoT seed 2's CLUTRR training is done; the Gemma solver is on its last segment. 12:25 am (Section 11.56, run status, no new scored results): the A40 cluster was dropped (nothing started there in six hours). E8 moved to the A6000, the MedCalc reread to the V100 (finished 12:17 am), and B3-CoT seed 2 was added on the V100. 2a seed 17 finishes about 4 am and seed 2 about 9:30 am; the Gemma solver about 1:30 am and most Gemma controls by 5 am. 9:40 pm December 8 (Section 11.55, held-out): **E10 is scored; all 20 Holm-corrected tests hold** (accuracy against the task-specific translators, ranking against self-consistency, pointing, selective risk; MuSiQue and 2WikiMultiHopQA ranking and pointing). CLUTRR is close on ranking and pointing. Structural refusal alone meets the risk targets on three formal tasks, and the frozen pointer reaches only 12–13% of CLUTRR failures. The weakest translated line, a rule recorded beforehand, repairs 39–73% of failures when replaced by its gold line, against 3–15% for a random line. 5:35 pm (Section 11.54, run status, no new scored results): E10 is 24 of 35 jobs done, 5 running and 6 queued, complete most likely during December 9; E11 option 3 finishes training about 6:30 pm; the final version's third seed then resumes its scoring on the A6000 (about 10–11 pm); E8's Gemma translator is trained and its solver is resubmitted on its own at 5:42 pm (about 9:30–10:30 pm). 12:05 pm (Section 11.53, progress, no new scored results): E10 inference is 13 of 35 jobs done (all final-version answers in; still blind); the final version's third seed is fully trained (its scoring resumes this evening); E8 is training the final version's recipe on Google Gemma 3 1B on A40 GPUs (segment 5 of 10), with Gemma B3 and B3-CoT planned; a small A40 allocation is set up as a new GPU resource. 11:10 pm December 7 (Section 11.52): E11 option 1 fails. A 0.8B trained only on whole MuSiQue questions solves 46.7% of gold child hops against the reader's 65.3%, is worse than the reader on every hop in the pipeline (fit 33.6% against 40.8%, tripping E11's stop rule), and as a fallback adds +1.6 (−0.8 to +4.4), none of it on merged-hop questions; calibrating its confidence does not help. Sixth teammate review adopted (E10 scored once at the end; held-out routing from E1-d/E1-d-CoT pre-specified; freeze verification ignores macOS sidecars). E10's final-version runs are all fetched. 1:40 pm (Section 11.51): first held-out E10 results (MuSiQue, 641 questions): the whole-question 0.8B trained on the gold hops scores 54.3%, **8.0 points above E1's pipeline (46.3%; +2.7 to +13.2)**; answering directly it scores 50.4% (+4.1, inconclusive), so the development lead of the direct model does not hold. The abstract now quotes the held-out numbers. The pending E10 jobs were resubmitted as 35 one-GPU jobs (amendment 2); the frozen analysis choices are confirmed. 12:55 pm (Section 11.50): **E1-d, the 0.8B fine-tuned on whole MuSiQue questions answering directly, scores 51.6% on E1's assessment half, 10.0 points above the pipeline (+3.2 to +17.2)** and 3.2 above E1-d-CoT (inconclusive), level with the 4B at 512 tokens, at a quarter of the pipeline's time, and it ranks its answers better (AURC 0.306 against 0.349). The gold hops add nothing; the abstract now says so. E1-d's held-out arm is launched (E10 amendment 1). 10:10 am (Section 11.49): **E10 is frozen and launched** (receipt `experiments/10-unified/e10/freeze.json`, 9:57 am). Held-out panels: 1,280 fresh MathGAP passages, 1,800 fresh CLUTRR stories, 8,008 ProofWriter test questions, MedCalc's 1,100 test items and MuSiQue's 641-question split; references kept off the cluster. Ten V100 jobs submitted (the final version per seed, self-consistency, task-specific translators, B3, B3-CoT, B5, E1's MuSiQue pipeline, E1-d-CoT, the 4B at 8,192); E1-d and E7 follow. 9:15 am (Section 11.48, fifth teammate review): E5 with the producing adapter's own score alone certifies the same four formal tasks as the two-seed score (one exception: V100 seed 2 ProofWriter only at 20%); the path-matched code-only control E10 asks for (the hybrid's own lines, path-based eligibility, no retry) equals the final version on MathGAP and ProofWriter and trails it by 0.4–0.9 points on CLUTRR and MedCalc, so the learned fallback adds little and B5's ProofWriter losses came from whole-theory rejection; B5's two MathGAP wins per seed come from a missing graph-shape check and separate translation passes, not a bug; Table 1 now shows the final version on the V100. 6:25 am (Section 11.47): E3 and E5 on the final version with both seeds. The translator's own probability ranks answers better than 8-sample self-consistency on MathGAP, ProofWriter and MedCalc and worse on CLUTRR, where wrong answers vary across samples (6 of 21 unanimous); the second adapter adds at most 0.005 AURC. Learn-then-Test now certifies thresholds on all four formal tasks with both seeds (first version: two). The path-matched code-only control trails the final version by 0.0–2.4 points, again mostly through malformed lines; B3's second seed leaves the final version 9.6–63.4 points ahead. The abstract's self-consistency sentence changed. 4:45 am (Section 11.46): the final version on the V100 gives the same answers as on the A6000 (99.1–100% identical on the formal tasks), and on one GPU type it leads the frozen 4B at 8,192 tokens on MathGAP by 36.8 points over two seeds (CI +33.2 to +40.6), above even the 4B's ceiling if every cut-off answer were right; MuSiQue stays 20.3 points below. December 6, 11:05 pm (Section 11.45, fourth teammate review): routing MuSiQue questions from E1-d-CoT to the frozen 4B under the same fit-half rule never beats the 4B alone (all intervals include zero), while the pipeline's cascade does at every budget; head to head the two cascades cannot be separated (11 of 12 intervals include zero), so the pipeline's routing edge is its sharper ranking, not complementarity. ProofWriter under the all-theory rule: the first version's scores beat B5's abstention over the whole curve (AURC 0.005 cross, 0.014 own, against 0.031), replacing the stale "up to 44% coverage". Abstract changed: token probability, even the producing adapter's alone, is credited for local-error detection (a second seed adds little), and the accuracy advantage is stated as limited to formal execution, with the MuSiQue result (a hop-trained whole-question 0.8B is 6.8 points more accurate). Table 1's MuSiQue row, Section 11.41's AUROC gap (7.0–14.3, not 8.7–11.1) and FUTURE's arm names fixed. E2-d now runs on the V100 (job 56299325, started 11:04 pm, about 3–5 am December 7). 7:35 pm (Section 11.44): E1-d-CoT, the matched 0.8B trained on E1-d's MuSiQue questions to write the gold hops before answering, scores 48.4% on E1's assessment half, **6.8 points above E1's pipeline** (41.6%; +0.8 to +12.8) at 40% of its time, level with the frozen 4B at 512 tokens (48.8%) and 11.2 below it at 8,192. It writes the gold hop count on 82% of questions (the decomposer 72%). Ranking: the pipeline separates its answers more sharply (AUROC 0.81 against 0.73 on E1-d-CoT's whole output) but has the same AURC (0.349 against 0.344). Pointing: E1-d-CoT's least probable hop line is at chance (66.7% against 64.9%); the pipeline's weakest read is above chance on questions with the gold hop count (84.9–88.4% against 71.0%; post hoc); neither names the first wrong hop. E1-d (direct) still pending, so whether the traces or the data help is open. Paper, FUTURE and web report updated; abstract unchanged. 4:55 pm (Section 11.43, diagnostic): on MuSiQue the 0.8B hop reader is not the limit. A frozen 4B as hop reader in the same pipeline scores 34.8% against 34.6% with the 0.8B reader (the 4B answering whole questions: 57.0%); E1's reader fits 98.1% of its training reads but 68.2% of new ones; surface form costs every system 10–14 points, the 4B as much. The losses are in decomposition (wrong hop count on 28% of questions) and hop-to-hop handoff. 2:05 pm: B4 over the 4B's finished 8,192-token reasoning still ranks near chance (AUROC 0.48–0.58) and below the 4B's whole-output score on every task (0.60–0.68), so Section 11.34's conclusion holds (Section 11.41); self-consistency checked per item, it misses the current translator's systematic errors (Section 11.42). 1:20 pm (Section 11.42, preliminary, one seed): on the current recipe, cross-scoring ranks answers better than 8-sample self-consistency on MathGAP, ProofWriter and MedCalc (CLUTRR and MuSiQue inconclusive) at 3–10% of its added time; the second seed adds nothing over the translator's own probability; waiting for seed 2 before any paper change. 8:55 am (Section 11.41): the frozen 4B with its cut-off answers rerun at 8,192 output tokens scores 54.9% on MathGAP (25.9% at 2,048), level with the first version (54.8%; −4.0 to +3.9), so the first version can no longer be shown ahead of the 4B there; the first version still leads on CLUTRR (+20.4, now closed in its favour), ProofWriter (+23.8) and MedCalc (+9.5). On MuSiQue the 4B reaches 57.0% (59.6% on E1's assessment half, 18.0 above E1's pipeline), and routing the pipeline's least confident questions to it still beats it alone (63.2% against 59.6%, +1.2 to +6.4, at 40.1 against 42.7 seconds per question). Paper updated; abstract unchanged. E1-d-CoT moved to GPU 0 at 8:43 am. 11:55 pm December 5 (Section 11.40): the user's revisions of E10 and FUTURE_EXPERIMENTS are consistent with the evidence (two points to settle before the freeze: the GPU type of the thresholds, and the code-only control); E1-d-CoT, the matched reasoning-trained 0.8B for MuSiQue (E1-d's questions, prompts and 16,640 updates, gold hop traces as targets), is training on A6000 GPU 1 and moves to GPU 0 after the E3 rerun. 9:10 pm (Section 11.39): after a third teammate review, (1) the CLUTRR answer AUROC of 0.96 counted refused stories as score 0; among answered items it is 0.62, below B3's 0.70, so the paper now claims lower selective risk (AURC lower on every formal task), not better ranking; (2) whole-question arms now save the whole-output score and ProofWriter's all-theory rule is in the code; (3) on MuSiQue, answering with the pipeline and sending its least confident questions to the frozen 4B beats the 4B alone at about its compute (53.6% against 48.8% at 512 tokens, +1.2 to +8.4; 59.2% against 55.2% at 2,048, +1.6 to +6.8), added to the paper and abstract; (4) the E3 and E5 rerun on the final version is running on the A6000 (started 9:05 pm, about 11 am December 6). 8:50 pm (Section 11.38): B3-CoT's own hop lines, scored with its adapter, also point at the wrong hop on 2WikiMultiHopQA: its least probable hop line is a wrong one in 84.8% of wrong answers against 57.6% by chance (+14.4 to +38.6; all 500: 76.6% against 55.1%), level with the pipeline's reading hops (83.3–90.0% against 60.8%). So on that task the structure adds nothing measurable over a 0.8B trained to write the same hop lines (accuracy, ranking and hop-level pointing are level); the paper and abstract say so. 8:35 pm (Section 11.37): a teammate review found that reasoning-first baselines were scored by the probability of their last line ("Answer: X"), which B3-CoT copies from the line before. Rescored on the whole output from the same saved generations, B3-CoT on 2WikiMultiHopQA ranks its answers as well as the pipeline (AURC 0.073 against 0.080; difference −0.017 to +0.031), so the earlier claim that the pipeline ranks far better there (0.080 against 0.246) is withdrawn, in the paper and abstract too; on that task the pipeline adds localization only. The formal-task results, the comparison with B3 (direct answers) and B4 are unaffected; the frozen 4B on E7 still ranks below the pipeline (−0.035, −0.072 to −0.002). E10 now scores reasoning-first baselines on their whole output. 8:30 pm (Section 11.36): the matched V100 run of E7 repeats the A6000 replica: the trained pipeline scores 78.6% (78.8% with the comparison fix), +34.0 over the frozen 0.8B (+29.4 to +39.0; goal met) and +11.8 over the frozen 4B (+7.6 to +16.0); its weakest cross-scored element points at a wrong one in 64.3% of wrong answers against 43.6% by chance (+2.4 to +39.5), so criterion 1 holds on the matched platform; ranking again fails (combined 0.140 against final 0.081). 6:35 pm: E7-B3, the matched whole-question control on 2WikiMultiHopQA (A6000, finished 5:52 pm): the 0.8B fine-tuned on the same 8,000 questions whole, with the pipeline's 2,000 updates, scores 79.2% when trained to write the gold hops first, level with the pipeline (+1.0, −1.8 to +3.7), and 67.6% answering directly (−10.6). So the pipeline's 11.6-point lead over the frozen 4B there comes from task supervision, not from the structure. ~~What the structure adds is ranking and pointing: the pipeline's final-hop probability ranks answers far better (AURC 0.080 against 0.246; difference −0.166, −0.241 to −0.104; most confident half 5.0% wrong against 27.7%), while the whole-question model's answer probability ranks below chance (AUROC 0.42); the pipeline reads 7.5 times more input tokens.~~ (ranking part withdrawn at 8:35 pm: it scored only B3-CoT's last line; Section 11.37) 4:00 pm: after a teammate review, and with the non-formal pointing margin set to "above chance" by the user, criterion 2 is restated before the E10 freeze (on multi-hop tasks the final hop's probability is the ranking score; no claim that the weakest element beats it), and E7-B3, the matched whole-question control on 2WikiMultiHopQA, is running on the A6000 (started 3:45 pm). 3:35 pm: E7 on 2WikiMultiHopQA, replicated on the A6000 (development), now with two answering seeds: both score 78.2% (two-seed mean +11.6 over the frozen 4B, +7.7 to +15.6), pointing is above chance for both (63.3% and 62.5% against 45%), and ranking fails for both. The pipeline trained on 2WikiMultiHopQA with the first version's budget scores 78.2% on 500 dev questions, 33.0 points above the frozen 0.8B (+28.1 to +37.7; goal met) and 11.6 above the frozen 4B (+7.6 to +15.8), mostly on compositional and inference chains; comparisons run in code. Its weakest element (cross) points at a wrong one in 63.3% of wrong answers against 45.1% by chance (+1.1 to +35.6; 70.1% against 44.1% on all 500), so criterion 1 holds on a non-formal task in development for the first time. Ranking fails: the final hop's own probability (AURC 0.080) beats "combined" (0.139). Zero-shot (first version, trained on MuSiQue) scores 23.2%. The matched V100 runs are queued. Section 11.35 (11:40 am): pointing at the earliest low-confidence element (first below a fit-half threshold, or where the running product of scores drops below it) finds errors no better than pointing at the weakest element, on any of the five tasks; on MuSiQue neither is above chance, also when only root errors (not inherited hop errors) count. Section 11.34 (10:20 am): E1's revised evaluation fails its pre-set rule. The best choices on the fit half (first version's decomposer, the larger seed-17 reader, greedy selection) score 41.6% on the assessment half, level with the first version (42.0%) and 7.2 points below the frozen 4B at 512 tokens (−14.4 to −0.8; 13.6 below it at 2,048 tokens). The paper follows Fallback A: MuSiQue is an accuracy gap to the 4B. B4, the post-hoc claim gate over the frozen 4B's reasoning scored by the same 0.8B adapters, ranks answers near chance (AUROC 0.48–0.58), below the 4B's own answer probability on every task. Section 11.33 (9:50 am): rank-32 version's second seed scores 36.0% on MuSiQue (seed 17: 39.2%), so seed for seed the final version is not below it on MuSiQue (+0.4), and over two seeds each the gap is −0.9 (−2.7 to +0.8); MedCalc now shows a small cost instead (−3.5 seed for seed, −1.9 over both seeds, −3.6 to −0.3); the user chose the two-seed reading, so the final version passes and is the recipe for E10. B3-CoT, the matched V100 result: the 0.8B fine-tuned on gold step-by-step reasoning with B3's budget scores 4.3% (MathGAP), 56.3% (CLUTRR), 86.7% (ProofWriter) and 21.9% (MedCalc), 9.8–50.5 points below the first version on every formal task and below direct-answer tuning on three of them. Section 11.32 (December 4, 11:15 pm): final version's second seed repeats the wording fix ("to match" 99.8%, held-out frames 95.0–98.7%) and also the MuSiQue drop: 2.8 points below the rank-32 version, 2.5 points averaged over both seeds (−5.0 to −0.3), past the pre-set 2-point limit, so by the rule set beforehand the final version's recipe needs a MuSiQue-preserving change or falls back to E2-c (the user chose to decide after the rank-32 version's seed 2, which is running). Seed 2's MathGAP is 88.8% (seed 17 94.6%); the difference is other wordings and graph shape, not polarity. E1's readers are selected and add nothing on their own (41.6% and 40.8% against the first version's 42.0%). Section 11.31 (8:00 pm): the frozen 4B reasoning first with 2,048 output tokens scores 53.2% on MuSiQue (46.0% at 512 tokens; 55.2% on E1's assessment half, against 48.8%) and 25.9%, 30.8%, 70.9% and 60.6% on MathGAP, CLUTRR, ProofWriter and MedCalc, 10.8–36.6 points below the first version (still cut off on 67% of MathGAP and 42% of CLUTRR items). B5 reread: a learned step lies on the first version's answer path for only 5 of the 144 items the first version alone gets right; the rest, including all 121 on ProofWriter, come from B5 rejecting a whole translation over a malformed line the first version does not need, so B5 does not isolate the fallback (Section 11.29 corrected). At matched coverage, U2's scores beat B5's own abstention clearly only on CLUTRR (because U2 answers fewer questions) and on ProofWriter up to the 44% coverage they reach; on MathGAP the cross-score is worse than the own score. Section 11.30 (12:30 pm): with 2,048 output tokens the frozen 0.8B still scores about 0% on MathGAP (cut off on 77–83% of passages) and 49–54% on ProofWriter, 43–48 points below the first version. E7's frozen controls repeated on the V100 agree with the local GPU within 1.8 points, so E7's goal there is at least 54.6%. B4's post-hoc gate over B3's direct answers has only the answer to score and ranks worse than B3's own probability on every task. Section 11.29 (11:45 am): B5, the formal-only pipeline (first version's translator and code solvers with no learned fallback), is never right where the first version is wrong; the first version leads by 0.0 (MathGAP, identical answers), 2.1 (CLUTRR), 3.0 (ProofWriter) and 0.7 points (MedCalc). Section 11.28 (8:50 am): final version's polarity counterexamples fix MathGAP's held-out wording. The three held-out frames are read correctly 97.5–99.5% of the time (rank-32 version: 1–6%), "to match" 99.8% (rank-32 version: 7.2%), and MathGAP rises to 94.6%, 11 points above the task-specific translator. CLUTRR and MedCalc keep the rank-32 version's gains, but MuSiQue falls 2.2 points (interval includes zero), one question past the pre-set 2-point limit; both second seeds now run on the A6000 (final version's first). The full E9 factorial finds that literal action fields beat signed equations by 33 points for the frozen 4B, with no clear interaction with scope. Section 11.27 (December 4, 2:05 am) covers B3, the matched whole-question fine-tunes and the fair accuracy bar, plus E5 and E7. Still running: B3-CoT, the 0.8B fine-tuned on gold step-by-step reasoning with B3's budget (launched about 11:40 pm: an early replica on A6000 GPU 1 until 7 am, and the matched V100 runs, 5 training and 12 evaluation jobs; first interim result, A6000 CLUTRR: 56.2%, below B3's 63.0% and the first version's 67.6%); the frozen 4B rerun at 8,192 tokens, resplit into 14 one-GPU jobs; and on the V100 cluster (watchers paused from about 3:40 am until the cluster login is renewed) the revised E1 evaluation, B4 over the frozen 4B, E1's whole-question control (the 4B rerun covers the 1,337 questions cut off at 2,048 tokens; only 3 are repetition loops, so the MathGAP and CLUTRR comparisons with the first version stay open until it finishes). Section 11.12 lists every study. Development results are labelled as such; pre-registered tests used unseen data.*
 
 For the design, see the [experiment plan](LEARNED_PIPELINE_EXPERIMENT_PLAN.md); for the frozen tests, see the [analysis specification](../experiments/1-ladder/LADDER_ANALYSIS_SPEC.md).
 
@@ -32,10 +32,10 @@ The section numbers are kept stable because the plan, the READMEs and the web re
 | Three more V100 runs (December 4) | 11.30 | The frozen 0.8B at 2,048 tokens (MathGAP, ProofWriter), E7's frozen controls repeated on the V100, and B4's gate over B3's formal answers |
 | The frozen 4B, B5 reread, matched coverage (December 4) | 11.31 | The frozen 4B at 2,048 tokens on all five panels; what actually separates B5 from the first version; abstention rules compared at equal coverage |
 | Final version's second seed (December 4) | 11.32 | The wording fix and the MuSiQue drop both repeat; seed 2's lower MathGAP comes from other wordings |
-| E7 on 2WikiMultiHopQA (December 5) | 11.36 | The trained pipeline above the frozen 4B (78.2% against 66.6%, A6000, development), but a reasoning-trained whole-question 0.8B with the same budget matches it (79.2%) and, scored on its whole output, ranks its answers as well (AURC 0.073 against 0.080); pointing above chance, the first non-formal task to show it; ranking below the final hop's probability |
+| E7 on 2WikiMultiHopQA (December 5) | 11.36 | The trained pipeline above the frozen 4B (78.2% against 66.6%, A6000, development), but a reasoning-trained whole-question 0.8B with the same budget matches it (79.2%; *on 1,000 held-out questions it is 3.0 points more accurate, Section 11.59*) and, scored on its whole output, ranks its answers as well (AURC 0.073 against 0.080); pointing above chance, the first non-formal task to show it; ranking below the final hop's probability |
 | Audit of reasoning-first baselines' answer score (December 5) | 11.37 | Last-line scoring understated B3-CoT and the frozen 4B; rescored on the whole output, B3-CoT ties the pipeline on 2WikiMultiHopQA ranking; formal-task and B3 comparisons unchanged |
 | B3-CoT's hop lines as an error pointer (December 5) | 11.38 | On 2WikiMultiHopQA a whole-question 0.8B's own weakest hop line points at the wrong hop as well as the pipeline's (84.8% against 57.6% by chance); the structure adds nothing measurable there |
-| Third teammate review (December 5) | 11.39 | CLUTRR AUROC counted refusals (0.62 among answered items); two code fixes; on MuSiQue, routing the pipeline's least confident questions to the 4B beats the 4B alone (+4.0 to +4.8); E3 and E5 rerun on the final version launched |
+| Third teammate review (December 5) | 11.39 | CLUTRR AUROC counted refusals (0.62 among answered items); two code fixes; on MuSiQue, routing the pipeline's least confident questions to the 4B beats the 4B alone (+4.0 to +4.8; development only: *on the 641 held-out questions it does not, +2.2, −1.2 to +5.6, Section 11.59*); E3 and E5 rerun on the final version launched |
 | E10/FUTURE revisions reviewed; E1-d-CoT launched (December 5) | 11.40 | The revisions hold; settle threshold platform and the code-only control before the freeze; the matched reasoning-trained MuSiQue control is training on the A6000 |
 | Earliest-error pointing (December 5) | 11.35 | First or cumulative low-confidence element against the weakest, scored on root errors; no gain on any task |
 | E1's revised MuSiQue evaluation; B4 over the 4B (December 5) | 11.34 | E1: all arms level with the first version and 6–7 points below the 4B at 512 tokens, so E1 fails. B4: the post-hoc claim gate ranks near chance |
@@ -3840,8 +3840,513 @@ Checked at 5:33 pm PST. Times are PST; finish times are estimates from the measu
 - *E8, Gemma 3 1B* (`e8-gemma-train-a40-1`): the translator finished; the first job hit its 10.5-hour limit at 5:40 pm at update 1,296 of the solver's 3,576 (the solver step cannot resume part-way). The A40 queue is full (2,485 jobs waiting; our low fair-share puts a 5.5-hour job far back), so at the user's request (about 6 pm) the solver was split into four resumable segments (900, 1,800, 2,700 and 3,576 updates; checkpoints 1,000/2,000/3,000 as before) run as 1-hour jobs, one segment per job, which can fill short gaps in the schedule. Measured A40 pace: about 44 minutes per 1,000 updates, so about 45 minutes per job and about 2.6 GPU-hours in all. Five jobs are queued (one spare, cancelled automatically when the last segment finishes); a lock keeps one job on the run at a time. The cut-off attempt's checkpoint at 1,000 updates is kept to check that the segmented run reproduces it. Finish: about 3 hours after the first job starts if the jobs start back to back; queue waits between segments add to that.
 - *MedCalc reread* (`medcalc-reread-a40-1`): split at the user's request (about 6:10 pm) from one 2-hour job into 1-hour jobs. Its one generation step resumes from its saved generations, so each job works about 54 minutes, stops cleanly and queues the next if work remains; a lock keeps one job on the run, and a partly written last line is dropped before resuming. Two jobs queued; about 2 hours of work in all. Scored automatically (CPU) when it finishes.
 
+### 11.55 E10 scored: all 20 pre-registered tests hold; the pointer reaches few CLUTRR failures (December 8, 2026, 9:26 pm; V100; held-out)
+
+Scored once by `e10_score.py --unblind` (results `experiments/10-unified/results/e10_primary.json`), after amendments 4–7 were recorded and verified: 4, the E7 addendum; 5, the scorer and its p-value rule; 6, MuSiQue endpoints 3–4 on the final version; 7, the descriptive 2a, 2b, 2h and results-table designs. Holm over 20 tests; a test holds if its Holm-adjusted one-sided bootstrap p < 0.05. **All 20 hold, and every unadjusted bound rule holds too** (under the frozen chance comparator; with chance counted over path elements only, CLUTRR pointing's lower bound is +0.24, below the 0.25 margin, though the test still holds; Section 11.59). The final version, seeds 17 and 2, cross-scored by each other.
+
+| Task | 2: accuracy, final (s17 / s2) vs task-specific; difference [95% CI] | 3: AURC own (or final hop) − self-consistency [CI], margin | 4: pointing − chance [CI], margin | 5: risk at the frozen cutoff, s17 / s2 (upper bound), target; coverage |
+|---|---|---|---|---|
+| MathGAP | 88.8 / 81.9 vs 66.6; +18.7 [+15.4, +22.1] | −0.046 [−0.057, −0.036], < 0.01 | +0.77 [+0.70, +0.84], > 0.25 | 6.7% (8.7) / 11.8% (14.2), 20%; 95% / 93% |
+| CLUTRR | 84.6 / 83.3 vs 67.6; +16.4 [+14.5, +18.3] | **+0.005 [+0.001, +0.010]**, < 0.01 | **+0.37 [+0.28, +0.47]**, > 0.25 | 3.2% (4.1) / 2.8% (3.7), 10%; 86% / 85% |
+| ProofWriter | 96.3 / 95.7 vs 95.6; +0.3 [−0.5, +1.2] | −0.023 [−0.029, −0.017], < 0.01 | +0.53 [+0.43, +0.62], > 0.25 | 3.7% (4.6) / 4.1% (5.1), 20%; 98% / 98% |
+| MedCalc | 78.1 / 76.9 vs 74.4; +3.1 [+1.0, +5.3] | −0.082 [−0.094, −0.069], < 0.01 | +0.37 [+0.32, +0.42], > 0.25 | 3.4% (5.0) / 5.2% (6.8), 20%; 58% / 67% |
+| MuSiQue (final version) | – | −0.025 [−0.049, −0.001], < 0.02 | +0.26 [+0.21, +0.32], > 0 | – |
+| 2WikiMultiHopQA (E7) | – | −0.069 [−0.083, −0.055], < 0.02 | +0.32 [+0.26, +0.39], > 0 | – |
+
+The closest calls are on CLUTRR: ranking (upper bound 0.0096 against 0.01; Holm p 0.019) and pointing (lower bound +0.28 against +0.25; Holm p 0.014). On CLUTRR the producing adapter's own probability ranks **worse** than self-consistency (+0.005) and passes only as non-inferior, as on development data.
+
+**Pre-registered descriptive readouts** (amendment 7; `results/e10_tables.md`, `e2h_repair_e10_{cross,own}.json`, `e2b_scores_e10.json`):
+- **Reach of the pointer (the localization funnel).** The share of failures where the frozen pointer names a labelled element and is right, per total failure, is 44% / 57% on MathGAP, **13% / 12% on CLUTRR**, 56% / 72% on ProofWriter and 62% / 72% on MedCalc.
+  - On CLUTRR, 223 of 277 failures (seed 17) are refusals at the graph-shape check. The pointer then names the check, and endpoint 4 excludes these cases.
+  - Endpoint 4 holds on CLUTRR over 53–54 eligible failures per seed.
+- **One-line repair (2h; the experiment supplies the gold line).** Replacing the frozen pointer's line (mapped from a step to its weakest source line) with gold repairs 39% / 53% of MathGAP failures, against 3% for a random line. On CLUTRR it repairs 11% / 9% against 13–14% random, below random, as on development data.
+  - The weakest translated line, the rule recorded beforehand that ignores structural flags, repairs 58% / 73% (MathGAP), 39% / 39% (CLUTRR), 45% / 64% (ProofWriter) and 38% / 42% (MedCalc). Two-seed differences from random: +0.63, +0.25, +0.42, +0.25, all intervals above zero.
+  - With the own score: +0.61, +0.17, +0.27, +0.20.
+- **Selective answering against structural refusal alone.** At the frozen targets, structural refusal already passes on MathGAP (7.4% / 12.2%), CLUTRR (3.2% / 2.8%) and ProofWriter (3.7% / 4.3%), and the scored cutoff adds almost nothing there. On MedCalc structural refusal alone has 18.7% / 20.2% risk (upper bounds 21% and 23%, failing the 20% target), and the score brings it to 3.4% / 5.2% at 58% / 67% coverage.
+  - At the stricter descriptive targets (cutoffs fixed on development data): 2% is attained only on MedCalc seed 2 (1.0%). MathGAP reaches 2.4% at 85% / 62% coverage for the 1% cutoffs. CLUTRR's 1% cutoffs keep 19–22% of stories at 1.0–2.0% risk.
+- **Cost.** Per question: generation 0.6–3.0 s; the second adapter's pass 0.5–2.0 s; self-consistency adds 4.8–24.9 s.
+  - The second adapter improves pointing over own by +0.06 to +0.19 on the formal tasks and not at all on MuSiQue and 2WikiMultiHopQA.
+  - The own score needs no extra pass (it comes with generation), yet ranks better than self-consistency on MathGAP, ProofWriter and MedCalc, which adds 7.4–24.9 s per question there.
+- **Score combinations (2b).** Every rule is within about 0.005 AURC of the minimum. Restricting to the path matters on ProofWriter (all events +0.012). Cross minimum beats own minimum on MathGAP, CLUTRR and MedCalc (−0.002 to −0.007).
+
+**What this means for the paper (G1, NEXT_STEP_FEEDBACK_DRAFT.md Section 7).** Endpoints 4 and 5 hold on the same four formal tasks, so the frozen tests support the reliability claim. But two qualifications decide the wording.
+- Selective risk is met by structural refusal alone on three tasks; the score earns it only on MedCalc.
+- The frozen pointer reaches few CLUTRR failures, and acting on its line repairs no more than a random line there.
+
+The useful localization result is the weakest translated line: on fresh data, fixing that one line repairs 39–73% of failures against 3–15% for a random line, on all four formal tasks. That rule is descriptive (recorded beforehand, chosen on development data), not one of the 20 tests. The 2a whole-passage comparison (running) decides which part of the system earns it.
+
+**Review follow-up (10:45 pm).**
+- **MathGAP depth:** both seeds lose accuracy with depth in the looser wording F2. At 32 updates F2 is at 67% / 44% (seed 17 / seed 2), with the held-out-frame copies at 61% / 38%, against 98% / 91% in F1. The 6.9-point seed gap is mostly there. The counterexamples fixed one construction, not long chains in loose wordings.
+- **CLUTRR graph-check refusals:** 223 / 247 of 277 / 300 failures.
+- **Score combinations on CLUTRR:** token-weighted likelihood over all lines beats the path minimum (own −0.0065, cross −0.0123, intervals below zero). Including off-path lines hurts ProofWriter (+0.012).
+- **Cross scoring and repair:** cross raises the weakest-line repair rate on CLUTRR (36% / 26% own → 39% / 39%) and ProofWriter (28% / 51% → 45% / 64%).
+- **Post-hoc check** (`e10_tables_posthoc.py`; the hashed `e10_tables.py` is unchanged). The table's "own coverage at structural risk" is degenerate, and at matched coverage the own score and structural refusal keep identical answers on every task and seed. The own score is 0 exactly on the answers structural refusal removes, so the score can add value only below structural refusal's coverage.
+
+**Not yet in:** the last frozen-4B MuSiQue shard (endpoint 1 and the routing comparison; resubmitted after a time-out at 208 of 213 questions) and the V100 E7 B3-CoT (descriptive).
+
+### 11.56 Run status and expected finish times after moving off the A40 cluster (December 9, 2026, 12:25 am; no new scored results)
+
+Checked at 12:23 am PST. Finish times are estimates from measured paces.
+
+**The A40 cluster was dropped** (user, December 8, 11:20 pm): none of our jobs had started there in about six hours. Every Delta job was cancelled, and the finished Gemma translator was fetched (`runs/a40/e8-gemma-train-a40-1`).
+- The rest of E8 (the Gemma step solver and the four Gemma whole-question fine-tunes) moved to the A6000: GPU 1 until 6:55 am, then GPU 0's queue. The A6000 has the same GA102 chip and software image as the A40, but strictly the Gemma translator was trained on one GPU type and the rest of E8 runs on another.
+- The MedCalc reread (E13) moved to the V100.
+- B3-CoT seed 2 (plan item 2d) was added on the V100: 17 jobs mirroring seed 17's recipe, with evaluation shards chained after their training and merged automatically.
+
+**Peregrine GPU 0** (runs one after another):
+
+| Order | Run | Now | Expected |
+|---|---|---|---|
+| 1 | 2a seed 17 | training, update 2,280 of 4,000 (about 2 s per update) | training ~1:20 am; with 5 checkpoint evaluations ~3:30–4 am |
+| 2 | 2a seed 2 | queued | ~8–9:30 am |
+| 3 | E11 option 3 evaluation | queued | ~9:30–11 am |
+| 4 | Final version seed 3, development scoring (resumes at step 16 of 24) | queued | ~8–11 pm |
+| 5 | Any Gemma run unfinished at 6:55 am | queued by the GPU 1 driver | early December 10 |
+
+**Peregrine GPU 1** (until 6:55 am; driver `SLMsDecomposition-ops/gpu1_driver_e8.sh`, which fetches each run only when done):
+
+| Order | Run | Now | Expected |
+|---|---|---|---|
+| 1 | Gemma step solver (3,576 updates, 4 segments) | update 1,608 (about 2 s per update) | ~1:30 am |
+| 2 | Gemma B3, MathGAP | queued | ~2 am |
+| 3 | Gemma B3, MedCalc | queued | ~2:40 am |
+| 4 | Gemma B3-CoT, MedCalc | queued | ~4:30–5 am |
+| 5 | Gemma B3-CoT, MathGAP | queued | training ~5:30 am; its evaluation is likely cut at 6:55 am and finishes on GPU 0 |
+
+**V100 (Expanse):**
+
+| Run | Now | Expected |
+|---|---|---|
+| MedCalc reread (E13) | **finished 12:17 am** (42 minutes) | scored automatically on fetch, within the half hour |
+| B3-CoT seed 2, CLUTRR | training since 11:42 pm | training ~12:45 am, evaluation shards ~1:05 am |
+| B3-CoT seed 2, MedCalc | training since 11:45 pm | training ~1:20 am, evaluation ~2:30 am |
+| B3-CoT seed 2, ProofWriter | training since 12:18 am | training ~1:50 am, evaluation ~2:20 am |
+| B3-CoT seed 2, MathGAP | segment 1 since 12:20 am | segment 2 ~2:05 am, evaluation shards ~4–4:30 am |
+
+**Readouts this enables:**
+- the 2a development comparison by depth, about 9:30 am December 9;
+- the Gemma solver and whole-question controls, mostly by 5 am, then the Gemma pipeline's development evaluation;
+- B3-CoT's seed spread, by about 4:30 am;
+- E13's repair rule, within the hour.
+
+### 11.57 E13: re-reading MedCalc's least confident value with the other seed's translator repairs about 2 points; progress (December 9, 2026, 12:40 am; V100; development only)
+
+**E13, MedCalc re-read** (`medcalc-reread-v100-1`, finished 12:17 am in 42 minutes; scored by `medcalc_reread.py score`; results `experiments/10-unified/results/medcalc_reread.json`).
+
+*Setup.* For each of MedCalc's 548 development questions, the final version (seeds 17 and 2) extracts every parameter, and code computes the answer. The least confident parameter (lowest own probability) is then read again by three candidates: the other seed's translator, the MedCalc-only translator, and four samples of the same translator. Code recomputes the answer.
+
+*Rule selection.* The rule and its threshold are chosen on the fit half of the group split, by accuracy, requiring at least two repairs per damage. They are reported on the assessment half. Both seeds chose to re-read nearly every question with the other seed's translator:
+- seed 17: "peer-always below 0.99", which always takes the other seed's reading when the own probability is below 0.99;
+- seed 2: "peer below 1.01", which takes the other seed's reading when it is more confident.
+
+| Seed | Base accuracy (assessment) | With the re-read | Difference [95% CI] | Repairs / damages | All 548 (includes the fit half): difference | Gold value for that parameter (ceiling, all 548) |
+|---|---|---|---|---|---|---|
+| 17 | 78.1% | 79.9% | +1.8 [−1.4, +5.0] | 9 / 5 | +2.4 [+0.4, +4.4] | 87.4% (base 79.7%) |
+| 2 | 76.3% | 79.0% | +2.7 [0.0, +5.5] | 8 / 2 | +2.2 [+0.5, +4.2] | 85.8% (base 78.6%) |
+
+*Reading.*
+- A second adapter re-reading the one value the producer is least sure of fixes about a third of the headroom that knowing the right value would give (+7.1 to +7.7 points).
+- On the assessment half the gain is small. Its interval includes zero for seed 17 and touches zero for seed 2.
+- Seed 17's assessment repairs (9) are fewer than twice its damages (5). Seed 2 meets that bar (8 / 2).
+- The MedCalc-only translator and the samples' majority add nothing or damage answers.
+- Unlike 2h, it uses no gold line. Earlier, re-translating the sentences two translators disagreed on gained at most 1.1 points; targeting the least confident value does slightly better. But the effect is too small, and too close to zero, to claim beyond development data.
+
+**Progress since 12:25 am (12:35 am):**
+- **B3-CoT seed 2, CLUTRR:** training finished at 12:29 am, and its three evaluation shards are running.
+- **B3-CoT seed 2, other tasks:** MedCalc, ProofWriter and MathGAP training are running. The MathGAP evaluation shards wait for its second segment.
+- **Gemma step solver (GPU 1):** segment 3 of 4; expected about 1:30 am.
+- **2a seed 17 (GPU 0):** still training; expected about 3:30–4 am with its checkpoint evaluations.
+
+Other expected times are as in Section 11.56.
+
 ## Appendix: the status note this report carried until December 2, 2026
 
 Kept verbatim; every result it lists is reported in the sections it names.
 
 *Status on December 2, 2026, 4:10 pm PST for the translation phase (Section 11; what is running now is in Section 11.12). The ladder sections are as of November 25, 2026, 21:30. Phases P1–P5 are complete. Section 7 reports the P5 confirmation: Holm-corrected tests for seeds 17, 2 and 3 on D8 and D16, and seed 17 on the descriptive D32, U16a and U16b panels. Two related bugs in how chunk traces are read were found and fixed on November 25 (Section 7.7). They handicapped the feedback merger in L1, L1p and Flat, and affect how H3b, H5 and H6 should be read. The frozen results are reported as run. Exploratory re-runs with the fixes (L1 and L1m on D8; L1, L1p and Flat on D16) are complete and reported next to the frozen results (Section 7.7). Every other ladder number comes from **development panels**. These panels were used to choose settings, so they are not confirmatory evidence. Panels have 64–128 questions, so one question is worth 0.8–1.6 points. Section 11 (added November 28) reports two later translation-phase studies: more samples for the V3 verifier on CLUTRR (V6), and the same recipe on a second task, ProofWriter. Section 11.1 adds a second, clearer test of 8 against 4 samples on CLUTRR's released test, and a third on the release's generalisation stories (A6000 server), where 16 samples beat 4. Section 11.7 describes where the 0.8B translator's errors fall on both tasks, and how often the pipeline's least confident sentence points at the error. Section 11.8 measures what each signal of the score is worth. Section 11.9 reports two pre-registered tests on fresh stories: rules first with a neural fallback (94.4%, against 87.6% for the neural pipeline alone), and ranking with both translators' probability. Section 11.2 adds the ProofWriter translators trained longer (the 4B rises from 94.8% to 96.9% and leads on three training seeds) and the pipeline with that 4B, where only both translators' probability adds anything. Section 11.6 shows that V3's and V4's CLUTRR gains hold for translators trained with two more seeds, and that the CLUTRR 4B trained on its full schedule lifts N4 to 91.9–93.3% on test3. Section 11.8 adds both-translator rows to the ledger: they halve the General-only gap. Section 11.10 tests the full-schedule CLUTRR 4B on a fifth fresh set with three training seeds: it lifts the neural pipeline on every seed, by 2.5–5.4 points to 92.1–92.6%, and the rules-first hybrid only slightly (+0.4 to +0.9 points, significant for two seeds of three; 94.8–95.5%). Section 11.12 lists the studies of November 28–30. Section 11.13 reports MedCalc reliability (MA, pre-registered): neither test holds. Section 11.14 reports what the first step-solving readiness runs (B0) found: a gap in the training data, the fix, and the rerun's trained 0.8B, which reaches 100%, 100% and 98.4% on dev at steps of 1, 2 and 4 updates, the rerun's 0.8B trained in full (60–62%), the rerun's 2B LoRA (100%, 100% and 99.2% at its chosen stop), the rerun's 2B frozen (84.4% at one update per call, the frozen bar under the dev rule), the rerun's 4B LoRA (100%, 100% and 99.2%) and 4B frozen (8.6% at one update per call, through a format slip, and 70.3% at two), and three probes on the V100 cluster: SBD (harder panels of the same kind leave the trained 0.8B near the ceiling) SBD2 (where solvers do make errors, the weakest step's probability ranks answers far better than the final step alone), and SBD3 (the same probes with the trained 2B: also at the ceiling, and the same ranking pattern). Section 11.15 reads the evidence so far as a design: which parts of a translate–graph–solve–check–merge–gate framework need a model, which need code, and the smallest neural setup that has given reliable results. Section 11.16 reports R1 and R2 on fresh set 6 (pre-registered): all four tests hold. Sections 11.23–11.24 report the first version: one unified 0.8B translator matches the task-specific translators on CLUTRR and MedCalc, loses 2 points on ProofWriter and 29.5 on MathGAP (a held-out wording lost to cross-task interference, not to the data cap), code must execute kinship steps, and on MuSiQue the trained 0.8B pipeline beats a frozen 0.8B by 14–18 points but trails a frozen 4B by 11. Section 11.21 reports B1 on translated graphs (pre-registered, 768 fresh passages): all four tests hold. The trained 0.8B step solver beats the frozen 2B (69.8% vs 61.8%) and matches the trained 4B (69.7%); ranking by weakest step × weakest sentence beats the final step (AURC 0.141 vs 0.251); the weakest sentence points at a mistranslated one in 40.5% of wrong answers (3.4% by chance). Section 11.20 reports D0 on MuSiQue and Section 11.22 the seed check. Section 11.18 reports C1-dev: on graphs built from translations, the trained step solver adds no errors at one update per call (83.8% against code's 83.6% on the same graphs), the frozen 2B falls to 74.1%, and ranking by the weakest step and weakest sentence together gives the lowest ranking error. Section 11.17 reports G0 and G1: the graph built from translated facts, and its neuro-symbolic review (code checks catch every structural error; other translators' probabilities find the flipped comparisons, and repair helps the 2B and 4B translators but not the 0.8B).*
+
+### 11.58 B3-CoT seed 2 replicates; first Gemma whole-question results; E11 option 3 scored; run status (December 9, 2026, 10:30 am; V100 and A6000; development only)
+
+Checked at 10:18 am PST. Finish times are estimates from measured paces.
+
+**B3-CoT seed 2 (plan item 2d; V100, all 17 jobs done by 3:54 am, merged and fetched by the watcher).** The 0.8B fine-tuned on gold step-by-step reasoning, second seed, same panels as seed 17's matched V100 run. Readout `experiments/10-unified/results/e4_b3cot_readout_s2.json` (`e4_b3cot_readout.py --cot runs/v100/e4-b3cot-merged-s2`).
+
+| Task | B3-CoT seed 2 | Seed 17 | First version − seed 2 | Seed 2 − B3 (direct) |
+|---|---|---|---|---|
+| MathGAP | 4.4% | 4.3% | +50.4 (+48.0 to +52.8) | −21.7 (−26.1 to −17.4) |
+| CLUTRR | 57.9% | 56.3% | +9.4 (+5.8 to +13.2) | −5.4 (−9.3 to −1.7) |
+| ProofWriter | 85.4% | 86.7% | +11.2 (+9.3 to +13.1) | −3.9 (−5.2 to −2.5) |
+| MedCalc | 20.8% | 21.9% | +50.5 (+46.2 to +55.1) | +5.1 (+1.1 to +8.9) |
+
+- **Seed 17's conclusion now holds for two seeds:** every first version − B3-CoT interval lies above zero, and the seeds differ by at most 1.6 points. Reasoning text again helps only on MedCalc.
+
+**Gemma whole-question controls (E8; A6000 GPU 1 overnight; seed 17; development panels).** The Qwen B3 and B3-CoT recipes with only the base model changed.
+
+| Gemma 3 1B fine-tune | MathGAP | MedCalc |
+|---|---|---|
+| Direct answer (B3) | 15.3% (12.4–18.2) | 15.5% (12.8–18.6) |
+| Reasoning first (B3-CoT) | queued (stopped at 6:55 am when the GPU 1 window closed) | 14.6% (11.9–17.7) |
+| Qwen 0.8B, same recipes (for reference) | 26.0% / 4.3% | 15.7% / 21.9% |
+
+- Gemma's direct-answer fine-tune is weaker than Qwen's on MathGAP and equal on MedCalc. Reasoning first does not help Gemma on MedCalc (89 of 548 answers hit the output cap).
+- The Gemma step solver finished (3,576 updates). **The Gemma pipeline evaluation** (`e8-gemma-eval-a6000-1`, built by `make_e8_eval_specs.py`) runs the Gemma translator's four checkpoints with the Gemma solver through the frozen pipeline on the five development panels, settings as E2-d, checkpoint chosen by the final version's rule. A local smoke test (final checkpoint, 3 questions each of MathGAP, MedCalc, MuSiQue) ran end to end. Moved up behind 2a seed 17 (user, 10 am).
+
+**E11 option 3: the co-trained 0.8B (`e11-mixed-eval-a6000-1`; A6000 GPU 0, 8:26–9:41 am; scored on the Mac as option 1 was, Section 11.52).** One 0.8B trained on both gold child reads and whole parent questions (28,294 updates), in place of E1-d.
+
+*Unit tests on the 1,324 gold child hops:*
+
+| Solver | Exact | Loose | AUROC of its own probability |
+|---|---|---|---|
+| E1's reader (option 2, Section 11.52) | 65.3% | 76.1% | 0.791 |
+| Co-trained, reader format | 62.5% | 71.6% | 0.745 |
+| Co-trained, parent format | 61.2% | 70.3% | 0.723 |
+| E1-d (option 1, parent only) | 46.7% | 58.5% | 0.691 |
+
+- Co-training fixes option 1's main failure: in the parent format the co-trained model is 14.5 points better than E1-d on child hops (273 against 81 hops), and it rarely jumps ahead to a later hop's answer (1.2% of earlier hops, against E1-d's 3.8%).
+- It is still 2.9–4.2 points below the dedicated reader. Its probability ranks slightly worse (AUROC 0.72–0.75 against 0.79). Either E1's reader or the co-trained model is right on 72.9% of hops.
+
+*In E1's pipeline (fit / assessment halves, 250 questions each; differences against the reader alone rerun here, with repairs/damages):*
+
+| Arm | Fit | Assessment |
+|---|---|---|
+| E1's reader alone (rerun) | 39.6% | 41.2% |
+| Co-trained model as the hop reader | 36.0% (−3.6) | 40.4% (−0.8) |
+| Co-trained model, parent format, on every hop | 38.0% (−1.6) | 42.0% (+0.8, 25/23) |
+| Reader + co-trained fallback below τ = 0.7 | 41.6% (+2.0, 5/0) | 42.4% (+1.2, 4/1) |
+| τ = 0.85 | 41.6% (+2.0, 7/2) | 43.6% (+2.4, 0.0 to +5.2; 9/3) |
+| **τ = 0.95 (fit-selected: highest fit accuracy among arms passing the 2:1 repair rule, 17/8)** | 43.2% (+3.6) | **44.8% (+3.6, 0.0 to +7.2; 15/6)** |
+
+- **The fit-selected fallback gains +3.6 points on the assessment half, with the interval touching zero.** Option 1's selected fallback gained +1.6 (−0.8 to +4.4). At τ = 0.95 the fallback is called on 161 assessment hops and taken on 133, so as in option 1 it is accepted almost whenever it is called.
+- **It barely touches merged-hop questions:** on the 64 assessment questions whose decomposer wrote fewer hops than the gold, 12 right with the reader alone and 15 with the fallback; most of the gain is on questions with the gold hop count (91 → 96). As planned, this is reported as a co-training ablation, not a merged-hop fix.
+- The reader-alone baseline differs slightly from option 1's rerun (39.6/41.2 against 40.8/41.6), from GPU nondeterminism across runs.
+- **Reading.** Training one 0.8B on both kinds of problem gives a child-step solver nearly as good as the dedicated reader and a fallback that adds about 3–4 points on MuSiQue development data. It is still worse as the only reader, and it does not repair decomposition errors. Development data and one seed only; a held-out claim would need a frozen τ and a fresh test.
+
+**2a cut to three checkpoints (user, 2:15 am).** Both 2a seeds now evaluate the 1,000-update, 2,000-update and final checkpoints only (deviation record `experiments/10-unified/specs/e2a-deviation-2026-12-09.json`; the hashed amendment-7(a) specs are unchanged). Another user's training job held GPU 0 from about 1:30 am until before 8:26 am, so 2a was paused; E11's evaluation ran first, and 2a seed 17 restarted at 9:45 am.
+
+**Peregrine GPU 0** (runs one after another; GPU 1's window ended at 7 am):
+
+| Order | Run | Now | Expected |
+|---|---|---|---|
+| 1 | 2a seed 17 | evaluating checkpoint 1,000 (training done) | ~1–4 pm |
+| 2 | Gemma pipeline evaluation (4 checkpoints, about 6 h) | queued | ~7–10 pm |
+| 3 | 2a seed 2 | queued (train ~3 h, then 3 evaluations) | ~4–10 am December 10 |
+| 4 | Gemma B3-CoT, MathGAP (resumes at step 3 of 6) | queued | ~7 am – 1 pm December 10 |
+| 5 | Final version seed 3, development scoring (resumes at step 16 of 24, about 3.5 h) | queued | ~10:30 am – 4:30 pm December 10 |
+
+**V100 (Expanse):** nothing running; every B3-CoT seed 2 job finished and was fetched.
+
+**Readouts this enables:** the 2a comparison by depth (seed 17 this afternoon, seed 2 tomorrow morning); E8's Gemma pipeline against its whole-question controls and the Qwen final version (this evening); Gemma B3-CoT on MathGAP and the final version's third seed (December 10).
+
+### 11.59 Review check: the pointing comparator, two unreported held-out reading results, and an amendment-log correction (December 9, 2026, 1:30 pm; CPU; held-out, descriptive)
+
+Two external reviews (December 9) were checked against the code and results; every number below was recomputed here.
+
+**1. Pointing's chance comparator (endpoint 4).** `e10_score.py`, like the development code (`unified_metrics.pointing`), takes the pointer from the scored path but computes each case's chance as the share of wrong labels among **all labelled events of the question**, on or off the path. The paper had described it as "picking a path element at random". The scorer follows the protocol ("chance comparator as on development data"); the paper's description was wrong.
+- **Sensitivity, chance over labelled path elements only** (`experiments/10-unified/analysis/e10_pointing_sensitivity.py`, result `experiments/10-unified/results/e10_pointing_path_chance.json`; the frozen scorer rerun with only that comparator changed, all 20 tests and the Holm family recomputed):
+
+| Task | Frozen comparator | Path-only comparator | Holm p (path-only) |
+|---|---|---|---|
+| MathGAP | +0.769 [0.697, 0.836] | +0.764 [0.691, 0.831] | <0.001 |
+| CLUTRR | +0.375 [0.285, 0.467] | **+0.332 [0.238, 0.428]** | 0.045 |
+| ProofWriter | +0.525 [0.432, 0.619] | +0.493 [0.398, 0.583] | <0.001 |
+| MedCalc | +0.370 [0.322, 0.417] | +0.370 [0.322, 0.417] | <0.001 |
+| MuSiQue, 2WikiMultiHopQA | unchanged | unchanged | <0.001 |
+
+- All 20 tests still hold. CLUTRR's lower bound falls below the 25-point margin, so the statement in Section 11.55 that every bound rule holds is true only under the frozen comparator (now qualified there).
+
+**2. Held-out reading controls that had not been reported** (`experiments/10-unified/analysis/e10_reading_controls.py`, result `experiments/10-unified/results/e10_reading_controls.json`; group bootstrap of `e10_score.py`, 2,000 resamples).
+
+*2WikiMultiHopQA, 1,000 held-out questions (944 article groups; B3-CoT recorded in amendment 4, fetched December 8, 11:21 pm):*
+
+| Arm | Accuracy | B3-CoT minus arm |
+|---|---|---|
+| B3-CoT (0.8B fine-tuned to write the gold hops, then answer) | **74.5%** | |
+| Final version, seed 17 | 71.1% | +3.4 [+1.0, +5.8] |
+| Final version, seed 2 | 72.0% | +2.5 [+0.3, +4.8] |
+| Two-seed mean | 71.55% | **+3.0 [+0.8, +5.1]** |
+
+- On development data B3-CoT matched the pipeline (+1.0, −1.8 to +3.7). On held-out data it is more accurate. The paper had kept the development "matches".
+
+*MuSiQue, 641 held-out questions (322 groups), with the frozen 4B (8,192 output tokens; 28 answers cut off):*
+
+| Arm | Accuracy | Minus the 4B |
+|---|---|---|
+| Frozen 4B, reasoning first | 55.5% | |
+| E1-d-CoT (whole question, gold hops first) | 54.3% | −1.2 [−7.0, +4.6] |
+| E1-d (whole question, answer only) | 50.4% | −5.2 [−11.1, +0.8] |
+| E1's pipeline | 46.3% | −9.2 [−15.3, −3.4] |
+
+*Routing to the 4B, the secondary analysis adopted in Section 11.52 before any held-out 4B output existed; development thresholds (`musique_deferral.json`, 8,192-token operating points) applied unchanged:*
+
+| Router | Threshold rule | Sent to the 4B | Accuracy | Minus the 4B alone |
+|---|---|---|---|---|
+| Pipeline, final-hop probability | match 4B (τ 0.9926) | 56.2% | 57.7% | +2.2 [−1.2, +5.6] |
+| Pipeline, final-hop probability | best (τ 0.9997) | 87.2% | 54.9% | −0.6 [−2.3, +0.8] |
+| E1-d-CoT, whole-output probability | match 4B (τ 0.9731) | 52.6% | **60.1%** | **+4.5 [+1.1, +7.9]** |
+| E1-d-CoT, whole-output probability | best (τ 0.9955) | 86.1% | **60.4%** | **+4.8 [+2.9, +6.9]** |
+
+- **The development result reverses.** On development data routing from the pipeline beat the 4B at every budget and routing from E1-d-CoT did not. On held-out data, routing from the pipeline does not beat the 4B, and routing from E1-d-CoT does. The paper had kept the development claim ("still routes well").
+
+**3. Amendment-log correction** (`experiments/10-unified/e10/amendment-log-correction-2026-12-09.json`).
+- Amendments 4–7 (December 8) each state that no held-out outcome had been read. That holds for the 20 registered tests only.
+- The descriptive MuSiQue comparison (endpoint 3b, Section 11.51, December 7, 1:40 pm) had been read: E1's pipeline 46.3% and AURC 0.320, against the whole-question fine-tunes. So amendment 6 chose the MuSiQue system for ranking and pointing knowing E1's held-out accuracy and AURC, though no ranking-against-self-consistency or pointing outcome.
+- `freeze.json` is unchanged, because `e10_primary.json` records its hash; `--verify` still reports all files matching.
+
+**4. Smaller corrections.**
+- The weakest-line repair range is 38–73%, not 39–73%: MedCalc seed 17 is 37.8%. ProofWriter is 45–63%, not 45–64%: seed 2 is 63.5%.
+- On CLUTRR, acting on the registered pointer repairs **fewer** answers than a random line, not "no more": −3.6 points (−5.7 to −1.4).
+- ProofWriter accuracy (+0.3, −0.5 to +1.2) and CLUTRR ranking (+0.005 against a 0.01 margin) pass as non-inferior, so "at least as accurate" and "no worse" are replaced by margin wording.
+
+**Paper changes** (`docs/sample_paper/main.tex`; main text still ends on page 8):
+- **Abstract:** non-inferiority wording; 38–73%; CLUTRR pointer "fewer than a random line"; whole-question fine-tunes more accurate on both held-out reading panels (+8.0 MuSiQue, +3.0 2WikiMultiHopQA).
+- **Setup:** the amendments are dated against the 20 outcomes; the MuSiQue 3b readout before amendment 6 is disclosed.
+- **Metrics:** the chance comparator is described as implemented.
+- **Table 1 caption:** chance defined.
+- **Results:** path-only sensitivity for CLUTRR; held-out 2WikiMultiHopQA and MuSiQue (4B, routing).
+- **Repair paragraph:** −3.6 for the CLUTRR pointer.
+- **Limitations:** B3-CoT now has two seeds on formal development data; CLUTRR pointer.
+- **Conclusion.**
+- **Appendices:** MuSiQue held-out routing; 2WikiMultiHopQA held-out accuracy.
+- **Shortened to stay within 8 pages:** the post-hoc gating, guarantees and abstention limitations.
+
+Not changed, by judgment:
+- **"Five task families" in contribution 1:** 2WikiMultiHopQA uses a task-specific decomposer and reader, not the shared translator, so five is accurate.
+- **The ICML 2027 style file:** not yet released.
+- **The A40-versus-A6000 provenance of the Gemma runs:** stated when E8 is reported.
+
+### 11.60 Run status and expected finish times; 2a seed 17 finished (December 9, 2026, 2:15 pm; A6000; no scored comparison yet)
+
+Checked at 2:05 pm PST. Finish times are estimates from measured paces.
+
+**2a seed 17 finished** (`e2a-whole-s17-a6000-1`; restarted 9:45 am, done about 12:50 pm, fetched by watcher 54 at 12:59 pm). Each checkpoint evaluation took about an hour (62, 61 and 57 minutes); training had taken 133 minutes. The final version's selection rule chose the 1,000-update checkpoint:
+
+| Checkpoint | MathGAP | CLUTRR | Mean |
+|---|---|---|---|
+| **1,000 updates (selected)** | 82.7% | 66.1% | 74.4% |
+| 2,000 updates | 78.1% | 70.0% | 74.1% |
+| Final (4,000) | 86.3% | 62.0% | 74.1% |
+
+The paired comparison with the per-sentence final version on the same panels (by depth, with truncation, pointing and repair, as recorded in amendment 7(a)) is run once seed 2 is in.
+
+**Peregrine GPU 0** (runs one after another; GPU 1 idle, its window ended at 7 am; nothing on the V100):
+
+| Order | Run | Now | Expected |
+|---|---|---|---|
+| 1 | Gemma pipeline evaluation (four translator checkpoints) | started 12:50 pm; first checkpoint's translation round in progress for 75 minutes | ~7–11 pm |
+| 2 | 2a seed 2 | queued: training (~2.2 h), then 3 checkpoint evaluations (~1 h each) | ~12:30–4:30 am December 10 |
+| 3 | Gemma B3-CoT, MathGAP | queued; resumes at step 3 of 6 | ~4–9 am December 10 |
+| 4 | Final version seed 3, development scoring | queued; resumes at step 16 of 24 (~3.5 h) | ~7:30 am – 12:30 pm December 10 |
+
+- The Gemma estimate is the least certain: the evaluation writes its generations only when a round ends, so its pace is not yet measurable. The Qwen final version took about 1.4 hours per checkpoint on this GPU; Gemma appears slower. It will be refined after the first checkpoint.
+- Watchers fetch the Gemma evaluation (59), 2a seed 2 (54) and the final version's seed 3 (55); the GPU 1 driver fetches the Gemma B3-CoT run.
+
+
+### 11.61 Run status and expected finish times; Gemma pipeline checkpoint selected; descriptive held-out runs fetched (December 9, 2026, 9:20 pm; A6000 and V100; no scored comparison yet)
+
+Checked at 9:10 pm PST. Finish times are estimates from measured paces.
+
+**Gemma pipeline evaluation finished** (`e8-gemma-eval-a6000-1`; started 12:50 pm, done and fetched by watcher 59 at 6:33 pm, about 1.4 hours per checkpoint). The final version's selection rule (macro accuracy on the development panels) chose the 7,500-update checkpoint:
+
+| Checkpoint | MathGAP | CLUTRR | ProofWriter | MedCalc | MuSiQue | Mean |
+|---|---|---|---|---|---|---|
+| 2,500 updates | 89.1% | 69.3% | 90.2% | 65.7% | 22.0% | 67.2% |
+| 5,000 updates | 90.7% | 75.2% | 96.3% | 70.3% | 24.4% | 71.4% |
+| **7,500 updates (selected)** | 93.2% | 79.0% | 96.7% | 68.1% | 23.6% | 72.1% |
+| Final (10,000) | 92.4% | 77.6% | 93.4% | 70.4% | 23.6% | 71.5% |
+
+These are development numbers for Gemma 3 1B trained with the final version's recipe. The paired comparisons, against Gemma's whole-question controls (Section 11.58: direct answers 15.3% MathGAP and 15.5% MedCalc, reasoning first 14.6% MedCalc) and against the Qwen final version on the same panels, are not yet run. Gemma B3-CoT on MathGAP is still running (below).
+
+**Descriptive held-out runs on the V100 (all eight done).** These were specified after E10's primary scoring and recorded before any output existed (`experiments/10-unified/specs/e10-descriptive-2026-12-09.json`). They were submitted at about 4:20 pm, finished between 5:06 and 8:03 pm, and were fetched by watcher 60 by 8:28 pm:
+
+| Run | Jobs | Finished |
+|---|---|---|
+| B3-CoT seed 2 on the held-out formal panels (same commands and limits as seed 17) | MathGAP ×3, CLUTRR + ProofWriter, MedCalc ×2 | 6:36–8:03 pm |
+| 2a seed 17 (checkpoint 1,000) on held-out MathGAP and CLUTRR | 2 | 5:06 pm (CLUTRR), 6:32 pm (MathGAP) |
+
+Scoring happens on the Mac, because the answer keys stay in `runs/local/e10-keys`. It has not been run yet. Nothing of ours is running on Expanse now.
+
+**Peregrine GPU 0** (runs one after another; GPU 1 idle since its window ended at 7 am):
+
+| Order | Run | Now | Expected |
+|---|---|---|---|
+| 1 | 2a seed 2 | training done at 8:34 pm (about 2 hours); evaluating checkpoint 1,000 (1 of 3, about 1 hour each) | ~11:30 pm – 12:15 am December 10 |
+| 2 | Gemma B3-CoT, MathGAP | queued; resumes at step 3 of 6 | ~12:30–4:30 am December 10 |
+| 3 | Final version seed 3, development scoring | queued; resumes at step 16 of 24 (~3.5 h) | ~4–8:30 am December 10 |
+
+- After 2a seed 2's checkpoint is selected, its held-out MathGAP and CLUTRR jobs go to the V100 in the same form as seed 17's (about 1.5–2.5 hours including the queue). The two-seed development comparison of 2a with the final version runs at the same point.
+- Watchers fetch 2a seed 2 (54) and the final version's seed 3 (55). The GPU 1 driver fetches the Gemma B3-CoT run.
+
+### 11.62 Final version's third seed; Gemma 3 1B replicates the formal result; 2a falls behind with depth; held-out system comparisons (December 10, 2026, 3:30 pm; A6000 development and V100 held-out)
+
+Everything queued on December 9 has finished and been fetched. 2a seed 2 chose its 2,000-update checkpoint at 11:30 pm. Gemma B3-CoT MathGAP finished at 2:26 am. The final version's seed 3 finished at 5:37 am.
+
+**1. Final version, third seed (development, A6000; `e2-polarity-s3-1`, selected the final weights).** Source: `experiments/10-unified/results/e2d_three_seed_readout.json` (`e2d_three_seed_readout.py`).
+
+| Task | Seed 17 | Seed 2 | Seed 3 | Rank-32 s17 / s2 | Seed 3 − mean of seeds 17, 2 | Three-seed mean − rank-32 two-seed mean |
+|---|---|---|---|---|---|---|
+| MathGAP | 94.6% | 88.8% | 87.4% | 46.2 / 56.2% | −4.3 (−5.8 to −2.6) | +39.0 (+36.6 to +41.3) |
+| CLUTRR | 84.6% | 86.0% | 85.0% | 83.2 / 86.3% | −0.3 (−2.1 to +1.4) | +0.4 (−0.9 to +1.7) |
+| ProofWriter | 97.5% | 99.0% | 96.4% | 97.9 / 97.9% | −1.8 (−2.7 to −1.0) | −0.2 (−0.7 to +0.2) |
+| MedCalc | 79.9% | 78.6% | 81.0% | 80.3 / 82.1% | +1.7 (−0.9 to +4.2) | −1.3 (−3.0 to +0.2) |
+| MuSiQue | 37.0% | 36.4% | 35.0% | 39.2 / 36.0% | −1.7 (−4.2 to +0.7) | −1.5 (−3.2 to +0.3) |
+
+Held-out wording, sentence accuracy:
+
+| Wording | Seed 17 | Seed 2 | Seed 3 |
+|---|---|---|---|
+| "would need N more to match" | 99.8% | 99.8% | 99.5% |
+| "It would take N more for X to reach Y" (held out) | 99.5% | 98.4% | 95.8% |
+| "X must collect N more before catching up with Y" (held out) | 98.2% | 98.7% | **74.9%** |
+| "Only with N extra would X tie with Y" (held out) | 97.5% | 95.0% | **81.9%** |
+| "lacks" | 97.3% | 91.6% | 95.3% |
+| short questions | 91.1% | 86.1% | **44.6%** |
+
+- **The trained wording ("to match") holds for all three seeds, but the transfer to unseen frames does not.** Seed 3 reads two of the three held-out frames at 75–82%, against 95–99% for seeds 17 and 2. The paper's "three frames never trained on are read correctly 95–99.5%" is a two-seed statement and should say so, or be given as a range over three seeds (74.9–99.5%).
+- MathGAP's seed spread is now 87.4–94.6%. Seed 3 loses on F2 (69.7% of passages; 46 graph-shape errors) and on short questions.
+- Every other task is within 2.5 points of the other seeds. The three-seed mean stays level with the rank-32 version on CLUTRR, ProofWriter, MedCalc and MuSiQue (all intervals include zero) and 39 points ahead on MathGAP. The MuSiQue cost found in Section 11.32 shrinks to −1.5 (−3.2 to +0.3).
+- Seed 3 against B3 (A6000): MathGAP +60.3, CLUTRR +22.0, ProofWriter +7.3, MedCalc +65.3 points; every interval is above zero.
+- All three seeds get the same result on 82.5–97.0% of questions, depending on the task.
+
+**2. Gemma 3 1B with the final version's recipe (E8, development, A6000).** Source: `experiments/10-unified/results/e8_gemma_readout.json` (`e8_gemma_readout.py`).
+
+| Task | Gemma pipeline (7,500 updates) | Qwen final s17 / s2 | Gemma − Qwen two-seed mean | AURC own score, Gemma / Qwen s17 |
+|---|---|---|---|---|
+| MathGAP | 93.2% | 94.6 / 88.8% | +1.6 (−0.1 to +3.2) | 0.004 / 0.004 |
+| CLUTRR | 79.0% | 84.6 / 86.0% | −6.3 (−8.7 to −3.9) | 0.061 / 0.027 |
+| ProofWriter | 96.7% | 97.5 / 99.0% | −1.5 (−2.7 to −0.4) | 0.013 / 0.006 |
+| MedCalc | 68.1% | 79.9 / 78.6% | −11.2 (−14.8 to −7.7) | 0.092 / 0.051 |
+| MuSiQue | 23.6% | 37.0 / 36.4% | −13.1 (−17.2 to −8.8) | 0.558 / 0.439 |
+
+Gemma's whole-question controls on the same questions (same recipes as Qwen's B3 and B3-CoT):
+
+| Control | Accuracy | Gemma pipeline − control | Notes |
+|---|---|---|---|
+| B3 direct, MathGAP | 15.3% | +77.9 (+74.6 to +81.0) | |
+| B3 direct, MedCalc | 15.5% | +52.6 (+47.4 to +57.3) | |
+| B3-CoT, MathGAP | **2.2%** | +91.0 (+89.3 to +92.7) | 60 malformed answers, 34 cut off; 479 output tokens on average |
+| B3-CoT, MedCalc | 14.6% | +53.5 (+48.7 to +58.0) | 89 cut off |
+
+- **The headline formal result repeats in a second model family.** Gemma's pipeline beats Gemma's own direct and reasoning-first fine-tunes by 53–91 points on MathGAP and MedCalc. Reasoning fine-tuning does not close the gap for the instruction-tuned 1B either: Qwen's B3-CoT was 4.3% and 21.9%, Gemma's is 2.2% and 14.6%.
+- Gemma is as accurate as Qwen on MathGAP and close on ProofWriter, but clearly worse on CLUTRR (−6.3), MedCalc (−11.2) and MuSiQue (−13.1). The recipe was tuned on Qwen, and Gemma ran one seed.
+- **Pointing**, the weakest element by the own score, wrong elements found against chance:
+
+  | | MathGAP | CLUTRR | ProofWriter | MedCalc | MuSiQue |
+  |---|---|---|---|---|---|
+  | Gemma | 95.8% / 3.2% (24) | 75.0% / 29.5% (36) | 26.7% / 10.2% (131; +1.4 to +33.1) | 73.4% / 34.0% (173) | 97.2% / 71.9% (107) |
+  | Qwen seed 17 | 77.3% / 3.1% | 57.1% / 17.1% | 68.0% / 12.4% | 67.3% / 31.6% | 85.6% / 61.3% |
+
+  All five Gemma lower bounds are above chance, but ProofWriter is far weaker than Qwen's.
+- Not yet run for Gemma: 8-sample self-consistency, P(True) and Learn-then-Test (E8 steps E3/E5), and a second seed. The E8 plan asks for one seed first and a second only if a headline result is close; none is.
+
+**3. 2a, the whole-passage translator, two seeds (development, A6000).** Source: `experiments/10-unified/results/e2a_dev_readout.json` (`e2a_dev_readout.py`). Each seed is paired with the final version of the same seed on the same 960 MathGAP and 900 CLUTRR questions.
+
+| | Seed 17 (1,000 updates) | Seed 2 (2,000 updates) | Two-seed 2a − final version |
+|---|---|---|---|
+| MathGAP | 82.7% (final version 94.6%) | 79.5% (88.8%) | **−10.6 (−12.6 to −8.6)** |
+| CLUTRR | 66.1% (84.6%) | 64.8% (86.0%) | **−19.8 (−22.4 to −17.3)** |
+
+| Stratum | 2a s17 / s2 | Final version s17 / s2 | Two-seed difference | 2a output tokens |
+|---|---|---|---|---|
+| MathGAP depth 8 | 91.1 / 90.6% | 95.6 / 91.4% | −2.6 (−4.9 to −0.3) | 285 |
+| MathGAP depth 16 | 82.0 / 79.7% | 95.1 / 89.3% | −11.3 (−14.2 to −8.5) | 537 |
+| MathGAP depth 32 | 67.2 / 56.8% | 91.7 / 82.3% | −25.0 (−30.2 to −20.1) | 1,043 |
+| MathGAP wording F0 | 100 / 100% | 99.7 / 100% | +0.2 (0.0 to +0.5) | 517 |
+| MathGAP wording F1 | 85.0 / 86.2% | 99.1 / 93.4% | −10.6 (−14.1 to −7.2) | 517 |
+| MathGAP wording F2 | 63.1 / 52.2% | 85.0 / 72.8% | −21.2 (−25.6 to −16.7) | 579 |
+| CLUTRR short stories | 89.0 / 88.0% | 94.2 / 94.8% | −6.0 (−8.7 to −3.4) | ~77 |
+| CLUTRR medium | 66.8 / 67.1% | 84.5 / 86.5% | −18.6 (−22.9 to −14.5) | ~192 |
+| CLUTRR long | 37.8 / 34.1% | 73.0 / 74.8% | −38.0 (−43.5 to −32.6) | ~368 |
+
+- **Translating one sentence at a time earns its cost on long and reworded passages.** With the same executor and solver, the whole-passage translator is level on the plainest wording (F0) and nearly level at depth 8. It falls 25 points behind at depth 32 and 38 points behind on the longest CLUTRR stories.
+- **This is not truncation.** No MathGAP output reached the cap and one CLUTRR output did. Malformed outputs are rare (0–5 per seed and task). The losses are wrong or missing lines, which show up as graph-shape errors and broken chains (CLUTRR "no chain" 260–290 against 111–119).
+- **It is length extrapolation and wording together.** The longest training target was 189 tokens. Depth 8 outputs already average 285 tokens and lose only 2.6 points, while wording F2 at the same length loses more. So the honest claim is: on outputs 3–7 times longer than the training targets, and on reworded comparisons, sentence-level translation holds up and whole-passage translation does not.
+- Ranking: 2a's own-score AURC is 2–4 times worse (MathGAP 0.023/0.032 against 0.004/0.013; CLUTRR 0.082/0.088 against 0.027/0.023). Time per question is about the same on the A6000.
+
+**4. Held-out (E10 panels, V100; descriptive).**
+
+*4a. Endpoint 3b on the formal tasks, computed now.* The freeze receipt lists it as a descriptive comparison: B3 direct (two seeds), B3-CoT on its whole output (seed 17, plus seed 2 from the run recorded on December 9) and B5. Until now only MuSiQue's 3b (Section 11.51) and the code-only control had been computed. Source: `experiments/10-unified/results/e10_formal_systems.json` (`e10_formal_systems.py`; B3-CoT shards merged without keys into `runs/local/e10-b3cot-merged-s{17,2}`).
+
+| Task (n) | Final version s17 / s2 | B3 s17 / s2 | B3-CoT s17 / s2 | B5 s17 / s2 | Final − B3 | Final − B3-CoT | Final − B5 |
+|---|---|---|---|---|---|---|---|
+| MathGAP (1,280) | 88.8 / 81.9% | 24.2 / 29.2% | 3.3 / 3.0% | 89.0 / 82.0% | +58.6 (+53.8 to +63.5) | +82.2 (+79.9 to +84.4) | −0.2 (−0.4 to 0.0) |
+| CLUTRR (1,800) | 84.6 / 83.3% | 62.7 / 64.8% | 54.2 / 56.8% | 83.3 / 82.5% | +20.2 (+17.8 to +22.6) | +28.4 (+26.1 to +30.9) | +1.1 (+0.6 to +1.6) |
+| ProofWriter (8,008) | 96.3 / 95.7% | 89.8 / 90.1% | 88.6 / 86.9% | 95.0 / 95.2% | +6.0 (+4.8 to +7.2) | +8.2 (+7.0 to +9.5) | +0.9 (+0.4 to +1.5) |
+| MedCalc (1,100) | 78.1 / 76.9% | 13.0 / 14.7% | 20.0 / 22.7% | 77.6 / 76.4% | +63.6 (+60.7 to +66.3) | +56.1 (+53.3 to +58.8) | +0.5 (+0.1 to +1.0) |
+
+Differences are two-seed means of each system, paired by question, with 95% group-bootstrap intervals.
+
+- **The development margins over the whole-question fine-tunes hold on held-out data**, for both seeds of every system. B3-CoT's two seeds are 2–3 points apart on CLUTRR, ProofWriter and MedCalc and identical on MathGAP.
+- **Ranking (AURC over all questions):**
+
+  | System | MathGAP | CLUTRR | ProofWriter | MedCalc |
+  |---|---|---|---|---|
+  | Final version | 0.014–0.038 | 0.030–0.034 | 0.014–0.015 | 0.053–0.055 |
+  | B3 | 0.67–0.68 | 0.22–0.24 | 0.022–0.024 | 0.82–0.84 |
+  | B3-CoT | 0.91–0.92 | 0.20–0.22 | 0.035–0.038 | 0.57–0.60 |
+
+  Among answered items, B3 ranks ProofWriter better (AUROC 0.85 against 0.72–0.77), as on development. **Risk at 50% coverage:** the final version 0.4–2.3%, against 20–94% for B3 and B3-CoT except on ProofWriter (1.0–1.5%).
+- **The archived B5 (formal translation only, whole-translation rejection) is level with the final version on MathGAP and 0.5–1.1 points behind elsewhere**, the same picture as development (Section 11.29). The learned fallback adds about a point.
+- Time per question on the V100: the final version 1.5–5.0 s, B3 0.05–0.17 s, B3-CoT 0.7–21.7 s.
+
+*4b. 2a seed 17 on held-out MathGAP and CLUTRR (amendment 7(a)'s comparison).* Source: `experiments/10-unified/results/e10_e2a_readout.json` (`e10_e2a_readout.py`). Seed 2's held-out jobs were submitted at 3:02 pm on December 10 (Expanse 56371080 and 56371170, recorded in `specs/e10-descriptive-e2a-s2-2026-12-10.json` before any output existed). The CLUTRR job id was recorded by hand after an sbatch transport error.
+
+| | 2a s17 | Final version s17 | 2a − final version |
+|---|---|---|---|
+| MathGAP | 75.2% | 88.8% | −13.7 (−16.9 to −10.6) |
+| depth 8 / 16 / 32 | 87.5 / 72.9 / 55.1% | 93.6 / 87.9 / 81.2% | −6.1 / −15.0 / −26.2 |
+| wording F1 / F2 | 86.7 / 63.6% | 99.4 / 78.3% | −12.7 / −14.7 |
+| CLUTRR | 66.7% | 84.6% | −17.9 (−20.1 to −15.7) |
+| short / medium / long stories | 87.1 / 66.5 / 41.3% | 92.8 / 85.7 / 73.2% | −5.7 / −19.2 / −31.9 |
+
+- The held-out result matches development: same size, same growth with depth and length, no truncation on MathGAP and 3 cut-off outputs on CLUTRR.
+- **Own-score AURC:** 0.055 against 0.014 (MathGAP), 0.089 against 0.034 (CLUTRR).
+- **Correct pointers per total failure:**
+
+  | | MathGAP | CLUTRR |
+  |---|---|---|
+  | 2a, own score | 0.38 | 0.11 |
+  | Final version, own score | 0.47 | 0.11 |
+  | Final version, frozen cross-scored pointer | 0.44 | 0.13 |
+
+  2a fails more than twice as often: 318 against 143 failures on MathGAP, 600 against 277 on CLUTRR.
+- Generation time on the V100: 2a 2.3 / 1.1 s per question, the final version 4.9 / 1.8 s.
+
+**Paper changes (made December 10, 3:25 pm; main text still ends on page 8):**
+1. The polarity-fix sentence, for the third seed.
+2. A Gemma sentence: the formal advantage over whole-question fine-tuning repeats in a second model family, with Gemma weaker on CLUTRR, MedCalc and MuSiQue.
+3. The 2a result, as the answer to "why translate per sentence": level on short and plain passages, 10–20 points behind over two seeds, growing to 25–38 points on the deepest and longest, not from truncation.
+4. Held-out 3b numbers, so the B3 and B3-CoT margins in Table 1 can be quoted as held-out, not only development.
+
+In the paper, the wording-fix heading now reads "transfer to unseen frames varies by seed", with the third seed's 74.9% and 81.9%. The fair-bar paragraph quotes the held-out margins and the Gemma comparison. A new Analysis paragraph covers 2a. Scope now names Gemma's one seed and its 6–13-point deficits and drops "is being tested". New appendices: whole-passage translation (Table 8), Gemma 3 1B (Table 9) and held-out system comparisons (Table 10), plus a third-seed paragraph. To make room, the post-hoc gating and abstention limits moved to the formal-only appendix, and the development B3-CoT AURC sentence was replaced by the held-out one.
+
+After a third review (December 10, about 3:45 pm; checked point by point in `NEXT_STEP_FEEDBACK_DRAFT.md` Section 2c), five more changes. (1) Appendix K wrongly said every Gemma run used one A6000. The translator was trained on an A40, the solver and controls on the A6000, and every evaluation ran on the A6000; this is fixed. (2) Seed 3's reworded MathGAP passages are added: 75.0% (F1) and 54.1% (F2), against 92.5% and 69.7% on the base wordings. (3) 2a's pointer is as good per eligible failure (0.78 and 0.66, against 0.74 and 0.54); what it loses is accuracy and ranking. (4) Scope now says the reasoning-trained baselines have two seeds on held-out formal data. (5) In `e10_formal_systems.py`, single-seed B5, B3 and B3-CoT differences against the final version's two-seed mean were replaced by same-seed pairs. MathGAP final − B5 is −0.2 for each seed; no reported number changes.
+
+**Runs.** 2a seed 2 on held-out MathGAP and CLUTRR is running on the V100 (both started about 3:10 pm, done about 3:45–4:05 pm; watcher 61). Nothing else is running or queued, and the A6000 is idle.
+
+### 11.63 Run status and expected finish times: the final version's third seed on held-out panels, Gemma self-consistency, and the 2a seed-2 resubmissions (December 10, 2026, 4:30 pm; V100 and A6000; no new scored results)
+
+Checked at 4:26 pm PST. Two runs from FUTURE_EXPERIMENTS were scheduled at the user's request (items 2d and 2e). Finish times are estimates from measured paces.
+
+**V100 (Expanse):**
+
+| Run | Jobs | Now | Expected |
+|---|---|---|---|
+| Final version, seed 3, held-out panels (descriptive; `e10-1g-hybrid-s3-{rules,qh,kc}`) | 56372274, 56372284, 56372290 (limits 0:40, 1:40, 2:05) | queued since 4:05 pm (priority) | 23, 79 and 102 minutes once started (seed 17's times); **~6–9 pm** if they start within 1–2 hours |
+| 2a seed 2, held-out CLUTRR (`e10-e2a-s2-kinship`) | 56372303 (2:30) | cut off at its 1:00 limit at 4:10 pm, resubmitted | **~6–8 pm** |
+| 2a seed 2, held-out MathGAP (`e10-e2a-s2-quantity`) | 56372430 (3:00) | cut off at its 1:15 limit at 4:25 pm, resubmitted | **~7–9 pm** |
+
+- **Seed 3** runs exactly the commands of seeds 17 and 2; only the translator differs from seed 17's jobs. Seed 2 is the cross-scoring peer. The plan and hashes were recorded before any output in `experiments/10-unified/specs/e10-descriptive-s3-2026-12-10.json`. It is descriptive and outside the Holm family. Seed 3 has no certified cutoff, so there is no endpoint-5 analogue.
+- **2a seed 2.** Both jobs ran together on one node (exp-4-59) and were much slower than seed 17's 34 and 46 minutes. The step keeps no partial progress, so both restart from the beginning. Their limits were raised in the run's job script (`expanse start` reuses it).
+- Watchers: 61 (2a seed 2) and 62 (seed 3 and Gemma) fetch each run when it finishes. Scoring follows on the Mac, where the answer keys stay.
+
+**A6000 GPU 0 (Peregrine):**
+
+| Run | Now | Expected |
+|---|---|---|
+| Gemma 3 1B, 8-sample self-consistency and P(True) on the pipeline's fixed development answers (`e8-gemma-sc-a6000-1`; checkpoint 7,500; five tasks, fastest first) | started 4:10 pm; step 1 of 5 (ProofWriter) | ProofWriter ~4:45 pm, MuSiQue ~5:30 pm, MedCalc ~6:40 pm, CLUTRR ~9:30 pm, MathGAP **~3:30–5 am December 11** |
+
+- It follows the Qwen E3 protocol with Gemma's config. The code is an E8 overlay of `e3_uncertainty_pilot.py`: it adds `--config` and `--model`, and its summary covers only the scores a one-seed run has. It was smoke-tested on the Mac, where the test caught a summary crash that would have stopped the run after its first task.
+- Learn-then-Test for Gemma follows on the Mac from the same outputs.
+- GPU 1 is idle and not ours to use without asking. The A6000 temp folder holds about 38.8 of its 40 GB budget; seed 3's development copy is still on the server and can be cleaned.
+
+**Also fixed:** `e10_e2a_readout.py` labelled MathGAP's held-out "P" passages as pronoun variants. They are the passages reworded into the three held-out polarity frames (`data/e10/mathgap-frames`), and they are now labelled as such. On them, 2a seed 17 trails by 15.5 points (−19.2 to −12.0), against 11.9 on the base wordings. No number in the paper or Section 11.62 used that label.

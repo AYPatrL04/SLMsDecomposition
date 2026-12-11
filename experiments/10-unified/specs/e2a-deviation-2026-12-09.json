@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-09T02:15-08:00",
+ "decided_by": "user",
+ "runs": [
+  "e2a-whole-s17-a6000-1",
+  "e2a-whole-s2-a6000-1"
+ ],
+ "change": "evaluate checkpoints 1,000 and 2,000 and the final adapter; drop the 500- and 3,000-update evaluations (and their select-checkpoint candidates). Training unchanged (checkpoints are still saved).",
+ "reason": "each whole-passage checkpoint evaluation takes about 1-2 A6000-hours (1,860 passages, outputs up to 1,664 tokens); five per seed would delay 2a seed 2 to about December 10",
+ "where": "run.json on the A6000 server edited (backups run.json.five-checkpoints); the hashed specs of amendment 7(a) are left unchanged so the E10 receipt still verifies",
+ "status": "a deviation from the 2a design recorded in amendment 7(a), made after E10's formal scoring but before any 2a outcome was read; 2a is descriptive",
+ "lost_work": "seed 17's 500-update evaluation was stopped about 55 minutes in, before it had written any output"
+}

@@ -1,0 +1,31 @@
+{
+ "run_id": "medcalc-reread-v100-1",
+ "stage": "E13",
+ "image": "kernels",
+ "expected_output_gb": 0.3,
+ "purpose": "MedCalc re-read of the least confident parameter (development only; user, December 8): the final version's translators (seeds 17 and 2) extract every MedCalc parameter on the 548 development questions, then the least confident parameter is read again by the other seed, by the MedCalc-only translator and by 4 samples; code recomputes the answers offline (medcalc_reread.py score). Moved from the A40 to the V100 (user, December 8); baseline and re-reads on the same V100.",
+ "inputs": {
+  "code/experiments/10-unified/analysis/medcalc_reread.py": "experiments/10-unified/analysis/medcalc_reread.py",
+  "out/panels/inputs.json.gz": "runs/v100/u1-v100-eval-1/out/panels/inputs.json.gz",
+  "out/weights/t17.pt": "runs/a6000/e2-polarity-s17-1/out/selected.pt",
+  "out/weights/t2.pt": "runs/a6000/e2-polarity-s2-1/out/selected.pt",
+  "out/weights/calculator.pt": "runs/a6000/e2-capacity-eval-1/out/weights/calculator.pt"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/analysis/medcalc_reread.py",
+   "generate",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--t17",
+   "{out}/weights/t17.pt",
+   "--t2",
+   "{out}/weights/t2.pt",
+   "--task-specific",
+   "{out}/weights/calculator.pt",
+   "--output",
+   "{out}/reread"
+  ]
+ ]
+}

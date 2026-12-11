@@ -1,0 +1,254 @@
+{
+  "mode": "e10 (descriptive)",
+  "pointer": "cross",
+  "tasks": {
+    "quantity": {
+      "seed17": {
+        "failures": 143,
+        "eligible_failures": 143,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 143,
+        "pointer_kind": {
+          "line": 91,
+          "step": 0,
+          "graph": 52,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 91,
+        "strict_pointer_on_line": 91,
+        "strict_repairs": 56,
+        "weakest_line_rate": 0.5804195804195804,
+        "weakest_line_repairs_per_total_failure": 0.5804195804195804,
+        "flagged_repairs": 56,
+        "flagged_rate": 0.3916083916083916,
+        "random_rate": 0.028145778896959225,
+        "ceiling_rate": 0.8741258741258742,
+        "flagged_repairs_per_total_failure": 0.3916083916083916,
+        "random_repairs_per_total_failure": 0.028145778896959225
+      },
+      "seed2": {
+        "failures": 232,
+        "eligible_failures": 232,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 232,
+        "pointer_kind": {
+          "line": 146,
+          "step": 0,
+          "graph": 86,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 146,
+        "strict_pointer_on_line": 146,
+        "strict_repairs": 124,
+        "weakest_line_rate": 0.728448275862069,
+        "weakest_line_repairs_per_total_failure": 0.728448275862069,
+        "flagged_repairs": 124,
+        "flagged_rate": 0.5344827586206896,
+        "random_rate": 0.02767854502768152,
+        "ceiling_rate": 0.8103448275862069,
+        "flagged_repairs_per_total_failure": 0.5344827586206896,
+        "random_repairs_per_total_failure": 0.02767854502768152
+      },
+      "flagged_minus_random_two_seed": {
+        "point": 0.4351334131522202,
+        "ci95": [
+          0.35997363900276697,
+          0.5085451186622593
+        ]
+      },
+      "weakest_minus_random_two_seed": {
+        "point": 0.6265217661785043,
+        "ci95": [
+          0.544884975515582,
+          0.7032097146887897
+        ]
+      }
+    },
+    "kinship": {
+      "seed17": {
+        "failures": 277,
+        "eligible_failures": 277,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 277,
+        "pointer_kind": {
+          "line": 54,
+          "step": 0,
+          "graph": 223,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 54,
+        "strict_pointer_on_line": 54,
+        "strict_repairs": 31,
+        "weakest_line_rate": 0.3935018050541516,
+        "weakest_line_repairs_per_total_failure": 0.3935018050541516,
+        "flagged_repairs": 31,
+        "flagged_rate": 0.11191335740072202,
+        "random_rate": 0.14291680664192427,
+        "ceiling_rate": 0.9133574007220217,
+        "flagged_repairs_per_total_failure": 0.11191335740072202,
+        "random_repairs_per_total_failure": 0.14291680664192427
+      },
+      "seed2": {
+        "failures": 300,
+        "eligible_failures": 300,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 300,
+        "pointer_kind": {
+          "line": 53,
+          "step": 0,
+          "graph": 247,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 53,
+        "strict_pointer_on_line": 53,
+        "strict_repairs": 28,
+        "weakest_line_rate": 0.38666666666666666,
+        "weakest_line_repairs_per_total_failure": 0.38666666666666666,
+        "flagged_repairs": 28,
+        "flagged_rate": 0.09333333333333334,
+        "random_rate": 0.13370486238907292,
+        "ceiling_rate": 0.8533333333333334,
+        "flagged_repairs_per_total_failure": 0.09333333333333334,
+        "random_repairs_per_total_failure": 0.13370486238907292
+      },
+      "flagged_minus_random_two_seed": {
+        "point": -0.03568748914847092,
+        "ci95": [
+          -0.05718018118021235,
+          -0.013663630708571833
+        ]
+      },
+      "weakest_minus_random_two_seed": {
+        "point": 0.25177340134491055,
+        "ci95": [
+          0.2101380445131356,
+          0.2940824681243813
+        ]
+      }
+    },
+    "rules": {
+      "seed17": {
+        "failures": 298,
+        "eligible_failures": 298,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 298,
+        "pointer_kind": {
+          "line": 298,
+          "step": 0,
+          "graph": 0,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 298,
+        "strict_pointer_on_line": 298,
+        "strict_repairs": 135,
+        "weakest_line_rate": 0.45302013422818793,
+        "weakest_line_repairs_per_total_failure": 0.45302013422818793,
+        "flagged_repairs": 135,
+        "flagged_rate": 0.45302013422818793,
+        "random_rate": 0.11857222754873761,
+        "ceiling_rate": 0.9731543624161074,
+        "flagged_repairs_per_total_failure": 0.45302013422818793,
+        "random_repairs_per_total_failure": 0.11857222754873761
+      },
+      "seed2": {
+        "failures": 345,
+        "eligible_failures": 345,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 345,
+        "pointer_kind": {
+          "line": 345,
+          "step": 0,
+          "graph": 0,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 345,
+        "strict_pointer_on_line": 345,
+        "strict_repairs": 219,
+        "weakest_line_rate": 0.6347826086956522,
+        "weakest_line_repairs_per_total_failure": 0.6347826086956522,
+        "flagged_repairs": 219,
+        "flagged_rate": 0.6347826086956522,
+        "random_rate": 0.13227910575736662,
+        "ceiling_rate": 0.9826086956521739,
+        "flagged_repairs_per_total_failure": 0.6347826086956522,
+        "random_repairs_per_total_failure": 0.13227910575736662
+      },
+      "flagged_minus_random_two_seed": {
+        "point": 0.41847570480886787,
+        "ci95": [
+          0.31904804886020327,
+          0.5103407723935063
+        ]
+      },
+      "weakest_minus_random_two_seed": {
+        "point": 0.41847570480886787,
+        "ci95": [
+          0.31904804886020327,
+          0.5103407723935063
+        ]
+      }
+    },
+    "calculator": {
+      "seed17": {
+        "failures": 241,
+        "eligible_failures": 241,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 241,
+        "pointer_kind": {
+          "line": 212,
+          "step": 29,
+          "graph": 0,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 241,
+        "strict_pointer_on_line": 212,
+        "strict_repairs": 85,
+        "weakest_line_rate": 0.3775933609958506,
+        "weakest_line_repairs_per_total_failure": 0.3775933609958506,
+        "flagged_repairs": 93,
+        "flagged_rate": 0.38589211618257263,
+        "random_rate": 0.15108335202030826,
+        "ceiling_rate": 0.7842323651452282,
+        "flagged_repairs_per_total_failure": 0.38589211618257263,
+        "random_repairs_per_total_failure": 0.15108335202030826
+      },
+      "seed2": {
+        "failures": 254,
+        "eligible_failures": 254,
+        "rerun_mismatches": 0,
+        "with_translation_error_on_path": 254,
+        "pointer_kind": {
+          "line": 227,
+          "step": 27,
+          "graph": 0,
+          "other": 0
+        },
+        "pointer_on_replaceable_line": 254,
+        "strict_pointer_on_line": 227,
+        "strict_repairs": 103,
+        "weakest_line_rate": 0.41732283464566927,
+        "weakest_line_repairs_per_total_failure": 0.41732283464566927,
+        "flagged_repairs": 108,
+        "flagged_rate": 0.4251968503937008,
+        "random_rate": 0.14539899200649772,
+        "ceiling_rate": 0.7677165354330708,
+        "flagged_repairs_per_total_failure": 0.4251968503937008,
+        "random_repairs_per_total_failure": 0.14539899200649772
+      },
+      "flagged_minus_random_two_seed": {
+        "point": 0.2573033112747337,
+        "ci95": [
+          0.208607337025976,
+          0.3086929492622085
+        ]
+      },
+      "weakest_minus_random_two_seed": {
+        "point": 0.24921692580735694,
+        "ci95": [
+          0.20066977258083188,
+          0.30232092204260835
+        ]
+      }
+    }
+  }
+}

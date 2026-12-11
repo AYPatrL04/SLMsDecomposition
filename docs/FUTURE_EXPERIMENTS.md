@@ -1,18 +1,48 @@
-# Next experiments for the ICML 2027 paper
+# Remaining experiments for the ICML 2027 paper
 
-**December 8, 2026.** On a fresh formal problem that the 0.8B system gets wrong, can it tell a reviewer which source sentence to inspect? Three experiments answer different parts of that question. **E10** measures whether the pointer finds an error. **One-line repair (2h)** measures how often correcting that line fixes the answer. **Whole-passage translation (2a)** tests whether generating one sentence at a time earns its cost. Selective answering is a second claim wherever scoring improves on refusing invalid graphs. [December 8 review and decisions](NEXT_STEP_FEEDBACK_DRAFT.md#7-plan-with-gates-december-8-to-january-22)
+**December 10, 2026, 3:30 pm PST.** The decision is to proceed with a localization paper. The next result to collect is the second held-out seed for the whole-passage translator (2a). It tests whether sentence-level generation retains its accuracy advantage on longer, more loosely worded inputs. The usefulness of the error pointer has a separate test, already complete: how often supplying one correct translation repairs a failed answer. Selective answering is a supported contribution on MedCalc, where confidence scoring improves on structural refusal. [Updated feedback and decisions](NEXT_STEP_FEEDBACK_DRAFT.md#7-plan-with-gates-december-8-to-january-22)
 
-## Run order
+## Next readout · Whole-passage translation, seed 2
 
-| When | Work | Deliverable |
-|---|---|---|
-| Before formal E10 scoring | Agree on the claim and decision rule with the co-author. Record and verify proposed amendment 7. | A dated design for 2a, 2b, 2h and the results table. The receipt lists amendments 1–6 (4: the E7 addendum; 5: the scorer; 6: MuSiQue endpoints 3–4 on the final version); this one becomes amendment 7. |
-| Once E10 outputs are complete and the amendment is frozen | Score the frozen predictions once on the reserved panels. | All primary tests, including failures, and the per-task results below. |
-| Next comparative GPU runs | Train the whole-passage translator on MathGAP and CLUTRR first (2a). | Two-seed comparison by depth, with the same executor and measured cost. Target December 22 for the development readout. |
-| In parallel on CPU | Run the one-line repair (2h) and reproduce the score comparisons (2b) on saved development outputs. | Flagged versus random repair, and path versus all-event ranking. Repeat descriptively on E10 after primary scoring. |
-| Through January 3 | Finish seed and model-family checks. Extend 2a to ProofWriter and MedCalc if the paper makes a four-task claim. | Per-seed and cross-family results, plus the descriptive whole-passage comparison on E10. |
+The two development seeds and held-out seed 17 are scored. The seed-2 MathGAP and CLUTRR jobs were submitted on V100. At this update, the saved held-out readout contains seed 17 only. [Job specification](../experiments/10-unified/specs/e10-descriptive-e2a-s2-2026-12-10.json) · [Seed-17 readout](../experiments/10-unified/results/e10_e2a_readout.json)
 
-Dates are planning targets. The project report already gives the held-out MuSiQue comparison. The formal E10 outcomes were still blind at the December 8 review. If that changes before the follow-up designs are recorded, label those comparisons as designed after the results were seen. [Freeze receipt](../experiments/10-unified/e10/freeze.json) · [MuSiQue readout](REPORT.md#1151-e10-first-held-out-results-musique-endpoint-3b-and-the-one-gpu-resubmission-december-7-2026-140-pm-v100-held-out)
+1. Once both seed-2 outputs are available, run the descriptive comparison from the repository root with `PYTHONPATH=src .venv/bin/python experiments/10-unified/analysis/e10_e2a_readout.py --seeds 17 2`. The script checks that both systems cover the same question IDs and writes a separate two-seed result. [Readout script](../experiments/10-unified/analysis/e10_e2a_readout.py)
+2. Report same-seed paired differences and the two-seed mean with grouped 95% intervals. Show accuracy by MathGAP depth and wording, and by CLUTRR story length. Include output lengths, truncations and malformed outputs. Held-out seed 17 gives sentence-level gains of **13.7 points on MathGAP** and **17.9 on CLUTRR**. The development gaps are small at depth 8 and on the plainest wording. Depth, wording and output length vary together, so the observed pattern supports a descriptive claim on these two tasks. [Development comparison](../experiments/10-unified/results/e2a_dev_readout.json)
+3. Report answer ranking, correct pointers per eligible failure and per total failure. For the comparison on questions both systems missed, use each system’s own line score and the same gold-edit procedure. Give the paired repair difference and its interval. Report generation time and the second adapter’s scoring time separately. This distinguishes the cost of local generation from the cost of cross-scoring.
+4. Put the final two-seed numbers in the main-text comparison and appendix table, including any seed disagreement. An appendix depth figure is optional. Extending 2a to ProofWriter or MedCalc would serve a broader architecture claim than the one in this submission. [Third-review decisions](NEXT_STEP_FEEDBACK_DRAFT.md#2c-third-review-december-10-checked-against-the-results)
+
+## Decisions for the co-authors
+
+| Item | Decision and scope |
+|---|---|
+| **2d · Qwen seed 3 on held-out panels** | Decide whether to spend about six V100 jobs, a few hours, to test the wording result on fresh passages. On development, seed 3 reads the targeted construction correctly 99.5% of the time, but scores 74.9% and 81.9% on two unseen frames. If run, use the selected checkpoint and existing evaluation, report results by frame and depth, and label the third seed descriptive. Otherwise keep held-out claims to seeds 17 and 2. [Three-seed results](../experiments/10-unified/results/e2d_three_seed_readout.json) **Scheduled (December 10, 4:05 pm; user):** three V100 jobs, `e10-1g-hybrid-s3-{rules,qh,kc}`. They use the commands and layout of seeds 17 and 2, cross-scored by seed 2. The specs and hashes were recorded before any output existed in [`e10-descriptive-s3-2026-12-10.json`](../experiments/10-unified/specs/e10-descriptive-s3-2026-12-10.json). Expected about 6–8 pm if the jobs start soon. Watcher `followup-tasks-62`. Readout: per task, then MathGAP by depth, wording and base against held-out-frame passages, paired with seeds 17 and 2. There is no certified cutoff for seed 3. |
+| **2e / E8 · Gemma uncertainty** | Decide separately on Learn-then-Test calibration (CPU, saved development outputs) and eight-sample self-consistency (a few A6000 hours). The first asks what coverage meets each risk target. The second asks whether own-score ranking is competitive with sampling on the same answers. The existing one-seed development replication covers accuracy and own-score pointing. The E8 rule calls for a second seed only for a close headline comparison. [Gemma readout](../experiments/10-unified/results/e8_gemma_readout.json) **Scheduled (December 10, 4:10 pm; user):** `e8-gemma-sc-a6000-1` on A6000 GPU 0. It runs 8-sample self-consistency and P(True) on the Gemma pipeline's fixed development answers (checkpoint 7,500), all five tasks, using the Qwen E3 protocol with Gemma's config. The code is an E8 overlay of `e3_uncertainty_pilot.py`, adding `--config`/`--model` and summarizing only the scores the run has; it was smoke-tested on the Mac. About 11–12 hours, ending about 4–5 am December 11. Built by [`make_e8_sc_specs.py`](../experiments/10-unified/specs/make_e8_sc_specs.py); watcher `followup-tasks-62`. Learn-then-Test follows on the Mac from the same outputs. |
+| **2g · Another real-text formal task** | The feedback recommends deferring this until after submission. MedCalc is the only real-text formal task in the current study. Keep that limitation explicit. |
+| **2c and 2f · Lower-priority controls** | The hidden-state probe and three-seed ensemble (2c) and the frozen 4B with program-aided prompting (2f) are unstarted. Leave them outside the submission queue unless a retained claim requires one. |
+
+After the 2a readout, direct new compute only to an agreed reviewer-facing question. Score-search experiments and a new wording-robustness study belong to the later exploratory plan. [Open co-author questions](NEXT_STEP_FEEDBACK_DRAFT.md#9-questions-for-my-co-author) · [Exploratory plan](NEXT_STEP_FEEDBACK_DRAFT.md#8-autoresearch-handoff)
+
+## Completed evidence to carry into the paper
+
+| Study | Result and scope |
+|---|---|
+| **E10 · Frozen held-out evaluation** | All 20 tests passed under the frozen scorer. The CLUTRR path-only chance sensitivity gives +33.2 points [23.8, 42.8], with Holm-adjusted *p* = 0.0445. Its interval crosses the 25-point margin. The scored policy brings MedCalc risk from roughly 19–20% to 3–5% at 58–67% coverage. Structural refusal alone meets the registered targets on the other three formal tasks. [Primary results](../experiments/10-unified/results/e10_primary.json) · [Sensitivity](../experiments/10-unified/results/e10_pointing_path_chance.json) · [Risk and coverage](../experiments/10-unified/results/e10_tables.md) |
+| **2h · One-line repair** | In the held-out descriptive analysis, replacing the least-confident translated line with gold repairs **38–73% of all failures**, versus **3–15%** for a random eligible line. On CLUTRR the frozen pointer often names a failed graph check. Following it repairs fewer failures than random replacement. The intervention supplies the correct edit. [Repair results](../experiments/10-unified/results/e2h_repair_e10_cross.json) |
+| **2b · Ranking rules** | Simpler combinations of line probabilities rank answers comparably on most formal tasks. Keep the weakest-line claim specific to localization. [Held-out score comparison](../experiments/10-unified/results/e2b_scores_e10.json) |
+| **3b and 2d · Formal baselines** | Both seeds of the direct and reasoning-trained whole-question controls are scored on development and held-out data. The final pipeline gains 6.0–63.6 points over direct answers across the four held-out formal tasks. The archived formal-only system is within 1.1 points. Use same-seed pairs and paired two-seed means. [Formal system comparisons](../experiments/10-unified/results/e10_formal_systems.json) |
+| **E8 · Transfer to Gemma 3 1B** | On development data, the pipeline beats Gemma’s own whole-question controls by 53–91 points on MathGAP and MedCalc. The Gemma translator trained on A40. The solver, controls and comparative evaluation ran on A6000. The five-task pointing results use the producing adapter’s score on one seed. [Gemma results](../experiments/10-unified/results/e8_gemma_readout.json) |
+| **Reading controls, E11 and E13** | Whole-question reasoning is more accurate on held-out MuSiQue and 2WikiMultiHopQA. The held-out MuSiQue routing comparison shows no clear advantage over the 4B alone. Keep E11 co-training and E13 MedCalc rereading as completed development ablations. E13’s assessment gains were small, with intervals reaching zero on both seeds. [Reading controls](../experiments/10-unified/results/e10_reading_controls.json) · [E11 report](REPORT.md) · [E13 reread](../experiments/10-unified/results/medcalc_reread.json) |
+
+## Submission handoff
+
+Target December 10–11 for the two-seed 2a readout. The main text already includes the December 10 development and seed-17 results. Switch to the ICML 2027 style, check the eight-page body and existing AI Disclosure Statement, and package the anonymized analyses with the [freeze receipt](../experiments/10-unified/e10/freeze.json) and [amendment-log correction](../experiments/10-unified/e10/amendment-log-correction-2026-12-09.json). The correction records that the descriptive MuSiQue 3b result had been read before amendments 4–7 and before formal E10 scoring.
+
+Recheck the process update December 15. Confirm OpenReview profiles by December 31 and reciprocal-reviewer eligibility. The submission site opens January 8. Schedule the cold read and writing freeze for January 12, the abstract for January 14, and the paper and supplement for January 22. [Submission checklist and calendar](NEXT_STEP_FEEDBACK_DRAFT.md#3-submission-compliance-icml-2027)
+
+## Earlier experiment designs and run notes
+
+<details>
+<summary>December 8 plan and interim implementation notes, superseded by the December 10 status above</summary>
 
 ## E10 · Held-out localization, ranking and selective risk
 
@@ -43,6 +73,20 @@ The baseline gets the complete passage in one call and generates the same gold t
 2. **Set a realistic output cap.** Choose the cap from development target lengths and record it before held-out inference. By depth, count truncated generations, malformed outputs and successfully executed programs.
 3. **Compare both systems on the same cases.** Report paired accuracy by task and depth, AURC, correct pointers per total failure and end-to-end time per question. Let each system score its own lines. Compare pointing on failures shared by both systems as well as on each system’s full set of failures.
 4. **Start with MathGAP and CLUTRR.** MathGAP varies depth by construction. CLUTRR has the strongest historical repair result. Run development first, then the descriptive E10 comparison. Budget roughly one whole-question training run per seed per task group, plus inference.
+
+**Held-out (E10) runs submitted (December 9, 4:20 pm; V100; descriptive, specified after the primary scoring).** Built by [`make_e10_descriptive_specs.py`](../experiments/10-unified/specs/make_e10_descriptive_specs.py). Specs, adapters and analyses were hashed in `experiments/10-unified/specs/e10-descriptive-2026-12-09.json` before any output existed.
+- `e10-e2a-s17-{quantity,kinship}`: 2a seed 17 (selected ck1000) on the held-out MathGAP and CLUTRR panels. Same solver, cap and `--reject-caps` as the development runs.
+- `e10-1g-b3cot-s2-*`: B3-CoT seed 2 on the held-out formal panels, with seed 17's commands and job layout.
+- Seed 2 of 2a follows once its development selection finishes on the A6000. Watcher `followup-tasks-60`.
+
+**Readout note (December 9, review).** The longest whole-passage target in training is 189 tokens, against 1,309 in development. Report accuracy, truncation and malformed outputs by target length as well as depth. If the whole-passage translator fails only beyond its training lengths, the supported claim is about length extrapolation, not sentence-level translation as such. If it matches the per-sentence translator, the contribution is the confidence signal of executable typed lines. The per-sentence translator's own weak point belongs beside it: at 32 updates in wording F2, held-out accuracy is 67% and 44%, against 98% and 91% in F1.
+
+**Two-seed readout (December 10; REPORT 11.62).** Development, A6000 (seed 17 at 1,000 updates, seed 2 at 2,000; same executor and solver), against the final version of the same seed:
+- **MathGAP −10.6 (−12.6 to −8.6) and CLUTRR −19.8 (−22.4 to −17.3).**
+- **The gap grows with depth and length.** MathGAP: depth 8 −2.6, depth 32 −25.0; wording F0 +0.2, F2 −21.2. CLUTRR long stories −38.0.
+- **No truncation.** No MathGAP output reached the cap, and malformed outputs are rare.
+- **Held-out, seed 17:** −13.7 and −17.9, the same shape. Seed 2's held-out jobs ran on December 10 (watcher `followup-tasks-61`).
+- **Reading:** sentence-level translation holds up on outputs 3–7 times longer than the training targets and on reworded comparisons, and the whole-passage translator does not. Its own-score AURC is 2–4 times worse.
 
 **Built, recorded and queued (December 8, evening).** Design hashed as amendment 7, part (a) (7:56 pm, before any formal held-out outcome was read). Both seeds are queued on A6000 GPU 0, after the final version's seed 3 scoring and the E11 option 3 evaluation: seed 17 runs about midnight to 6 am December 9, seed 2 about 6 am to noon. A watcher fetches each when it finishes.
 - **Code and data:**
@@ -116,7 +160,7 @@ Code: [`e2b_scores.py`](../experiments/10-unified/analysis/e2b_scores.py); resul
 
 | Item | Run and decision |
 |---|---|
-| **2d · Seed checks** | Finish development scoring and the wording audit for the already-trained third seed of the final translator. Report its E10 result descriptively. Add seed 2 for the whole-question reasoning-trained baseline (B3-CoT). Show the spread across seeds. |
+| **2d · Seed checks** | Finish development scoring and the wording audit for the already-trained third seed of the final translator. Report its E10 result descriptively. Add seed 2 for the whole-question reasoning-trained baseline (B3-CoT). Show the spread across seeds. **December 10 (REPORT 11.62):**<br>• Third seed scored on development: "to match" 99.5%, but two held-out frames only 74.9% and 81.9% (seeds 17 and 2: 95–99%). MathGAP across seeds is 87.4–94.6%; the other tasks are within 2.5 points.<br>• B3-CoT seed 2 scored on development and held-out; its two held-out seeds are within 3 points.<br>• **Still open:** the third seed's E10 held-out run on the V100 (not yet built). |
 | **2e / E8 · Gemma transfer** | Finish the Gemma 3 1B translator/solver evaluation on A40. Measure formal accuracy, own-score AURC and pointing on at least MathGAP and MedCalc. Include Gemma direct-answer and reasoning-trained whole-question controls. Claim transfer only for findings that repeat. |
 | **E13 · MedCalc parameter reread** | Finish the queued A40 run on the 548 development questions. For each seed, reread the least-confident parameter with the peer adapter, the MedCalc specialist and four same-model samples. Select the rule on fit groups under the two-repairs-per-damage criterion. Report assessment repairs, damages, cost and the gold-value ceiling. This measures actual model repair alongside 2h’s gold-edit experiment. [Reread analysis](../experiments/10-unified/analysis/medcalc_reread.py) |
 | **E11 · Existing MuSiQue run** | Report the already-queued option 3 evaluation as a parent/child co-training ablation in the appendix. Close this line of training after that evaluation. |
@@ -124,20 +168,7 @@ Code: [`e2b_scores.py`](../experiments/10-unified/analysis/e2b_scores.py); resul
 | **2f · Optional 4B tool baseline** | Give the frozen 4B program-aided prompting and the same executor on development data. Use it if the paper retains a headline comparison with the larger model. |
 | **2g · Conditional real-text task** | Start one formal task with gold programs, such as TAT-QA or FinQA, only if the decision below supports submission and 2a–2b finish by December 20. Stop on December 28 if the translator has yet to beat the matched direct-answer baseline on development data. |
 
-## How the results change the paper
-
-Agree on these editorial decisions before formal scoring. They govern the claims made from the registered tests. [Co-author decision draft](NEXT_STEP_FEEDBACK_DRAFT.md#9-questions-for-my-co-author)
-
-| Result | Claim |
-|---|---|
-| Localization and selective risk hold on the **same three or four formal tasks**, with substantial coverage and a measured benefit over structural refusal | Lead with formal-task reliability. Use 2a to identify which part of the system earns the benefit. |
-| Localization holds on several tasks, but structural refusal explains the risk result or the scored policy misses its target | Lead with localization. Use 2h to quantify how often correcting one line helps. Name individual tasks where scoring adds selective coverage. |
-| Localization works on only one task or reaches few of the system’s failures | Drop the broad localization claim. A selective-prediction paper would need a clear coverage or cost advantage over a simpler score. |
-| The whole-passage model gives equally useful pointers and rankings at lower cost | Frame the result around executable intermediate lines and report the cheaper system. |
-
-Aim to finish the main development comparisons before the holiday week and assemble the figures by January 12. Exploratory score search can follow E10 and the paper draft, using development fit groups and a newly reserved test panel. A wording-robustness search belongs after submission once a short training proxy exists. [Exploratory study designs](NEXT_STEP_FEEDBACK_DRAFT.md#8-autoresearch-handoff)
-
-## Earlier experiment designs and run notes
+</details>
 
 <details>
 <summary>December 2–8 working notes for E1–E11 and E13, including completed runs and superseded priorities</summary>
@@ -589,6 +620,29 @@ The product of per-step scores is used only for ranking; it is never presented a
 - **Then (development):** checkpoint selection as in E2-d, the hybrid pipeline on the five development panels, own probability against 8-sample self-consistency and P(True) (E3), Learn-then-Test (E5), and matched B3 (whole-question fine-tunes on Gemma, same budget) for the accuracy comparison. One seed first; a second seed only if a headline result is close.
 - **Added December 8 (review):** also train **Gemma B3-CoT** (whole-question fine-tunes on gold step-by-step reasoning, the Qwen B3-CoT recipe and output caps) at least on MathGAP and MedCalc, all four formal tasks if the A40 budget allows. Reason: Gemma 3 1B is instruction-tuned and slightly larger than Qwen3.5-0.8B, so a reviewer can ask whether reasoning fine-tuning closes the formal gap Qwen's B3-CoT left (MathGAP 4.3%, MedCalc 21.9%). Every Gemma arm stays on the A40; budget each run before launch (the budget rule in that cluster's local usage guide).
 - **Compatibility checks (December 8, 11:56 am):** `e8-gemma-train-a40-1` runs with `HF_HUB_OFFLINE=1` from the copied cache (the configs' `local_files_only: false` is then irrelevant); Gemma 3 1B's `final_logit_softcapping` and `attn_logit_softcapping` are None, so the trainer's and scorer's direct `lm.model` + `lm.lm_head` logits equal `generate()`'s; all 28,603 solver examples fit the 4,096-token limit under Gemma's tokenizer and chat format (longest 3,917, a MuSiQue read; the solver set has no MedCalc rows). The translator segments run about 57 minutes each on the A40, so the 10.5-hour job ends during the solver step (about 5:40 pm PST); the solver is then resubmitted on its own.
+
+**Gemma pipeline evaluation queued (December 9, 10 am; A6000 GPU 0).** `e8-gemma-eval-a6000-1`, built by [`make_e8_eval_specs.py`](../experiments/10-unified/specs/make_e8_eval_specs.py).
+- **What it runs:** the Gemma translator (checkpoints 2,500/5,000/7,500/final) with the Gemma step solver, through the frozen hybrid pipeline on the five development panels. Settings match E2-d (`--reject-caps`, per-role LoRA layouts). The checkpoint is chosen by the final version's rule.
+- **Code:** the E8 loader overlay and config.
+- **Smoke test (Mac, final checkpoint):** 3 MathGAP, 3 MedCalc and 3 MuSiQue questions ran end to end; 3/3, 3/3 and 0/3 right.
+- **Queue position:** moved up behind 2a seed 17 (user, December 9, 10 am), ahead of 2a seed 2, Gemma B3-CoT MathGAP and E2 polarity seed 3; about 6 A6000-hours. Watcher `followup-tasks-59`.
+- **Read-out (Mac):** against the Gemma whole-question controls and the Qwen final version on the same panels (`runs/a6000/e3e5-e2d-a6000-1`).
+- **Whole-question results so far** (seed 17, development): direct answers MathGAP 15.3%, MedCalc 15.5%; reasoning first, MedCalc 14.6% (MathGAP still queued).
+
+**Read-out (December 10; REPORT 11.62; `e8_gemma_readout.py`).** Checkpoint 7,500 was selected. Development accuracy:
+- MathGAP 93.2%, CLUTRR 79.0%, ProofWriter 96.7%, MedCalc 68.1%, MuSiQue 23.6%.
+- Against the Qwen two-seed mean: +1.6 (−0.1 to +3.2), −6.3, −1.5, −11.2, −13.1.
+- Against Gemma's whole-question controls: B3 direct 15.3% and 15.5%; B3-CoT 2.2% on MathGAP and 14.6% on MedCalc. The pipeline leads by 53–91 points.
+- Pointing is above chance on all five tasks, but weak on ProofWriter (26.7% against 10.2%; Qwen 68.0%).
+- Own-score AURC is 1–2 times Qwen's.
+- **Still open:** self-consistency, P(True) and Learn-then-Test for Gemma, and a second seed if a headline becomes close.
+
+**Gemma whole-question controls launched (December 8, 11:10 pm; A40).**
+- Four runs, MathGAP and MedCalc, built by [`make_e8_b3_specs.py`](../experiments/10-unified/specs/make_e8_b3_specs.py): `e8-gemma-b3-{quantity,calculator}-a40-1` (direct answer) and `e8-gemma-b3cot-{quantity,calculator}-a40-1` (reasoning first).
+- **Recipe:** the Qwen B3 and B3-CoT recipes with only the base model changed. Same training questions and targets, rank-16 LoRA on attention, 1,966 and 654 updates, seed 17, output caps, development panel.
+- **Code:** an E8 overlay of `e4_whole_sft.py` that also accepts `--model gemma1b`, so E10's hashed copy stays unchanged.
+- **Checks:** every example fits its limit under Gemma's tokenizer (longest 3,758 tokens). Training and evaluation passed local smoke tests.
+- **Jobs:** self-continuing 1-hour jobs (`SLMsDecomposition-ops/delta_hourly.py`), with training in segments of 400 (MathGAP) and 200 (MedCalc) updates. Watcher `followup-tasks-56`.
 
 **Goal.**
 - The direction of every headline comparison holds for the second family.

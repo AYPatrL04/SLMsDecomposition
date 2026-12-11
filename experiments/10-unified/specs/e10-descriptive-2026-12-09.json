@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-09",
+ "decided_by": "user (December 9, about 4:30 pm)",
+ "status": "descriptive; specified after the primary E10 scoring (December 8, 9:26 pm); recorded before any of these runs' outputs exists",
+ "gpu": "V100 (Expanse), the GPU type of every E10 held-out run",
+ "runs": {
+  "b3cot_seed2": {
+   "jobs": [
+    "e10-1g-b3cot-s2-q0",
+    "e10-1g-b3cot-s2-q1",
+    "e10-1g-b3cot-s2-q2",
+    "e10-1g-b3cot-s2-kr",
+    "e10-1g-b3cot-s2-c01",
+    "e10-1g-b3cot-s2-c2"
+   ],
+   "adapters_sha256": {
+    "out/b3cot/quantity.pt": "c8a5b3d37f6c730eb4584692f895a715313a0f923fb5038af3870da0fc506e9d",
+    "out/b3cot/quantity.yaml": "cb7786b5fa1c0653280cb6d86e12891f8d48047b6f0636f618f7dee0a50d936f",
+    "out/b3cot/kinship.pt": "8435972dd5de69324349fe5fca39001301b7bdbe6d286e5b6fe8e8485c9ed3b1",
+    "out/b3cot/kinship.yaml": "d9892414a922ebdb83d0cfe0c092311690eec54fd4141f72be27fbe5913a8c02",
+    "out/b3cot/rules.pt": "4e3c713d812ac4bdeca2e6c353b9bc6a3e28de7f7caebacb8ca218e28ca498c1",
+    "out/b3cot/rules.yaml": "f8ef96182dceb96a8028851a7a117a6c8c7cc2c0ff3c3bfb094b63e2ade567b3",
+    "out/b3cot/calculator.pt": "2f413b872eea3d02c7b4cc68b96117fc9a2f0b2f11c71c0ceb47ed495004181c",
+    "out/b3cot/calculator.yaml": "0072aa8cd1424e470183e3bccca4b8d61c7546eb8081de046520f13724f0bdc9"
+   },
+   "analysis": "accuracy per formal task with group-bootstrap intervals; final version minus B3-CoT (two-seed means of each) as for seed 17; whole-output answer score AURC as REPORT 11.37"
+  },
+  "e2a_seed17": {
+   "jobs": [
+    "e10-e2a-s17-quantity",
+    "e10-e2a-s17-kinship"
+   ],
+   "selected": "ck1000",
+   "whole.pt": "d952bd36496314e1626f2d931960c1bb758be99822573788eb421db469543817",
+   "u1-solver.pt": "123f5d36c1c9fbdc113a36828f8696604d3d55ac692ac78e2919b52c8d06c616",
+   "cap": 1664,
+   "whole_passage.py": "bec2b8bc17b749bd5ea9ef73432af06ab70956828a3c35bc1c133d576b62f977",
+   "analysis": "amendment 7(a)'s descriptive comparison: paired accuracy against the final version's held-out seed-17 outputs by task, MathGAP depth and wording, truncated and malformed outputs by depth and target length, AURC of each system's own score, correct pointers per total failure, time per question"
+  }
+ },
+ "spec_sha256": {
+  "e10-1g-b3cot-s2-q0": "502e46b829dce393b7df456b17b20cc057d380a44c26377cf9b31432173e24f9",
+  "e10-1g-b3cot-s2-q1": "1a07fa226ba945db2147cff78e84bef578da9886875bf7b13d39b49605688a00",
+  "e10-1g-b3cot-s2-q2": "073c1209e8cc257229850bf87ddcf1b7c28eb876003ba55bb0e14024c7e93ccf",
+  "e10-1g-b3cot-s2-kr": "e225d3336f19365a0bdac92b609aca7de6e9c5f630d2dd726dd964480d384734",
+  "e10-1g-b3cot-s2-c01": "155debdf889cfdb89757487f6026aec308e11d09fa68c9f4cb8baa413b13396d",
+  "e10-1g-b3cot-s2-c2": "84ece4152cf7516649100239ecd74a835e49331d129e0a4563997f106135805a",
+  "e10-e2a-s17-quantity": "5377ffd489f6b885862daba6f40dfd3c726609086ae21e95e652cfe19b8d3a91",
+  "e10-e2a-s17-kinship": "1a77f4ac2af7edbb171e4207c0a3566d1033226312340031d027e4b11acd31d7"
+ },
+ "time_limits": {
+  "e10-1g-b3cot-s2-q0": "03:20:00",
+  "e10-1g-b3cot-s2-q1": "03:20:00",
+  "e10-1g-b3cot-s2-q2": "03:10:00",
+  "e10-1g-b3cot-s2-kr": "03:00:00",
+  "e10-1g-b3cot-s2-c01": "03:45:00",
+  "e10-1g-b3cot-s2-c2": "01:55:00",
+  "e10-e2a-s17-quantity": "02:15:00",
+  "e10-e2a-s17-kinship": "01:20:00"
+ }
+}

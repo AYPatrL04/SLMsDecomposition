@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-10",
+ "decided_by": "user (December 9, about 4:30 pm: 2a seed 2 follows seed 17 once selected)",
+ "status": "descriptive; specified after the primary E10 scoring; recorded before any of these runs' outputs exists. Seed 17's held-out outputs were fetched (December 9, 8:28 pm) but not scored when this was written",
+ "gpu": "V100 (Expanse), the GPU type of every E10 held-out run",
+ "runs": {
+  "e2a_seed2": {
+   "jobs": [
+    "e10-e2a-s2-quantity",
+    "e10-e2a-s2-kinship"
+   ],
+   "selected": "ck2000",
+   "whole.pt": "782b9e4822fd10094d6efe022916be5611a2fa2c549437da74abc5e99cd62831",
+   "u1-solver.pt": "123f5d36c1c9fbdc113a36828f8696604d3d55ac692ac78e2919b52c8d06c616",
+   "cap": 1664,
+   "whole_passage.py": "bec2b8bc17b749bd5ea9ef73432af06ab70956828a3c35bc1c133d576b62f977",
+   "analysis": "as e2a_seed17 in e10-descriptive-2026-12-09.json, with seed 2 paired against the final version's held-out seed-2 outputs; two-seed means"
+  }
+ },
+ "spec_sha256": {
+  "e10-e2a-s2-quantity": "492870696363653acfecba17ae8c588532541cae9863e610beed178b89a6d104",
+  "e10-e2a-s2-kinship": "451a5f201603b36951f219cd75047cfa49981cbc5cb5813cf7d5b0e52c1ee07e"
+ },
+ "time_limits": {
+  "e10-e2a-s2-quantity": "01:15:00",
+  "e10-e2a-s2-kinship": "01:00:00"
+ }
+}

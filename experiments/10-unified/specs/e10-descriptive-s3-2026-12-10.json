@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-10",
+ "decided_by": "user (December 10: schedule the FUTURE_EXPERIMENTS runs; item 2d)",
+ "status": "descriptive, outside the 20-test Holm family; specified after the primary E10 scoring and after seed 3's development result (unseen frames 74.9-95.8%); recorded before any of these runs' outputs exists",
+ "gpu": "V100 (Expanse), the GPU type of every E10 held-out run",
+ "runs": {
+  "final_seed3": {
+   "jobs": [
+    "e10-1g-hybrid-s3-rules",
+    "e10-1g-hybrid-s3-qh",
+    "e10-1g-hybrid-s3-kc"
+   ],
+   "selected": "final",
+   "weights_sha256": {
+    "out/weights/translator.pt": "f0be11e1cf27c42d70c6935936adb8ca91ac389fa24b841935280b3d19feed55",
+    "out/weights/solver.pt": "123f5d36c1c9fbdc113a36828f8696604d3d55ac692ac78e2919b52c8d06c616",
+    "out/weights/peer-translator.pt": "348b08c60985078168c231b7fa9649f247e49b4a4e337bcdbbc880894c93cc3f",
+    "out/weights/peer-solver.pt": "0844b60d9d72ce3cc90b2428eb46e38a30dc5cff54ee1e5a264e263951c94b4c"
+   },
+   "analysis": "per task: accuracy with group-bootstrap intervals; MathGAP by depth, wording and base against held-out-frame passages (data/e10/mathgap-frames); paired against seeds 17 and 2 and their mean; own-score AURC; pointing (own, and cross with the seed-2 peer) against the all-labelled-element chance comparator; structural refusal's coverage and risk. No certified cutoff exists for seed 3 (no V100 development scoring), so no endpoint-5 analogue"
+  }
+ },
+ "spec_sha256": {
+  "e10-1g-hybrid-s3-rules": "de15b74980733890243d76ec8ab3a4455013132a725e13920fb92063f5a3dd0e",
+  "e10-1g-hybrid-s3-qh": "da9fa71edb554f30660a10aa87c28f2beafa9da6cb70f36423794e2730caf6e6",
+  "e10-1g-hybrid-s3-kc": "ed4b78e1ae8d70a778efd7e5e1e89ad507fd2cdf649de3a6012ef7b4d32adf1f"
+ },
+ "time_limits": {
+  "e10-1g-hybrid-s3-rules": "00:40:00",
+  "e10-1g-hybrid-s3-qh": "01:40:00",
+  "e10-1g-hybrid-s3-kc": "02:05:00"
+ }
+}

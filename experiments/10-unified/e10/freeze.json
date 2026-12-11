@@ -82,6 +82,14 @@
       "development_result": "reproduces E3's published own AURC exactly on all ten task-seed pairs; on the formal tasks every rule is within about 0.006 AURC of the minimum, most intervals include zero; path restriction helps on ProofWriter (all-event min +0.0022), path and all are identical on MedCalc; on MuSiQue mean and geometric mean beat the minimum (-0.016) and token likelihood is much worse",
       "use": "gate G3a: the weakest element is claimed for localization (2h, endpoint 4), not as a better ranking rule",
       "recorded_at": "2026-12-08T21:20:08-08:00"
+    },
+    "amendment_7d_tables": {
+      "status": "the format of E10's first results table; descriptive except where it repeats the scorer's frozen tests; e10_tables.py --e10 runs only after e10_primary.json exists",
+      "A_localization": "per task (formal, MuSiQue final version, 2WikiMultiHopQA) and seed: questions, wrong or refused, labelled error on the scored path, frozen pointer on a labelled element, correct pointers, hit and case-specific chance, hits per eligible and per total failure, what the pointer names on failures (translated line, step, graph-shape check, nothing); 2h repairs per total failure when its E10 readout exists",
+      "B_selective": "per formal task and seed: at the frozen own-score cutoff target, accepted/total, errors, risk, upper 95% group-bootstrap bound; beside it structural refusal alone (e10_code_only_control.code_only, frozen); descriptive 1% and 2% targets at empirical cutoffs fixed now on V100 development data (e10_strict_cutoffs.json), unattainable marked; own-score coverage at the risk structural refusal attains on E10 (oracle, labelled)",
+      "C_cost": "per question: generation seconds excluding the second adapter, the second adapter's scoring seconds, 8-sample self-consistency's added seconds; pointing minus chance with own and with cross (two-seed mean) and the gain; endpoint 3's frozen result beside the times",
+      "development_check": "runs on V100 development outputs (e10_tables_devtest.md): the scored policy equals structural refusal on MathGAP and CLUTRR, trims ProofWriter slightly and cuts MedCalc risk from 19-20% to 2-5%",
+      "recorded_at": "2026-12-08T21:22:20-08:00"
     }
   },
   "thresholds": {
@@ -1010,6 +1018,24 @@
         "path": "experiments/10-unified/results/e2b_scores_dev.json",
         "sha256": "03c99328068832e61d3683284a4f353dce9ad0356d7857fcaba4dc5741149276"
       }
+    },
+    "amendment_7d_tables": {
+      "script": {
+        "path": "experiments/10-unified/analysis/e10_tables.py",
+        "sha256": "2da00514cb64af78cfe6e6b46031d927fc4b68ec8be1923b895223a22254b79c"
+      },
+      "strict_cutoffs": {
+        "path": "experiments/10-unified/results/e10_strict_cutoffs.json",
+        "sha256": "a07a8ba2fb4a7798a1d81bdd987dc04b38f1c7be08cad7990cc78ce7e5b08abd"
+      },
+      "devtest_json": {
+        "path": "experiments/10-unified/results/e10_tables_devtest.json",
+        "sha256": "3254cee8fe8717191b696516ac154db9c8da823465e8407eabaf1e8a2fff1d64"
+      },
+      "devtest_md": {
+        "path": "experiments/10-unified/results/e10_tables_devtest.md",
+        "sha256": "d738dbdb6f60d01af47f21a2d4f4dd096a13e896ad80f03a87b96abc8812a1cd"
+      }
     }
   },
   "amendment_log": [
@@ -1060,6 +1086,12 @@
       "number": 7,
       "part": "b",
       "what": "Amendment 7, part (b) (user, December 8): the 2b score-combination analysis (script and development result hashed), recorded before any formal held-out outcome was read; descriptive on E10 after the primary scoring. No held-out outcome of any task has been read."
+    },
+    {
+      "at": "2026-12-08T21:22:20-08:00",
+      "number": 7,
+      "part": "d",
+      "what": "Amendment 7, part (d) (user, December 8): the first results table's format (localization funnel, selective answering beside structural refusal with descriptive 1%/2% targets whose cutoffs are fixed now on development data, cost and stability), script and cutoffs hashed before any formal held-out outcome was read. Amendment 7 is complete (a-d). No held-out outcome of any task has been read."
     }
   ]
 }

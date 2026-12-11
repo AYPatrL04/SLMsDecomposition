@@ -1,0 +1,33 @@
+{
+ "run_id": "e10-e2a-s2-kinship",
+ "stage": "E10",
+ "image": "kernels",
+ "expected_output_gb": 1.0,
+ "purpose": "E10 descriptive held-out run (specified December 9 after the primary scoring; experiments/10-unified/specs/e10-descriptive-2026-12-09.json). 2a, the whole-passage translator, seed 2 (selected ck2000), kinship, through the frozen pipeline with the final version's step solver; output cap 1664.",
+ "inputs": {
+  "out/panels/inputs.json.gz": "data/e10/panel/inputs.json.gz",
+  "out/weights/whole.pt": "runs/a6000/e2a-whole-s2-a6000-1/out/selected.pt",
+  "out/weights/u1-solver.pt": "runs/a6000/e2a-whole-s2-a6000-1/out/weights/u1-solver.pt",
+  "code/experiments/10-unified/e2a/whole_passage.py": "experiments/10-unified/e2a/whole_passage.py"
+ },
+ "steps": [
+  [
+   "python",
+   "experiments/10-unified/e2a/whole_passage.py",
+   "eval",
+   "--inputs",
+   "{out}/panels/inputs.json.gz",
+   "--output",
+   "{out}/e2a/kinship",
+   "--whole",
+   "{out}/weights/whole.pt",
+   "--solver",
+   "{out}/weights/u1-solver.pt",
+   "--cap",
+   "1664",
+   "--reject-caps",
+   "--tasks",
+   "kinship"
+  ]
+ ]
+}

@@ -1,0 +1,518 @@
+{
+  "note": "The frozen scorer (e10_score.py, as on development data in unified_metrics.pointing) takes the pointer from the scored answer path but computes the case's chance rate over every labelled event of the question, on or off the path. This script reruns the frozen scorer unchanged except for one alternative comparator: chance over the labelled events on the scored path only (a uniformly random path element among those with a label). Every other test and the Holm family are recomputed with it, so the effect on all 20 decisions is visible.",
+  "frozen_scorer_sha256": "70601aece4951f84058509c031d7ad398bea8dec3d8e93d133501bcd247e3455",
+  "tests": {
+    "2:quantity": {
+      "point": 0.18710937500000002,
+      "ci95": [
+        0.15390625000000002,
+        0.220703125
+      ],
+      "margin": -0.02,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.18710937500000002,
+        "ci95": [
+          0.15390625000000002,
+          0.220703125
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "3:quantity": {
+      "point": -0.04632114970395106,
+      "ci95": [
+        -0.057370265820175,
+        -0.03588430473467426
+      ],
+      "margin": 0.01,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": -0.04632114970395106,
+        "ci95": [
+          -0.057370265820175,
+          -0.03588430473467426
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "4:quantity": {
+      "point": 0.7634526145686028,
+      "ci95": [
+        0.6910426640460202,
+        0.8305370478495171
+      ],
+      "margin": 0.25,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.7691808583292283,
+        "ci95": [
+          0.6965042086319547,
+          0.8360487223183536
+        ],
+        "holm_p": 0.0,
+        "holds": true,
+        "funnel_chance": {
+          "seed17": 0.029112892948027214,
+          "seed2": 0.028942671742304287
+        }
+      },
+      "funnel": {
+        "seed17": {
+          "questions": 1280,
+          "wrong_or_refused": 143,
+          "with_labelled_error_on_path": 143,
+          "pointer_on_labelled_element": 91,
+          "correct_pointers": 63,
+          "hit": 0.6923076923076923,
+          "chance": 0.03533074851862681,
+          "hits_per_total_failure": 0.4405594405594406
+        },
+        "seed2": {
+          "questions": 1280,
+          "wrong_or_refused": 232,
+          "with_labelled_error_on_path": 232,
+          "pointer_on_labelled_element": 146,
+          "correct_pointers": 132,
+          "hit": 0.9041095890410958,
+          "chance": 0.034181303692955696,
+          "hits_per_total_failure": 0.5689655172413793
+        }
+      }
+    },
+    "5:quantity": {
+      "point": 0.11784511784511785,
+      "ci95": null,
+      "margin": 0.2,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.11784511784511785,
+        "ci95": null,
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "2:kinship": {
+      "point": 0.16361111111111115,
+      "ci95": [
+        0.14499305555555558,
+        0.18305555555555553
+      ],
+      "margin": -0.02,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.16361111111111115,
+        "ci95": [
+          0.14499305555555558,
+          0.18305555555555553
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "3:kinship": {
+      "point": 0.004736209839427961,
+      "ci95": [
+        0.0005995127816142321,
+        0.009613311154668746
+      ],
+      "margin": 0.01,
+      "holm_p": 0.037,
+      "holds": true,
+      "frozen": {
+        "point": 0.004736209839427961,
+        "ci95": [
+          0.0005995127816142321,
+          0.009613311154668746
+        ],
+        "holm_p": 0.0185,
+        "holds": true
+      }
+    },
+    "4:kinship": {
+      "point": 0.3322690323180154,
+      "ci95": [
+        0.2380690912204805,
+        0.4278765350460565
+      ],
+      "margin": 0.25,
+      "holm_p": 0.0445,
+      "holds": true,
+      "frozen": {
+        "point": 0.3747067981070689,
+        "ci95": [
+          0.28453826282135686,
+          0.4670653083836462
+        ],
+        "holm_p": 0.014,
+        "holds": true,
+        "funnel_chance": {
+          "seed17": 0.3215364375301596,
+          "seed2": 0.2753113219510205
+        }
+      },
+      "funnel": {
+        "seed17": {
+          "questions": 1800,
+          "wrong_or_refused": 277,
+          "with_labelled_error_on_path": 277,
+          "pointer_on_labelled_element": 54,
+          "correct_pointers": 35,
+          "hit": 0.6481481481481481,
+          "chance": 0.35746113072609453,
+          "hits_per_total_failure": 0.1263537906137184
+        },
+        "seed2": {
+          "questions": 1800,
+          "wrong_or_refused": 300,
+          "with_labelled_error_on_path": 300,
+          "pointer_on_labelled_element": 53,
+          "correct_pointers": 37,
+          "hit": 0.6981132075471698,
+          "chance": 0.32426216033319255,
+          "hits_per_total_failure": 0.12333333333333334
+        }
+      }
+    },
+    "5:kinship": {
+      "point": 0.032133676092544985,
+      "ci95": null,
+      "margin": 0.1,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.032133676092544985,
+        "ci95": null,
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "2:rules": {
+      "point": 0.003434065934065922,
+      "ci95": [
+        -0.004688178504962845,
+        0.012426425929975475
+      ],
+      "margin": -0.02,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.003434065934065922,
+        "ci95": [
+          -0.004688178504962845,
+          0.012426425929975475
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "3:rules": {
+      "point": -0.023101264509931368,
+      "ci95": [
+        -0.02874701196330132,
+        -0.017206666759511054
+      ],
+      "margin": 0.01,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": -0.023101264509931368,
+        "ci95": [
+          -0.02874701196330132,
+          -0.017206666759511054
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "4:rules": {
+      "point": 0.49281553340314643,
+      "ci95": [
+        0.39798454519726195,
+        0.5832792262893454
+      ],
+      "margin": 0.25,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.5250680864110977,
+        "ci95": [
+          0.43163924903210527,
+          0.6190076462825563
+        ],
+        "holm_p": 0.0,
+        "holds": true,
+        "funnel_chance": {
+          "seed17": 0.12058480296735333,
+          "seed2": 0.11767509463161639
+        }
+      },
+      "funnel": {
+        "seed17": {
+          "questions": 8008,
+          "wrong_or_refused": 298,
+          "with_labelled_error_on_path": 298,
+          "pointer_on_labelled_element": 298,
+          "correct_pointers": 168,
+          "hit": 0.5637583892617449,
+          "chance": 0.15224113135186962,
+          "hits_per_total_failure": 0.5637583892617449
+        },
+        "seed2": {
+          "questions": 8008,
+          "wrong_or_refused": 345,
+          "with_labelled_error_on_path": 345,
+          "pointer_on_labelled_element": 345,
+          "correct_pointers": 250,
+          "hit": 0.7246376811594203,
+          "chance": 0.1505238722630027,
+          "hits_per_total_failure": 0.7246376811594203
+        }
+      }
+    },
+    "5:rules": {
+      "point": 0.041374026305708085,
+      "ci95": null,
+      "margin": 0.2,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.041374026305708085,
+        "ci95": null,
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "2:calculator": {
+      "point": 0.03136363636363637,
+      "ci95": [
+        0.009553058363334255,
+        0.0528720136786007
+      ],
+      "margin": -0.02,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.03136363636363637,
+        "ci95": [
+          0.009553058363334255,
+          0.0528720136786007
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "3:calculator": {
+      "point": -0.08180652129477735,
+      "ci95": [
+        -0.09434924253463002,
+        -0.06884137525418772
+      ],
+      "margin": 0.01,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": -0.08180652129477735,
+        "ci95": [
+          -0.09434924253463002,
+          -0.06884137525418772
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "4:calculator": {
+      "point": 0.37042141013404517,
+      "ci95": [
+        0.3215254978589558,
+        0.4174232053798025
+      ],
+      "margin": 0.25,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.37042141013404517,
+        "ci95": [
+          0.3215254978589558,
+          0.4174232053798025
+        ],
+        "holm_p": 0.0,
+        "holds": true,
+        "funnel_chance": {
+          "seed17": 0.3781657737930562,
+          "seed2": 0.3855837091555438
+        }
+      },
+      "funnel": {
+        "seed17": {
+          "questions": 1100,
+          "wrong_or_refused": 241,
+          "with_labelled_error_on_path": 241,
+          "pointer_on_labelled_element": 212,
+          "correct_pointers": 149,
+          "hit": 0.7028301886792453,
+          "chance": 0.3781657737930562,
+          "hits_per_total_failure": 0.6182572614107884
+        },
+        "seed2": {
+          "questions": 1100,
+          "wrong_or_refused": 254,
+          "with_labelled_error_on_path": 254,
+          "pointer_on_labelled_element": 227,
+          "correct_pointers": 182,
+          "hit": 0.801762114537445,
+          "chance": 0.3855837091555438,
+          "hits_per_total_failure": 0.7165354330708661
+        }
+      }
+    },
+    "5:calculator": {
+      "point": 0.051771117166212535,
+      "ci95": null,
+      "margin": 0.2,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.051771117166212535,
+        "ci95": null,
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "3:musique": {
+      "point": -0.02524328865429948,
+      "ci95": [
+        -0.04919504534621375,
+        -0.0006601738660298896
+      ],
+      "margin": 0.02,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": -0.02524328865429948,
+        "ci95": [
+          -0.04919504534621375,
+          -0.0006601738660298896
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "4:musique": {
+      "point": 0.26235385660568145,
+      "ci95": [
+        0.20997879870817185,
+        0.31516086448934094
+      ],
+      "margin": 0.0,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.26235385660568145,
+        "ci95": [
+          0.20997879870817185,
+          0.31516086448934094
+        ],
+        "holm_p": 0.0,
+        "holds": true,
+        "funnel_chance": {
+          "seed17": 0.663961038961039,
+          "seed2": 0.6158150851581509
+        }
+      },
+      "funnel": {
+        "seed17": {
+          "questions": 641,
+          "wrong_or_refused": 414,
+          "with_labelled_error_on_path": 197,
+          "pointer_on_labelled_element": 154,
+          "correct_pointers": 143,
+          "hit": 0.9285714285714286,
+          "chance": 0.663961038961039,
+          "hits_per_total_failure": 0.34541062801932365
+        },
+        "seed2": {
+          "questions": 641,
+          "wrong_or_refused": 384,
+          "with_labelled_error_on_path": 176,
+          "pointer_on_labelled_element": 137,
+          "correct_pointers": 120,
+          "hit": 0.8759124087591241,
+          "chance": 0.6158150851581509,
+          "hits_per_total_failure": 0.3125
+        }
+      }
+    },
+    "3:e7": {
+      "point": -0.06895610307238245,
+      "ci95": [
+        -0.0829256913825128,
+        -0.05508564245306732
+      ],
+      "margin": 0.02,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": -0.06895610307238245,
+        "ci95": [
+          -0.0829256913825128,
+          -0.05508564245306732
+        ],
+        "holm_p": 0.0,
+        "holds": true
+      }
+    },
+    "4:e7": {
+      "point": 0.3227083333333334,
+      "ci95": [
+        0.25778967128848695,
+        0.38984651832729766
+      ],
+      "margin": 0.0,
+      "holm_p": 0.0,
+      "holds": true,
+      "frozen": {
+        "point": 0.3227083333333334,
+        "ci95": [
+          0.25778967128848695,
+          0.38984651832729766
+        ],
+        "holm_p": 0.0,
+        "holds": true,
+        "funnel_chance": {
+          "seed17": 0.46208333333333335,
+          "seed2": 0.47333333333333333
+        }
+      },
+      "funnel": {
+        "seed17": {
+          "questions": 1000,
+          "wrong_or_refused": 289,
+          "with_labelled_error_on_path": 181,
+          "pointer_on_labelled_element": 160,
+          "correct_pointers": 126,
+          "hit": 0.7875,
+          "chance": 0.46208333333333335,
+          "hits_per_total_failure": 0.4359861591695502
+        },
+        "seed2": {
+          "questions": 1000,
+          "wrong_or_refused": 280,
+          "with_labelled_error_on_path": 168,
+          "pointer_on_labelled_element": 150,
+          "correct_pointers": 119,
+          "hit": 0.7933333333333333,
+          "chance": 0.47333333333333333,
+          "hits_per_total_failure": 0.425
+        }
+      }
+    }
+  }
+}

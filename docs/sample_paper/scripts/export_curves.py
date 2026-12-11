@@ -9,6 +9,11 @@ U2's group-disjoint split, tied scores averaged, unscored answers ranked last as
     PYTHONPATH=src .venv/bin/python docs/sample_paper/scripts/export_curves.py --final-version
     # the final version, seed 17 (A6000 run e3e5-e2d-a6000-1, all-theory rule), as in
     # experiments/10-unified/analysis/e3_final_version.py; writes docs/sample_paper/data/risk_coverage_final.json
+
+    PYTHONPATH=src .venv/bin/python docs/sample_paper/scripts/export_curves.py --e10
+    # the held-out test (E10), both seeds, all items, after its one-time scoring (experiments/10-unified/results/
+    # e10_primary.json must exist); adds the frozen cutoff and structural refusal alone (the frozen code-only rule) as
+    # operating points; writes docs/sample_paper/data/risk_coverage_e10.json
 """
 import json, sys
 from collections import defaultdict
@@ -37,7 +42,48 @@ def curve(rows, method):
     return cov, risk
 
 
+def e10():
+    import importlib.util
+    if not (ROOT / 'experiments/10-unified/results/e10_primary.json').exists():
+        raise SystemExit('E10 has not been scored')
+    mods = {}
+    for name in ('e10_score', 'e10_code_only_control'):
+        spec = importlib.util.spec_from_file_location(name, ROOT / f'experiments/10-unified/analysis/{name}.py')
+        mods[name] = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mods[name]
+        spec.loader.exec_module(mods[name])
+    S, C = mods['e10_score'], mods['e10_code_only_control']
+    src = S.held_out('final')
+    cutoffs = json.loads((ROOT / 'experiments/10-unified/e10/freeze.json').read_text())['thresholds']
+    out = {}
+    for (task, seed), source in sorted(src['pipeline'].items()):
+        items = S.load(source, task)
+        S.attach_sc(items, src['sc'][(task, seed)])
+        rows = list(items.values())
+        res = {'n': len(rows), 'errors': sum(not r['right'] for r in rows),
+               'aurc': {m: M.aurc(rows, m) for m in METHODS if m in rows[0]['scores']}, 'curves': {}}
+        for m in res['aurc']:
+            cov, risk = curve(rows, m)
+            step = max(1, len(cov) // 300)
+            idx = sorted(set(list(range(0, len(cov), step)) + [len(cov) - 1]))
+            res['curves'][m] = {'coverage': [round(cov[i], 5) for i in idx], 'risk': [round(risk[i], 5) for i in idx]}
+        if task in ('quantity', 'kinship', 'rules', 'calculator'):
+            for name, kept in (('structural_refusal', [C.code_only(r)[1] for r in rows]),
+                               ('frozen_cutoff', [M.selected(r, 'own', cutoffs[f'seed{seed}'][task]['cutoff'])
+                                                  for r in rows])):
+                n = sum(kept)
+                res[name] = {'coverage': n / len(rows),
+                             'risk': sum(k and not r['right'] for k, r in zip(kept, rows)) / n if n else None}
+        out[f'{task}/seed{seed}'] = res
+        print(task, seed, len(rows), {k: round(v, 4) for k, v in res['aurc'].items()})
+    dest = ROOT / 'docs/sample_paper/data/risk_coverage_e10.json'
+    dest.write_text(json.dumps(out, indent=1))
+    print('wrote', dest)
+
+
 def main():
+    if '--e10' in sys.argv[1:]:
+        return e10()
     final = '--final-version' in sys.argv[1:]
     if final:
         U = ROOT / 'runs/a6000/e3e5-e2d-a6000-1/out'
